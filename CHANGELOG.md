@@ -4,10 +4,32 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-18
+
+阶段 A · 屏幕适配 2.0：正式《屏幕适配契约》、`VirtualStage` 虚拟视口、dodge 迁移试点、Studio 入审计、缩放检查与真机回归清单。
+
+### 新增
+
+- **`@games/render` → `VirtualStage`（`packages/render/src/virtual-stage.ts`）**：适配器无关的逻辑视口适配层。`computeVirtualStage(spec, { containerWidth, containerHeight, dpr })` 纯数学计算；三模式 `contain`（完整居中留边）/ `cover`（等比填满居中裁切，`visibleRect` 可见区）/ `expand`（同 contain 比例，额外轴扩展 `logicalViewport`，设计矩形仍居中）；`scale` 两轴恒等永不拉伸；`safeRect ⊆ visibleRect`（边距过大自动收缩）；`pixelRatio = min(dpr, dprCap)` 默认上限 3；类封装 `resize / snapshot / logicalToLocal / clientToLogical / worldTransform / applyCanvasTransform(ctx) / syncCanvas(canvas) / probe() / observe(host, onChange)`（ResizeObserver + window.resize + visualViewport）。`packages/render/package.json` 增 `./virtual-stage` 子路径导出（不拉入 Pixi）；`index.ts` 同步导出。
+- **`packages/render/test/virtual-stage.test.ts`**：61 条单测，覆盖 12 种容器比例（9:16、9:19.5、3:4、4:3、16:9、21:9、折叠屏 673×841 / 横屏 841×673、320×568、480×320、1366×1024 等）× 三模式不变量、390×844 精确参考值、安全区夹取、指针 roundtrip 误差 <0.5px、留边/裁切/扩展区点击判定、DPR 1/2/3 与 cap、非法输入、分辨率无关性、类 API / probe / syncCanvas。
+- **正式适配契约 `docs/08-屏幕适配契约.md`**：唯一正式标准——23 视口档位、10 项全屏壳层契约、四层响应式与核心区宽高双约束、`VirtualStage` 公式/接入约定/审计探针、Studio 适配规则、触控与缩放、585 次审计通过线、真机人工回归清单（如实标注「待人工验收」）。
+
+### 迁移
+
+- **`apps/arcade-dodge` 迁移 `VirtualStage` 试点**：逻辑世界 360×600、`contain`、`safeInset` 四边 8、`dprCap` 3；`view.observe()` 替代手写 ResizeObserver/window resize；`onViewportChange` 同步画布、应用含 DPR 的变换并写 `data-vstage` 探针（`stageEl.dataset.vstage`）；`pointerdown` 改用 `clientToLogical(e.clientX, e.clientY, rect)` 且仅 `insideViewport` 才拍翼；`draw()` 开头以设备像素背景色铺满整张 canvas 再按基准变换绘制，避免 contain 留边残留；`package.json` 增 `@games/render` 依赖，`package-lock.json` 同步。
+
+### 审计升级（`scripts/adapt-smoke.mjs`，550 → 585 次）
+
+- **浏览器缩放 120% / 150%（28 次）**：以缩小 CSS 视口等价模拟（390×844 → 325×703 / 260×563），14 模板各跑 2 档，走同一溢出/越界/重叠/壳层契约判定。
+- **Studio 生成器纳入审计（7 次）**：320×568、390×844、844×390、768×1024、1024×768、1366×1024、1440×900；检查页面无横向溢出、无可见元素/可交互控件越界或两两重叠、14 张模板卡与关键控件齐全、`#preview` iframe `state=ready` 且宽≥200/高≥280/可操作、无运行时错误。缺少 `apps/studio/dist/index.html` 时与缺游戏构建一样退出码 2。
+- **`VirtualStage` 探针校验**：`measure()` 读取 `[data-vstage]` 的 JSON 与 host 矩形；`vstageProblems(game, m, dpr)` 对 dodge 强制校验 360×600 / contain / 数值有限 / 设计盒居中且在 host 内（±1.25px）/ 至少一轴贴边 / 无畸变 / `safeRect ⊆ visibleRect ⊆ design` / `logicalViewport == design` / 探针 canvas 尺寸等于实时背店尺寸 / `pixelRatio == min(dpr, 3)`（DPR 档位）；结果并入 `isIssue`。
+- 合计 **585 次运行，0 flagged**（矩阵 322 + 安全区 42 + 旋转 28 + DPR 28 + 动态高度 28 + 长内容 42 + 弹窗 42 + 触摸 4 + 皮肤 14 + 缩放 28 + Studio 7）。单元测试 **26 文件 337 条**；端到端仍 305 项；根 `package.json` 版本 0.4.0。
+
 ### 文档
 
-- `docs/01-总体计划.md` 升级为 v3「屏幕体验第一优先」：新增第一优先级章节（五条硬规则、混合适配路线、0.3.3 基线）、旗舰验收清单把「屏幕适配与全屏」列为一票否决项、路线图与下一步对齐 0.3.3 现状。
-- 新增 `docs/07-游戏基座完善计划.md`：0.3.3 之后阶段 A–G 施工总图（适配 2.0 与 `VirtualStage`、`@games/audio`、P1 剩余 11 模板、生成器 2.0 与 `create-game`、Capacitor 平台壳、P2 品类、可选云与社区），含每阶段交付/验收、1.0 门槛、风险与近两周执行顺序。
+- `docs/01-总体计划.md` 升级为 v3「屏幕体验第一优先」：新增第一优先级章节（五条硬规则、混合适配路线、0.4.0 基线 585 次）、旗舰验收清单把「屏幕适配与全屏」列为一票否决项、路线图与下一步对齐现状。
+- 新增 `docs/07-游戏基座完善计划.md`：阶段 A–G 施工总图（适配 2.0 与 `VirtualStage`、`@games/audio`、P1 剩余 11 模板、生成器 2.0 与 `create-game`、Capacitor 平台壳、P2 品类、可选云与社区），含每阶段交付/验收、1.0 门槛、风险与近两周执行顺序；阶段 A 已标完成。
+- README、docs/02、docs/03、docs/05、docs/07 同步 0.4.0 口径（26 文件 337 条 / 585 次 0 flagged / `VirtualStage` / Studio 入审计 / 真机清单待人工验收）。
 
 ## [0.3.3] - 2026-12-18
 

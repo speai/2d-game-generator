@@ -38,13 +38,13 @@ npm run dev:studio   # 网页游戏生成器（先自动构建模板运行时）
 npm run dev          # 2048 独立模板开发：http://localhost:5173
 npm run dev:whack    # 打地鼠独立模板开发
 npm run dev -w @games/grid-sudoku   # 其余薄模板独立开发（端口 4176–4187，见下表/ docs/05）
-npm test             # 单元测试：25 个文件 276 个（core 24 + 15 个内核包 + @games/level 34 + @games/kit 21 + @games/ui 4 + studio 9）
+npm test             # 单元测试：26 个文件 337 个（含 @games/render 虚拟视口 VirtualStage 61 条）
 npm run typecheck    # TypeScript 严格检查
 npm run build        # build:runtimes（14 个运行时）→ 14 个模板 app → studio，全部产物到各自 dist/
 npm run preview:studio  # 预览构建好的生成器：http://localhost:4174
 npm run preview      # 预览构建好的 2048 独立版：http://localhost:4173
 npm run smoke        # 另开终端运行：2048 的 390×844 手机视口冒烟测试（需 preview 正在运行）
-npm run adapt:smoke  # 全屏与多屏适配审计：14 模板 × 23 视口 + 安全区/旋转/DPR/动态高度/长文案/弹窗/触摸/皮肤/报错，共 550 次运行，0 失败（先 npm run build）
+npm run adapt:smoke  # 全屏与多屏适配审计：14 模板 + Studio，23 视口/安全区/旋转/DPR/动态高度/长文案/弹窗/触摸/皮肤/缩放/逻辑视口/报错，共 585 次运行，0 失败（先 npm run build）
 npm run e2e:studio   # 生成器端到端：自动起 preview + 无头浏览器跑 305 项检查（E2E_OUT=目录 可留截图/导出物）
 npm run build:runtimes  # 只重建 14 个模板运行时 -> apps/studio/public/runtimes/*.js
 npm run catalog      # 按 docs/data/games-catalog.mjs 刷新 docs/06 的统计表与 CSV
@@ -65,7 +65,7 @@ npm run rebrand -- --name "合成大西瓜" --id merge-watermelon --theme noir  
 | 扫雷 | `@games/kernel-mines`（首点安全 + 零格扩散） | 纯 DOM + CSS | 初级 9×9·10雷 / 中级 12×12·24雷 / 高级 16×16·40雷 | `apps/grid-mines`（4179） | ~30KB |
 | 记忆翻牌 | `@games/kernel-memory` | 纯 DOM + CSS（3D 翻牌） | 牌数 12 / 16 / 20 张；主题 水果 / 动物 / 太空 | `apps/grid-memory`（4180） | ~27KB |
 | 贪吃蛇 | `@games/kernel-snake`（60Hz 固定步长） | 纯 DOM + CSS（DOM 网格 diff） | 棋盘 16 / 20 / 24；速度 慢 / 标准 / 快；撞墙 / 穿墙 | `apps/arcade-snake`（4181） | ~32KB |
-| 穿越缝隙 | `@games/kernel-dodge`（物理 10ms 切片） | Canvas 2D（跟随皮肤换配色） | 难度 轻松 / 标准 / 硬核 | `apps/arcade-dodge`（4182） | ~31KB |
+| 穿越缝隙 | `@games/kernel-dodge`（物理 10ms 切片） | Canvas 2D（跟随皮肤换配色）+ `VirtualStage` 逻辑视口 360×600 | 难度 轻松 / 标准 / 硬核 | `apps/arcade-dodge`（4182） | ~31KB |
 | 推箱子 | `@games/kernel-sokoban`（内置 BFS 求解器校验可解） | 纯 DOM + CSS | 关卡包 入门 / 经典 / 专家；撤销 开 / 关 | `apps/grid-sokoban`（4183） | ~36KB |
 | 接水管 | `@games/kernel-pipe`（旋转连通 + 流量判定） | 纯 DOM + SVG 管件 | 棋盘 4×4 / 5×5 / 6×6；限时 不限 / 60s / 120s | `apps/grid-pipe`（4184） | ~29KB |
 | 方块拼盘 | `@games/kernel-block`（三槽补块 + 行列消除） | 纯 DOM + CSS（拖拽 ghost） | 棋盘 8×8 / 9×9；形状 经典 / 扩充；模式 经典 / 连消 | `apps/grid-block`（4185） | ~33KB |
@@ -80,14 +80,14 @@ npm run rebrand -- --name "合成大西瓜" --id merge-watermelon --theme noir  
 - **扫雷**：首点必安全、零格自动扩散、长按 380ms / 右键 / 标旗模式三种插旗方式、按难度记最佳用时。
 - **记忆翻牌**：4 列 3D 翻牌、水果/动物/太空三套 emoji 主题、配对弹跳反馈、计时与最少步数存档。
 - **贪吃蛇**：固定步长模拟、滑动棋盘 / 方向键 / 屏幕十字方向键三种输入、提前转向缓冲、穿墙模式、最高分存档；死亡弹窗与 R 键重开。
-- **穿越缝隙**：点屏 / 空格 / ↑ 拍翼、按 DPR 绘制的 Canvas 2D 场景（云、管道、小鸟、地面随皮肤换色）、三档难度、最高分存档。
+- **穿越缝隙**：点屏 / 空格 / ↑ 拍翼、Canvas 2D 场景（云、管道、小鸟、地面随皮肤换色）+ **`VirtualStage` 逻辑视口 360×600**（`contain` 等比缩放、居中留边由背景填满、指针经 `clientToLogical` 反算、`data-vstage` 探针供审计验证不拉伸）、三档难度、最高分存档。
 - **推箱子**：入门/经典/专家三包关卡（每关经 BFS 求解器验证可解）、逐关解锁与最少步数存档（走 `@games/level` 进度槽）、滑动/方向键/屏幕方向键、撤销、目标点与在点高亮、通关弹窗。
 - **接水管**：随机生成保证连通解、点按旋转 + 右键/长按反向旋转、流量高亮、源/终标记、限时倒计时与三档尺寸、最佳步数存档。
 - **方块拼盘**：三槽随机补块、点选托盘再点棋盘或直接拖拽（带落点 ghost 与合法性预览）、整行整列消除、连消加倍、16 色积木、最高分存档、键盘 1/2/3 选槽。
 - **五子棋**：三档 AI（有胜即胜 / 必挡 / 一步回击搜索）、13/15 路棋盘、先手/后手、悔棋（可撤到己方上一手）、最后一手与胜利五连高亮、按配置记胜场。
 - **猜成语**：看释义四选一，三档共 60 条成语题库、首字提示、即时对错反馈与连对计分、历史最佳、键盘 A–D/1–4 作答、Enter 下一题。
 - 以上 12 个薄模板/内核模板都基于 `@games/ui` 共享壳工具 `kit.ts`（统一顶栏、皮肤/静音偏好、toast、WebAudio 合成音效、触感）、共用 `@games/level` 进度/每日挑战/本地榜/打卡工具，零图片资源、零音频文件。
-- **多屏与全屏适配**：14 个模板支持 23 个代表视口：320×568 小屏、360–430px 主流直板、344×882 折叠屏外屏、673×841 展开内屏、480×320 / 568×320 / 667×375 / 812×375 / 932×430 / 882×344 各类手机横屏（含超矮横屏）、844×390 横屏，以及 iPad mini / Air / 11 寸 / 12.9 寸竖屏与横屏。基座 `ui.css` 提供四层响应式（紧凑竖屏 / 平板竖屏 / 横屏双栏 / 超矮横屏，横屏双栏断点 480px），横屏时棋盘在左、状态与操作在右。**全屏原生体验**：`html/body` 锁滚动、防回弹、防双击/双指缩放、禁长按菜单与文本选中，刘海与 Home 指示条四向安全区（含模态框与弹窗滚动），系统状态栏颜色跟随皮肤（缺省色回退到真实 `--bg`），顶栏在支持的环境提供「进入全屏」按钮；导出 PWA 套件后安装到主屏幕即无地址栏独立全屏、横竖屏自适应、离线可玩。`npm run adapt:smoke` 覆盖 23 视口 + 安全区 + 免刷新旋转 + DPR 2×/3× + 动态视口高度 + 长文案/弹窗压力 + 真实触摸 + 6 套皮肤 + 运行时报错/控件重叠，共 550 次运行，当前 0 失败。详见 [docs/05 多屏适配节](docs/05-游戏生成器使用与扩展指南.md)。
+- **多屏与全屏适配（0.4.0 适配 2.0）**：14 个模板支持 23 个代表视口：320×568 小屏、360–430px 主流直板、344×882 折叠屏外屏、673×841 展开内屏、480×320 / 568×320 / 667×375 / 812×375 / 932×430 / 882×344 各类手机横屏（含超矮横屏）、844×390 横屏，以及 iPad mini / Air / 11 寸 / 12.9 寸竖屏与横屏。基座 `ui.css` 提供四层响应式（紧凑竖屏 / 平板竖屏 / 横屏双栏 / 超矮横屏，横屏双栏断点 480px），横屏时棋盘在左、状态与操作在右。**全屏原生体验**：`html/body` 锁滚动、防回弹、防双击/双指缩放、禁长按菜单与文本选中，刘海与 Home 指示条四向安全区（含模态框与弹窗滚动），系统状态栏颜色跟随皮肤（缺省色回退到真实 `--bg`），顶栏在支持的环境提供「进入全屏」按钮；导出 PWA 套件后安装到主屏幕即无地址栏独立全屏、横竖屏自适应、离线可玩。**场景类适配底座 `@games/render` → `VirtualStage`**（固定逻辑坐标 + contain/cover/expand + 安全框 + 指针反算 + DPR 上限，穿越缝隙已迁移试点）。`npm run adapt:smoke` 覆盖 585 次运行：14 模板 × 23 视口 + 安全区 + 免刷新旋转 + DPR 2×/3× + 动态视口高度 + 长文案/弹窗压力 + 真实触摸 + 6 套皮肤 + 120%/150% 缩放等价视口 + 逻辑视口探针 + Studio 7 视口 + 运行时报错/控件重叠，当前 0 失败。正式标准见 [docs/08 屏幕适配契约](docs/08-屏幕适配契约.md)，细化说明见 [docs/05 多屏适配节](docs/05-游戏生成器使用与扩展指南.md)。
 - 路线图（生成器里显示为「在路上」虚线卡片，不假装可用）：三消、打砖块、合成大西瓜、知识问答。完整选型与全量清单（16 大类 173 个玩法模板、质量分级与产量评估，当前 14 个已交付 / 首批 P1 还剩 11 个）见 [全量可做游戏清单](docs/06-全量可做游戏清单与产量质量评估.md)（概览版：[游戏品类与适配总表](docs/04-游戏品类与适配总表.md)）。
 
 ### 皮肤（6 套，三浅三深）
@@ -118,7 +118,7 @@ npm run rebrand -- --name "合成大西瓜" --id merge-watermelon --theme noir  
 packages/core           L0 平台底座：固定步长循环、随机、存档迁移、事件、补间、手势分类、回放、内核契约（零依赖）
 packages/level          L0 关卡与进度：关卡包校验、逐关解锁、星级/步数存档、日期→seed 每日挑战、本地 Top-10 排行榜、连续打卡与 7 天日历
 packages/kit            L0 街机工具箱：对象池、向量/矩形/圆碰撞与分离、扫掠连续碰撞、波次生成器、输入缓冲/轴向输入/HitStop（服务打砖块/射击/跑酷/合成）
-packages/render         PixiJS 8 适配器：舞台、粒子/飘字特效层、震屏
+packages/render         PixiJS 8 适配器（舞台、粒子/飘字特效层、震屏）+ VirtualStage 虚拟视口适配层（contain/cover/expand、安全框、指针反算、DPR、data-vstage 探针，纯数学可单测）
 packages/ui             设计 token（6 套皮肤）、HUD/按钮/弹窗样式、白标与 DOM 工具、共享游戏壳工具 kit.ts（顶栏/Chrome/合成音效/触感）
 packages/kernel-2048    L1 网格内核：2048 规则（纯函数、可序列化、可回放）
 packages/kernel-whack   L1 街机内核：打地鼠实时规则（tick、连击、金鼠、炸弹、确定性 RNG）
@@ -153,11 +153,11 @@ apps/studio             L3 网页游戏生成器：catalog（模板/分类/关�
   └─ public/runtimes/   构建产物：14 个 <name>.js（由 npm run build:runtimes 生成，已 gitignore）
 scripts/build-runtimes.mjs  把各模板打成单文件 IIFE 运行时
 scripts/mobile-smoke.mjs    手机视口冒烟测试（CDP 驱动无头 Edge/Chrome，输出截图与 JSON 结果）
-scripts/adapt-smoke.mjs     全屏与多屏适配审计（矩阵 322 + 安全区 42 + 旋转 28 + DPR 28 + 动态高度 28 + 长内容 42 + 弹窗 42 + 触摸 4 + 皮肤 14 = 550 次运行；10 项壳层契约/重叠/报错检查；失败退出码 1）
+scripts/adapt-smoke.mjs     全屏与多屏适配审计（矩阵 322 + 安全区 42 + 旋转 28 + DPR 28 + 动态高度 28 + 长内容 42 + 弹窗 42 + 触摸 4 + 皮肤 14 + 缩放 28 + Studio 7 = 585 次运行；10 项壳层契约/VirtualStage 探针/重叠/报错检查；失败退出码 1）
 scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，305 项检查：14 模板/分类搜索/分享链接/PWA 套件/数独每日一题/12 个导出成品离线实玩）
 scripts/rebrand.mjs         白标改名 CLI
 examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 14 个）
-docs/                       总体计划与核心原则、游戏基座完善计划、架构与核心边界、AI 交接文档、品类总表、生成器指南、全量清单与数据、截图
+docs/                       总体计划与核心原则、游戏基座完善计划、屏幕适配契约（唯一正式适配标准）、架构与核心边界、AI 交接文档、品类总表、生成器指南、全量清单与数据、截图
 .github/workflows/ci.yml    CI：typecheck · test · build · adapt:smoke（14 模板 × 23 视口及多维度审计）· catalog 无漂移校验
 LICENSE / CONTRIBUTING.md   开源许可（MIT）与贡献指南
 ```
@@ -165,6 +165,7 @@ LICENSE / CONTRIBUTING.md   开源许可（MIT）与贡献指南
 ## 文档
 
 - [总体计划（v3 · 屏幕体验第一优先）：屏幕适配五条硬规则与当前基线、白标路径、品类内核选型、全品类覆盖策略与边界、P0/P1/P2 路线图、开源治理](docs/01-总体计划.md)
+- [**屏幕适配契约（v1 · 0.4.0）**：唯一正式适配标准——23 视口档位、10 项全屏壳层契约、四层响应式与核心区宽高双约束、`VirtualStage` 三模式/公式/接入约定/审计探针、Studio 适配、触控与缩放、585 次审计通过线、真机回归清单](docs/08-屏幕适配契约.md)
 - [游戏基座完善计划（v3）：屏幕适配 2.0（适配契约 + VirtualStage + Studio 入审计）→ 音频与手感 → P1 剩余 11 模板 → 生成器 2.0 / create-game → Capacitor 平台壳 → P2 品类与可选云；含每阶段交付、验收门槛、1.0 标准、风险与近两周执行顺序](docs/07-游戏基座完善计划.md)
 - [全量可做游戏清单与产量质量评估：16 大类 173 个玩法模板明细（玩法/形式/内核/可调参数/质量上限/工作量/优先级/题材包），总量分期估算、S/A/B/C 质量分级、能力补齐清单与分波路线；数据源 `docs/data/games-catalog.mjs`，Excel 版 `docs/data/games-catalog.csv`，`npm run catalog` 刷新](docs/06-全量可做游戏清单与产量质量评估.md)
 - [游戏品类与适配总表：12 大类 119 行细分玩法 × 形式 × 内核/模板匹配 × 适配度 × 优先级，含形式矩阵与首发 12 模板](docs/04-游戏品类与适配总表.md)

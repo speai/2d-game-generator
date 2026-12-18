@@ -1,4 +1,4 @@
-// Multi-viewport + full-screen + robustness audit for all 14 game templates.
+// Multi-viewport + full-screen + robustness audit for all 14 game templates + Studio.
 // Boots every built app (apps/*/dist/index.html) in headless Edge/Chrome and checks:
 //  1) device matrix: 23 viewports (phones, short landscape phones, foldables, iPad portrait/landscape)
 //  2) full-screen shell contract: viewport-fit=cover, locked body, no scroll/selection, fullscreen button
@@ -10,7 +10,11 @@
 //  8) modal stress: shared modal with long copy inside notch-safe content box (fits or scrolls)
 //  9) touch: real CDP touch events for 2048 swipe, dodge tap, sudoku cell+pad, snake d-pad
 // 10) themes: all 6 skins cycle, theme-color == computed --bg, iOS status-bar style, persistence
-// 11) runtime errors: uncaught errors / unhandled rejections on every boot are flagged
+// 11) zoom: 120% / 150% browser zoom simulated as reduced CSS viewport (325x703 / 260x563)
+// 12) VirtualStage probe: dodge logical world 360x600 is never stretched and stays centered
+// 13) Studio: 7 viewports (320 phone -> 1440 desktop) no page overflow, controls in bounds, preview usable
+// 14) runtime errors: uncaught errors / unhandled rejections on every boot are flagged
+// 15) every game run also checks interactive controls pairwise overlap and the 10-item shell contract
 //
 // Usage: npm run build && npm run adapt:smoke
 // Optional env: ONLY_GAME=water,memory  ONLY_VP=phone-land-844x390  SHOT=1  DEBUG=1
@@ -78,10 +82,13 @@ const GAMES = [
   ['idiom', 'quiz-idiom', '#options'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
-if (missing.length) {
-  console.error(`adapt-smoke: missing built apps (${missing.map((g) => g.id).join(', ')}). Run npm run build first.`);
+const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
+if (missing.length || studioMissing) {
+  const parts = [missing.length ? `missing built apps (${missing.map((g) => g.id).join(', ')})` : '', studioMissing ? 'missing built Studio (apps/studio/dist/index.html)' : ''].filter(Boolean);
+  console.error(`adapt-smoke: ${parts.join('; ')}. Run npm run build first.`);
   process.exit(2);
 }
+const STUDIO_URL = `http://127.0.0.1:${httpPort}/apps/studio/dist/index.html`;
 
 // Representative device matrix (CSS px). mobile=true emulates phone/tablet viewport meta behavior.
 const VIEWPORTS = [
@@ -218,6 +225,25 @@ async function bootGame(game, vp, dpr = 1) {
   return waitReady();
 }
 
+async function waitStudioReady() {
+  for (let i = 0; i < 150; i++) {
+    try {
+      if (await evaluate(`document.readyState === 'complete' && !!document.querySelector('#preview') && document.querySelector('#preview').dataset.state === 'ready'`)) {
+        await sleep(220);
+        return true;
+      }
+    } catch {}
+    await sleep(100);
+  }
+  return false;
+}
+
+async function bootStudio(vp) {
+  await metrics(vp.w, vp.h, vp.mobile, 1);
+  await send('Page.navigate', { url: STUDIO_URL });
+  return waitStudioReady();
+}
+
 async function measure(game, safe = null) {
   const s = safe ?? { top: 0, bottom: 0, left: 0, right: 0 };
   return evalJson(`(() => {
@@ -270,6 +296,13 @@ async function measure(game, safe = null) {
       const r = c.getBoundingClientRect();
       return { id: c.id || 'canvas', cw: c.width, ch: c.height, w: Math.round(r.width), h: Math.round(r.height) };
     });
+    let vstage = null, vstageHost = null;
+    const vstageEl = document.querySelector('[data-vstage]');
+    if (vstageEl) {
+      const vr = vstageEl.getBoundingClientRect();
+      vstageHost = { w: vr.width, h: vr.height };
+      try { vstage = JSON.parse(vstageEl.getAttribute('data-vstage') || 'null'); } catch { vstage = 'invalid-json'; }
+    }
     return {
       vw, vh,
       overflowX: doc.scrollWidth > vw + 1, scrollW: doc.scrollWidth, scrollH: doc.scrollHeight,
@@ -284,9 +317,65 @@ async function measure(game, safe = null) {
       safeOverflow: ${safe ? `true` : 'false'} ? (() => { const m = R(mainEl), h = R(hint); const hide = !hint || !vis(hint); return Boolean((m && (m.t < ${s.top} - 1 || m.b > vh - ${s.bottom} + 1)) || (h && !hide && (h.t < ${s.top} - 1 || h.b > vh - ${s.bottom} + 1))); })() : false,
       errors: (window.__adaptErrors ?? []).slice(0, 4),
       canvases,
+      vstage,
+      vstageHost,
       shell,
     };
   })()`);
+  const vstageIssues = vstageProblems(game, m, dpr);
+  if (vstageIssues.length) m.vstageIssues = vstageIssues;
+  return m;
+}
+
+/** Games that publish a `data-vstage` probe (VirtualStage logical viewport). */
+const VSTAGE_GAMES = new Set(['dodge']);
+
+/** Verify the live logical viewport mapping: no stretch, centered contain fit, safe frame inside visible. */
+function vstageProblems(game, m, dpr = 1) {
+  if (!VSTAGE_GAMES.has(game.id)) return [];
+  const p = m.vstage;
+  if (!p || typeof p !== 'object') return ['missing or invalid data-vstage probe'];
+  const host = m.vstageHost;
+  if (!host) return ['missing [data-vstage] host'];
+  const issues = [];
+  for (const k of ['logicalWidth', 'logicalHeight', 'scale', 'offsetX', 'offsetY', 'canvasWidth', 'canvasHeight', 'pixelRatio']) {
+    if (!Number.isFinite(p[k])) issues.push(`probe.${k} not finite`);
+  }
+  if (issues.length) return issues;
+  if (p.mode !== 'contain') issues.push(`unexpected mode ${p.mode}`);
+  if (p.logicalWidth !== 360 || p.logicalHeight !== 600) issues.push(`unexpected logical ${p.logicalWidth}x${p.logicalHeight}`);
+  const drawnW = p.logicalWidth * p.scale;
+  const drawnH = p.logicalHeight * p.scale;
+  const eps = 1.25;
+  if (p.offsetX < -eps || p.offsetY < -eps) issues.push(`negative offset ${p.offsetX.toFixed(2)},${p.offsetY.toFixed(2)}`);
+  if (p.offsetX + drawnW > host.w + eps || p.offsetY + drawnH > host.h + eps) {
+    issues.push(`design rect escapes host (${drawnW.toFixed(1)}x${drawnH.toFixed(1)} in ${host.w.toFixed(1)}x${host.h.toFixed(1)})`);
+  }
+  if (Math.abs(drawnW - host.w) > eps && Math.abs(drawnH - host.h) > eps) {
+    issues.push(`contain fit not touching edge (${drawnW.toFixed(1)}x${drawnH.toFixed(1)} vs ${host.w.toFixed(1)}x${host.h.toFixed(1)})`);
+  }
+  if (Math.abs(p.offsetX + drawnW / 2 - host.w / 2) > eps || Math.abs(p.offsetY + drawnH / 2 - host.h / 2) > eps) {
+    issues.push('design rect not centered in host');
+  }
+  if (Math.abs(drawnW / drawnH - p.logicalWidth / p.logicalHeight) > 1e-4) issues.push('design aspect distorted');
+  const design = { x: 0, y: 0, w: p.logicalWidth, h: p.logicalHeight };
+  const inside = (a, b) => Boolean(a && b) && a.x >= b.x - 0.01 && a.y >= b.y - 0.01 && a.x + a.w <= b.x + b.w + 0.01 && a.y + a.h <= b.y + b.h + 0.01;
+  if (!p.visibleRect || !p.safeRect || !p.logicalViewport) {
+    issues.push('probe rects missing');
+  } else {
+    if (!inside(p.safeRect, p.visibleRect)) issues.push('safeRect outside visibleRect');
+    if (!inside(p.visibleRect, design)) issues.push('visibleRect outside design');
+    if (p.mode === 'contain' && !inside(p.logicalViewport, design)) issues.push('logicalViewport outside design');
+  }
+  const canv = (m.canvases ?? [])[0];
+  if (!canv) {
+    issues.push('canvas missing');
+  } else {
+    if (canv.cw !== p.canvasWidth || canv.ch !== p.canvasHeight) issues.push(`probe canvas ${p.canvasWidth}x${p.canvasHeight} != live ${canv.cw}x${canv.ch}`);
+    const expectedRatio = Math.min(dpr, 3);
+    if (Math.abs(p.pixelRatio - expectedRatio) > 1e-6) issues.push(`pixelRatio ${p.pixelRatio} != ${expectedRatio}`);
+  }
+  return issues;
 }
 
 /** Canvas backing store must cover its CSS box at the expected sharpness cap. */
@@ -312,6 +401,12 @@ function isIssue(r) {
   if (r.phase === 'modal') return r.bad === true;
   if (Array.isArray(r.errors) && r.errors.length > 0) return true;
   if (Array.isArray(r.canvasIssues) && r.canvasIssues.length > 0) return true;
+  if (Array.isArray(r.vstageIssues) && r.vstageIssues.length > 0) return true;
+  if (r.phase === 'studio') {
+    if (!r.preview || r.preview.usable !== true) return true;
+    if (r.tplCards !== 14) return true;
+    if (r.wideCount > 0) return true;
+  }
   if (r.overflowX || r.overflowY || r.outsideCount > 0 || r.overlapCount > 0) return true;
   if (r.main && r.main.b > r.vh + 1) return true;
   if (r.hint && !r.hintHidden && r.hint.b > r.vh + 1) return true;
@@ -379,7 +474,7 @@ if (!onlyVp) {
       const booted = await bootGame(game, { w: 390, h: 844, mobile: true }, dpr);
       if (!booted) { results.push({ phase: 'dpr', game: game.id, vp: vpName, dpr, booted: false }); continue; }
       await sleep(160);
-      const m = await measure(game);
+      const m = await measure(game, null, dpr);
       const canvasIssues = canvasProblems(game, dpr, m.canvases);
       results.push({ phase: 'dpr', game: game.id, vp: vpName, dpr, ...m, canvasIssues });
     }
@@ -647,10 +742,111 @@ if (!onlyVp) {
   }
 }
 
+// ---------- 10. Browser zoom (120% / 150%) simulated as a reduced CSS viewport ----------
+// At 150% zoom a 390x844 phone exposes a ~260x563 CSS-px layout viewport; the
+// layout must reflow to the compact shell without horizontal overflow or overlaps.
+if (!onlyVp) {
+  const ZOOMS = [
+    { name: 'zoom-120pct-325x703', w: Math.round(390 / 1.2), h: Math.round(844 / 1.2) },
+    { name: 'zoom-150pct-260x563', w: Math.round(390 / 1.5), h: Math.round(844 / 1.5) },
+  ];
+  for (const game of GAMES) {
+    if (only && !only.includes(game.id)) continue;
+    for (const z of ZOOMS) {
+      const booted = await bootGame(game, { ...z, mobile: true });
+      if (!booted) { results.push({ phase: 'zoom', game: game.id, vp: z.name, booted: false }); continue; }
+      const m = await measure(game);
+      results.push({ phase: 'zoom', game: game.id, vp: z.name, ...m });
+      if (process.env.SHOT && isIssue({ ...m, phase: 'zoom' })) await shoot(`${game.id}-${z.name}.png`);
+    }
+    console.log(`audited zoom ${game.id}`);
+  }
+}
+
+// ---------- 11. Studio generator page: phone -> tablet -> desktop ----------
+const STUDIO_VIEWPORTS = [
+  { name: 'studio-320x568', w: 320, h: 568, mobile: true },
+  { name: 'studio-390x844', w: 390, h: 844, mobile: true },
+  { name: 'studio-phone-land-844x390', w: 844, h: 390, mobile: true },
+  { name: 'studio-ipad-768x1024', w: 768, h: 1024, mobile: true },
+  { name: 'studio-ipad-land-1024x768', w: 1024, h: 768, mobile: true },
+  { name: 'studio-ipad-pro129-land-1366x1024', w: 1366, h: 1024, mobile: true },
+  { name: 'studio-desktop-1440x900', w: 1440, h: 900, mobile: false },
+];
+
+async function measureStudio() {
+  return evalJson(`(() => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const doc = document.documentElement;
+    const vis = (el) => { if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+    const label = (el) => el.id || (typeof el.className === 'string' ? el.className.split(' ').slice(0, 2).join('.') : el.tagName.toLowerCase());
+    const controls = [...new Set(document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]'))].filter((el) => vis(el));
+    const outside = controls.filter((el) => { const r = el.getBoundingClientRect(); return r.left < -1 || r.right > vw + 1; }).map(label);
+    const overlaps = [];
+    for (let i = 0; i < controls.length; i++) {
+      for (let j = i + 1; j < controls.length; j++) {
+        const a = controls[i], b = controls[j];
+        if (a.contains(b) || b.contains(a)) continue;
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+        const oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+        if (ox > 2 && oy > 2) overlaps.push({ a: label(a), b: label(b), ox: Math.round(ox), oy: Math.round(oy) });
+      }
+    }
+    const skipTags = new Set(['SCRIPT', 'STYLE', 'LINK', 'META', 'HEAD', 'TITLE', 'BR', 'NOSCRIPT']);
+    const wide = [];
+    for (const el of document.querySelectorAll('body *')) {
+      if (skipTags.has(el.tagName)) continue;
+      if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+      if (!vis(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.left < -1 || r.right > vw + 1) wide.push({ el: label(el), l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width) });
+    }
+    const iframe = document.querySelector('#preview');
+    let preview = { exists: false, usable: false };
+    if (iframe) {
+      const r = iframe.getBoundingClientRect();
+      const cs = getComputedStyle(iframe);
+      preview = {
+        exists: true,
+        state: iframe.dataset.state ?? '',
+        srcdocLen: (iframe.getAttribute('srcdoc') ?? '').length,
+        w: Math.round(r.width), h: Math.round(r.height), left: Math.round(r.left), right: Math.round(r.right),
+        fitsX: r.left >= -1 && r.right <= vw + 1,
+        pointerEvents: cs.pointerEvents,
+        usable: iframe.dataset.state === 'ready' && (iframe.getAttribute('srcdoc') ?? '').length > 64 && r.width >= 200 && r.height >= 280 && r.left >= -1 && r.right <= vw + 1 && cs.pointerEvents !== 'none',
+      };
+    }
+    const tplCards = document.querySelectorAll('#tpl-grid .tpl[data-tpl]').length;
+    const keyControls = ['#tpl-search', '#btn-generate', '#btn-share', '#btn-pwa', '#in-name'].every((s) => !!document.querySelector(s));
+    return {
+      vw, vh,
+      overflowX: doc.scrollWidth > vw + 1, scrollW: doc.scrollWidth,
+      controlsCount: controls.length,
+      outsideCount: outside.length, outsideSample: outside.slice(0, 6),
+      overlapCount: overlaps.length, overlapSample: overlaps.slice(0, 6),
+      wideCount: wide.length, wideSample: wide.slice(0, 8),
+      tplCards, keyControls, preview,
+      errors: (window.__adaptErrors ?? []).slice(0, 4),
+    };
+  })()`);
+}
+
+if (!onlyVp && (!only || only.includes('studio'))) {
+  for (const vp of STUDIO_VIEWPORTS) {
+    const booted = await bootStudio(vp);
+    if (!booted) { results.push({ phase: 'studio', vp: vp.name, booted: false }); continue; }
+    const m = await measureStudio();
+    results.push({ phase: 'studio', vp: vp.name, ...m });
+    if (process.env.SHOT && isIssue({ phase: 'studio', ...m })) await shoot(`${vp.name}.png`);
+  }
+  console.log('audited studio');
+}
+
 writeFileSync(join(outDir, 'results.json'), JSON.stringify(results, null, 1));
 const issues = results.filter(isIssue);
 const byPhase = (phase) => results.filter((r) => r.phase === phase);
-const counts = ['matrix', 'safe', 'rotate', 'dpr', 'resize', 'stress', 'modal', 'touch', 'theme']
+const counts = ['matrix', 'safe', 'rotate', 'dpr', 'resize', 'stress', 'modal', 'touch', 'theme', 'zoom', 'studio']
   .map((phase) => `${phase}=${byPhase(phase).length}`)
   .join(', ');
 console.log(`\nTOTAL ${results.length} runs: ${counts}, ${issues.length} flagged`);
@@ -659,7 +855,11 @@ for (const r of issues) {
     console.log(`- [${r.phase}] ${r.game} @ ${r.vp}: ${JSON.stringify(r.detail ?? { ok: r.ok, bad: r.bad, reason: r.reason, within: r.within, cardOverflowX: r.cardOverflowX, scrollOk: r.scrollOk, seen: r.seen, badStates: r.badStates, persisted: r.persisted, lastTheme: r.lastTheme })}`);
     continue;
   }
-  console.log(`- [${r.phase}] ${r.game} @ ${r.vp}: boot=${r.booted} ovX=${r.overflowX}(${r.scrollW}/${r.vw}) ovY=${r.overflowY}(${r.scrollH}/${r.vh}) app=${r.app?.w}x${r.app?.h} board=${r.board?.w}x${r.board?.h} mainB=${r.main?.b}/${r.vh} hintB=${r.hint?.b} outside=${r.outsideCount} overlap=${r.overlapCount} ${JSON.stringify(r.overlapSample ?? [])} safeOutside=${r.outsideSafeCount} errors=${JSON.stringify(r.errors ?? [])} canvas=${JSON.stringify(r.canvasIssues ?? [])} ${JSON.stringify(r.outsideSafeSample ?? r.outsideSample ?? [])} shell=${JSON.stringify(r.shell ?? null)}`);
+  if (r.phase === 'studio') {
+    console.log(`- [studio] ${r.vp}: boot=${r.booted} ovX=${r.overflowX}(${r.scrollW}/${r.vw}) outside=${r.outsideCount} ${JSON.stringify(r.outsideSample ?? [])} overlap=${r.overlapCount} ${JSON.stringify(r.overlapSample ?? [])} wide=${r.wideCount} ${JSON.stringify(r.wideSample ?? [])} tplCards=${r.tplCards} keyControls=${r.keyControls} preview=${JSON.stringify(r.preview ?? null)} errors=${JSON.stringify(r.errors ?? [])}`);
+    continue;
+  }
+  console.log(`- [${r.phase}] ${r.game} @ ${r.vp}: boot=${r.booted} ovX=${r.overflowX}(${r.scrollW}/${r.vw}) ovY=${r.overflowY}(${r.scrollH}/${r.vh}) app=${r.app?.w}x${r.app?.h} board=${r.board?.w}x${r.board?.h} mainB=${r.main?.b}/${r.vh} hintB=${r.hint?.b} outside=${r.outsideCount} overlap=${r.overlapCount} ${JSON.stringify(r.overlapSample ?? [])} safeOutside=${r.outsideSafeCount} errors=${JSON.stringify(r.errors ?? [])} canvas=${JSON.stringify(r.canvasIssues ?? [])} vstage=${JSON.stringify(r.vstageIssues ?? [])} ${JSON.stringify(r.outsideSafeSample ?? r.outsideSample ?? [])} shell=${JSON.stringify(r.shell ?? null)}`);
 }
 console.log('\nBoard sizes by game for selected viewports:');
 for (const vpName of ['iphone-se-320x568', 'iphone-15-390x844', 'fold-inner-673x841', 'ipad-820x1180', 'iphone-se-land-568x320', 'legacy-land-480x320', 'ipad-pro129-land-1366x1024']) {

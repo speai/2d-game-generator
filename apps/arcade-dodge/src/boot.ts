@@ -1,4 +1,5 @@
 import { GameLoop, SaveStore, browserStorage } from '@games/core';
+import { VirtualStage } from '@games/render/virtual-stage';
 import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
 import {
   BIRD_R,
@@ -59,6 +60,21 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
 
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D not supported');
+
+  /**
+   * Fixed logical world 360×600 mapped onto the 3:5 stage without stretching.
+   * `contain` keeps the whole world visible; if CSS rounding ever makes the stage
+   * box differ from 3:5 the world is centered with theme-colored bars instead of
+   * being distorted. A `data-vstage` probe lets adapt-smoke verify the mapping.
+   */
+  const view = new VirtualStage({
+    logicalWidth: WORLD_W,
+    logicalHeight: WORLD_H,
+    mode: 'contain',
+    safeInset: { top: 8, right: 8, bottom: 8, left: 8 },
+    dprCap: 3,
+  });
+  stageEl.dataset.vstageMode = 'contain';
 
   let state: StateDodge = kernelDodge.createInitialState(newSeed(), { difficulty });
   let dieTimer: number | undefined;
@@ -328,6 +344,13 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
     const c = ctx as CanvasRenderingContext2D;
     const now = performance.now();
 
+    // Theme-colored letterbox bars (only visible if the stage box is not exactly 3:5).
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = palette.bg;
+    c.fillRect(0, 0, canvas.width, canvas.height);
+    c.restore();
+
     // sky
     const sky = c.createLinearGradient(0, 0, 0, WORLD_H);
     sky.addColorStop(0, palette.bgGlow);
@@ -383,16 +406,14 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
     drawBird(BIRD_X, state.y + bob, now);
   }
 
-  function resize(): void {
-    const rect = stageEl.getBoundingClientRect();
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
-    const w = Math.max(1, Math.round(rect.width * dpr));
-    const h = Math.max(1, Math.round(rect.height * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-    ctx!.setTransform(w / WORLD_W, 0, 0, h / WORLD_H, 0, 0);
+  function publishProbe(): void {
+    stageEl.dataset.vstage = JSON.stringify(view.probe());
+  }
+
+  function onViewportChange(): void {
+    view.syncCanvas(canvas);
+    view.applyCanvasTransform(ctx as CanvasRenderingContext2D);
+    publishProbe();
     draw();
   }
 
@@ -400,6 +421,8 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
 
   stageEl.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    const pointer = view.clientToLogical(e.clientX, e.clientY, stageEl.getBoundingClientRect());
+    if (!pointer.insideViewport) return;
     flap();
   });
   stageEl.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -421,13 +444,9 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
 
   // ---------- boot ----------
 
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(() => resize()).observe(stageEl);
-  }
-  window.addEventListener('resize', resize);
+  view.observe(stageEl, onViewportChange);
 
   updateStats();
-  resize();
   loop.start();
   chrome.toast(`难度：${DIFF_LABEL[difficulty]} · 点一下起飞`, 1800);
 }
