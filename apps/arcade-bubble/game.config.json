@@ -1,0 +1,21 @@
+{
+  "id": "arcade-bubble",
+  "name": "泡泡龙",
+  "tagline": "瞄准发射 · 三个同色一起消",
+  "description": "六边形网格泡泡龙：4/5/6 色配置、三档天花板下压节奏，同色三连消除并震落悬空泡泡，支持瞄准辅助线。",
+  "defaultTheme": "sky",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "colors": 5,
+    "pushEvery": 7,
+    "guide": true
+  }
+}

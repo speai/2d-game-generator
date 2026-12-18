@@ -4,6 +4,55 @@
 
 ## [Unreleased]
 
+- 阶段 C 遗留：三消（`grid-match3`）/ 跑酷（`arcade-runner`）接 `@games/level` 每日挑战与本地榜；纸牌接龙每日榜；真机听感/触感与屏幕人工验收。下一步阶段 D（0.7.0）：`create-game` + Studio 2.0。
+
+## [0.6.0] - 2026-12-18
+
+阶段 C · P1 剩余 11 个模板全部交付：C1 五个薄模板、C2 三个 `VirtualStage` 场景模板、C3 三个动画休闲模板；P0+P1 共 **25 个模板**全部可生成、可导出、离线可玩，全量审计 **1086 次 0 flagged**。
+
+### 新增
+
+- **C1 薄模板（5 个）**：
+  - `packages/kernel-link`（19 单测）+ `apps/grid-link`（4188）：6×8 / 8×10 / 8×12 棋盘、≤2 拐点路径查找、提示/洗牌/死局重排、限时 120s、每日挑战 + 本地榜（`@games/level`）。
+  - `packages/kernel-wordle`（11 单测）+ `apps/quiz-wordle`（4189）：中文 4 字 / 英文 5 字母、6/8 次机会、字典校验、逐格着色、每日猜词 + 本地榜。
+  - `packages/kernel-trivia`（13 单测）+ `apps/quiz-trivia`（4190）：入门/进阶/经典题库、10/15 题、经典/连对加成模式、即时解析、每日答题 + 本地榜。
+  - `packages/kernel-solitaire`（22 单测）+ `apps/cards-solitaire`（4191）：Klondike 7 列、发 1/3 张、点选/拖拽、撤销、自动收牌、计时/步数最佳存档。
+  - `packages/kernel-idle`（16 单测）+ `apps/idle-clicker`（4192）：面包店/矿洞双主题、点击 + 4 类升级、转生星级、三档节奏（悠闲/标准/快节奏 ×1/×1.25/×1.6，离线最多结算 12/8/4 小时，规则明示）。
+- **C2 场景类（3 个，首个 `VirtualStage` 模板群）**：
+  - `packages/kernel-breakout`（16 单测）+ `apps/arcade-breakout`（4193）：AABB 碰撞、经典/菱形砖阵、三档球速、道具开关、3 命、关卡推进。
+  - `packages/kernel-shooter`（21 单测）+ `apps/arcade-shooter`（4194）：对象池/波次/弹幕、三档难度与密度、道具开关、触控拖动 + 键盘。
+  - `packages/kernel-bubble`（14 单测）+ `apps/arcade-bubble`（4195）：六边形网格吸附、三连消、4–6 色、每 N 发下压、辅助线开关。
+- **C3 动画休闲（3 个）**：
+  - `packages/kernel-match3`（14 单测）+ `apps/grid-match3`（4196）：8×8 起网格、5/6 色、30 步、合法交换检测、连消/掉落缓动、目标分数。
+  - `packages/kernel-suika`（13 单测）+ `apps/physics-suika`（4197）：内核内轻量圆形碰撞/合并近似（精度边界见 `docs/07`/README）、11 级合成、落点线开关、快/普通节奏。
+  - `packages/kernel-runner`（15 单测）+ `apps/arcade-runner`（4198）：固定步长、程序化障碍、三档速度/密度、二段跳开关、最高分存档。
+- 11 个模板 app 均含独立版 + 运行时 + `game.config.json`，统一接入 `AudioDirector` / `DialogController` / a11y（reduced-motion、`#live-region`、haptic），场景类使用 `VirtualStage` + `data-vstage` 探针；全部在 Studio 登记选项（每模板 ≥3 项可调）。
+
+### 变更
+
+- **Studio 扩到 25 模板 / 7 分类**：新增第 7 类「休闲创意」（`casual`：三消、合成大西瓜）；`UPCOMING` 占位清空（0 张「在路上」）；分类 chip 计数 `merge 2 / arcade 7 / puzzle 9 / board 2 / quiz 3 / casual 2 / all 25`；通用美术 glyph 23 个。
+- **测试与门禁**：单测 **39 文件 548 条**（新增 11 个内核 174 条）；`npm run build` 产出 25 运行时（新 11 个约 56–74KB）+ 25 独立 app + studio；`docs/data/games-catalog.mjs` 11 行改 P0/— 并执行 `npm run catalog` 刷新 `docs/06` 与 CSV；根 `package.json` / `package-lock.json` 版本 `0.6.0`。
+- **收口资产**：`examples/` 新增 11 份（共 25 份，58–76KB）；`docs/screenshots/` 新增 11 张导出截图 + `studio-04-templates-25.png`（共 36 张）；README 同步 25 模板口径、模板表、命令与目录。
+
+### 修复
+
+- **`quiz-wordle` 导出配置机会数被重置**：`apps/quiz-wordle/src/boot.ts` 把归一化结果 `{lang,length,triesMax}` 直接传入内核，内核二次 `normalizeConfigWordle` 读 `tries` 得 undefined → `triesMax` 回落 6，导致配置 `"tries":8` 实际只有 6 次机会；改为显式构造 `kernelConfig = { lang, length, tries }` 后重新生成运行时，e2e 导出实玩断言按 8 次通过。
+
+### 审计升级（`scripts/adapt-smoke.mjs` 与 `scripts/e2e-studio.mjs`）
+
+- **`adapt:smoke` 全量 1086 runs 0 flagged**：`matrix=575, safe=75, rotate=50, dpr=50, resize=50, stress=75, modal=75, touch=4, theme=25, sound=25, a11y=25, zoom=50, studio=7`（25 模板 + Studio；`VirtualStage` 探针覆盖 dodge/breakout/shooter/bubble/suika/runner）。
+- **`e2e:studio` 508 项全过**：25 卡 / 7 分类 / 0 占位 / 分享链接 / PWA 套件 / 23 个导出成品离线 `file://` 实玩；新增 11 段新模板实玩断言（canvas 像素采样、合成 PointerEvent、键盘输入、tile/步数/分数变化、弹窗重开等）。
+
+### 文档
+
+- 同步 README、`docs/01`、`docs/02`、`docs/03`、`docs/04`、`docs/05`、`docs/07`（阶段 C 标 ✅ 并写交付记录与遗留）、`docs/10`、`docs/11` 到 0.6.0 / 25 模板 / 548 单测 / 508 e2e / 1086 审计口径；`docs/05` 增第四批 11 模板示例表、端口 4188–4198 与运行命令。
+
+### 已知遗留（未做，如实记录）
+
+- 阶段 C 清单要求的「三消 / 跑酷每日挑战」尚未接入 `@games/level`（仅本地最高分存档）；纸牌接龙未接每日榜（点击放置按计划只做本地进度）。
+- 合成大西瓜物理为内核内轻量近似，未沉淀 `@games/physics`（留待阶段 F）。
+- 真机听感/触感与 23 视口人工验收仍待人工确认；自动化不能替代真机。
+
 ## [0.5.0] - 2026-12-18
 
 阶段 B · 音频、生命周期与旗舰手感统一：新增 `@games/audio`、14 模板统一接入、切后台自动暂停、reduced-motion / 触觉降级 / Modal 焦点与成绩播报、613 次审计通过线。

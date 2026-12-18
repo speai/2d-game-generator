@@ -1,0 +1,20 @@
+{
+  "id": "physics-suika",
+  "name": "合成大西瓜",
+  "tagline": "同种水果碰一碰，合出大西瓜",
+  "description": "物理合成大西瓜：左右移动落点、松手投放水果，两个相同水果碰撞合成下一级，从樱桃一路合到西瓜，水果堆过警戒线就结束。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pace": "normal",
+    "guide": true
+  }
+}

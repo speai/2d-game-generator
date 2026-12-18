@@ -1,0 +1,19 @@
+{
+  "id": "cards-solitaire",
+  "name": "纸牌接龙",
+  "tagline": "经典克朗代克，发 1 张或 3 张",
+  "description": "经典克朗代克纸牌接龙：七列牌阵、四色基础牌堆，支持发 1 张 / 发 3 张两种难度，自动翻牌、撤销与一键收牌。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "drawCount": 1
+  }
+}

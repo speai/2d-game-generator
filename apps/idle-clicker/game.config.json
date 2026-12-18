@@ -1,0 +1,20 @@
+{
+  "id": "idle-clicker",
+  "name": "点击放置",
+  "tagline": "点一点，挂机也能攒资源",
+  "description": "点击放置增量游戏：面包房 / 花园 / 矿洞三套主题、三档节奏、四项升级与转生星级，离线也能结算产出。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "theme": "bakery",
+    "pace": "normal"
+  }
+}

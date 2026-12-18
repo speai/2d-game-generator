@@ -1,0 +1,21 @@
+{
+  "id": "quiz-trivia",
+  "name": "知识答题",
+  "tagline": "三档自编题库，四选一即时解析",
+  "description": "四选一知识问答：入门/进阶/高手三档 60 道自编题库，10/15/20 题一轮，经典或连对加成计分，支持每日一答。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "bank": "starter",
+    "count": 10,
+    "mode": "classic"
+  }
+}

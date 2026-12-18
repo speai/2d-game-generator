@@ -1,0 +1,124 @@
+/* 打砖块 — canvas stage framed like a mobile game viewport (9:16 logical 360×640) */
+
+.gbrk .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stat__value--hearts {
+  color: #e0525f;
+  letter-spacing: 0.04em;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+}
+
+.stage-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 460px, calc((100dvh - 268px) * 0.5625));
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage.is-shake {
+  animation: bkr-shake 340ms ease;
+}
+
+@keyframes bkr-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-5px, 2px);
+  }
+  40% {
+    transform: translate(5px, -2px);
+  }
+  60% {
+    transform: translate(-4px, 1px);
+  }
+  80% {
+    transform: translate(3px, -1px);
+  }
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.start-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 84%, transparent);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-2);
+  animation: bkr-tip 1.1s ease-in-out infinite alternate;
+  transition: opacity 200ms ease;
+}
+
+.start-tip.is-hidden {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes bkr-tip {
+  from {
+    transform: translate(-50%, -3px);
+  }
+  to {
+    transform: translate(-50%, 3px);
+  }
+}
+
+.gbrk .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage.is-shake {
+    animation: none;
+  }
+  .start-tip {
+    animation: none;
+  }
+}
+
+/* Landscape: 9:16 stage sized from the available height instead of the phone reserve. */
+@media (orientation: landscape) and (min-width: 480px) {
+  #app.gbrk .stage-wrap {
+    height: 100%;
+  }
+  #app.gbrk .stage {
+    width: min(100%, 460px, calc((100dvh - 100px) * 0.5625));
+  }
+}

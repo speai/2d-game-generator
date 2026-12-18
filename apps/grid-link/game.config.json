@@ -1,0 +1,20 @@
+{
+  "id": "grid-link",
+  "name": "连连看",
+  "tagline": "两个相同图案，最多拐两道弯就能连",
+  "description": "经典连连看：6×8 / 8×10 / 8×12 三档棋盘，限时或休闲模式，支持提示、重排、每日挑战与自动重排必胜局。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": "normal",
+    "limitSec": 0
+  }
+}

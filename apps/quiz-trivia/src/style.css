@@ -1,0 +1,473 @@
+/* 知识答题 — paper question card, big lettered options, instant explanation */
+
+.qtrivia .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.qz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.qz-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qz-card__label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qz-card__tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.qz-card__meaning {
+  margin: 0;
+  font-size: clamp(17px, 4.8vw, 21px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  min-height: 2.9em;
+}
+
+.qz-card__explain {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  animation: qz-rise 180ms ease;
+}
+
+@keyframes qz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.qz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.qz-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms var(--ease-out), border-color 120ms ease, background-color 120ms ease, opacity 160ms ease;
+}
+
+.qz-opt:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.qz-opt:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.qz-opt__k {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.qz-opt__t {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.qz-opt:disabled {
+  cursor: default;
+}
+
+.qz-opt.is-dim {
+  opacity: 0.45;
+}
+
+.qz-opt.is-correct {
+  border-color: #16a34a;
+  background: color-mix(in srgb, #22c55e 16%, var(--surface));
+}
+
+.qz-opt.is-correct .qz-opt__k {
+  background: #16a34a;
+  color: #fff;
+}
+
+.qz-opt.is-wrong {
+  border-color: #dc2626;
+  background: color-mix(in srgb, #ef4444 14%, var(--surface));
+}
+
+.qz-opt.is-wrong .qz-opt__k {
+  background: #dc2626;
+  color: #fff;
+}
+
+.qz-opt.is-pop {
+  animation: qz-pop 260ms var(--ease-out, ease-out);
+}
+
+.qz-opt.is-shake {
+  animation: qz-shake 240ms ease;
+}
+
+@keyframes qz-pop {
+  0% {
+    transform: scale(0.97);
+  }
+  60% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes qz-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-4px);
+  }
+  70% {
+    transform: translateX(4px);
+  }
+}
+
+.qz-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.qz-foot__row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.qz-foot__row .btn {
+  min-height: 48px;
+}
+
+.qz-foot__row .btn--block {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.qz-daily {
+  flex: 0 0 auto;
+  min-width: 76px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.qz-daily.is-active {
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  border-color: var(--accent);
+}
+
+.qz-feedback {
+  margin: 0;
+  min-height: 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.qz-feedback[data-tone="good"] {
+  color: #15803d;
+}
+
+.qz-feedback[data-tone="bad"] {
+  color: #b91c1c;
+}
+
+.qz-foot .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.qtrivia .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+.qtrivia .daily-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.qtrivia .daily-days {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Short portrait phones: tighten card metrics so question + 4 options + button fit. */
+@media (orientation: portrait) and (max-height: 720px) {
+  #app.qtrivia {
+    gap: 9px;
+    padding-top: calc(var(--safe-top) + 10px);
+    padding-bottom: calc(var(--safe-bottom) + 8px);
+  }
+  #app.qtrivia .qz-card {
+    gap: 5px;
+    padding: 10px 12px 9px;
+  }
+  #app.qtrivia .qz-card__label {
+    font-size: 11px;
+  }
+  #app.qtrivia .qz-card__meaning {
+    min-height: 0;
+    font-size: clamp(15.5px, 4.7vw, 19px);
+    line-height: 1.38;
+  }
+  #app.qtrivia .qz-card__explain {
+    padding-top: 5px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #app.qtrivia .qz-options {
+    gap: 6px;
+  }
+  #app.qtrivia .qz-opt {
+    gap: 10px;
+    min-height: 45px;
+    padding: 6px 10px;
+  }
+  #app.qtrivia .qz-opt__k {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  #app.qtrivia .qz-opt__t {
+    font-size: 15px;
+  }
+  #app.qtrivia .qz-foot {
+    gap: 6px;
+  }
+  #app.qtrivia .qz-feedback {
+    min-height: 16px;
+    font-size: 12px;
+  }
+  #app.qtrivia .qz-foot__row .btn {
+    min-height: 42px;
+  }
+  #app.qtrivia .hint {
+    display: none;
+  }
+}
+
+/* Landscape: question card left / 2×2 options right, footer + hint full width. */
+@media (orientation: landscape) and (min-width: 480px) {
+  #app.qtrivia {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    column-gap: clamp(12px, 2vw, 22px);
+    row-gap: 8px;
+  }
+  #app.qtrivia > .topbar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  #app.qtrivia > .stats {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: stretch;
+    justify-self: stretch;
+  }
+  #app.qtrivia > .qz-card {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding: 12px 14px;
+  }
+  #app.qtrivia .qz-card__meaning {
+    min-height: 0;
+    font-size: clamp(15px, 2.3vw, 21px);
+    line-height: 1.42;
+  }
+  #app.qtrivia .qz-card__explain {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #app.qtrivia > .qz-options {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #app.qtrivia > .qz-options .qz-opt {
+    gap: 8px;
+    min-height: 48px;
+    padding: 6px 10px;
+  }
+  #app.qtrivia .qz-opt__k {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  #app.qtrivia .qz-opt__t {
+    font-size: 15px;
+  }
+  #app.qtrivia > .qz-foot {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+  }
+  #app.qtrivia .qz-feedback {
+    flex: 1 1 auto;
+    min-height: 0;
+    text-align: left;
+  }
+  #app.qtrivia .qz-foot__row {
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+  #app.qtrivia .qz-foot__row .btn {
+    min-height: 38px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  #app.qtrivia .qz-daily {
+    min-width: 64px;
+    padding: 0 12px;
+  }
+  #app.qtrivia > .hint {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    align-self: end;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+/* Ultra-short landscape phones (320–430px tall). */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 480px) {
+  #app.qtrivia .qz-card {
+    gap: 4px;
+    padding: 8px 10px;
+  }
+  #app.qtrivia .qz-card__label {
+    font-size: 11px;
+  }
+  #app.qtrivia .qz-card__meaning {
+    font-size: 14.5px;
+    line-height: 1.38;
+  }
+  #app.qtrivia .qz-card__explain {
+    font-size: 11px;
+  }
+  #app.qtrivia > .qz-options .qz-opt {
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 8px;
+  }
+  #app.qtrivia .qz-opt__k {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+  #app.qtrivia .qz-opt__t {
+    font-size: 14px;
+  }
+  #app.qtrivia > .stats .stat {
+    padding: 4px 4px;
+  }
+  #app.qtrivia > .stats .stat__value {
+    font-size: 15px;
+  }
+  #app.qtrivia > .qz-foot {
+    gap: 8px;
+  }
+  #app.qtrivia .qz-feedback {
+    font-size: 12px;
+  }
+  #app.qtrivia .qz-foot__row .btn {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  #app.qtrivia > .hint {
+    font-size: 10px;
+  }
+}

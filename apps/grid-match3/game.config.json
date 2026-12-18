@@ -1,0 +1,21 @@
+{
+  "id": "grid-match3",
+  "name": "三消",
+  "tagline": "三颗同色连成线，连锁消除冲目标",
+  "description": "经典三消：6×6 / 7×7 / 8×8 三档棋盘，5 或 6 种宝石，限步内达到目标分数，支持连锁加成与死局自动重排。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 7,
+    "colors": 6,
+    "moves": 24
+  }
+}

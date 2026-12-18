@@ -1,0 +1,21 @@
+{
+  "id": "arcade-runner",
+  "name": "2D 跑酷",
+  "tagline": "自动向前冲，起跳滑铲躲障碍",
+  "description": "2D 横版跑酷：自动向前奔跑，轻点起跳、空中再点二段跳，下滑滑铲穿过飞鸟，收集金币冲击更远距离与更高分。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "speed": "normal",
+    "density": "normal",
+    "doubleJump": true
+  }
+}

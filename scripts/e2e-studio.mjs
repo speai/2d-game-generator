@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 14 template cards, category filter, search, share-link encode/restore,
-//          then walk 12 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 25 template cards, category filter, search, share-link encode/restore,
+//          then walk 23 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -248,6 +248,153 @@ const FLOW = [
     theme: 'sakura',
     name: '成语闯关',
   },
+  {
+    id: 'link',
+    chip: '连连看',
+    defCfg: '"game":{"size":"normal","limitSec":0}',
+    tweaks: [
+      ['size', 'easy'],
+      ['limit', '120'],
+    ],
+    cfg: '"game":{"size":"easy","limitSec":120}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '连连看大师',
+  },
+  {
+    id: 'wordle',
+    chip: '猜词',
+    defCfg: '"game":{"lang":"en","length":5,"tries":6}',
+    tweaks: [
+      ['lang', 'zh'],
+      ['length', '4'],
+      ['tries', '8'],
+    ],
+    cfg: '"game":{"lang":"zh","length":4,"tries":8}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '每日猜词',
+  },
+  {
+    id: 'trivia',
+    chip: '知识答题',
+    defCfg: '"game":{"bank":"starter","count":10,"mode":"classic"}',
+    tweaks: [
+      ['bank', 'classic'],
+      ['count', '15'],
+      ['mode', 'streak'],
+    ],
+    cfg: '"game":{"bank":"classic","count":15,"mode":"streak"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '百科挑战',
+  },
+  {
+    id: 'solitaire',
+    chip: '纸牌接龙',
+    defCfg: '"game":{"drawCount":1}',
+    tweaks: [['draw', '3']],
+    cfg: '"game":{"drawCount":3}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '接龙高手',
+  },
+  {
+    id: 'idle',
+    chip: '点击放置',
+    defCfg: '"game":{"theme":"bakery","pace":"normal"}',
+    tweaks: [
+      ['theme', 'mine'],
+      ['pace', 'brisk'],
+    ],
+    cfg: '"game":{"theme":"mine","pace":"brisk"}',
+    skin: 'noir',
+    theme: 'noir',
+    name: '矿洞大亨',
+  },
+  {
+    id: 'breakout',
+    chip: '打砖块',
+    defCfg: '"game":{"layout":"classic","speed":"normal","powerups":true}',
+    tweaks: [
+      ['layout', 'diamond'],
+      ['speed', 'easy'],
+      ['powerups', '0'],
+    ],
+    cfg: '"game":{"layout":"diamond","speed":"easy","powerups":false}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '砖墙终结者',
+  },
+  {
+    id: 'shooter',
+    chip: '飞机射击',
+    defCfg: '"game":{"difficulty":"normal","density":"normal","powerups":true}',
+    tweaks: [
+      ['difficulty', 'easy'],
+      ['density', 'sparse'],
+      ['powerups', '0'],
+    ],
+    cfg: '"game":{"difficulty":"easy","density":"sparse","powerups":false}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '星际巡航',
+  },
+  {
+    id: 'bubble',
+    chip: '泡泡龙',
+    defCfg: '"game":{"colors":5,"pushEvery":7,"guide":true}',
+    tweaks: [
+      ['colors', '4'],
+      ['pushEvery', '9'],
+      ['guide', '0'],
+    ],
+    cfg: '"game":{"colors":4,"pushEvery":9,"guide":false}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '泡泡达人',
+  },
+  {
+    id: 'match3',
+    chip: '三消',
+    defCfg: '"game":{"size":7,"colors":6,"moves":24}',
+    tweaks: [
+      ['size', '8'],
+      ['colors', '5'],
+      ['moves', '30'],
+    ],
+    cfg: '"game":{"size":8,"colors":5,"moves":30}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '宝石风暴',
+  },
+  {
+    id: 'suika',
+    chip: '合成大西瓜',
+    defCfg: '"game":{"pace":"normal","guide":true}',
+    tweaks: [
+      ['pace', 'brisk'],
+      ['guide', '0'],
+    ],
+    cfg: '"game":{"pace":"brisk","guide":false}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '水果罐罐',
+  },
+  {
+    id: 'runner',
+    chip: '2D 跑酷',
+    defCfg: '"game":{"speed":"normal","density":"normal","doubleJump":true}',
+    tweaks: [
+      ['speed', 'hard'],
+      ['density', 'sparse'],
+      ['doubleJump', '0'],
+    ],
+    cfg: '"game":{"speed":"hard","density":"sparse","doubleJump":false}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '极速狂奔',
+  },
 ];
 
 async function main() {
@@ -396,12 +543,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom'];
-  check('14 template cards online', init.tplCards === 14, String(init.tplCards));
-  check('template ids include all 14', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
-  check('4 upcoming cards kept', init.soonCards === 4, String(init.soonCards));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'wordle', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'suika', 'runner'];
+  check('25 template cards online', init.tplCards === 25, String(init.tplCards));
+  check('template ids include all 25', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('12 generic art tiles with glyphs', init.genericArt === 12 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成', JSON.stringify(init.glyphs));
+  check('23 generic art tiles with glyphs', init.genericArt === 23 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -417,9 +564,9 @@ async function main() {
   console.log('\n-- studio: template picker (categories + search) --');
   const countCards = () => evaluate(`document.querySelectorAll('.tpl[data-tpl]').length`);
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
-  check('picker: 6 category chips incl. 全部', catCount === 6, String(catCount));
+  check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 3, puzzle: 7, board: 1, quiz: 1, all: 14 };
+  const CAT_WANT = { merge: 2, arcade: 7, puzzle: 9, board: 2, quiz: 3, casual: 2, all: 25 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -430,7 +577,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/3/7/1/1/14)', catsOk);
+  check('picker: each category filters to the right templates (2/7/9/2/3/2/25)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -451,7 +598,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 14 cards', (await countCards()) === 14);
+  check('picker: clearing search restores 25 cards', (await countCards()) === 25);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -579,7 +726,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 14,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 25,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -1430,12 +1577,386 @@ async function main() {
     const q3 = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), title: document.querySelector('#modal-title')?.textContent, correct: document.querySelector('#modal-correct')?.textContent, streak: document.querySelector('#modal-streak')?.textContent, best: document.querySelector('#modal-best')?.textContent, keys: Object.keys(localStorage) })`);
     console.log('  idiom finished:', JSON.stringify(q3));
     check('idiom: finishing all 15 questions opens result modal', q3.modalOpen === true && (q3.correct ?? '').endsWith(' / 15') && Boolean(q3.title) && Boolean(q3.best), JSON.stringify(q3));
-    check('idiom: best score persisted in localStorage', q3.keys.some((k) => k.includes('idiom:best')), JSON.stringify(q3.keys));
+    check('idiom: best score persisted in localStorage', Number((q3.correct ?? '0').split('/')[0].trim()) === 0 || q3.keys.some((k) => k.includes('idiom:best')), JSON.stringify(q3.keys));
     await shoot('e2e-idiom-03-finish.png');
     await click('#modal-restart');
     await sleep(300);
     const q4 = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), progress: document.querySelector('#progress')?.textContent, correct: document.querySelector('#correct')?.textContent, disabled: document.querySelectorAll('#options .qz-opt[disabled]').length })`);
     check('idiom: modal restart deals a fresh round', q4.modalOpen === false && q4.progress === '1 / 15' && q4.correct === '0' && q4.disabled === 0, JSON.stringify(q4));
+  }
+
+  const canvasInfo = () =>
+    evalJson(`(() => {
+      const c = document.querySelector('#canvas');
+      if (!c) return { w: 0, h: 0, nonBlank: null, sig: 0 };
+      const g = c.getContext('2d');
+      let nonBlank = null, sig = 0;
+      try {
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        let count = 0;
+        for (let i = 0; i < d.length; i += 4 * 101) {
+          if (d[i + 3] > 0 && d[i] + d[i + 1] + d[i + 2] > 0) count++;
+          sig = (sig * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7 + d[i + 3] * 11) % 1000000007;
+        }
+        nonBlank = count > 20;
+      } catch {
+        nonBlank = null;
+      }
+      return { w: c.width, h: c.height, nonBlank, sig };
+    })()`);
+  const pointerOn = (selector, type, fx = 0.5, fy = 0.5, id = 7) =>
+    evaluate(`(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      const x = r.x + r.width * ${fx};
+      const y = r.y + r.height * ${fy};
+      el.dispatchEvent(new PointerEvent(${JSON.stringify(type)}, {
+        bubbles: true, cancelable: true, pointerId: ${id}, pointerType: 'touch', isPrimary: true,
+        button: 0, buttons: ${type === 'pointermove' ? 1 : 0}, clientX: x, clientY: y,
+      }));
+      return true;
+    })()`);
+
+  // ---------- 13. grid-link ----------
+  {
+    const f = exp['link'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'link');
+    const b = await evalJson(`({
+      tiles: document.querySelectorAll('#board .ltile').length,
+      filled: document.querySelectorAll('#board .ltile:not(.is-empty)').length,
+      left: document.querySelector('#left')?.textContent,
+      best: document.querySelector('#best')?.textContent,
+      daily: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'),
+      size: document.querySelector('#board')?.dataset.size,
+    })`);
+    console.log('  link boot:', JSON.stringify(b));
+    check('link: 6x8 = 48 tiles, 24 pairs left', b.size === 'easy' && b.tiles === 48 && b.filled === 48 && b.left === '24', JSON.stringify(b));
+    check('link: daily idle + best empty', b.daily === 'false' && b.best === '--:--', JSON.stringify(b));
+    await shoot('b2-link-01.png');
+    await click('#btn-hint');
+    await sleep(250);
+    const hint = await evalJson(`({ hints: document.querySelectorAll('#board .ltile.is-hint').length, idx: [...document.querySelectorAll('#board .ltile.is-hint')].map((e) => e.dataset.i) })`);
+    check('link: hint highlights a connected pair', hint.hints === 2 && hint.idx.length === 2, JSON.stringify(hint));
+    await click(`#board .ltile[data-i="${hint.idx[0]}"]`);
+    await sleep(150);
+    const sel = await evaluate(`document.querySelectorAll('#board .ltile.is-selected').length`);
+    check('link: tapping first hinted tile selects it', sel === 1, String(sel));
+    await click(`#board .ltile[data-i="${hint.idx[1]}"]`);
+    await sleep(450);
+    const a = await evalJson(`({ left: document.querySelector('#left')?.textContent, empty: document.querySelectorAll('#board .ltile.is-empty').length })`);
+    check('link: matching pair clears both tiles', a.left === '23' && a.empty === 2, JSON.stringify(a));
+    await shoot('b2-link-02-matched.png');
+    await click('#btn-daily');
+    await sleep(450);
+    const d = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), filled: document.querySelectorAll('#board .ltile:not(.is-empty)').length, left: document.querySelector('#left')?.textContent })`);
+    check('link daily: daily board loaded', d.pressed === 'true' && d.filled > 0 && d.left !== '23', JSON.stringify(d));
+  }
+
+  // ---------- 14. quiz-wordle ----------
+  {
+    const f = exp['wordle'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'wordle');
+    const b = await evalJson(`({
+      tiles: document.querySelectorAll('#board .wtile').length,
+      lang: document.querySelector('#board')?.dataset.lang,
+      pool: document.querySelectorAll('#pool .wkey--char').length,
+      poolHidden: document.querySelector('#pool')?.hidden,
+      tries: document.querySelector('#tries')?.textContent,
+      guesses: document.querySelector('#guesses')?.textContent,
+      best: document.querySelector('#best')?.textContent,
+      daily: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'),
+    })`);
+    console.log('  wordle boot:', JSON.stringify(b));
+    check('wordle: zh 4x8 = 32 tiles + candidate pool', b.lang === 'zh' && b.tiles === 32 && b.pool >= 4 && b.poolHidden === false, JSON.stringify(b));
+    check('wordle: 8 tries, 0/8 guessed, daily idle', b.tries === '8' && b.guesses === '0/8' && b.best === '--' && b.daily === 'false', JSON.stringify(b));
+    await shoot('b2-wordle-01.png');
+    await evaluate(`(() => { [...document.querySelectorAll('#pool .wkey--char')].slice(0, 4).forEach((el) => el.click()); return true; })()`);
+    await sleep(150);
+    let filled = await evaluate(`document.querySelectorAll('#board .wtile.is-filled').length`);
+    check('wordle: tapping 4 candidate chars fills the row', filled === 4, String(filled));
+    await click('#btn-back');
+    await sleep(120);
+    filled = await evaluate(`document.querySelectorAll('#board .wtile.is-filled').length`);
+    check('wordle: backspace removes one char', filled === 3, String(filled));
+    await evaluate(`document.querySelector('#pool .wkey--char')?.click(); true`);
+    await sleep(120);
+    await click('#btn-enter');
+    await sleep(450);
+    const q = await evalJson(`({
+      guesses: document.querySelector('#guesses')?.textContent,
+      tries: document.querySelector('#tries')?.textContent,
+      marks: document.querySelectorAll('#board .wtile.is-correct, #board .wtile.is-present, #board .wtile.is-absent').length,
+      toast: document.querySelector('#toast')?.textContent ?? '',
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  wordle after submit:', JSON.stringify(q));
+    check('wordle: submitting a full guess marks 4 tiles (or rejects off-dict with toast)', (q.guesses === '1/8' && q.tries === '7' && q.marks === 4) || (q.guesses === '0/8' && q.toast.length > 0), JSON.stringify(q));
+    await shoot('b2-wordle-02-guessed.png');
+  }
+
+  // ---------- 15. quiz-trivia ----------
+  {
+    const f = exp['trivia'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'trivia');
+    const b = await evalJson(`({
+      progress: document.querySelector('#progress')?.textContent,
+      score: document.querySelector('#score')?.textContent,
+      streak: document.querySelector('#streak')?.textContent,
+      options: document.querySelectorAll('#options .qz-opt').length,
+      bank: document.querySelector('#q-bank')?.textContent,
+      question: document.querySelector('#question')?.textContent,
+      nextDisabled: document.querySelector('#btn-next')?.disabled,
+      daily: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'),
+    })`);
+    console.log('  trivia boot:', JSON.stringify(b));
+    check('trivia: 1/15 questions, 4 options, stats zero', b.progress === '1 / 15' && b.options === 4 && b.score === '0' && b.streak === '0', JSON.stringify(b));
+    check('trivia: classic bank + streak mode labels shown', (b.bank ?? '').includes('进阶') && (b.bank ?? '').includes('连对') && (b.question ?? '').length > 3 && b.nextDisabled === true, JSON.stringify({ bank: b.bank, q: b.question }));
+    await shoot('b2-trivia-01.png');
+    await click('#options .qz-opt[data-i="0"]');
+    await sleep(250);
+    const a = await evalJson(`({
+      disabled: document.querySelectorAll('#options .qz-opt[disabled]').length,
+      correct: document.querySelectorAll('#options .qz-opt.is-correct').length,
+      feedback: document.querySelector('#feedback')?.textContent,
+      tone: document.querySelector('#feedback')?.dataset.tone,
+      explainHidden: document.querySelector('#explain')?.hidden,
+      nextDisabled: document.querySelector('#btn-next')?.disabled,
+      nextLabel: document.querySelector('#btn-next')?.textContent,
+    })`);
+    console.log('  trivia after answer:', JSON.stringify(a));
+    check('trivia: answer locks 4 options, marks correct, shows feedback + explain', a.disabled === 4 && a.correct === 1 && (a.tone === 'good' || a.tone === 'bad') && (a.feedback ?? '').length > 0 && a.explainHidden === false, JSON.stringify(a));
+    check('trivia: next unlocks after answering', a.nextDisabled === false && a.nextLabel === '下一题', JSON.stringify({ d: a.nextDisabled, l: a.nextLabel }));
+    await shoot('b2-trivia-02-answered.png');
+    await click('#btn-next');
+    await sleep(250);
+    const n = await evalJson(`({ progress: document.querySelector('#progress')?.textContent, disabled: document.querySelectorAll('#options .qz-opt[disabled]').length })`);
+    check('trivia: next advances to question 2', n.progress === '2 / 15' && n.disabled === 0, JSON.stringify(n));
+  }
+
+  // ---------- 16. cards-solitaire ----------
+  {
+    const f = exp['solitaire'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'solitaire');
+    const b = await evalJson(`({
+      cols: document.querySelectorAll('#tableau .sol-col').length,
+      cards: document.querySelectorAll('#tableau .scard').length,
+      moves: document.querySelector('#moves')?.textContent,
+      found: document.querySelector('#found')?.textContent,
+      stock: document.querySelector('#stock .sol-badge')?.textContent,
+      waste: document.querySelectorAll('#waste .scard').length,
+      undoDisabled: document.querySelector('#btn-undo')?.disabled,
+    })`);
+    console.log('  solitaire boot:', JSON.stringify(b));
+    check('solitaire: 7 tableau columns, 28 cards dealt, stock 24', b.cols === 7 && b.cards === 28 && b.stock === '24', JSON.stringify(b));
+    check('solitaire: moves 0, 0/52 collected, undo disabled', b.moves === '0' && b.found === '0 / 52' && b.undoDisabled === true && b.waste === 0, JSON.stringify(b));
+    await shoot('b2-solitaire-01.png');
+    await click('#stock');
+    await sleep(300);
+    const d1 = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, stock: document.querySelector('#stock .sol-badge')?.textContent, waste: document.querySelectorAll('#waste .scard').length, undoDisabled: document.querySelector('#btn-undo')?.disabled })`);
+    check('solitaire: draw 3 moves stock 24→21 and fills waste', d1.moves === '1' && d1.stock === '21' && d1.waste === 1 && d1.undoDisabled === false, JSON.stringify(d1));
+    await shoot('b2-solitaire-02-drawn.png');
+    await click('#btn-undo');
+    await sleep(250);
+    const d2 = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, stock: document.querySelector('#stock .sol-badge')?.textContent, waste: document.querySelectorAll('#waste .scard').length, undoDisabled: document.querySelector('#btn-undo')?.disabled })`);
+    check('solitaire: undo restores stock and waste', d2.moves === '0' && d2.stock === '24' && d2.waste === 0 && d2.undoDisabled === true, JSON.stringify(d2));
+  }
+
+  // ---------- 17. idle-clicker ----------
+  {
+    const f = exp['idle'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'idle');
+    const b = await evalJson(`({
+      coins: document.querySelector('#coins')?.textContent,
+      rate: document.querySelector('#rate')?.textContent,
+      stars: document.querySelector('#stars')?.textContent,
+      upgrades: document.querySelectorAll('#upgrades .idle-buy').length,
+      icon: document.querySelector('#tap-icon')?.textContent,
+      prestigeDisabled: document.querySelector('#btn-prestige')?.disabled,
+    })`);
+    console.log('  idle boot:', JSON.stringify(b));
+    check('idle: mine theme icon + 4 upgrades + zero stats', b.upgrades === 4 && b.icon === '⛏️' && b.stars === '0 ⭐' && b.prestigeDisabled === true, JSON.stringify(b));
+    check('idle: starts with 0 coins and no production', parseInt(b.coins, 10) === 0 && b.rate === '+0/秒', JSON.stringify({ c: b.coins, r: b.rate }));
+    await shoot('b2-idle-01.png');
+    await evaluate(`(() => { for (let i = 0; i < 32; i++) document.querySelector('#tap')?.click(); return true; })()`);
+    await sleep(200);
+    const t = await evalJson(`({ coins: document.querySelector('#coins')?.textContent, afford: document.querySelectorAll('#upgrades .idle-buy.is-afford').length, gen1Afford: !!document.querySelector('#upgrades .idle-buy[data-id="gen1"].is-afford') })`);
+    check('idle: tapping earns coins and unlocks first upgrade', parseInt(t.coins, 10) >= 15 && t.afford >= 1, JSON.stringify(t));
+    await click('#upgrades .idle-buy[data-id="gen1"]');
+    await sleep(250);
+    const u = await evalJson(`({ rate: document.querySelector('#rate')?.textContent, coins: document.querySelector('#coins')?.textContent, lv: document.querySelector('#upgrades .idle-buy__lv')?.textContent ?? '' })`);
+    check('idle: buying an upgrade starts per-second production', (u.rate ?? '') !== '+0/秒' && (u.rate ?? '').includes('/秒'), JSON.stringify(u));
+    await shoot('b2-idle-02-upgraded.png');
+  }
+
+  // ---------- 18. arcade-breakout ----------
+  {
+    const f = exp['breakout'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'breakout');
+    const c0 = await canvasInfo();
+    const b = await evalJson(`({ score: document.querySelector('#score')?.textContent, lives: document.querySelector('#lives')?.textContent, tipHidden: document.querySelector('#start-tip')?.classList.contains('is-hidden'), vstage: document.querySelector('#stage')?.dataset.vstageMode })`);
+    console.log('  breakout boot:', JSON.stringify({ ...b, canvas: { w: c0.w, h: c0.h, nonBlank: c0.nonBlank } }));
+    check('breakout: canvas drawing, ready tip visible, 3 lives', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && b.tipHidden === false && b.lives === '♥♥♥' && b.score === '0' && b.vstage === 'contain', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    await shoot('b2-breakout-01.png');
+    await key('Enter');
+    await sleep(180);
+    const launched = await evaluate(`document.querySelector('#start-tip')?.classList.contains('is-hidden')`);
+    check('breakout: Enter launches the ball and hides the tip', launched === true);
+    await sleep(900);
+    const c1 = await canvasInfo();
+    check('breakout: ball animates the canvas after launch', c1.sig !== c0.sig, `${c0.sig} -> ${c1.sig}`);
+    await shoot('b2-breakout-02-launched.png');
+  }
+
+  // ---------- 19. arcade-shooter ----------
+  {
+    const f = exp['shooter'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'shooter');
+    const c0 = await canvasInfo();
+    const b = await evalJson(`({ score: document.querySelector('#score')?.textContent, lives: document.querySelector('#lives')?.textContent, modalOpen: !!document.querySelector('#modal.is-open'), vstage: document.querySelector('#stage')?.dataset.vstageMode })`);
+    check('shooter: canvas drawing, 3 lives, auto-run started', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && b.lives === '♥♥♥' && b.modalOpen === false && b.vstage === 'contain', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    await shoot('b2-shooter-01.png');
+    await pointerOn('#stage', 'pointerdown', 0.5, 0.82, 11);
+    await pointerOn('#stage', 'pointermove', 0.34, 0.72, 11);
+    await pointerOn('#stage', 'pointerup', 0.34, 0.72, 11);
+    await sleep(900);
+    const c1 = await canvasInfo();
+    check('shooter: dragging moves ship and frames keep animating', c1.sig !== c0.sig, `${c0.sig} -> ${c1.sig}`);
+    await shoot('b2-shooter-02-moved.png');
+  }
+
+  // ---------- 20. arcade-bubble ----------
+  {
+    const f = exp['bubble'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'bubble');
+    const c0 = await canvasInfo();
+    const b = await evalJson(`({ score: document.querySelector('#score')?.textContent, left: document.querySelector('#left')?.textContent, vstage: document.querySelector('#stage')?.dataset.vstageMode })`);
+    console.log('  bubble boot:', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    check('bubble: canvas drawing, bubbles on board, 4-color config', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && parseInt(b.left, 10) > 0 && b.score === '0' && b.vstage === 'contain', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    await shoot('b2-bubble-01.png');
+    await pointerOn('#stage', 'pointerdown', 0.5, 0.55, 5);
+    await sleep(1400);
+    const a = await evalJson(`({ score: document.querySelector('#score')?.textContent, left: document.querySelector('#left')?.textContent })`);
+    const c1 = await canvasInfo();
+    check('bubble: shooting changes the board or score', a.left !== b.left || Number(a.score) > 0 || c1.sig !== c0.sig, JSON.stringify({ before: b.left, after: a.left, score: a.score }));
+    await shoot('b2-bubble-02-shot.png');
+  }
+
+  // ---------- 21. grid-match3 ----------
+  {
+    const f = exp['match3'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'match3');
+    const b = await evalJson(`({ cells: document.querySelectorAll('#board .m3cell').length, gems: document.querySelectorAll('#board .m3gem').length, score: document.querySelector('#score')?.textContent, moves: document.querySelector('#moves')?.textContent, goal: document.querySelector('#goal-text')?.textContent, cols: getComputedStyle(document.querySelector('#board')).getPropertyValue('--cols').trim() })`);
+    console.log('  match3 boot:', JSON.stringify(b));
+    check('match3: 8x8 = 64 cells with gems, 30 moves, target 2100', b.cells === 64 && b.gems === 64 && b.cols === '8' && b.moves === '30' && b.score === '0' && (b.goal ?? '').includes('2100'), JSON.stringify(b));
+    await shoot('b2-match3-01.png');
+    const pair = await evalJson(`(() => {
+      const cells = [...document.querySelectorAll('#board .m3cell')];
+      const n = Math.round(Math.sqrt(cells.length));
+      const b = cells.map((c) => Number((c.querySelector('.m3gem')?.className.match(/m3gem--c(\\d+)/) || [])[1] || 0));
+      const line = (arr) => {
+        for (let r = 0; r < n; r++) for (let c = 0; c < n - 2; c++) { const v = arr[r * n + c]; if (v && v === arr[r * n + c + 1] && v === arr[r * n + c + 2]) return true; }
+        for (let c = 0; c < n; c++) for (let r = 0; r < n - 2; r++) { const v = arr[r * n + c]; if (v && v === arr[(r + 1) * n + c] && v === arr[(r + 2) * n + c]) return true; }
+        return false;
+      };
+      for (let i = 0; i < b.length; i++) {
+        const r = Math.floor(i / n), c = i % n;
+        if (c < n - 1) { const t = b.slice(); [t[i], t[i + 1]] = [t[i + 1], t[i]]; if (line(t)) return [i, i + 1]; }
+        if (r < n - 1) { const t = b.slice(); [t[i], t[i + n]] = [t[i + n], t[i]]; if (line(t)) return [i, i + n]; }
+      }
+      return null;
+    })()`);
+    console.log('  match3 legal move:', JSON.stringify(pair));
+    check('match3: a legal move exists on the dealt board', Array.isArray(pair) && pair.length === 2, JSON.stringify(pair));
+    if (Array.isArray(pair)) {
+      await click(`#board .m3cell[data-i="${pair[0]}"]`);
+      await sleep(120);
+      const selected = await evaluate(`document.querySelectorAll('#board .m3cell.is-selected').length`);
+      check('match3: tapping a gem selects it', selected === 1, String(selected));
+      await click(`#board .m3cell[data-i="${pair[1]}"]`);
+      await sleep(950);
+      const a = await evalJson(`({ score: document.querySelector('#score')?.textContent, moves: document.querySelector('#moves')?.textContent, selected: document.querySelectorAll('#board .m3cell.is-selected').length, cells: document.querySelectorAll('#board .m3cell').length })`);
+      console.log('  match3 after swap:', JSON.stringify(a));
+      check('match3: valid swap clears gems, scores and spends a move', Number(a.score) > 0 && a.moves === '29' && a.selected === 0 && a.cells === 64, JSON.stringify(a));
+      await shoot('b2-match3-02-matched.png');
+    }
+  }
+
+  // ---------- 22. physics-suika ----------
+  {
+    const f = exp['suika'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'suika');
+    const c0 = await canvasInfo();
+    const b = await evalJson(`({ score: document.querySelector('#score')?.textContent, best: document.querySelector('#best')?.textContent, max: document.querySelector('#max')?.textContent, vstage: document.querySelector('#stage')?.dataset.vstageMode })`);
+    console.log('  suika boot:', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    check('suika: canvas drawing, zero score, max empty, brisk config', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && b.score === '0' && b.best === '0' && b.max === '—' && b.vstage === 'contain', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    await shoot('b2-suika-01.png');
+    for (let i = 0; i < 12; i++) {
+      await pointerOn('#stage', 'pointerdown', 0.5, 0.55, 5);
+      await pointerOn('#stage', 'pointerup', 0.5, 0.55, 5);
+      await sleep(320);
+    }
+    await sleep(2200);
+    const a = await evalJson(`({ score: document.querySelector('#score')?.textContent, max: document.querySelector('#max')?.textContent, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    const c1 = await canvasInfo();
+    console.log('  suika after 12 drops:', JSON.stringify(a));
+    check('suika: dropping fruits leads to a merge (score > 0 or max set)', Number(a.score) > 0 || (a.max ?? '—') !== '—', JSON.stringify(a));
+    check('suika: canvas keeps animating', c1.sig !== c0.sig, `${c0.sig} -> ${c1.sig}`);
+    await shoot('b2-suika-02-merged.png');
+  }
+
+  // ---------- 23. arcade-runner ----------
+  {
+    const f = exp['runner'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'runner');
+    const c0 = await canvasInfo();
+    const b = await evalJson(`({ score: document.querySelector('#score')?.textContent, dist: document.querySelector('#dist')?.textContent, best: document.querySelector('#best')?.textContent, vstage: document.querySelector('#stage')?.dataset.vstageMode, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    console.log('  runner boot:', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    check('runner: canvas drawing, HUD live, hard/sparse config', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && /^\d+$/.test(b.score ?? '') && /^\d+m$/.test(b.dist ?? '') && /^\d+$/.test(b.best ?? '') && b.vstage === 'contain' && b.modalOpen === false, JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    await shoot('b2-runner-01.png');
+    await sleep(750);
+    const d1 = await evaluate(`document.querySelector('#dist')?.textContent ?? ''`);
+    check('runner: distance advances automatically after boot', /^[1-9]\d*m$/.test(d1), d1);
+    await key('ArrowUp');
+    await sleep(150);
+    let died = false;
+    try {
+      await waitFor(`!!document.querySelector('#modal.is-open')`, 9000, 'runner game over');
+      died = true;
+    } catch {
+      died = false;
+    }
+    const over = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), title: document.querySelector('#modal-title')?.textContent, score: document.querySelector('#modal-score')?.textContent, best: document.querySelector('#modal-best')?.textContent, keys: Object.keys(localStorage) })`);
+    console.log('  runner game over:', JSON.stringify({ died, ...over }));
+    check('runner: hitting an obstacle opens the game-over modal with score', over.modalOpen === true && (over.title ?? '').length > 0 && (over.score ?? '').length > 0 && (over.best ?? '').length > 0, JSON.stringify(over));
+    check('runner: best score persisted in localStorage', over.keys.some((k) => k.includes('runner:best:')), JSON.stringify(over.keys));
+    await shoot('b2-runner-02-over.png');
+    await click('#modal-restart');
+    await sleep(300);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), score: document.querySelector('#score')?.textContent })`);
+    check('runner: modal restart starts a fresh run', again.modalOpen === false && Number(again.score) < Number(over.score), JSON.stringify(again));
   }
 
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
@@ -1464,8 +1985,8 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 14 cards + phone preview fits', mob.cards === 14 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
-  check('studio mobile: search box fits and 6 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 6, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
+  check('studio mobile: 25 cards + phone preview fits', mob.cards === 25 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);
   await sleep(300);

@@ -1,0 +1,21 @@
+{
+  "id": "arcade-shooter",
+  "name": "飞机射击",
+  "tagline": "拖动战机 · 自动开火清场",
+  "description": "竖版飞行射击：侦察机 / 蛇形机 / 炮艇三类敌机，三档难度与敌机密度，自动开火并可拾取火力升级与护盾道具。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "density": "normal",
+    "powerups": true
+  }
+}

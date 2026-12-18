@@ -47,9 +47,20 @@ export type TemplateId =
   | 'pipe'
   | 'block'
   | 'gomoku'
-  | 'idiom';
+  | 'idiom'
+  | 'link'
+  | 'wordle'
+  | 'trivia'
+  | 'solitaire'
+  | 'idle'
+  | 'breakout'
+  | 'shooter'
+  | 'bubble'
+  | 'match3'
+  | 'suika'
+  | 'runner';
 
-export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz';
+export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
 export const CATEGORIES: readonly { id: TemplateCategory | 'all'; label: string }[] = [
   { id: 'all', label: '全部' },
@@ -58,6 +69,7 @@ export const CATEGORIES: readonly { id: TemplateCategory | 'all'; label: string 
   { id: 'puzzle', label: '网格益智' },
   { id: 'board', label: '棋类对弈' },
   { id: 'quiz', label: '问答知识' },
+  { id: 'casual', label: '休闲创意' },
 ];
 
 export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
@@ -75,6 +87,17 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   block: 'puzzle',
   gomoku: 'board',
   idiom: 'quiz',
+  link: 'puzzle',
+  wordle: 'quiz',
+  trivia: 'quiz',
+  solitaire: 'board',
+  idle: 'casual',
+  breakout: 'arcade',
+  shooter: 'arcade',
+  bubble: 'arcade',
+  match3: 'puzzle',
+  suika: 'casual',
+  runner: 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -93,6 +116,17 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   block: ['方块', '拼盘', '俄罗斯方块', 'block', '拼图', '消除'],
   gomoku: ['五子棋', '五子', '连珠', '棋', 'gomoku', '人机', 'AI'],
   idiom: ['猜成语', '成语', '问答', 'quiz', '知识', '答题'],
+  link: ['连连看', '连一连', '消除', '配对', 'link', 'onnet', '水果'],
+  wordle: ['猜词', '猜单词', 'wordle', '中英', '字母', '每日', '打卡'],
+  trivia: ['知识答题', '问答', '百科', '常识', 'trivia', 'quiz', '答题'],
+  solitaire: ['纸牌接龙', '接龙', '纸牌', '克朗代克', 'solitaire', 'klondike', '扑克'],
+  idle: ['点击放置', '放置', '挂机', '增量', 'idle', 'clicker', '转生', '经营'],
+  breakout: ['打砖块', '砖块', '弹球', '街机', 'breakout', 'arkanoid', '挡板'],
+  shooter: ['飞机射击', '飞机', '射击', '打飞机', '弹幕', 'shooter', 'shmup', '街机'],
+  bubble: ['泡泡龙', '泡泡', '消除', '弹珠', 'bubble', 'bust', 'puzzle', 'shot'],
+  match3: ['三消', '消消乐', '消除', '宝石', 'match3', 'match-3', 'candy', 'puzzle'],
+  suika: ['合成大西瓜', '合成', '西瓜', '水果', 'suika', 'merge', 'physics', '物理'],
+  runner: ['跑酷', '2d 跑酷', '横版', '跳跃', 'runner', 'parkour', 'jump', 'endless'],
 };
 
 export interface ChoiceSpec {
@@ -696,6 +730,473 @@ export const TEMPLATES: readonly TemplateSpec[] = [
     ],
     toGameConfig: (a) => ({ bank: a.bank, count: Number(a.count), hint: a.hint === '1' }),
   },
+  {
+    id: 'link',
+    runtime: 'link.js',
+    name: '连连看',
+    badge: '网格内核',
+    kernel: 'kernel-link',
+    summary: '选两个相同图案连起来：路径不超过两个拐点、可绕棋盘外圈，无解自动重排，支持每日挑战。',
+    features: ['三档棋盘 6×8 / 8×10 / 8×12', '≤2 拐点寻路 · 自动重排必胜局', '提示 / 重排 / 限时 · 每日挑战打卡'],
+    defName: '连连看',
+    defTagline: '两个相同图案，最多拐两道弯',
+    defDescription: '经典连连看：6×8 到 8×12 三档棋盘，支持限时、提示、重排与每日挑战。',
+    glyph: '连',
+    toneA: '#e0f2fe',
+    toneB: '#38bdf8',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松 6×8', note: '48 张牌' },
+          { value: 'normal', label: '标准 8×10', note: '80 张牌' },
+          { value: 'hard', label: '挑战 8×12', note: '96 张牌' },
+        ],
+      },
+      {
+        key: 'limit',
+        label: '时间限制',
+        default: '0',
+        choices: [
+          { value: '0', label: '休闲不限时', note: '慢慢想' },
+          { value: '120', label: '限时 2 分钟', note: '紧凑' },
+          { value: '180', label: '限时 3 分钟', note: '从容' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: a.size, limitSec: Number(a.limit) }),
+  },
+  {
+    id: 'trivia',
+    runtime: 'trivia.js',
+    name: '知识答题',
+    badge: '问答内核',
+    kernel: 'kernel-trivia',
+    summary: '四选一知识问答：入门 / 进阶 / 高手三档 60 道自编题库，答完即时给解析，可选连对加成计分与每日一答。',
+    features: ['三档自编题库 · 60 道四选一', '经典 / 连对加成两种计分', '即时解析 · 每日一答打卡榜'],
+    defName: '知识答题',
+    defTagline: '四选一，答完看解析',
+    defDescription: '四选一知识问答：三档 60 道自编题库，经典或连对加成计分，附即时解析与每日一答。',
+    glyph: '知',
+    toneA: '#ede9fe',
+    toneB: '#8b5cf6',
+    options: [
+      {
+        key: 'bank',
+        label: '题库难度',
+        default: 'starter',
+        choices: [
+          { value: 'starter', label: '入门', note: '生活与基础常识' },
+          { value: 'classic', label: '进阶', note: '地理历史科学' },
+          { value: 'master', label: '高手', note: '理化生文史综合' },
+        ],
+      },
+      {
+        key: 'count',
+        label: '题目数量',
+        default: '10',
+        choices: [
+          { value: '10', label: '10 题', note: '标准' },
+          { value: '15', label: '15 题', note: '加长' },
+          { value: '20', label: '20 题', note: '整库挑战' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '计分模式',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '经典', note: '答对固定 +10' },
+          { value: 'streak', label: '连对加成', note: '连对每题再 +2，最高 +20' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ bank: a.bank, count: Number(a.count), mode: a.mode }),
+  },
+  {
+    id: 'solitaire',
+    runtime: 'solitaire.js',
+    name: '纸牌接龙',
+    badge: '棋牌内核',
+    kernel: 'kernel-solitaire',
+    summary: '经典克朗代克纸牌接龙：七列牌阵、四色基础牌堆，发 1 张或发 3 张，自动翻牌、无限撤销与一键收牌。',
+    features: ['发 1 张 / 发 3 张两种难度', '自动翻牌 · 无限撤销', '一键收牌 · 最佳步数记录'],
+    defName: '纸牌接龙',
+    defTagline: '经典克朗代克，发 1 张或 3 张',
+    defDescription: '经典纸牌接龙：七列牌阵与四色基础牌堆，支持发 1 张 / 发 3 张、撤销与一键收牌。',
+    glyph: '牌',
+    toneA: '#dcfce7',
+    toneB: '#16a34a',
+    options: [
+      {
+        key: 'draw',
+        label: '发牌方式',
+        default: '1',
+        choices: [
+          { value: '1', label: '发 1 张', note: '新手友好，胜率高' },
+          { value: '3', label: '发 3 张', note: '经典难度' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ drawCount: Number(a.draw) === 3 ? 3 : 1 }),
+  },
+  {
+    id: 'idle',
+    runtime: 'idle.js',
+    name: '点击放置',
+    badge: '休闲内核',
+    kernel: 'kernel-idle',
+    summary: '点击放置增量游戏：面包房 / 花园 / 矿洞三套主题，点击产出 + 四项升级 + 转生星级，离线自动结算。',
+    features: ['三套主题 · 三档节奏', '点击 + 四项升级 · 每秒产出', '转生星级永久加成 · 离线结算'],
+    defName: '点击放置',
+    defTagline: '点一点，挂机也能攒资源',
+    defDescription: '点击放置增量游戏：三套主题、四项升级、转生星级永久加成，离线也能结算产出。',
+    glyph: '点',
+    toneA: '#fef3c7',
+    toneB: '#f59e0b',
+    options: [
+      {
+        key: 'theme',
+        label: '主题',
+        default: 'bakery',
+        choices: [
+          { value: 'bakery', label: '面包房', note: '🥐 面包' },
+          { value: 'garden', label: '花园', note: '🌷 花朵' },
+          { value: 'mine', label: '矿洞', note: '⛏️ 矿石' },
+        ],
+      },
+      {
+        key: 'pace',
+        label: '节奏',
+        default: 'normal',
+        choices: [
+          { value: 'relaxed', label: '悠闲', note: '收益 ×1 · 离线 12 小时' },
+          { value: 'normal', label: '标准', note: '收益 ×1.25 · 离线 8 小时' },
+          { value: 'brisk', label: '快节奏', note: '收益 ×1.6 · 离线 4 小时' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ theme: a.theme, pace: a.pace }),
+  },
+  {
+    id: 'wordle',
+    runtime: 'wordle.js',
+    name: '猜词',
+    badge: '问答内核',
+    kernel: 'kernel-wordle',
+    summary: '中英双语猜词：4/5 字长度、6 或 8 次机会，绿黄灰逐字反馈，支持每日同词与打卡日历。',
+    features: ['中英双语 · 4/5 字长度', '绿黄灰逐字反馈 · 6/8 次机会', '每日同词 · 最佳步数 · 打卡日历'],
+    defName: '猜词',
+    defTagline: '六次机会，猜出今天的词',
+    defDescription: 'Wordle 式猜词：中英双语、4/5 字长度、6 或 8 次机会，支持每日同词与打卡。',
+    glyph: '词',
+    toneA: '#dcfce7',
+    toneB: '#22c55e',
+    options: [
+      {
+        key: 'lang',
+        label: '语言',
+        default: 'en',
+        choices: [
+          { value: 'en', label: '英文', note: 'A–Z 字母词库' },
+          { value: 'zh', label: '中文', note: '4/5 字词语' },
+        ],
+      },
+      {
+        key: 'length',
+        label: '字数',
+        default: '5',
+        choices: [
+          { value: '4', label: '4 字', note: '短词' },
+          { value: '5', label: '5 字', note: '经典' },
+        ],
+      },
+      {
+        key: 'tries',
+        label: '机会',
+        default: '6',
+        choices: [
+          { value: '6', label: '6 次', note: '标准' },
+          { value: '8', label: '8 次', note: '宽松' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ lang: a.lang, length: Number(a.length), tries: Number(a.tries) }),
+  },
+  {
+    id: 'breakout',
+    runtime: 'breakout.js',
+    name: '打砖块',
+    badge: '街机内核',
+    kernel: 'kernel-breakout',
+    summary: '经典打砖块：经典 / 菱形 / 堡垒三种砖阵、三档球速，挡板接球击碎整面砖墙，带加宽与多重球道具。',
+    features: ['三种砖阵 · 经典 60 块砖墙', '三档球速 · 三条命通关', '加宽挡板 / 多重球道具'],
+    defName: '打砖块',
+    defTagline: '挡住小球，清空整面砖墙',
+    defDescription: '经典打砖块：三种砖阵、三档球速，掉落加宽挡板与多重球道具，支持触控与键盘。',
+    glyph: '砖',
+    toneA: '#fee2e2',
+    toneB: '#ef4444',
+    options: [
+      {
+        key: 'layout',
+        label: '砖阵布局',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '经典', note: '10×6 满墙，越往上越硬' },
+          { value: 'diamond', label: '菱形', note: '中间厚两头薄' },
+          { value: 'fortress', label: '堡垒', note: '外框加核心方阵' },
+        ],
+      },
+      {
+        key: 'speed',
+        label: '球速',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '慢速好接' },
+          { value: 'normal', label: '标准', note: '经典节奏' },
+          { value: 'hard', label: '硬核', note: '高速反应' },
+        ],
+      },
+      {
+        key: 'powerups',
+        label: '掉落道具',
+        default: '1',
+        choices: [
+          { value: '1', label: '开启', note: '加宽挡板 / 多重球' },
+          { value: '0', label: '关闭', note: '纯靠手感' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ layout: a.layout, speed: a.speed, powerups: a.powerups === '1' }),
+  },
+  {
+    id: 'shooter',
+    runtime: 'shooter.js',
+    name: '飞机射击',
+    badge: '街机内核',
+    kernel: 'kernel-shooter',
+    summary: '竖版飞机射击：侦察机 / 蛇形机 / 炮艇三类敌机，自动开火并拾取火力升级与护盾道具，支持触控拖动与键盘。',
+    features: ['三类敌机 · 难度随时间爬升', '三档难度 · 三档敌机密度', '自动开火 · 火力 Lv.3 / 护盾道具'],
+    defName: '飞机射击',
+    defTagline: '拖动战机，自动开火',
+    defDescription: '竖版飞行射击：自动开火击落敌机，拾取火力升级与护盾，挑战最高分。',
+    glyph: '机',
+    toneA: '#e0f2fe',
+    toneB: '#0ea5e9',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '敌机更慢、弹速更缓' },
+          { value: 'normal', label: '标准', note: '经典节奏' },
+          { value: 'hard', label: '硬核', note: '高速密集弹幕' },
+        ],
+      },
+      {
+        key: 'density',
+        label: '敌机密度',
+        default: 'normal',
+        choices: [
+          { value: 'sparse', label: '稀疏', note: '出怪间隔 ×1.35' },
+          { value: 'normal', label: '标准', note: '标准出怪' },
+          { value: 'dense', label: '密集', note: '出怪间隔 ×0.72' },
+        ],
+      },
+      {
+        key: 'powerups',
+        label: '掉落道具',
+        default: '1',
+        choices: [
+          { value: '1', label: '开启', note: '火力升级 / 护盾' },
+          { value: '0', label: '关闭', note: '纯走位与射击' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, density: a.density, powerups: a.powerups === '1' }),
+  },
+  {
+    id: 'bubble',
+    runtime: 'bubble.js',
+    name: '泡泡龙',
+    badge: '街机内核',
+    kernel: 'kernel-bubble',
+    summary: '六边形网格泡泡龙：拖动瞄准、点击发射，同色三连消除并震落悬空泡泡，天花板定期下压，可选瞄准辅助线。',
+    features: ['六边形 12 列错位网格', '4/5/6 色 · 三档下压节奏', '三连消除 · 悬空震落 · 瞄准辅助线'],
+    defName: '泡泡龙',
+    defTagline: '三个同色，一起消掉',
+    defDescription: '经典泡泡龙：拖动瞄准发射，三个同色泡泡消除，震落悬空泡泡，小心天花板下压。',
+    glyph: '泡',
+    toneA: '#fce7f3',
+    toneB: '#ec4899',
+    options: [
+      {
+        key: 'colors',
+        label: '配色数量',
+        default: '5',
+        choices: [
+          { value: '4', label: '4 色', note: '轻松好凑' },
+          { value: '5', label: '5 色', note: '标准' },
+          { value: '6', label: '6 色', note: '挑战' },
+        ],
+      },
+      {
+        key: 'pushEvery',
+        label: '天花板节奏',
+        default: '7',
+        choices: [
+          { value: '9', label: '宽松', note: '每 9 发下压一行' },
+          { value: '7', label: '标准', note: '每 7 发下压一行' },
+          { value: '5', label: '紧凑', note: '每 5 发下压一行' },
+        ],
+      },
+      {
+        key: 'guide',
+        label: '瞄准辅助',
+        default: '1',
+        choices: [
+          { value: '1', label: '开启', note: '显示虚线弹道' },
+          { value: '0', label: '关闭', note: '凭手感瞄准' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ colors: Number(a.colors), pushEvery: Number(a.pushEvery), guide: a.guide === '1' }),
+  },
+  {
+    id: 'match3',
+    runtime: 'match3.js',
+    name: '三消',
+    badge: '网格内核',
+    kernel: 'kernel-match3',
+    summary: '经典宝石三消：点选相邻两颗宝石交换，三颗同色连线消除并触发连锁加成，限步内达到目标分数，死局自动重排。',
+    features: ['6×6 / 7×7 / 8×8 三档棋盘', '5 或 6 种宝石 · 形状+颜色双区分', '连锁倍率 · 死局自动重排'],
+    defName: '三消',
+    defTagline: '三颗同色，一起消掉',
+    defDescription: '经典三消：交换相邻宝石，三颗同色连线即可消除，连锁越多得分越高，在步数用尽前达到目标分数。',
+    glyph: '消',
+    toneA: '#e0e7ff',
+    toneB: '#6366f1',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '7',
+        choices: [
+          { value: '6', label: '6×6', note: '目标 1000 · 22 步' },
+          { value: '7', label: '7×7', note: '目标 1500 · 24 步' },
+          { value: '8', label: '8×8', note: '目标 2100 · 26 步' },
+        ],
+      },
+      {
+        key: 'colors',
+        label: '宝石种类',
+        default: '6',
+        choices: [
+          { value: '5', label: '5 种', note: '轻松好凑' },
+          { value: '6', label: '6 种', note: '标准挑战' },
+        ],
+      },
+      {
+        key: 'moves',
+        label: '步数',
+        default: '24',
+        choices: [
+          { value: '18', label: '18 步', note: '紧凑' },
+          { value: '24', label: '24 步', note: '标准' },
+          { value: '30', label: '30 步', note: '宽松' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), colors: Number(a.colors), moves: Number(a.moves) }),
+  },
+  {
+    id: 'suika',
+    runtime: 'suika.js',
+    name: '合成大西瓜',
+    badge: '物理内核',
+    kernel: 'kernel-suika',
+    summary: '物理合成大西瓜：拖动落点、松手投放水果，两个相同水果碰撞合成下一级，樱桃一路合成到西瓜，水果堆过警戒线即结束。',
+    features: ['真实圆形物理堆叠', '11 级水果进化 · 连锁合并', '三档节奏 · 落点辅助线'],
+    defName: '合成大西瓜',
+    defTagline: '同种水果碰一碰，合出大西瓜',
+    defDescription: '物理合成大西瓜：投放水果，两个相同水果碰撞合成下一级，从樱桃一路合到西瓜，别让水果堆过警戒线。',
+    glyph: '合',
+    toneA: '#fef3c7',
+    toneB: '#f59e0b',
+    options: [
+      {
+        key: 'pace',
+        label: '节奏',
+        default: 'normal',
+        choices: [
+          { value: 'relaxed', label: '舒缓', note: '冷却 520ms · 警戒 3 秒' },
+          { value: 'normal', label: '标准', note: '冷却 380ms · 警戒 2 秒' },
+          { value: 'brisk', label: '紧凑', note: '冷却 260ms · 警戒 1.5 秒' },
+        ],
+      },
+      {
+        key: 'guide',
+        label: '落点辅助线',
+        default: '1',
+        choices: [
+          { value: '1', label: '开启', note: '显示虚线落点' },
+          { value: '0', label: '关闭', note: '凭感觉投放' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pace: a.pace, guide: a.guide === '1' }),
+  },
+  {
+    id: 'runner',
+    runtime: 'runner.js',
+    name: '2D 跑酷',
+    badge: '街机内核',
+    kernel: 'kernel-runner',
+    summary: '2D 横版跑酷：自动向前奔跑，轻点起跳、空中再点二段跳，下滑滑铲穿过飞鸟，收集金币，速度随时间逐步加快。',
+    features: ['跳跃 + 二段跳 + 滑铲', '地面尖刺 / 箱子 / 飞鸟三类障碍', '三档速度 · 三档密度 · 金币加分'],
+    defName: '2D 跑酷',
+    defTagline: '起跳、二段跳、滑铲，一路向前',
+    defDescription: '2D 横版跑酷：自动向前奔跑，轻点起跳、空中再点二段跳，下滑滑铲穿过飞鸟，收集金币冲更远。',
+    glyph: '跑',
+    toneA: '#ccfbf1',
+    toneB: '#14b8a6',
+    options: [
+      {
+        key: 'speed',
+        label: '奔跑速度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '基础速度 ×0.82' },
+          { value: 'normal', label: '标准', note: '基础速度 ×1.0' },
+          { value: 'hard', label: '冲刺', note: '基础速度 ×1.22' },
+        ],
+      },
+      {
+        key: 'density',
+        label: '障碍密度',
+        default: 'normal',
+        choices: [
+          { value: 'sparse', label: '稀疏', note: '间距 ×1.35' },
+          { value: 'normal', label: '标准', note: '间距 ×1.0' },
+          { value: 'dense', label: '密集', note: '间距 ×0.72' },
+        ],
+      },
+      {
+        key: 'doubleJump',
+        label: '二段跳',
+        default: '1',
+        choices: [
+          { value: '1', label: '开启', note: '空中可再跳一次' },
+          { value: '0', label: '关闭', note: '只能地面起跳' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ speed: a.speed, density: a.density, doubleJump: a.doubleJump === '1' }),
+  },
 ];
 
 export interface UpcomingSpec {
@@ -705,12 +1206,7 @@ export interface UpcomingSpec {
 }
 
 /** Roadmap templates (see docs/04-游戏品类与适配总表.md). Shown as disabled cards. */
-export const UPCOMING: readonly UpcomingSpec[] = [
-  { name: '三消', badge: '网格内核', note: 'Match-3' },
-  { name: '打砖块', badge: '街机内核', note: 'Breakout' },
-  { name: '合成大西瓜', badge: '物理内核', note: 'Suika' },
-  { name: '知识问答', badge: '问答内核', note: 'Quiz' },
-];
+export const UPCOMING: readonly UpcomingSpec[] = [];
 
 export function templateById(id: TemplateId): TemplateSpec {
   const found = TEMPLATES.find((t) => t.id === id);

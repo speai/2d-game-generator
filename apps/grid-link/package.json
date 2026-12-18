@@ -1,0 +1,20 @@
+{
+  "name": "@games/grid-link",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4188 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/kernel-link": "*",
+    "@games/level": "*",
+    "@games/ui": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

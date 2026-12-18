@@ -84,6 +84,17 @@ const GAMES = [
   ['block', 'grid-block', '#board'],
   ['gomoku', 'grid-gomoku', '#board'],
   ['idiom', 'quiz-idiom', '#options'],
+  ['link', 'grid-link', '#board'],
+  ['wordle', 'quiz-wordle', '#board'],
+  ['trivia', 'quiz-trivia', '#options'],
+  ['solitaire', 'cards-solitaire', '#tableau'],
+  ['idle', 'idle-clicker', '.idle-main'],
+  ['breakout', 'arcade-breakout', '#stage'],
+  ['shooter', 'arcade-shooter', '#stage'],
+  ['bubble', 'arcade-bubble', '#stage'],
+  ['match3', 'grid-match3', '#board'],
+  ['suika', 'physics-suika', '#stage'],
+  ['runner', 'arcade-runner', '#stage'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
@@ -331,8 +342,16 @@ async function measure(game, safe = null) {
   return m;
 }
 
-/** Games that publish a `data-vstage` probe (VirtualStage logical viewport). */
-const VSTAGE_GAMES = new Set(['dodge']);
+/** Games that publish a `data-vstage` probe (VirtualStage logical viewport), with their design size. */
+const VSTAGE_SPECS = new Map([
+  ['dodge', { w: 360, h: 600 }],
+  ['breakout', { w: 360, h: 640 }],
+  ['shooter', { w: 360, h: 640 }],
+  ['bubble', { w: 360, h: 640 }],
+  ['suika', { w: 360, h: 640 }],
+  ['runner', { w: 360, h: 600 }],
+]);
+const VSTAGE_GAMES = new Set(VSTAGE_SPECS.keys());
 
 /** Verify the live logical viewport mapping: no stretch, centered contain fit, safe frame inside visible. */
 function vstageProblems(game, m, dpr = 1) {
@@ -347,7 +366,8 @@ function vstageProblems(game, m, dpr = 1) {
   }
   if (issues.length) return issues;
   if (p.mode !== 'contain') issues.push(`unexpected mode ${p.mode}`);
-  if (p.logicalWidth !== 360 || p.logicalHeight !== 600) issues.push(`unexpected logical ${p.logicalWidth}x${p.logicalHeight}`);
+  const spec = VSTAGE_SPECS.get(game.id);
+  if (p.logicalWidth !== spec.w || p.logicalHeight !== spec.h) issues.push(`unexpected logical ${p.logicalWidth}x${p.logicalHeight}`);
   const drawnW = p.logicalWidth * p.scale;
   const drawnH = p.logicalHeight * p.scale;
   const eps = 1.25;
@@ -384,10 +404,10 @@ function vstageProblems(game, m, dpr = 1) {
 
 /** Canvas backing store must cover its CSS box at the expected sharpness cap. */
 function canvasProblems(game, dpr, canvases) {
-  const needsCanvas = game.id === '2048' || game.id === 'dodge';
+  const needsCanvas = game.id === '2048' || VSTAGE_GAMES.has(game.id);
   const list = canvases ?? [];
   if (needsCanvas && list.length === 0) return ['canvas missing'];
-  const cap = game.id === 'dodge' ? 3 : 2;
+  const cap = VSTAGE_GAMES.has(game.id) ? 3 : 2;
   const expected = Math.min(dpr, cap);
   const problems = [];
   for (const c of list) {
@@ -408,7 +428,7 @@ function isIssue(r) {
   if (Array.isArray(r.vstageIssues) && r.vstageIssues.length > 0) return true;
   if (r.phase === 'studio') {
     if (!r.preview || r.preview.usable !== true) return true;
-    if (r.tplCards !== 14) return true;
+    if (r.tplCards !== GAMES.length) return true;
     if (r.wideCount > 0) return true;
   }
   if (r.overflowX || r.overflowY || r.outsideCount > 0 || r.overlapCount > 0) return true;

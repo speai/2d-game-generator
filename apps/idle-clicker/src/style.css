@@ -1,0 +1,364 @@
+/* 点击放置 — big tap target + four upgrade rows */
+
+.gidle .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.idle-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.8vh, 14px);
+  width: 100%;
+  min-width: 0;
+}
+
+.idle-tap {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: clamp(100px, 17vh, 150px);
+  padding: 12px 16px;
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+  border-radius: 24px;
+  background: radial-gradient(
+      120% 140% at 50% 0%,
+      color-mix(in srgb, var(--accent) 22%, transparent) 0%,
+      transparent 62%
+    ),
+    var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 90ms var(--ease-out, ease-out), border-color 120ms ease;
+}
+
+.idle-tap:active {
+  transform: scale(0.965);
+  border-color: var(--accent);
+}
+
+.idle-tap.is-tap {
+  animation: idle-tap 180ms ease-out;
+}
+
+@keyframes idle-tap {
+  0% {
+    transform: scale(0.95);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.idle-tap__icon {
+  font-size: clamp(34px, 8.6vh, 52px);
+  line-height: 1.05;
+  pointer-events: none;
+}
+
+.idle-tap__label {
+  font-size: clamp(16px, 4.4vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.idle-tap__gain {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-strong, var(--accent));
+  pointer-events: none;
+}
+
+.idle-tap__gain.is-pop {
+  animation: idle-pop 200ms ease-out;
+}
+
+@keyframes idle-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.idle-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1px;
+}
+
+.idle-buy {
+  flex: none;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 90ms var(--ease-out, ease-out), border-color 120ms ease, opacity 140ms ease;
+}
+
+.idle-buy:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.idle-buy.is-afford {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.idle-buy:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+
+.idle-buy__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.idle-buy__mid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.idle-buy__name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.idle-buy__desc {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.idle-buy__cost {
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.idle-buy.is-afford .idle-buy__cost {
+  color: var(--accent-strong, var(--accent));
+}
+
+.idle-buy.is-pop {
+  animation: idle-pop 200ms ease-out;
+}
+
+.gidle .is-shake {
+  animation: idle-shake 240ms ease;
+}
+
+@keyframes idle-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-4px);
+  }
+  70% {
+    transform: translateX(4px);
+  }
+}
+
+.idle-toolbar {
+  display: flex;
+  justify-content: center;
+}
+
+.idle-toolbar .btn {
+  flex: 1 1 auto;
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gidle .btn--sm {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+.gidle .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#btn-prestige.is-ready {
+  opacity: 1;
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  border-color: var(--accent);
+}
+
+/* Short / zoomed portrait phones: compact tap target and rows so all four upgrades fit above the toolbar. */
+@media (orientation: portrait) and (max-height: 760px) {
+  #app.gidle {
+    gap: 8px;
+    padding-top: calc(var(--safe-top) + 10px);
+    padding-bottom: calc(var(--safe-bottom) + 8px);
+  }
+  .idle-main {
+    gap: 6px;
+  }
+  .idle-tap {
+    min-height: 92px;
+    padding: 8px 12px;
+    border-radius: 20px;
+  }
+  .idle-tap__icon {
+    font-size: 30px;
+  }
+  .idle-tap__label {
+    font-size: 16px;
+  }
+  .idle-list {
+    gap: 6px;
+  }
+  .idle-buy {
+    min-height: 48px;
+    padding: 5px 10px;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .idle-buy__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
+  .idle-buy__name {
+    font-size: 14px;
+  }
+  .idle-buy__desc {
+    font-size: 11.5px;
+  }
+  .idle-buy__cost {
+    font-size: 12.5px;
+  }
+  .idle-toolbar .btn {
+    min-height: 38px;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 600px) {
+  #app.gidle .hint {
+    display: none;
+  }
+}
+
+/* Landscape: framework puts main in the tall left column, stats + toolbar + hint on the right. */
+@media (orientation: landscape) and (min-width: 480px) {
+  .idle-main {
+    gap: 6px;
+  }
+  .idle-tap {
+    flex-direction: row;
+    gap: 10px;
+    min-height: 56px;
+    padding: 6px 14px;
+    border-radius: 18px;
+  }
+  .idle-tap__icon {
+    font-size: 28px;
+  }
+  .idle-tap__label {
+    font-size: 17px;
+  }
+  .idle-tap__gain {
+    font-size: 12px;
+  }
+  .idle-list {
+    gap: 5px;
+  }
+  .idle-buy {
+    min-height: 42px;
+    padding: 4px 10px;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .idle-buy__icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 16px;
+  }
+  .idle-buy__name {
+    font-size: 13.5px;
+  }
+  .idle-buy__desc {
+    font-size: 11px;
+  }
+  .idle-buy__cost {
+    font-size: 12px;
+  }
+  #app.gidle > .toolbar .btn {
+    max-width: none;
+    width: 100%;
+    min-height: 40px;
+    font-size: 13px;
+    padding: 0 8px;
+  }
+}

@@ -1,0 +1,79 @@
+/* 2D 跑酷 — canvas stage framed like a mobile game viewport (3:5 logical 360×600) */
+
+.grun .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grun .stage-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.grun .stage {
+  position: relative;
+  width: min(100%, 460px, calc((100dvh - 268px) * 0.6));
+  aspect-ratio: 3 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.grun .stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.grun .stage.is-shake {
+  animation: grun-shake 260ms ease;
+}
+
+@keyframes grun-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-4px, 2px);
+  }
+  40% {
+    transform: translate(3px, -2px);
+  }
+  60% {
+    transform: translate(-2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -1px);
+  }
+}
+
+.grun .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  #app.grun .stage-wrap {
+    height: 100%;
+  }
+  #app.grun .stage {
+    width: min(100%, 460px, calc((100dvh - 100px) * 0.6));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grun .stage.is-shake {
+    animation: none !important;
+  }
+}

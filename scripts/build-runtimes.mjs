@@ -29,6 +29,17 @@ const TEMPLATES = [
   { app: 'apps/grid-block', out: 'apps/studio/public/runtimes/block.js' },
   { app: 'apps/grid-gomoku', out: 'apps/studio/public/runtimes/gomoku.js' },
   { app: 'apps/quiz-idiom', out: 'apps/studio/public/runtimes/idiom.js' },
+  { app: 'apps/grid-link', out: 'apps/studio/public/runtimes/link.js' },
+  { app: 'apps/quiz-wordle', out: 'apps/studio/public/runtimes/wordle.js' },
+  { app: 'apps/quiz-trivia', out: 'apps/studio/public/runtimes/trivia.js' },
+  { app: 'apps/cards-solitaire', out: 'apps/studio/public/runtimes/solitaire.js' },
+  { app: 'apps/idle-clicker', out: 'apps/studio/public/runtimes/idle.js' },
+  { app: 'apps/arcade-breakout', out: 'apps/studio/public/runtimes/breakout.js' },
+  { app: 'apps/arcade-shooter', out: 'apps/studio/public/runtimes/shooter.js' },
+  { app: 'apps/arcade-bubble', out: 'apps/studio/public/runtimes/bubble.js' },
+  { app: 'apps/grid-match3', out: 'apps/studio/public/runtimes/match3.js' },
+  { app: 'apps/physics-suika', out: 'apps/studio/public/runtimes/suika.js' },
+  { app: 'apps/arcade-runner', out: 'apps/studio/public/runtimes/runner.js' },
 ];
 
 const viteBin = [

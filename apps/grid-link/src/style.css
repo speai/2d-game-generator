@@ -1,0 +1,189 @@
+/* 连连看 — emoji tile board with 2-turn link rule */
+
+.glink .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gl-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+}
+
+.gl-status[data-state="lost"] {
+  color: var(--danger, #b91c1c);
+}
+
+.gl-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.linkboard {
+  --cols: 8;
+  --rows: 10;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: clamp(2px, 0.8vw, 5px);
+  width: min(100%, var(--stage-max), calc((100dvh - 322px) * var(--cols) / var(--rows)));
+  aspect-ratio: var(--cols) / var(--rows);
+  padding: clamp(4px, 1.2vw, 8px);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-3));
+  box-shadow: var(--shadow-1);
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ltile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--surface-2, transparent));
+  border-radius: clamp(6px, 1.6vw, 10px);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-size: clamp(16px, 5.4vw, 30px);
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease, box-shadow 90ms ease, background 90ms ease, opacity 120ms ease;
+}
+
+.ltile:hover:not(.is-empty) {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.ltile:active:not(.is-empty) {
+  transform: scale(0.94);
+}
+
+.ltile.is-empty {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.ltile.is-selected {
+  background: color-mix(in srgb, var(--accent) 26%, var(--surface));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 2px 8px color-mix(in srgb, var(--accent) 40%, transparent);
+  transform: translateY(-1px);
+}
+
+.ltile.is-hint {
+  animation: link-hint 0.6s ease-in-out infinite alternate;
+  border-color: var(--accent-strong, var(--accent));
+}
+
+.ltile.is-pop {
+  animation: link-pop 200ms var(--ease-out, ease-out) forwards;
+  pointer-events: none;
+}
+
+.ltile.is-shake {
+  animation: link-shake 220ms ease;
+}
+
+@keyframes link-hint {
+  from {
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  to {
+    box-shadow: 0 0 0 3px var(--accent), 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+}
+
+@keyframes link-pop {
+  0% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes link-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.glink .toolbar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.glink .toolbar .btn {
+  flex: 1 1 0;
+  max-width: 132px;
+}
+
+.glink .btn--sm {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+.glink .toolbar .btn.is-active {
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  border-color: var(--accent);
+}
+
+.glink .daily-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.glink .daily-days {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-height: 720px) and (orientation: portrait) {
+  .linkboard {
+    width: min(100%, var(--stage-max), calc((100dvh - 292px) * var(--cols) / var(--rows)));
+  }
+}
+
+/* Landscape: keep the board height-bound and the toolbar compact. */
+@media (orientation: landscape) and (min-width: 480px) {
+  .linkboard {
+    width: min(100%, var(--stage-max), calc((100dvh - 148px) * var(--cols) / var(--rows)));
+  }
+  .gl-wrap {
+    overflow: hidden;
+  }
+}
