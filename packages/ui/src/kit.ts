@@ -3,6 +3,7 @@
  * Keeps every app's shell/boot small: one consistent top bar, chrome bindings
  * (theme / mute / restart / prefs persistence), toast and a tiny WebAudio synth.
  */
+import { AudioDirector, type AudioDirectorOptions, type ToneOptions as AudioToneOptions } from '@games/audio';
 import {
   DARK_THEMES,
   applyBrandToDocument,
@@ -14,6 +15,8 @@ import {
   type ThemeName,
 } from './index';
 import { installMobileShell, syncSystemChrome } from './mobile';
+
+export { haptic } from './a11y';
 
 export interface SeedCrypto {
   getRandomValues(array: Uint32Array): Uint32Array;
@@ -27,15 +30,6 @@ export function newSeed(): number {
     return buf[0] as number;
   } catch {
     return (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
-  }
-}
-
-/** Best-effort haptic feedback (silently ignored where unsupported). */
-export function haptic(pattern: number | number[]): void {
-  try {
-    navigator.vibrate?.(pattern);
-  } catch {
-    // iOS Safari / desktop: ignore
   }
 }
 
@@ -96,6 +90,8 @@ export interface ChromeInit {
   brand: BrandConfig;
   store: ChromeStore;
   bridge?: ChromeBridge;
+  /** Optional AudioDirector; GameChrome keeps its mute state in sync with the persisted prefs. */
+  audio?: AudioDirector;
 }
 
 interface Prefs {
@@ -104,9 +100,9 @@ interface Prefs {
 }
 
 /**
- * White-label chrome shared by every thin template: applies brand + theme,
- * handles the three top-bar buttons, persists {theme, muted} in `${id}-prefs`,
- * and owns the toast. Game-specific audio stays in each app's Sfx class.
+ * White-label chrome shared by every template: applies brand + theme,
+ * handles the top-bar buttons, persists {theme, muted} in `${id}-prefs`,
+ * keeps the optional AudioDirector mute state in sync, and owns the toast.
  */
 export class GameChrome {
   readonly brand: BrandConfig;
@@ -116,18 +112,21 @@ export class GameChrome {
   private readonly store: ChromeStore;
   private readonly bridge: ChromeBridge;
   private readonly prefsSlot: string;
+  private readonly audio?: AudioDirector;
   private toastTimer: number | undefined;
 
   constructor(init: ChromeInit) {
     this.brand = init.brand;
     this.store = init.store;
     this.bridge = init.bridge ?? {};
+    this.audio = init.audio;
     this.prefsSlot = `${init.brand.id}-prefs`;
 
     const prefs = this.store.load<Partial<Prefs>>(this.prefsSlot, {});
     const fallback: ThemeName = isThemeName(init.brand.defaultTheme) ? init.brand.defaultTheme : 'cream';
     this.theme = isThemeName(prefs.theme) ? prefs.theme : fallback;
     this.muted = prefs.muted === true;
+    this.audio?.setMuted(this.muted, { silent: true });
 
     installMobileShell(document);
     applyBrandToDocument(this.brand);
@@ -154,6 +153,7 @@ export class GameChrome {
 
   setMuted(next: boolean): void {
     this.muted = next;
+    this.audio?.setMuted(next);
     this.reflectSoundUi();
     this.savePrefs();
     this.bridge.onMute?.(next);
@@ -195,89 +195,39 @@ export class GameChrome {
   }
 }
 
-export interface ToneOptions {
-  type?: OscillatorType;
-  gain?: number;
-  /** Slide linearly (exponential) from the start frequency to this one. */
-  slideTo?: number;
-  /** Seconds to wait before playing. */
-  delay?: number;
-}
+export type ToneOptions = AudioToneOptions;
 
 /**
- * Tiny WebAudio synth shared by thin templates. No assets; iOS needs a user
- * gesture first, so call unlock() from the first pointerdown.
+ * Backwards-compatible thin wrapper around `AudioDirector` with the legacy
+ * convenience methods used by older templates. New code should instantiate
+ * `AudioDirector` directly and call `play('click')` etc.
  */
-export class SynthSfx {
-  muted: boolean;
-  private ctx: AudioContext | null = null;
-
-  constructor(muted = false) {
-    this.muted = muted;
-  }
-
-  unlock(): void {
-    try {
-      if (!this.ctx) {
-        const Ctor =
-          (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext ??
-          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-        if (!Ctor) return;
-        this.ctx = new Ctor();
-      }
-      if (this.ctx.state === 'suspended') void this.ctx.resume();
-    } catch {
-      // audio unavailable — stay silent
-    }
-  }
-
-  tone(freq: number, durMs = 80, options: ToneOptions = {}): void {
-    const ctx = this.muted ? null : this.ctx;
-    if (!ctx) return;
-    try {
-      const t0 = ctx.currentTime + (options.delay ?? 0);
-      const dur = Math.max(0.02, durMs / 1000);
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = options.type ?? 'triangle';
-      osc.frequency.setValueAtTime(Math.max(30, freq), t0);
-      if (options.slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(30, options.slideTo), t0 + dur);
-      const peak = options.gain ?? 0.06;
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.exponentialRampToValueAtTime(peak, t0 + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.02);
-    } catch {
-      // ignore audio errors during rapid calls
-    }
+export class SynthSfx extends AudioDirector {
+  constructor(muted = false, options: Omit<AudioDirectorOptions, 'muted'> = {}) {
+    super({ ...options, muted });
   }
 
   click(): void {
-    this.tone(540, 40, { type: 'triangle', gain: 0.045 });
+    this.play('click');
   }
 
   select(): void {
-    this.tone(660, 46, { type: 'sine', gain: 0.05 });
+    this.play('select');
   }
 
   flip(): void {
-    this.tone(420, 55, { type: 'sine', gain: 0.05, slideTo: 600 });
+    this.play('flip');
   }
 
   match(): void {
-    this.tone(880, 90, { type: 'sine', gain: 0.06 });
-    this.tone(1320, 110, { type: 'sine', gain: 0.05, delay: 0.07 });
+    this.play('match');
   }
 
   success(): void {
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-    notes.forEach((f, i) => this.tone(f, 120, { type: 'triangle', gain: 0.06, delay: i * 0.075 }));
+    this.play('success');
   }
 
   fail(): void {
-    this.tone(240, 240, { type: 'sawtooth', gain: 0.05, slideTo: 110 });
+    this.play('fail');
   }
 }

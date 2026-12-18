@@ -127,3 +127,66 @@ export class GameLoop {
     this.handlers.render?.(this.accumulator / this.fixedStepMs);
   }
 }
+
+/** Minimal document shape accepted by `bindVisibilityPause` (testable without DOM). */
+export interface LoopVisibilityDocument {
+  hidden?: boolean;
+  visibilityState?: string;
+  addEventListener(type: string, listener: () => void): void;
+  removeEventListener(type: string, listener: () => void): void;
+}
+
+export interface VisibilityPauseOptions {
+  /** Called whenever the page becomes hidden / pagehide fires. */
+  onHide?(): void;
+  /** Called whenever the page becomes visible / pageshow fires. */
+  onShow?(): void;
+}
+
+/**
+ * Automatically pause a running loop when the page becomes hidden (tab switch,
+ * app backgrounded) or `pagehide` fires, and resume it when visible again.
+ * A loop the game paused manually is never auto-resumed. Time spent hidden is
+ * never simulated: `GameLoop.resume()` resets its clock, so no catch-up spiral.
+ * Returns a detach function.
+ */
+export function bindVisibilityPause(
+  loop: GameLoop,
+  doc: LoopVisibilityDocument | null = typeof document === 'undefined'
+    ? null
+    : (document as unknown as LoopVisibilityDocument),
+  options: VisibilityPauseOptions = {},
+): () => void {
+  if (!doc) return () => {};
+  let autoPaused = false;
+  const isHidden = (): boolean => doc.hidden === true || doc.visibilityState === 'hidden';
+  const hide = (): void => {
+    if (loop.running && !loop.paused) {
+      loop.pause();
+      autoPaused = true;
+    }
+    options.onHide?.();
+  };
+  const show = (): void => {
+    if (autoPaused) {
+      autoPaused = false;
+      if (loop.running) loop.resume();
+    }
+    options.onShow?.();
+  };
+  const onVisibility = (): void => {
+    if (isHidden()) hide();
+    else show();
+  };
+  const onPageHide = (): void => hide();
+  const onPageShow = (): void => show();
+  doc.addEventListener('visibilitychange', onVisibility);
+  doc.addEventListener('pagehide', onPageHide);
+  doc.addEventListener('pageshow', onPageShow);
+  if (isHidden() && loop.running) hide();
+  return () => {
+    doc.removeEventListener('visibilitychange', onVisibility);
+    doc.removeEventListener('pagehide', onPageHide);
+    doc.removeEventListener('pageshow', onPageShow);
+  };
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GameLoop, type LoopHost } from '../src/loop';
+import { GameLoop, bindVisibilityPause, type LoopHost, type LoopVisibilityDocument } from '../src/loop';
 
 class FakeHost implements LoopHost {
   nowMs = 0;
@@ -98,5 +98,113 @@ describe('GameLoop', () => {
     expect(updates).toEqual([5, 5]);
     loop.advance(4);
     expect(updates).toEqual([5, 5, 5]);
+  });
+});
+
+class FakeDoc implements LoopVisibilityDocument {
+  hidden = false;
+  visibilityState = 'visible';
+  private readonly listeners = new Map<string, Set<() => void>>();
+  addEventListener(type: string, listener: () => void): void {
+    let set = this.listeners.get(type);
+    if (!set) {
+      set = new Set();
+      this.listeners.set(type, set);
+    }
+    set.add(listener);
+  }
+  removeEventListener(type: string, listener: () => void): void {
+    this.listeners.get(type)?.delete(listener);
+  }
+  count(type: string): number {
+    return this.listeners.get(type)?.size ?? 0;
+  }
+  dispatch(type: string): void {
+    for (const listener of [...(this.listeners.get(type) ?? [])]) listener();
+  }
+  setHidden(hidden: boolean): void {
+    this.hidden = hidden;
+    this.visibilityState = hidden ? 'hidden' : 'visible';
+    this.dispatch('visibilitychange');
+  }
+}
+
+describe('bindVisibilityPause', () => {
+  it('pauses on hidden and resumes on visible without simulating hidden time', () => {
+    const { host, loop, updates } = makeLoop();
+    const doc = new FakeDoc();
+    const events: string[] = [];
+    const detach = bindVisibilityPause(loop, doc, {
+      onHide: () => events.push('hide'),
+      onShow: () => events.push('show'),
+    });
+    loop.start();
+    host.step(10);
+    expect(updates).toHaveLength(1);
+
+    doc.setHidden(true);
+    expect(loop.paused).toBe(true);
+    host.step(1000); // hidden time ignored
+    expect(updates).toHaveLength(1);
+
+    doc.setHidden(false);
+    expect(loop.paused).toBe(false);
+    host.step(5); // no catch-up burst: only the new 5ms counts
+    expect(updates).toHaveLength(1);
+    host.step(10);
+    expect(updates).toHaveLength(2);
+    expect(events).toEqual(['hide', 'show']);
+    expect(doc.count('visibilitychange')).toBe(1);
+    detach();
+    expect(doc.count('visibilitychange')).toBe(0);
+    expect(doc.count('pagehide')).toBe(0);
+    expect(doc.count('pageshow')).toBe(0);
+  });
+
+  it('handles pagehide/pageshow and ignores pagehide while already paused', () => {
+    const { host, loop, updates } = makeLoop();
+    const doc = new FakeDoc();
+    bindVisibilityPause(loop, doc);
+    loop.start();
+    doc.dispatch('pagehide');
+    expect(loop.paused).toBe(true);
+    host.step(500);
+    expect(updates).toHaveLength(0);
+    doc.dispatch('pageshow');
+    expect(loop.paused).toBe(false);
+    host.step(10);
+    expect(updates).toHaveLength(1);
+  });
+
+  it('never auto-resumes a loop paused manually', () => {
+    const { loop, updates, host } = makeLoop();
+    const doc = new FakeDoc();
+    bindVisibilityPause(loop, doc);
+    loop.start();
+    loop.pause();
+    doc.setHidden(true);
+    doc.setHidden(false);
+    expect(loop.paused).toBe(true);
+    host.step(20);
+    expect(updates).toHaveLength(0);
+  });
+
+  it('starts paused when the document is already hidden at bind time', () => {
+    const { loop, updates, host } = makeLoop();
+    const doc = new FakeDoc();
+    doc.setHidden(true);
+    loop.start();
+    bindVisibilityPause(loop, doc);
+    host.step(50);
+    expect(updates).toHaveLength(0);
+    doc.setHidden(false);
+    host.step(10);
+    expect(updates).toHaveLength(1);
+  });
+
+  it('is a no-op when no document exists', () => {
+    const { loop } = makeLoop();
+    const detach = bindVisibilityPause(loop, null);
+    expect(() => detach()).not.toThrow();
   });
 });

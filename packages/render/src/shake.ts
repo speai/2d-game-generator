@@ -10,10 +10,13 @@ export class Shaker {
   private intensity = 0;
   private baseX = 0;
   private baseY = 0;
+  /** Set to false under prefers-reduced-motion: shake() becomes a no-op and any running shake is cancelled. */
+  enabled = true;
 
   constructor(private readonly target: Container) {}
 
   shake(intensity = 8, durationMs = 220): void {
+    if (!this.enabled) return;
     if (this.duration <= 0) {
       this.baseX = this.target.x;
       this.baseY = this.target.y;
@@ -24,6 +27,10 @@ export class Shaker {
   }
 
   update(dtMs: number): void {
+    if (!this.enabled) {
+      if (this.duration > 0) this.cancel();
+      return;
+    }
     if (this.duration <= 0) return;
     this.elapsed += dtMs;
     const remaining = 1 - this.elapsed / this.duration;

@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   kernelGomoku,
   normalizeConfigGomoku,
@@ -20,7 +30,7 @@ const AI_LABEL: Record<GomokuAi, string> = { easy: '轻松', normal: '标准', h
 export function bootGomoku({ brand, game }: BootGomokuConfig): void {
   const cfg = normalizeConfigGomoku(game);
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
   const winsSlot = `gomoku:wins:${cfg.size}:${cfg.ai}:${cfg.first}`;
   let wins = store.load<number>(winsSlot, 0);
   if (!Number.isFinite(wins) || wins < 0) wins = 0;
@@ -38,18 +48,19 @@ export function bootGomoku({ brand, game }: BootGomokuConfig): void {
   const modalMoves = $('#modal-moves');
   const modalWins = $('#modal-wins');
   const modalRestart = $<HTMLButtonElement>('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   let state: StateGomoku = kernelGomoku.createInitialState(newSeed(), cfg);
   let cells: HTMLButtonElement[] = [];
@@ -108,13 +119,11 @@ export function bootGomoku({ brand, game }: BootGomokuConfig): void {
   // ---------- modal ----------
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- game flow ----------
@@ -134,13 +143,13 @@ export function bootGomoku({ brand, game }: BootGomokuConfig): void {
     if (state.winner === state.human) {
       wins++;
       store.save(winsSlot, wins);
-      sfx.success();
-      haptic([12, 40, 12]);
+      sfx.play('success');
+      hapticCue('success');
     } else if (state.winner === state.aiStone) {
-      sfx.fail();
-      haptic([30, 40, 30]);
+      sfx.play('fail');
+      hapticCue('fail');
     } else {
-      sfx.click();
+      sfx.play('click');
     }
     render();
     pulseClass(winsEl, 'is-bumped');
@@ -172,11 +181,10 @@ export function bootGomoku({ brand, game }: BootGomokuConfig): void {
     state = res.state;
     for (const ev of res.events) {
       if (ev.type === 'place') {
-        if (ev.player === state.aiStone) sfx.tone(360, 45, { type: 'sine', gain: 0.04 });
-        else sfx.tone(520, 40, { type: 'triangle', gain: 0.05 });
+        sfx.play(ev.player === state.aiStone ? 'placeAi' : 'place');
       }
     }
-    haptic(4);
+    hapticCue('tap');
     render();
     if (state.status !== 'playing') handleEnd();
   }
@@ -188,8 +196,8 @@ export function bootGomoku({ brand, game }: BootGomokuConfig): void {
     if (res.events[0]?.type !== 'undo') return;
     state = res.state;
     closeModal();
-    sfx.flip();
-    haptic(4);
+    sfx.play('flip');
+    hapticCue('tap');
     render();
   }
 
@@ -202,7 +210,7 @@ export function bootGomoku({ brand, game }: BootGomokuConfig): void {
   });
   undoBtn.addEventListener('click', undo);
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

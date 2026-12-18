@@ -1,23 +1,28 @@
-import { GameLoop, SaveStore, browserStorage, classifySwipe } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause, browserStorage, classifySwipe } from '@games/core';
 import { kernel2048, type Direction, type Event2048, type State2048 } from '@games/kernel-2048';
 import { createStage } from '@games/render';
 import {
   $,
+  AudioDirector,
   DARK_THEMES,
+  DialogController,
   applyBrandToDocument,
   applyTheme,
   formatNumber,
+  hapticCue,
   installMobileShell,
   isThemeName,
+  newSeed,
   nextTheme,
+  prefersReducedMotion,
   pulseClass,
   resolveThemeColor,
   setText,
   syncSystemChrome,
+  watchReducedMotion,
   type BrandConfig,
   type ThemeName,
 } from '@games/ui';
-import { Sfx } from './audio';
 import { BoardView } from './board-view';
 import { paletteFor } from './palettes';
 
@@ -68,20 +73,6 @@ function isState2048(value: unknown): value is State2048 {
     typeof s.rngState === 'number' &&
     (s.status === 'playing' || s.status === 'over')
   );
-}
-
-function newSeed(): number {
-  const buf = new Uint32Array(1);
-  crypto.getRandomValues(buf);
-  return buf[0] as number;
-}
-
-function haptic(ms: number): void {
-  try {
-    navigator.vibrate?.(ms);
-  } catch {
-    // unsupported (iOS Safari, desktop) — ignore
-  }
 }
 
 /**
@@ -147,14 +138,36 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
   }
 
   // ---------- platform services ----------
-  const sfx = new Sfx(muted);
-  const boardView = new BoardView(paletteFor(theme));
+  const sfx = new AudioDirector({ music: 'calm' });
+  sfx.setMuted(muted, { silent: true });
+  let reducedMotion = prefersReducedMotion();
+  const boardView = new BoardView(paletteFor(theme), { reducedMotion });
   let board: BoardView | null = null;
+  let bestAtStart = best;
+  let recordCelebrated = false;
 
   let modalOpen = false;
   let buffered: Direction | null = null;
   let toastTimer: number | undefined;
   let pointerStart: { x: number; y: number; id: number } | null = null;
+
+  const dialog = new DialogController(modal, {
+    onOpen: () => {
+      modalOpen = true;
+      buffered = null;
+      sfx.duck(true);
+    },
+    onClose: () => {
+      modalOpen = false;
+      sfx.duck(false);
+    },
+  });
+
+  watchReducedMotion((reduced) => {
+    reducedMotion = reduced;
+    boardView.setReducedMotion(reduced);
+    boardView.rebuild(state);
+  });
 
   applyBrandToDocument(brand);
   applyTheme(theme);
@@ -212,21 +225,15 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
   }
 
   function openModal(): void {
-    modalOpen = true;
-    buffered = null;
     setText(modalScoreEl, formatNumber(state.score));
     setText(modalBestEl, formatNumber(best));
     modalUndoBtn.hidden = history.length === 0;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
     updateHud();
-    modalRestartBtn.focus({ preventScroll: true });
+    dialog.open();
   }
 
   function closeModal(): void {
-    modalOpen = false;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   function scheduleGameOver(snapshot: State2048): void {
@@ -238,7 +245,7 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
   // ---------- audio / theme ----------
   function setMuted(next: boolean, playClick = true): void {
     muted = next;
-    sfx.muted = muted;
+    sfx.setMuted(muted, { silent: true });
     reflectSoundUi();
     savePrefs();
     if (playClick) sfx.play('click');
@@ -255,18 +262,31 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
 
   // ---------- game actions ----------
   function playEvents(events: readonly Event2048[]): void {
+    let mergeDelay = 0;
     for (const ev of events) {
       if (ev.type === 'slide') {
         sfx.play('slide');
       } else if (ev.type === 'merge') {
-        for (const m of ev.merges) sfx.play('merge', Math.max(0, Math.round(Math.log2(m.value)) - 2));
-        haptic(8);
+        for (const m of ev.merges) {
+          sfx.play('merge', {
+            semitone: Math.max(0, Math.round(Math.log2(m.value)) - 2),
+            delay: mergeDelay,
+          });
+          mergeDelay += 0.035;
+        }
+        hapticCue('hit');
       } else if (ev.type === 'spawn') {
         sfx.play('spawn');
       } else if (ev.type === 'target') {
         sfx.play('win');
+        hapticCue('success');
       } else if (ev.type === 'gameover') {
         sfx.play('over');
+        if (state.score > bestAtStart && state.score > 0 && !recordCelebrated) {
+          recordCelebrated = true;
+          sfx.play('record', { delay: 0.24 });
+          hapticCue('record');
+        }
       }
     }
   }
@@ -295,6 +315,11 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
     const prevBest = best;
     if (state.score > best) best = state.score;
     updateHud(true, best > prevBest);
+    if (prevBest > 0 && best > prevBest && !recordCelebrated) {
+      recordCelebrated = true;
+      sfx.play('record', { delay: 0.1 });
+      hapticCue('record');
+    }
     playEvents(result.events);
     persistGame();
 
@@ -308,6 +333,8 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
     state = kernel2048.createInitialState(newSeed(), options);
     history = [];
     buffered = null;
+    bestAtStart = best;
+    recordCelebrated = false;
     boardView.rebuild(state, { intro: true });
     closeModal();
     updateHud();
@@ -325,7 +352,7 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
     updateHud();
     persistGame();
     sfx.play('undo');
-    haptic(6);
+    hapticCue('tap');
   }
 
   // ---------- input: pointer swipes (early trigger) ----------
@@ -435,4 +462,5 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
     { fixedStepMs: 1000 / 60 },
   );
   loop.start();
+  bindVisibilityPause(loop);
 }

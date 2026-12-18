@@ -4,6 +4,31 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-18
+
+阶段 B · 音频、生命周期与旗舰手感统一：新增 `@games/audio`、14 模板统一接入、切后台自动暂停、reduced-motion / 触觉降级 / Modal 焦点与成绩播报、613 次审计通过线。
+
+### 新增
+
+- **`@games/audio`（`packages/audio/src/*`）**：零依赖音频内核。`AudioDriver` 可注入驱动接口；`WebAudioDriver`（首次手势懒创建 AudioContext、`oscillator → gain → SFX bus → DynamicsCompressor → master gain → destination`、包络/滑音、BGM 调度与淡出、采样播放、`NoopAudioDriver` 自动降级）；`AudioDirector`（幂等 `unlock()`、静音/prefs 持久化与 `createAudioPrefs`、`maxSfx=12` 声部池抢占最旧、半音变调/延迟/增益夹取、BGM 淡入与交叉淡出、`duck()`、按 reason 计数的 `pause/resume`、`attachLifecycle` 监听 `visibilitychange/pagehide/pageshow`、素材包 manifest 优先与失败回退、`dispose`）；默认零素材音色库 38 个 cue（单音峰值 ≤ 0.1）+ 两条程序化 BGM `calm` / `pulse`（整体倍率 0.5，duck 0.3）；`parseAssetPack` 校验并过滤不安全 URL；默认音量 master 0.8 / SFX 0.9 / 限幅器兜底。
+- **手感与无障碍底座**：`packages/ui/src/a11y.ts`（`prefersReducedMotion` / `watchReducedMotion`、`Haptics` 语义 cue `tap/select/step/hit/combo/success/fail/record/warning` + 30ms 节流 + reduced-motion/不支持/异常降级、`hapticCue` / 兼容 `haptic`、`ensureLiveRegion` / `announce`）；`packages/ui/src/dialog.ts`（`DialogController`：焦点记录/移入/可见焦点过滤/Tab 循环、`#app` inert + aria-hidden、打开自动播报标题/正文/`.stat`、关闭还原焦点或 blur 兜底、`.is-open` 与 aria-hidden 兼容旧逻辑）；`ui.css` 新增 `.sr-only` 与 reduced-motion 下 `scroll-behavior:auto`；`packages/render` 的 `Shaker.enabled` 与 `FxLayer.reducedMotion`；`demo-2048` 的 `BoardView` 支持 `{ reducedMotion }` / `setReducedMotion()`（瞬时重建、跳过滑动/弹出/粒子/震屏）；`packages/core` 新增 `bindVisibilityPause(loop, doc?, callbacks?)`（隐藏暂停、恢复不补帧、不覆盖手动暂停、初始隐藏即暂停）。
+- **`docs/09-音频与手感契约.md`**：0.5.0 音频/生命周期/降级/弹窗/审计/扩展清单的唯一正式标准（真机听感与触感如实标注「待人工验收」）。
+
+### 变更
+
+- **14 个模板全部迁移**：`SynthSfx` 收敛为 `AudioDirector` 薄包装；删除 `apps/demo-2048/src/audio.ts` 与 `apps/arcade-whack/src/audio.ts`；`GameChrome` 新增 `audio` 选项并统一同步静音持久化；所有模板使用 `AudioDirector({ music: 'calm' | 'pulse' })`、语义 cue 映射（新纪录 `record`、连击里程碑 `combo` 等）、`hapticCue` 与 `DialogController`（弹窗打开 `duck(true)` / 关闭 `duck(false)`）；2048 / 打地鼠 / 贪吃蛇 / 穿越缝隙接入 `bindVisibilityPause`；2048、打地鼠、贪吃蛇、穿越缝隙接入 `bindVisibilityPause`；打地鼠 `#time` 与 2048 补间循环在切后台期间冻结；背景音乐分配：11 个益智/棋牌/问答模板 `calm`，打地鼠/贪吃蛇/穿越缝隙 `pulse`。
+- **无头测试基线与版本**：`npm test` **28 文件 374 条**（新增 `packages/audio/test/audio.test.ts` 26 条、`packages/ui/test/a11y.test.ts` 6 条、`packages/core/test/loop.test.ts` +5 条）；根 `package.json` / `package-lock.json` 版本 `0.5.0`；`packages/ui` 增加 `@games/audio` 工作区依赖。
+
+### 审计升级（`scripts/adapt-smoke.mjs`，585 → 613 次）
+
+- **`sound` 阶段（14 次，390×844）**：清存储重载 → 校验初始 `aria-pressed=true` / 图标可见性 → 点击 `#btn-sound` 后 `aria-pressed=false`、开图标隐藏、关图标可见 → 刷新后仍静音 → 再点恢复 → 刷新后仍未静音，并检查全程无运行时报错。
+- **`a11y` 阶段（14 次，390×844，开启 `prefers-reduced-motion: reduce` 模拟）**：校验 `#live-region` 为视觉隐藏的 `role=status aria-live=polite aria-atomic=true`；临时元素验证 2s 动画 / 1s 过渡被压至 ≤1ms；基础布局/重叠/壳层契约/无报错；2048 注入 game-over 存档验证弹窗打开、焦点入内、`#app` inert、live 播报含得分、Tab 循环、`#modal-restart` 关闭后 inert/aria-hidden 移除且焦点离开弹窗；打地鼠验证计时在 `document.hidden` 期间冻结 700ms、恢复 visible 后继续推进。
+- 合计 **613 次运行，0 flagged**（矩阵 322 + 安全区 42 + 旋转 28 + DPR 28 + 动态高度 28 + 长内容 42 + 弹窗 42 + 触摸 4 + 皮肤 14 + 声音 14 + 无障碍/生命周期 14 + 缩放 28 + Studio 7）；e2e 305/305；catalog 无漂移。
+
+### 文档
+
+- 新增 `docs/09-音频与手感契约.md`；README、docs/01、docs/02、docs/03、docs/05、docs/07 同步 0.5.0 口径（阶段 B 标完成，下一步阶段 C：P1 剩余 11 模板）；真机听感/触感与 `docs/08 §9` 真机屏幕清单仍为待人工验收。
+
 ## [0.4.0] - 2026-12-18
 
 阶段 A · 屏幕适配 2.0：正式《屏幕适配契约》、`VirtualStage` 虚拟视口、dodge 迁移试点、Studio 入审计、缩放检查与真机回归清单。

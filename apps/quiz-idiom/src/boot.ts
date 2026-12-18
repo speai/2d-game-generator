@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   IDIOM_BANK_LABEL,
   kernelIdiom,
@@ -20,7 +30,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 export function bootIdiom({ brand, game }: BootIdiomConfig): void {
   const cfg = normalizeConfigIdiom(game);
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `idiom:best:${cfg.bank}:${cfg.count}`;
   let bestCorrect = store.load<number>(bestSlot, 0);
   if (!Number.isFinite(bestCorrect) || bestCorrect < 0) bestCorrect = 0;
@@ -40,31 +50,30 @@ export function bootIdiom({ brand, game }: BootIdiomConfig): void {
   const modalStreak = $('#modal-streak');
   const modalBest = $('#modal-best');
   const modalRestart = $<HTMLButtonElement>('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   let state: StateIdiom = kernelIdiom.createInitialState(newSeed(), cfg);
 
   // ---------- modal ----------
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- rendering ----------
@@ -135,11 +144,11 @@ export function bootIdiom({ brand, game }: BootIdiomConfig): void {
     if (ev?.type !== 'answer') return;
     state = res.state;
     if (ev.correct) {
-      sfx.match();
-      haptic(6);
+      sfx.play('match');
+      hapticCue('hit');
     } else {
-      sfx.fail();
-      haptic([18, 30, 18]);
+      sfx.play('fail');
+      hapticCue('warning');
     }
     render();
     if (ev.correct) pulseClass(correctEl, 'is-bumped');
@@ -158,7 +167,7 @@ export function bootIdiom({ brand, game }: BootIdiomConfig): void {
     }
     if (ev.type === 'next') {
       state = res.state;
-      sfx.flip();
+      sfx.play('flip');
       render();
     }
   }
@@ -171,10 +180,13 @@ export function bootIdiom({ brand, game }: BootIdiomConfig): void {
     }
     const ratio = total > 0 ? correct / total : 0;
     if (ratio >= 0.8) {
-      sfx.success();
-      haptic([12, 40, 12]);
+      sfx.play('success');
+      if (newRecord) sfx.play('record', { delay: 0.22 });
+      hapticCue('success');
     } else {
-      sfx.tone(420, 90, { type: 'triangle', gain: 0.04 });
+      sfx.play('finish');
+      if (newRecord) sfx.play('record', { delay: 0.16 });
+      hapticCue('tap');
     }
     setText(modalTitle, newRecord ? '新纪录！' : ratio >= 0.8 ? '答得不错！' : '答完啦！');
     setText(
@@ -200,7 +212,7 @@ export function bootIdiom({ brand, game }: BootIdiomConfig): void {
   });
   nextBtn.addEventListener('click', next);
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('keydown', (e) => {

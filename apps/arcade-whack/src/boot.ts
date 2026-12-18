@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
 import {
   WHACK_COLS,
   kernelWhack,
@@ -11,22 +11,27 @@ import {
 } from '@games/kernel-whack';
 import {
   $,
+  AudioDirector,
   DARK_THEMES,
+  DialogController,
   applyBrandToDocument,
   applyTheme,
   formatNumber,
+  hapticCue,
   installMobileShell,
   isThemeName,
+  newSeed,
   nextTheme,
+  prefersReducedMotion,
   pulseClass,
   resolveThemeColor,
   setText,
   syncSystemChrome,
+  watchReducedMotion,
   type BrandConfig,
   type ThemeName,
 } from '@games/ui';
 import { CRITTER_LABEL, CRITTER_SVG } from './art';
-import { WhackSfx } from './audio';
 
 export interface GameWhackOptions {
   /** 6 | 9 | 12 holes (closest valid value). */
@@ -56,20 +61,6 @@ interface HoleEls {
   critter: HTMLSpanElement;
 }
 
-function newSeed(): number {
-  const buf = new Uint32Array(1);
-  crypto.getRandomValues(buf);
-  return buf[0] as number;
-}
-
-function haptic(pattern: number | number[]): void {
-  try {
-    navigator.vibrate?.(pattern);
-  } catch {
-    // unsupported (iOS Safari, desktop) — ignore
-  }
-}
-
 /**
  * Boots the whack-a-mole template into the DOM shell (the standalone index.html
  * or the generator runtime shell must already be in place). Shared by `main.ts`
@@ -95,11 +86,11 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
   let best = typeof saved.best === 'number' && Number.isFinite(saved.best) ? Math.max(0, saved.best) : 0;
   let bestCombo =
     typeof saved.bestCombo === 'number' && Number.isFinite(saved.bestCombo) ? Math.max(0, saved.bestCombo) : 0;
+  let bestAtRoundStart = best;
 
   // ---------- round state ----------
   let state: StateWhack = kernelWhack.createInitialState(newSeed(), options);
   let round = 0;
-  let modalOpen = false;
   let lastTickSec = -1;
   let popTimer: number | undefined;
 
@@ -123,7 +114,16 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
   const icoSoundOff = $<SVGSVGElement>('#ico-sound-off');
   const toastEl = $<HTMLDivElement>('#toast');
 
-  const sfx = new WhackSfx(muted);
+  const sfx = new AudioDirector({ music: 'pulse' });
+  sfx.setMuted(muted, { silent: true });
+  let reducedMotion = prefersReducedMotion();
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
+  watchReducedMotion((reduced) => {
+    reducedMotion = reduced;
+  });
 
   applyBrandToDocument(brand);
   applyTheme(theme);
@@ -254,6 +254,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
   }
 
   function shakeBoard(): void {
+    if (reducedMotion) return;
     if (typeof boardEl.animate === 'function') {
       boardEl.animate(
         [
@@ -281,23 +282,18 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
 
   // ---------- modal ----------
   function openModal(): void {
-    modalOpen = true;
     setText(modalScoreEl, formatNumber(state.score));
     setText(modalComboEl, `×${state.bestCombo}`);
     const isNewBest = state.score > 0 && state.score >= best;
     setText(
       modalSummaryEl,
-      `命中 ${state.hits} 只 · 溜走 ${state.escaped} 只${isNewBest ? ' · 新纪录！' : ` · 历史最高 ${formatNumber(best)} 分`}`,
+      `命中 ${state.hits} 只 · 溜走 ${state.escaped} 只 · 累计得分 ${formatNumber(state.score)}${isNewBest ? ' · 新纪录！' : ` · 历史最高 ${formatNumber(best)} 分`}`,
     );
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    modalRestartBtn.focus({ preventScroll: true });
+    dialog.open();
   }
 
   function closeModal(): void {
-    modalOpen = false;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- event handling ----------
@@ -305,7 +301,10 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
     for (const ev of events) {
       switch (ev.type) {
         case 'hit': {
-          sfx.play(ev.kind === 'gold' ? 'gold' : 'hit', ev.combo - 1);
+          sfx.play(ev.kind === 'gold' ? 'gold' : 'hit', {
+            semitone: ev.kind === 'gold' ? 0 : Math.min(10, Math.max(0, ev.combo - 1)),
+          });
+          if (ev.combo >= 3 && ev.combo % 3 === 0) sfx.play('combo', { delay: 0.05 });
           const hole = holes[ev.hole]?.root;
           if (hole) {
             pulseClass(hole, 'is-hit');
@@ -313,7 +312,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
           }
           pulseClass(scoreEl, 'is-bumped');
           if (ev.combo >= 2) pulseClass(comboEl, 'is-bumped');
-          haptic(8);
+          hapticCue('hit');
           if (state.score > best) best = state.score;
           if (state.combo > bestCombo) bestCombo = state.combo;
           persistSave();
@@ -329,7 +328,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
             spawnPop(hole, `-${ev.penalty}`, 'is-bad');
           }
           shakeBoard();
-          haptic([18, 30, 18]);
+          hapticCue('warning');
           if (state.combo === 0) pulseClass(comboEl, 'is-bumped');
           persistSave();
           break;
@@ -346,10 +345,14 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
         }
         case 'gameover': {
           sfx.play('over');
+          if (state.score > 0 && state.score > bestAtRoundStart) {
+            sfx.play('record', { delay: 0.24 });
+            hapticCue('record');
+          }
           persistSave();
           const snapshot = round;
           window.setTimeout(() => {
-            if (round === snapshot && state.status === 'over' && !modalOpen) openModal();
+            if (round === snapshot && state.status === 'over' && !dialog.isOpen) openModal();
           }, 420);
           break;
         }
@@ -362,7 +365,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
 
   // ---------- actions ----------
   function getWhackResult(hole: number): void {
-    if (state.status === 'over' || modalOpen) return;
+    if (state.status === 'over' || dialog.isOpen) return;
     const hadCritter = state.active.some((c) => c.hole === hole);
     const res = kernelWhack.dispatch(state, { type: 'hit', hole });
     const invalid = res.events.some((e) => e.type === 'invalid');
@@ -370,7 +373,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
     if (invalid) {
       if (!hadCritter) {
         sfx.play('miss');
-        haptic(4);
+        hapticCue('tap');
       }
       return;
     }
@@ -381,6 +384,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
 
   function newRound(): void {
     round++;
+    bestAtRoundStart = best;
     state = kernelWhack.createInitialState(newSeed(), options);
     lastTickSec = -1;
     lastScore = -1;
@@ -401,7 +405,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
 
   function setMuted(next: boolean): void {
     muted = next;
-    sfx.muted = muted;
+    sfx.setMuted(muted, { silent: true });
     reflectSoundUi();
     savePrefs();
     sfx.play('click');
@@ -491,4 +495,5 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
     { fixedStepMs: 1000 / 60 },
   );
   loop.start();
+  bindVisibilityPause(loop);
 }

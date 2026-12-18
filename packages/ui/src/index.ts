@@ -97,7 +97,6 @@ export {
   GameChrome,
   SynthSfx,
   gameFrameHtml,
-  haptic,
   newSeed,
   type ChromeBridge,
   type ChromeInit,
@@ -105,6 +104,25 @@ export {
   type FrameOptions,
   type ToneOptions,
 } from './kit';
+
+export { AudioDirector, createAudioPrefs } from '@games/audio';
+export type { AssetPackManifest, AudioDirectorOptions, PlayOptions } from '@games/audio';
+
+export {
+  Haptics,
+  announce,
+  ensureLiveRegion,
+  haptic,
+  hapticCue,
+  haptics,
+  prefersReducedMotion,
+  watchReducedMotion,
+  type HapticCue,
+  type HapticsEnv,
+  type HapticsOptions,
+} from './a11y';
+
+export { DialogController, describeModal, type DialogControllerOptions } from './dialog';
 
 export {
   installMobileShell,

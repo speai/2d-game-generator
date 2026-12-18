@@ -1,5 +1,15 @@
-import { GameLoop, SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   kernelSnake,
   normalizeConfigSnake,
@@ -28,10 +38,11 @@ function dirFromSwipe(dx: number, dy: number): SnakeDir | null {
 export function bootSnake({ brand, game }: BootSnakeConfig): void {
   const cfg = normalizeConfigSnake(game);
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `snake:best:${cfg.size}:${cfg.speed}:${cfg.wrap ? 1 : 0}`;
   let best = store.load<number>(bestSlot, 0);
   if (!Number.isFinite(best) || best < 0) best = 0;
+  let bestAtStart = best;
 
   const boardEl = $('#board');
   const gridEl = $('#grid');
@@ -44,6 +55,10 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
   const modalScore = $('#modal-score');
   const modalBest = $('#modal-best');
   const modalRestart = $('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   let state: StateSnake = kernelSnake.createInitialState(newSeed(), cfg);
   let started = false;
@@ -55,14 +70,11 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   // ---------- simulation loop ----------
 
@@ -73,6 +85,7 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
     },
     { fixedStepMs: 1000 / 60, maxFrameMs: 200 },
   );
+  bindVisibilityPause(loop);
 
   function stepSim(dtMs: number): void {
     if (state.status !== 'playing') return;
@@ -83,8 +96,8 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
 
     for (const ev of res.events as readonly EventSnake[]) {
       if (ev.type === 'eat') {
-        sfx.tone(680, 60, { type: 'sine', gain: 0.05, slideTo: 940 });
-        haptic(6);
+        sfx.play('eat');
+        hapticCue('tap');
         if (state.score > best) {
           best = state.score;
           store.save(bestSlot, best);
@@ -100,8 +113,8 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
 
   function handleDie(): void {
     loop.stop();
-    sfx.fail();
-    haptic(30);
+    sfx.play('fail');
+    hapticCue('fail');
     pulseClass(boardEl, 'is-shake');
     const token = roundToken;
     if (dieTimer !== undefined) window.clearTimeout(dieTimer);
@@ -112,6 +125,7 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
       setText(modalScore, String(state.score));
       setText(modalBest, String(best));
       openModal();
+      if (state.score > 0 && state.score > bestAtStart) sfx.play('record');
     }, 480);
   }
 
@@ -166,13 +180,11 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
   }
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- flow ----------
@@ -191,6 +203,7 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
     dieTimer = undefined;
     closeModal();
     started = false;
+    bestAtStart = best;
     tipEl.classList.remove('is-hidden');
     state = kernelSnake.createInitialState(newSeed(), cfg);
     buildGrid(state.size);
@@ -205,8 +218,8 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
     const res = kernelSnake.dispatch(state, { type: 'turn', dir });
     if (res.events.some((e) => e.type === 'invalid')) return;
     state = res.state;
-    sfx.tone(460, 26, { type: 'square', gain: 0.02 });
-    haptic(3);
+    sfx.play('turn');
+    hapticCue('tap');
   }
 
   // ---------- input ----------
@@ -264,7 +277,7 @@ export function bootSnake({ brand, game }: BootSnakeConfig): void {
   });
 
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

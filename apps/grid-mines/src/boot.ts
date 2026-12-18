@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   CELL_FLAG,
   CELL_MINE,
@@ -34,7 +44,7 @@ function fmtTime(ms: number): string {
 export function bootMines({ brand, game }: BootMinesConfig): void {
   const difficulty = normalizeConfigMines(game);
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `mines:best:${difficulty}`;
   let bestTime = store.load<number>(bestSlot, 0);
   if (!Number.isFinite(bestTime) || bestTime < 0) bestTime = 0;
@@ -51,6 +61,10 @@ export function bootMines({ brand, game }: BootMinesConfig): void {
   const modalTime = $('#modal-time');
   const modalBest = $('#modal-best');
   const modalRestart = $('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   let state: StateMines = kernelMines.createInitialState(newSeed(), { difficulty });
   let flagMode = false;
@@ -62,14 +76,11 @@ export function bootMines({ brand, game }: BootMinesConfig): void {
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   // ---------- timer ----------
 
@@ -171,13 +182,11 @@ export function bootMines({ brand, game }: BootMinesConfig): void {
   }
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- game flow ----------
@@ -204,8 +213,9 @@ export function bootMines({ brand, game }: BootMinesConfig): void {
     updateStats(true);
     window.setTimeout(() => {
       if (state.status !== 'won') return;
-      sfx.success();
-      haptic([12, 40, 12]);
+      sfx.play('success');
+      if (newRecord) sfx.play('record', { delay: 0.22 });
+      hapticCue('success');
       setText(modalEyebrow, 'FIELD CLEAR');
       setText(modalTitle, '扫雷成功！');
       setText(
@@ -220,8 +230,8 @@ export function bootMines({ brand, game }: BootMinesConfig): void {
 
   function finishLose(): void {
     stopTimer();
-    sfx.fail();
-    haptic([30, 40, 30]);
+    sfx.play('fail');
+    hapticCue('fail');
     pulseClass(boardEl, 'is-shake');
     window.setTimeout(() => {
       if (state.status !== 'lost') return;
@@ -241,8 +251,8 @@ export function bootMines({ brand, game }: BootMinesConfig): void {
     if (res.events.some((e) => e.type === 'invalid')) return;
     state = res.state;
     const ev = res.events[0];
-    if (ev && ev.type === 'flag') sfx.tone(ev.flagged ? 620 : 420, 45, { type: 'square', gain: 0.03 });
-    haptic(5);
+    if (ev && ev.type === 'flag') sfx.play('flag', { semitone: ev.flagged ? 0 : -6 });
+    hapticCue('tap');
     render();
     updateStats(true);
   }
@@ -265,11 +275,11 @@ export function bootMines({ brand, game }: BootMinesConfig): void {
       return;
     }
     if (opened > 1) {
-      sfx.tone(480, 60, { type: 'sine', gain: 0.04, slideTo: 640 });
+      sfx.play('reveal');
     } else {
-      sfx.tone(520, 38, { type: 'sine', gain: 0.035 });
+      sfx.play('open');
     }
-    haptic(opened > 1 ? 6 : 3);
+    hapticCue(opened > 1 ? 'hit' : 'tap');
     render();
     updateStats();
 
@@ -335,11 +345,11 @@ export function bootMines({ brand, game }: BootMinesConfig): void {
   flagBtn.addEventListener('click', () => {
     if (state.status !== 'playing') return;
     flagMode = !flagMode;
-    sfx.click();
+    sfx.play('click');
     render();
   });
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

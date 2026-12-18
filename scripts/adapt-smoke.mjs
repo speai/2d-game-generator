@@ -15,6 +15,10 @@
 // 13) Studio: 7 viewports (320 phone -> 1440 desktop) no page overflow, controls in bounds, preview usable
 // 14) runtime errors: uncaught errors / unhandled rejections on every boot are flagged
 // 15) every game run also checks interactive controls pairwise overlap and the 10-item shell contract
+// 16) sound: mute button toggles icon + aria-pressed and survives reload (unmute also survives reload)
+// 17) a11y: prefers-reduced-motion CSS kicks in, #live-region is visually hidden polite status,
+//     modal focus/inert/Tab-trap/announce + close restore (2048), hidden pause/resume lifecycle (whack)
+// Current total: 613 runs (585 + 14 sound + 14 a11y).
 //
 // Usage: npm run build && npm run adapt:smoke
 // Optional env: ONLY_GAME=water,memory  ONLY_VP=phone-land-844x390  SHOT=1  DEBUG=1
@@ -397,7 +401,7 @@ function canvasProblems(game, dpr, canvases) {
 
 function isIssue(r) {
   if (r.booted === false) return true;
-  if (r.phase === 'touch' || r.phase === 'theme') return r.ok === false;
+  if (r.phase === 'touch' || r.phase === 'theme' || r.phase === 'sound' || r.phase === 'a11y') return r.ok === false;
   if (r.phase === 'modal') return r.bad === true;
   if (Array.isArray(r.errors) && r.errors.length > 0) return true;
   if (Array.isArray(r.canvasIssues) && r.canvasIssues.length > 0) return true;
@@ -742,7 +746,226 @@ if (!onlyVp) {
   }
 }
 
-// ---------- 10. Browser zoom (120% / 150%) simulated as a reduced CSS viewport ----------
+// ---------- 10. Sound UI: mute toggle, icon swap, aria-pressed, reload persistence ----------
+if (!onlyVp) {
+  const soundVp = { w: 390, h: 844, mobile: true };
+  const readSound = () => evalJson(`(() => {
+    const btn = document.querySelector('#btn-sound');
+    const on = document.querySelector('#ico-sound-on');
+    const off = document.querySelector('#ico-sound-off');
+    const vis = (el) => {
+      if (!el) return false;
+      const cs = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return !el.hasAttribute('hidden') && cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    };
+    return {
+      pressed: btn?.getAttribute('aria-pressed') ?? '',
+      onVis: vis(on), offVis: vis(off),
+      onHidden: on?.hasAttribute('hidden') === true, offHidden: off?.hasAttribute('hidden') === true,
+    };
+  })()`);
+  for (const game of GAMES) {
+    if (only && !only.includes(game.id)) continue;
+    const errs = [];
+    const collectErrors = async () => {
+      const e = await evaluate('(window.__adaptErrors ?? []).slice(0, 4)');
+      if (Array.isArray(e)) errs.push(...e);
+    };
+    if (!(await bootGame(game, soundVp))) {
+      results.push({ phase: 'sound', game: game.id, vp: 'sound-390x844', booted: false, ok: false });
+      continue;
+    }
+    await collectErrors();
+    await evaluate('localStorage.clear()');
+    await send('Page.navigate', { url: game.url });
+    if (!(await waitReady())) {
+      results.push({ phase: 'sound', game: game.id, vp: 'sound-390x844', booted: false, ok: false });
+      continue;
+    }
+    const initial = await readSound();
+    await evaluate(`document.querySelector('#btn-sound')?.click()`);
+    await sleep(140);
+    const muted = await readSound();
+    await collectErrors();
+    await send('Page.navigate', { url: game.url });
+    const reloadedMuted = await waitReady();
+    const mutedAfterReload = reloadedMuted ? await readSound() : null;
+    await evaluate(`document.querySelector('#btn-sound')?.click()`);
+    await sleep(140);
+    const unmuted = await readSound();
+    await collectErrors();
+    await send('Page.navigate', { url: game.url });
+    const reloadedUnmuted = await waitReady();
+    const unmutedAfterReload = reloadedUnmuted ? await readSound() : null;
+    await collectErrors();
+    const ok =
+      !!initial && initial.pressed === 'true' && initial.onVis && !initial.offVis &&
+      !!muted && muted.pressed === 'false' && !muted.onVis && muted.offVis && muted.onHidden && !muted.offHidden &&
+      reloadedMuted && !!mutedAfterReload && mutedAfterReload.pressed === 'false' && mutedAfterReload.offVis && mutedAfterReload.onHidden && !mutedAfterReload.onVis &&
+      !!unmuted && unmuted.pressed === 'true' && unmuted.onVis && !unmuted.offVis && unmuted.offHidden &&
+      reloadedUnmuted && !!unmutedAfterReload && unmutedAfterReload.pressed === 'true' && unmutedAfterReload.onVis && !unmutedAfterReload.offVis &&
+      errs.length === 0;
+    results.push({
+      phase: 'sound', game: game.id, vp: 'sound-390x844', ok,
+      detail: { ok, initial, muted, reloadedMuted, mutedAfterReload, unmuted, reloadedUnmuted, unmutedAfterReload, errors: [...new Set(errs)] },
+    });
+    await evaluate('localStorage.clear()');
+    console.log(`audited sound ${game.id}`);
+  }
+}
+
+// ---------- 11. Accessibility: reduced motion, live region, modal focus/inert/announce, hidden lifecycle ----------
+if (!onlyVp) {
+  const a11yVp = { w: 390, h: 844, mobile: true };
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  const readReduced = () => evalJson(`(() => {
+    const reg = document.querySelector('#live-region');
+    let liveHidden = false;
+    if (reg) {
+      const cs = getComputedStyle(reg);
+      const r = reg.getBoundingClientRect();
+      liveHidden = cs.position === 'absolute' && r.width <= 1.01 && r.height <= 1.01 && cs.overflow === 'hidden';
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;animation:probe-spin 2s linear infinite;transition:all 1s;';
+    document.body.appendChild(probe);
+    const pcs = getComputedStyle(probe);
+    const parseDur = (s) => Math.max(0, ...String(s || '0s').split(',').map((x) => {
+      const t = x.trim(); const n = parseFloat(t) || 0; return t.endsWith('ms') ? n / 1000 : n;
+    }));
+    const animDur = parseDur(pcs.animationDuration);
+    const transDur = parseDur(pcs.transitionDuration);
+    probe.remove();
+    return {
+      reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      live: !!reg,
+      liveRole: reg?.getAttribute('role') ?? '',
+      liveLive: reg?.getAttribute('aria-live') ?? '',
+      liveAtomic: reg?.getAttribute('aria-atomic') ?? '',
+      liveHidden, animDur, transDur,
+    };
+  })()`);
+
+  for (const game of GAMES) {
+    if (only && !only.includes(game.id)) continue;
+    if (!(await bootGame(game, a11yVp))) {
+      results.push({ phase: 'a11y', game: game.id, vp: 'a11y-390x844', booted: false, ok: false });
+      continue;
+    }
+    const m = await measure(game);
+    const snap = await readReduced();
+    const baseOk =
+      (m.errors?.length ?? 0) === 0 && !m.overflowX && !m.overflowY &&
+      m.outsideCount === 0 && m.overlapCount === 0 && m.shell?.ok === true;
+    const basicOk =
+      baseOk && snap.reduced && snap.live && snap.liveRole === 'status' && snap.liveLive === 'polite' &&
+      snap.liveAtomic === 'true' && snap.liveHidden && snap.animDur <= 0.001 && snap.transDur <= 0.001;
+    const detail = { basicOk, ...snap };
+    let ok = basicOk;
+
+    if (game.id === '2048') {
+      // Inject a game-over save to verify modal focus, inert background, live score announcement,
+      // Tab trap and close cleanup. Key = games: + storagePrefix + `${brand.id}-save`.
+      const payload = {
+        state: {
+          size: 4, tiles: [], score: 128, moves: 12, target: 2048, targetReached: false,
+          nextTileId: 1, rngState: 1, status: 'over',
+        },
+        history: [],
+        best: 128,
+      };
+      // SaveStore wraps data in a versioned envelope: { v, savedAt, data }.
+      const envelope = { v: 1, savedAt: Date.now(), data: payload };
+      await evaluate(`localStorage.setItem('games:demo-2048-save', ${JSON.stringify(JSON.stringify(envelope))})`);
+      await send('Page.navigate', { url: game.url });
+      const ready = await waitReady();
+      let modalSeen = false;
+      for (let i = 0; i < 40 && ready; i++) {
+        if (await evaluate(`document.querySelector('#modal')?.classList.contains('is-open') === true`)) { modalSeen = true; break; }
+        await sleep(80);
+      }
+      const modalSnap = await evalJson(`(() => {
+        const modal = document.querySelector('#modal');
+        const app = document.querySelector('#app');
+        const reg = document.querySelector('#live-region');
+        const active = document.activeElement;
+        const focusables = [...modal.querySelectorAll('button:not([disabled]):not([hidden]), a[href], input:not([disabled]):not([hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+          .filter((el) => !el.hasAttribute('hidden') && !el.closest('[hidden]') && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden');
+        const last = focusables[focusables.length - 1];
+        if (last) {
+          last.focus();
+          modal.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+        }
+        const afterTab = document.activeElement;
+        return {
+          open: modal.classList.contains('is-open'),
+          activeInside: modal.contains(active),
+          activeId: active?.id ?? '',
+          appInert: app.hasAttribute('inert'),
+          appHidden: app.getAttribute('aria-hidden'),
+          liveText: reg?.textContent ?? '',
+          liveHasScore: /128/.test(reg?.textContent ?? ''),
+          focusCount: focusables.length,
+          trapWrapped: focusables.length === 0 || afterTab === focusables[0],
+          afterTabId: afterTab?.id ?? '',
+        };
+      })()`);
+      await evaluate(`document.querySelector('#modal-restart')?.click()`);
+      await sleep(200);
+      const closedSnap = await evalJson(`(() => {
+        const modal = document.querySelector('#modal');
+        const app = document.querySelector('#app');
+        return {
+          open: modal.classList.contains('is-open'),
+          appInert: app.hasAttribute('inert'),
+          appHidden: app.getAttribute('aria-hidden'),
+          activeInside: modal.contains(document.activeElement),
+          liveExists: !!document.querySelector('#live-region'),
+          errors: (window.__adaptErrors ?? []).slice(0, 4),
+        };
+      })()`);
+      const modalOk = ready && modalSeen && modalSnap.open && modalSnap.activeInside && modalSnap.appInert && modalSnap.liveHasScore && modalSnap.trapWrapped;
+      const closedOk = closedSnap.open === false && closedSnap.appInert === false && closedSnap.appHidden === null && closedSnap.activeInside === false && closedSnap.liveExists && closedSnap.errors.length === 0;
+      detail.modalFocus = { ready, modalSeen, modalSnap, closedSnap, modalOk, closedOk };
+      ok = ok && modalOk && closedOk;
+      await evaluate('localStorage.clear()');
+    }
+
+    if (game.id === 'whack') {
+      // Fresh round: timer must tick, freeze while document.hidden, and resume on visible.
+      await send('Page.navigate', { url: game.url });
+      const wReady = await waitReady();
+      const t0 = wReady ? await evaluate(`document.querySelector('#time')?.textContent ?? ''`) : '';
+      await sleep(280);
+      const t1 = wReady ? await evaluate(`document.querySelector('#time')?.textContent ?? ''`) : '';
+      await evaluate(`(() => {
+        try { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); } catch {}
+        document.dispatchEvent(new Event('visibilitychange'));
+      })()`);
+      await sleep(90);
+      const tHiddenStart = await evaluate(`document.querySelector('#time')?.textContent ?? ''`);
+      await sleep(700);
+      const tHiddenEnd = await evaluate(`document.querySelector('#time')?.textContent ?? ''`);
+      await evaluate(`(() => {
+        try { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' }); } catch {}
+        document.dispatchEvent(new Event('visibilitychange'));
+      })()`);
+      await sleep(480);
+      const tResumed = await evaluate(`document.querySelector('#time')?.textContent ?? ''`);
+      const lifecycleOk = wReady && t0 !== '' && t1 !== t0 && tHiddenStart === tHiddenEnd && tResumed !== tHiddenEnd;
+      detail.lifecycle = { t0, t1, tHiddenStart, tHiddenEnd, tResumed, lifecycleOk };
+      ok = ok && lifecycleOk;
+    }
+
+    results.push({ phase: 'a11y', game: game.id, vp: 'a11y-390x844', ...m, ok, detail });
+    await evaluate('localStorage.clear()');
+    console.log(`audited a11y ${game.id}`);
+  }
+  await send('Emulation.setEmulatedMedia', { features: [] });
+}
+
+// ---------- 12. Browser zoom (120% / 150%) simulated as a reduced CSS viewport ----------
 // At 150% zoom a 390x844 phone exposes a ~260x563 CSS-px layout viewport; the
 // layout must reflow to the compact shell without horizontal overflow or overlaps.
 if (!onlyVp) {
@@ -763,7 +986,7 @@ if (!onlyVp) {
   }
 }
 
-// ---------- 11. Studio generator page: phone -> tablet -> desktop ----------
+// ---------- 13. Studio generator page: phone -> tablet -> desktop ----------
 const STUDIO_VIEWPORTS = [
   { name: 'studio-320x568', w: 320, h: 568, mobile: true },
   { name: 'studio-390x844', w: 390, h: 844, mobile: true },
@@ -846,11 +1069,15 @@ if (!onlyVp && (!only || only.includes('studio'))) {
 writeFileSync(join(outDir, 'results.json'), JSON.stringify(results, null, 1));
 const issues = results.filter(isIssue);
 const byPhase = (phase) => results.filter((r) => r.phase === phase);
-const counts = ['matrix', 'safe', 'rotate', 'dpr', 'resize', 'stress', 'modal', 'touch', 'theme', 'zoom', 'studio']
+const counts = ['matrix', 'safe', 'rotate', 'dpr', 'resize', 'stress', 'modal', 'touch', 'theme', 'sound', 'a11y', 'zoom', 'studio']
   .map((phase) => `${phase}=${byPhase(phase).length}`)
   .join(', ');
 console.log(`\nTOTAL ${results.length} runs: ${counts}, ${issues.length} flagged`);
 for (const r of issues) {
+  if (r.phase === 'sound' || r.phase === 'a11y') {
+    console.log(`- [${r.phase}] ${r.game} @ ${r.vp}: ${JSON.stringify(r.detail ?? { ok: r.ok, booted: r.booted })}`);
+    continue;
+  }
   if (r.phase === 'touch' || r.phase === 'theme' || r.phase === 'modal') {
     console.log(`- [${r.phase}] ${r.game} @ ${r.vp}: ${JSON.stringify(r.detail ?? { ok: r.ok, bad: r.bad, reason: r.reason, within: r.within, cardOverflowX: r.cardOverflowX, scrollOk: r.scrollOk, seen: r.seen, badStates: r.badStates, persisted: r.persisted, lastTheme: r.lastTheme })}`);
     continue;

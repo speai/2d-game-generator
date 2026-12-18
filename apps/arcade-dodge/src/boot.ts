@@ -1,6 +1,18 @@
-import { GameLoop, SaveStore, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  prefersReducedMotion,
+  watchReducedMotion,
+  type BrandConfig,
+} from '@games/ui';
 import {
   BIRD_R,
   BIRD_X,
@@ -41,10 +53,12 @@ interface Palette {
 export function bootDodge({ brand, game }: BootDodgeConfig): void {
   const difficulty = normalizeConfigDodge(game);
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `dodge:best:${difficulty}`;
   let best = store.load<number>(bestSlot, 0);
   if (!Number.isFinite(best) || best < 0) best = 0;
+  let bestAtStart = best;
+  let reducedMotion = prefersReducedMotion();
 
   const stageEl = $('#stage');
   const canvas = $<HTMLCanvasElement>('#canvas');
@@ -57,6 +71,10 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
   const modalScore = $('#modal-score');
   const modalBest = $('#modal-best');
   const modalRestart = $('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D not supported');
@@ -102,19 +120,21 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
       onTheme: () => {
         palette = readPalette();
         draw();
       },
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
   palette = readPalette();
+  watchReducedMotion((reduced) => {
+    reducedMotion = reduced;
+    if (reduced) stageEl.classList.remove('is-shake');
+    draw();
+  });
 
   // ---------- simulation ----------
 
@@ -133,8 +153,8 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
     state = res.state;
     for (const ev of res.events) {
       if (ev.type === 'score') {
-        sfx.tone(760, 70, { type: 'sine', gain: 0.05, slideTo: 990 });
-        haptic(6);
+        sfx.play('score');
+        hapticCue('tap');
         if (state.score > best) {
           best = state.score;
           store.save(bestSlot, best);
@@ -148,9 +168,9 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
   }
 
   function handleDie(): void {
-    sfx.fail();
-    haptic([30, 40, 30]);
-    pulseClass(stageEl, 'is-shake');
+    sfx.play('fail');
+    hapticCue('fail');
+    if (!reducedMotion) pulseClass(stageEl, 'is-shake');
     const token = roundToken;
     if (dieTimer !== undefined) window.clearTimeout(dieTimer);
     dieTimer = window.setTimeout(() => {
@@ -160,6 +180,7 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
       setText(modalScore, String(state.score));
       setText(modalBest, String(best));
       openModal();
+      if (state.score > 0 && state.score > bestAtStart) sfx.play('record');
     }, 480);
   }
 
@@ -175,13 +196,11 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
   }
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- flow ----------
@@ -194,8 +213,8 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
     if (res.events.some((e) => e.type === 'invalid')) return;
     state = res.state;
     if (wasWaiting) tipEl.classList.add('is-hidden');
-    sfx.tone(520, 60, { type: 'triangle', gain: 0.045, slideTo: 720 });
-    haptic(4);
+    sfx.play('flap');
+    hapticCue('tap');
     draw();
   }
 
@@ -204,6 +223,7 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
     if (dieTimer !== undefined) window.clearTimeout(dieTimer);
     dieTimer = undefined;
     closeModal();
+    bestAtStart = best;
     state = kernelDodge.createInitialState(newSeed(), { difficulty });
     tipEl.classList.remove('is-hidden');
     updateStats();
@@ -267,7 +287,7 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
   function drawBird(cx: number, cy: number, now: number): void {
     const c = ctx as CanvasRenderingContext2D;
     const angle = state.status === 'playing' ? Math.max(-0.38, Math.min(0.95, state.vy / 780)) : -0.12;
-    const wingAngle = Math.sin(now / 52) * 0.55 + (state.vy < 0 ? 0.45 : -0.15);
+    const wingAngle = (reducedMotion ? 0 : Math.sin(now / 52) * 0.55) + (state.vy < 0 ? 0.45 : -0.15);
 
     c.save();
     c.translate(cx, cy);
@@ -371,8 +391,8 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
     c.fill();
     c.globalAlpha = 1;
 
-    // drifting clouds
-    const drift = (now * 0.008) % (WORLD_W + 200);
+    // drifting clouds (static under prefers-reduced-motion)
+    const drift = reducedMotion ? 0 : (now * 0.008) % (WORLD_W + 200);
     drawCloud(WORLD_W + 80 - drift, 128, 1);
     drawCloud(WORLD_W + 300 - drift, 76, 0.72);
     drawCloud(WORLD_W + 520 - drift, 212, 0.9);
@@ -401,8 +421,8 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
       c.fill();
     }
 
-    // bird (gentle bob while waiting)
-    const bob = state.status === 'waiting' ? Math.sin(now / 240) * 6 : 0;
+    // bird (gentle bob while waiting; static under reduced motion)
+    const bob = state.status === 'waiting' && !reducedMotion ? Math.sin(now / 240) * 6 : 0;
     drawBird(BIRD_X, state.y + bob, now);
   }
 
@@ -437,7 +457,7 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
   });
 
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });
@@ -448,5 +468,6 @@ export function bootDodge({ brand, game }: BootDodgeConfig): void {
 
   updateStats();
   loop.start();
+  bindVisibilityPause(loop);
   chrome.toast(`难度：${DIFF_LABEL[difficulty]} · 点一下起飞`, 1800);
 }

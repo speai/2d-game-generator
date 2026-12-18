@@ -1,5 +1,14 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   createProgress,
   packSummary,
@@ -32,7 +41,7 @@ export function bootSokoban({ brand, game }: BootSokobanConfig): void {
   const { pack: packId, undo: undoAllowed } = normalizeConfigSokoban(game);
   const pack = SOKOBAN_PACKS[packId];
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
   const slot = progressSlot(`sokoban:${packId}`);
 
   let progress: LevelProgress = parseProgress(store.load<unknown>(slot, createProgress()));
@@ -51,18 +60,19 @@ export function bootSokoban({ brand, game }: BootSokobanConfig): void {
   const modalBest = $('#modal-best');
   const modalNext = $<HTMLButtonElement>('#modal-next');
   const modalReplay = $<HTMLButtonElement>('#modal-replay');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => resetLevel(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   let packIdSafe: SokobanPackId = packId;
   let state: StateSokoban = kernelSokoban.loadLevel(packIdSafe, initialIndex());
@@ -82,13 +92,11 @@ export function bootSokoban({ brand, game }: BootSokobanConfig): void {
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function buildBoard(s: StateSokoban): void {
@@ -174,9 +182,11 @@ export function bootSokoban({ brand, game }: BootSokobanConfig): void {
     progress = nextProgress;
     store.save(slot, progress);
     const best = progress.records[state.levelId]?.bestMoves ?? state.moves;
+    const improved = out.improved;
 
-    sfx.success();
-    haptic([12, 40, 12]);
+    sfx.play('success');
+    if (improved) sfx.play('record', { delay: 0.22 });
+    hapticCue('success');
     window.setTimeout(() => {
       if (state.status !== 'won') return;
       setText(modalEyebrow, hasNext ? 'LEVEL CLEAR' : 'ALL CLEAR');
@@ -204,7 +214,7 @@ export function bootSokoban({ brand, game }: BootSokobanConfig): void {
     const ev = res.events[0];
     if (!ev || ev.type === 'blocked') {
       if (ev?.type === 'blocked') {
-        sfx.tone(170, 55, { type: 'square', gain: 0.022 });
+        sfx.play('bump');
         pulseClass(boardEl, 'is-bump');
       }
       return;
@@ -212,11 +222,11 @@ export function bootSokoban({ brand, game }: BootSokobanConfig): void {
     if (ev.type !== 'move') return;
     state = res.state;
     if (ev.pushed) {
-      sfx.tone(300, 60, { type: 'triangle', gain: 0.05, slideTo: 200 });
-      haptic(8);
+      sfx.play('push');
+      hapticCue('hit');
     } else {
-      sfx.tone(460, 30, { type: 'sine', gain: 0.028 });
-      haptic(3);
+      sfx.play('step');
+      hapticCue('step');
     }
     render();
     updateStats(true);
@@ -228,19 +238,19 @@ export function bootSokoban({ brand, game }: BootSokobanConfig): void {
     sfx.unlock();
     const res = kernelSokoban.dispatch(state, { type: 'undo' });
     if (res.events[0]?.type !== 'undo') {
-      sfx.tone(170, 55, { type: 'square', gain: 0.022 });
+      sfx.play('bump');
       return;
     }
     state = res.state;
-    sfx.flip();
-    haptic(4);
+    sfx.play('flip');
+    hapticCue('tap');
     render();
     updateStats();
   }
 
   function goPrev(): void {
     if (state.levelIndex === 0) return;
-    sfx.click();
+    sfx.play('click');
     startLevel(state.levelIndex - 1);
   }
 
@@ -293,12 +303,12 @@ export function bootSokoban({ brand, game }: BootSokobanConfig): void {
   prevBtn.addEventListener('click', goPrev);
   modalNext.addEventListener('click', () => {
     const next = state.levelIndex + 1;
-    sfx.click();
+    sfx.play('click');
     if (next < pack.levels.length) startLevel(next);
     else resetLevel();
   });
   modalReplay.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     resetLevel();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

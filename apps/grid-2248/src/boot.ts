@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   kernel2248,
   normalizeConfig2248,
@@ -33,10 +43,11 @@ function dirFromSwipe(dx: number, dy: number, diagonals: boolean): Dir2248 | nul
 export function boot2248({ brand, game }: Boot2248Config): void {
   const cfg = normalizeConfig2248(game);
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `2248:best:${cfg.size}:${cfg.target}:${cfg.diagonals ? 8 : 4}`;
   let best = store.load<number>(bestSlot, 0);
   if (!Number.isFinite(best) || best < 0) best = 0;
+  let bestAtStart = best;
 
   const boardEl = $('#board');
   const gridEl = $('#board-grid');
@@ -49,6 +60,10 @@ export function boot2248({ brand, game }: Boot2248Config): void {
   const modalScore = $('#modal-score');
   const modalMoves = $('#modal-moves');
   const modalRestart = $('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   const tileEls = new Map<number, HTMLElement>();
   let state: State2248 = kernel2248.createInitialState(newSeed(), cfg);
@@ -57,14 +72,11 @@ export function boot2248({ brand, game }: Boot2248Config): void {
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   // ---------- rendering ----------
 
@@ -126,13 +138,11 @@ export function boot2248({ brand, game }: Boot2248Config): void {
   function showModal(): void {
     setText(modalScore, String(state.score));
     setText(modalMoves, String(state.moves));
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function hideModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   function rebuildBoard(size: number): void {
@@ -150,6 +160,7 @@ export function boot2248({ brand, game }: Boot2248Config): void {
 
   function newGame(): void {
     hideModal();
+    bestAtStart = best;
     state = kernel2248.createInitialState(newSeed(), cfg);
     undoStack = [];
     rebuildBoard(state.size);
@@ -175,30 +186,27 @@ export function boot2248({ brand, game }: Boot2248Config): void {
         for (const m of ev.merges) {
           mergedIds.add(m.survivorId);
           const k = Math.max(1, Math.round(Math.log2(m.value)));
-          sfx.tone(360 + Math.min(k, 12) * 55, 70, {
-            type: 'triangle',
-            gain: 0.05,
-            delay: mergeCount * 0.035,
-          });
+          sfx.play('merge', { semitone: Math.min(12, k) * 2 - 2, delay: mergeCount * 0.035 });
           mergeCount++;
         }
       } else if (ev.type === 'score') {
         pulseClass(scoreEl, 'is-bumped');
       } else if (ev.type === 'target') {
         chord();
-        haptic([12, 40, 12]);
+        hapticCue('success');
         window.setTimeout(() => chrome.toast(`达成 ${ev.value}！继续冲更高分`, 2400), 260);
       } else if (ev.type === 'gameover') {
         window.setTimeout(() => {
           if (state.status === 'over') {
-            sfx.fail();
-            haptic(30);
+            sfx.play('fail');
+            hapticCue('fail');
+            if (state.score > bestAtStart && state.score > 0) sfx.play('record', { delay: 0.2 });
             showModal();
           }
         }, 280);
       }
     }
-    if (mergeCount > 0) haptic(6);
+    if (mergeCount > 0) hapticCue('hit');
 
     renderTiles(state, mergedIds);
     commitBest();
@@ -206,7 +214,7 @@ export function boot2248({ brand, game }: Boot2248Config): void {
   }
 
   function chord(): void {
-    sfx.success();
+    sfx.play('success');
   }
 
   function undo(): void {
@@ -215,7 +223,7 @@ export function boot2248({ brand, game }: Boot2248Config): void {
     state = prev;
     renderTiles(state);
     updateStats();
-    sfx.click();
+    sfx.play('undo');
   }
 
   // ---------- input ----------
@@ -273,7 +281,7 @@ export function boot2248({ brand, game }: Boot2248Config): void {
 
   undoBtn.addEventListener('click', undo);
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

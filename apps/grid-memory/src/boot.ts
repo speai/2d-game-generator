@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import { kernelMemory, normalizeConfigMemory, type ConfigMemory, type StateMemory } from '@games/kernel-memory';
 
 export type MemoryTheme = 'fruit' | 'animal' | 'space';
@@ -38,7 +48,7 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
   const theme = normalizeTheme(game?.theme);
   const emojis = EMOJI_SETS[theme];
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `memory:best:${cfg.pairs}`;
   let bestMoves = store.load<number>(bestSlot, 0);
   if (!Number.isFinite(bestMoves) || bestMoves < 0) bestMoves = 0;
@@ -52,6 +62,10 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
   const modalMoves = $('#modal-moves');
   const modalBest = $('#modal-best');
   const modalRestart = $('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   let state: StateMemory = kernelMemory.createInitialState(newSeed(), { pairs: cfg.pairs });
   let cardEls: HTMLButtonElement[] = [];
@@ -64,14 +78,11 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   // ---------- timer ----------
 
@@ -147,13 +158,11 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
   }
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- game flow ----------
@@ -182,8 +191,9 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
     updateStats(true);
     window.setTimeout(() => {
       if (state.status !== 'won') return;
-      sfx.success();
-      haptic([12, 40, 12]);
+      sfx.play('success');
+      if (newRecord) sfx.play('record', { delay: 0.22 });
+      hapticCue('success');
       setText(
         modalText,
         `用时 ${fmtTime(elapsedMs)} · 共 ${state.moves} 步${newRecord ? ' · 新纪录！' : ''}`,
@@ -204,18 +214,18 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
     state = res.state;
     render();
     updateStats(res.events.some((e) => e.type === 'match' || e.type === 'mismatch'));
-    sfx.flip();
-    haptic(4);
+    sfx.play('flip');
+    hapticCue('tap');
 
     const matchEv = res.events.find((e) => e.type === 'match');
     if (matchEv && matchEv.type === 'match') {
-      sfx.match();
-      haptic(9);
+      sfx.play('match');
+      hapticCue('hit');
       for (const idx of matchEv.indices) pulseClass(cardEls[idx] as HTMLButtonElement, 'is-pop');
     }
 
     if (res.events.some((e) => e.type === 'mismatch')) {
-      sfx.tone(310, 130, { type: 'triangle', gain: 0.04, slideTo: 210 });
+      sfx.play('mismatch');
       const token = roundToken;
       mismatchTimer = window.setTimeout(() => {
         mismatchTimer = undefined;
@@ -224,7 +234,7 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
         if (hideRes.events.some((e) => e.type === 'invalid')) return;
         state = hideRes.state;
         render();
-        sfx.click();
+        sfx.play('click');
       }, MISMATCH_MS);
     }
 
@@ -234,7 +244,7 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
   // ---------- bindings ----------
 
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

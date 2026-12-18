@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   canPlace,
   kernelBlock,
@@ -62,7 +72,7 @@ export function bootBlock({ brand, game }: BootBlockConfig): void {
   const cfg = normalizeConfigBlock(game);
   const { size } = cfg;
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `block:best:${cfg.size}:${cfg.shapes}:${cfg.mode}`;
   let bestScore = store.load<number>(bestSlot, 0);
   if (!Number.isFinite(bestScore) || bestScore < 0) bestScore = 0;
@@ -78,18 +88,19 @@ export function bootBlock({ brand, game }: BootBlockConfig): void {
   const modalScore = $('#modal-score');
   const modalBest = $('#modal-best');
   const modalRestart = $<HTMLButtonElement>('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   let state: StateBlock = kernelBlock.createInitialState(newSeed(), cfg);
   let cells: HTMLButtonElement[] = [];
@@ -165,13 +176,11 @@ export function bootBlock({ brand, game }: BootBlockConfig): void {
   // ---------- modal ----------
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- game flow ----------
@@ -210,8 +219,9 @@ export function bootBlock({ brand, game }: BootBlockConfig): void {
     renderTray();
     renderBoard();
     updateStats(true);
-    sfx.fail();
-    haptic([30, 40, 30]);
+    sfx.play('fail');
+    if (newRecord) sfx.play('record', { delay: 0.2 });
+    hapticCue('fail');
     window.setTimeout(() => {
       if (state.status !== 'over') return;
       setText(modalTitle, '没有位置了');
@@ -228,7 +238,7 @@ export function bootBlock({ brand, game }: BootBlockConfig): void {
     if (!piece) return;
     sfx.unlock();
     if (!canPlace(state.grid, size, piece, row, col)) {
-      sfx.tone(170, 55, { type: 'square', gain: 0.025 });
+      sfx.play('bump');
       pulseClass(boardEl, 'is-shake');
       return;
     }
@@ -240,12 +250,13 @@ export function bootBlock({ brand, game }: BootBlockConfig): void {
     target = null;
     const clearEv = res.events.find((e) => e.type === 'clear');
     if (clearEv?.type === 'clear') {
-      sfx.match();
-      haptic([8, 20, 8]);
+      sfx.play('match');
+      if (state.combo >= 2) sfx.play('combo', { delay: 0.08 });
+      hapticCue('combo');
       chrome.toast(`消除 ${clearEv.lines} 线 · +${clearEv.points}`, 1200);
     } else {
-      sfx.click();
-      haptic(4);
+      sfx.play('place');
+      hapticCue('tap');
     }
     render();
     updateStats(clearEv?.type === 'clear');
@@ -363,7 +374,7 @@ export function bootBlock({ brand, game }: BootBlockConfig): void {
   });
 
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

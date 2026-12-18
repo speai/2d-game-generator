@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   PIPE_E,
   PIPE_N,
@@ -44,7 +54,7 @@ export function bootPipe({ brand, game }: BootPipeConfig): void {
   const limitMs = limitSec * 1000;
 
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `pipe:best:${size}:${limitSec}`;
   let bestMoves = store.load<number>(bestSlot, 0);
   if (!Number.isFinite(bestMoves) || bestMoves < 0) bestMoves = 0;
@@ -63,18 +73,19 @@ export function bootPipe({ brand, game }: BootPipeConfig): void {
   const modalTimeLabel = $('#modal-time-label');
   const modalTime = $('#modal-time');
   const modalRestart = $<HTMLButtonElement>('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   let state: StatePipe = kernelPipe.createInitialState(newSeed(), { size });
   let cells: HTMLButtonElement[] = [];
@@ -160,13 +171,11 @@ export function bootPipe({ brand, game }: BootPipeConfig): void {
   }
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- flow ----------
@@ -194,8 +203,9 @@ export function bootPipe({ brand, game }: BootPipeConfig): void {
       newRecord = true;
     }
     updateStats(true);
-    sfx.success();
-    haptic([12, 40, 12]);
+    sfx.play('success');
+    if (newRecord) sfx.play('record', { delay: 0.22 });
+    hapticCue('success');
     window.setTimeout(() => {
       if (state.status !== 'won') return;
       setText(modalEyebrow, 'WATER FLOW');
@@ -212,8 +222,8 @@ export function bootPipe({ brand, game }: BootPipeConfig): void {
     if (timedOut) return;
     timedOut = true;
     stopTimer();
-    sfx.fail();
-    haptic([30, 40, 30]);
+    sfx.play('fail');
+    hapticCue('fail');
     pulseClass(boardEl, 'is-shake');
     setText(modalEyebrow, 'TIME UP');
     setText(modalTitle, '时间到');
@@ -230,8 +240,8 @@ export function bootPipe({ brand, game }: BootPipeConfig): void {
     const res = kernelPipe.dispatch(state, { type: 'rotate', index, dir });
     if (res.events[0]?.type !== 'rotate') return;
     state = res.state;
-    sfx.click();
-    haptic(3);
+    sfx.play('flip');
+    hapticCue('tap');
     render();
     updateStats(true);
     if (res.events.some((e) => e.type === 'win')) handleWin();
@@ -250,11 +260,11 @@ export function bootPipe({ brand, game }: BootPipeConfig): void {
     if (btn) rotate(Number(btn.dataset.i), -1);
   });
   progressBtn.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     chrome.toast('水从左上角「源」出发，要通到右下角「终」', 1800);
   });
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

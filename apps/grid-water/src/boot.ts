@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   kernelWater,
   normalizeConfigWater,
@@ -32,7 +42,7 @@ const HINT_MS = 1600;
 export function bootWater({ brand, game }: BootWaterConfig): void {
   const cfg = normalizeConfigWater(game);
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
 
   let bestLevel = store.load<number>('water:bestLevel', 1);
   if (!Number.isFinite(bestLevel) || bestLevel < 1) bestLevel = 1;
@@ -49,6 +59,10 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
   const modalBest = $('#modal-best');
   const modalNext = $('#modal-next');
   const modalReplay = $('#modal-replay');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   let state: StateWater = kernelWater.createInitialState(newSeed(), cfg);
   let level = 1;
@@ -60,14 +74,11 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => startGame(1),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   // ---------- rendering ----------
 
@@ -119,13 +130,11 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
   }
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   // ---------- game flow ----------
@@ -142,15 +151,18 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
   }
 
   function onWon(): void {
+    let newRecord = false;
     if (level > bestLevel) {
       bestLevel = level;
       store.save('water:bestLevel', bestLevel);
+      newRecord = true;
     }
     updateStats();
     window.setTimeout(() => {
       if (state.status !== 'won') return;
-      sfx.success();
-      haptic([12, 40, 12]);
+      sfx.play('success');
+      hapticCue('success');
+      if (newRecord) sfx.play('record', { delay: 0.22 });
       setText(modalText, `第 ${level} 关完成，用了 ${state.moves} 步。`);
       setText(modalMoves, String(state.moves));
       setText(modalBest, String(bestLevel));
@@ -166,19 +178,19 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
     if (selected === null) {
       if (tube.length === 0) {
         shake(i);
-        sfx.click();
+        sfx.play('click');
         renderTubes();
         return;
       }
       selected = i;
-      sfx.select();
+      sfx.play('select');
       renderTubes();
       return;
     }
 
     if (selected === i) {
       selected = null;
-      sfx.click();
+      sfx.play('click');
       renderTubes();
       return;
     }
@@ -189,11 +201,11 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
       // Invalid pour: switch the selection to the new tube when it has liquid, otherwise nudge it.
       if (tube.length > 0) {
         selected = i;
-        sfx.select();
+        sfx.play('select');
         renderTubes();
       } else {
         shake(i);
-        sfx.click();
+        sfx.play('click');
         renderTubes();
       }
       return;
@@ -206,8 +218,8 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
 
     const pourEv = res.events.find((e) => e.type === 'pour');
     const count = pourEv && pourEv.type === 'pour' ? pourEv.count : 1;
-    sfx.tone(560 + count * 20, 110, { type: 'sine', gain: 0.05, slideTo: 340 });
-    haptic(5);
+    sfx.play('pour', { semitone: Math.max(0, count - 1) });
+    hapticCue('tap');
     renderTubes(i);
     updateStats(true);
 
@@ -226,7 +238,7 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
     selected = null;
     renderTubes();
     updateStats();
-    sfx.click();
+    sfx.play('undo');
   }
 
   function showHint(): void {
@@ -235,14 +247,14 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
     const solution = solveWater(state.tubes, state.capacity);
     if (!solution || solution.length === 0) {
       chrome.toast('这一步走不通了，撤销一步试试', 1800);
-      sfx.click();
+      sfx.play('click');
       return;
     }
     const move = solution[0];
     if (!move) return;
     selected = null;
     hint = { from: move.from, to: move.to };
-    sfx.select();
+    sfx.play('select');
     renderTubes();
     const token = hint;
     hintTimer = window.setTimeout(() => {
@@ -259,11 +271,11 @@ export function bootWater({ brand, game }: BootWaterConfig): void {
   undoBtn.addEventListener('click', undo);
   hintBtn.addEventListener('click', showHint);
   modalNext.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     startGame(level + 1);
   });
   modalReplay.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     startGame(level);
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

@@ -55,13 +55,29 @@ export class BoardView {
   private tileRadius = 6;
   /** Number of tracked animation timelines still running. */
   private pending = 0;
+  private reducedMotion = false;
 
-  constructor(palette: Palette) {
+  constructor(palette: Palette, options: { reducedMotion?: boolean } = {}) {
     this.palette = palette;
+    this.reducedMotion = options.reducedMotion === true;
     this.shaker = new Shaker(this.shakeRoot);
+    this.shaker.enabled = !this.reducedMotion;
+    this.fx.reducedMotion = this.reducedMotion;
     this.view.addChild(this.shakeRoot);
     this.shakeRoot.addChild(this.boardLayer, this.fx.view);
     this.boardLayer.addChild(this.bg, this.cells, this.tileLayer);
+  }
+
+  /** Toggle reduced motion at runtime (instant rebuilds, no slide/pop/burst/shake). */
+  setReducedMotion(reduced: boolean): void {
+    if (this.reducedMotion === reduced) return;
+    this.reducedMotion = reduced;
+    this.shaker.enabled = !reduced;
+    this.fx.reducedMotion = reduced;
+    if (reduced) {
+      this.shaker.cancel();
+      this.fx.clear();
+    }
   }
 
   /** True while a move animation is playing (input should be buffered, not dropped). */
@@ -104,9 +120,10 @@ export class BoardView {
     this.drawBoard();
 
     let index = 0;
+    const intro = opts.intro === true && !this.reducedMotion;
     for (const tile of state.tiles) {
       const view = this.createView(tile);
-      if (opts.intro) {
+      if (intro) {
         view.root.scale.set(0);
         this.tweens.to(view.root.scale, { x: 1, y: 1 }, INTRO_MS, {
           delay: 50 + index * 45,
@@ -115,11 +132,16 @@ export class BoardView {
       }
       index++;
     }
-    if (opts.intro) this.track(50 + Math.max(0, state.tiles.length - 1) * 45 + INTRO_MS + 20);
+    if (intro) this.track(50 + Math.max(0, state.tiles.length - 1) * 45 + INTRO_MS + 20);
   }
 
   /** Animate from the currently rendered arrangement to the new state after a valid move. */
   sync(state: State2048, events: readonly Event2048[]): void {
+    if (this.reducedMotion) {
+      // Instant rebuild keeps input direct and avoids slide/merge/spawn motion.
+      this.rebuild(state);
+      return;
+    }
     const mergeBySurvivor = new Map<number, TileMerge>();
     const mergeByConsumed = new Map<number, TileMerge>();
     for (const ev of events) {
@@ -300,6 +322,7 @@ export class BoardView {
   }
 
   private playMergeFx(merge: TileMerge): void {
+    if (this.reducedMotion) return;
     const x = this.cellX(merge.c) + this.cell / 2;
     const y = this.cellY(merge.r) + this.cell / 2;
 

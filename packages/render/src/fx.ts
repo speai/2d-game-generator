@@ -36,6 +36,8 @@ const UI_FONT = '"SF Pro Rounded", "Inter", "Segoe UI", system-ui, sans-serif';
  */
 export class FxLayer {
   readonly view = new Container();
+  /** When true (prefers-reduced-motion), bursts are skipped and floating text stays static. */
+  reducedMotion = false;
   private items: FxItem[] = [];
 
   get activeCount(): number {
@@ -60,6 +62,7 @@ export class FxLayer {
   }
 
   burst(opts: BurstOptions): void {
+    if (this.reducedMotion) return;
     const count = opts.count ?? 10;
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + Math.random() * 0.7;
@@ -111,11 +114,19 @@ export class FxLayer {
 
     const duration = opts.durationMs ?? 700;
     const rise = opts.rise ?? 46;
+    const reduce = this.reducedMotion;
+    label.position.set(opts.x, opts.y);
+    if (reduce) label.alpha = 1;
     this.items.push({
       elapsed: 0,
       duration,
       view: label,
       update: (linear, eased) => {
+        if (reduce) {
+          // Static label that only fades out near the end of its lifetime.
+          label.alpha = linear > 0.72 ? Math.max(0, 1 - (linear - 0.72) / 0.28) : 1;
+          return;
+        }
         label.y = opts.y - rise * eased;
         const fadeIn = linear < 0.12 ? linear / 0.12 : 1;
         const fadeOut = linear > 0.55 ? 1 - (linear - 0.55) / 0.45 : 1;

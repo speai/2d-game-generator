@@ -12,9 +12,12 @@ export {
 export {
   GameLoop,
   createBrowserHost,
+  bindVisibilityPause,
   type LoopHost,
   type LoopOptions,
   type LoopHandlers,
+  type LoopVisibilityDocument,
+  type VisibilityPauseOptions,
 } from './loop';
 export { classifySwipe, type Point, type SwipeDirection } from './gesture';
 export { fnv1a } from './hash';

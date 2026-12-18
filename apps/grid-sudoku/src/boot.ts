@@ -1,5 +1,15 @@
 import { SaveStore, browserStorage } from '@games/core';
-import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
+import {
+  $,
+  setText,
+  pulseClass,
+  GameChrome,
+  AudioDirector,
+  DialogController,
+  newSeed,
+  hapticCue,
+  type BrandConfig,
+} from '@games/ui';
 import {
   dailyScope,
   dailySeed,
@@ -50,7 +60,7 @@ function notesMarkup(mask: number): string {
 export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   const cfg = normalizeConfigSudoku(game);
   const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
-  const sfx = new SynthSfx();
+  const sfx = new AudioDirector({ music: 'calm' });
 
   const boardEl = $('#board');
   const timeEl = $('#time');
@@ -69,6 +79,10 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   const modalTime = $('#modal-time');
   const modalBest = $('#modal-best');
   const modalRestart = $<HTMLButtonElement>('#modal-restart');
+  const dialog = new DialogController(modal, {
+    onOpen: () => sfx.duck(true),
+    onClose: () => sfx.duck(false),
+  });
 
   let state: StateSudoku = kernelSudoku.createInitialState(newSeed(), cfg);
   let notes: number[] = new Array<number>(81).fill(0);
@@ -85,14 +99,11 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   const chrome = new GameChrome({
     brand,
     store,
+    audio: sfx,
     bridge: {
       onRestart: () => newGame(),
-      onMute: (muted) => {
-        sfx.muted = muted;
-      },
     },
   });
-  sfx.muted = chrome.muted;
 
   // ---------- build board & keypad once ----------
 
@@ -217,13 +228,11 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   // ---------- game flow ----------
 
   function openModal(): void {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    dialog.open();
   }
 
   function closeModal(): void {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+    dialog.close();
   }
 
   function newGame(): void {
@@ -246,7 +255,7 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   /** Toggles the daily challenge: same date + difficulty + salt → the same puzzle on every device. */
   function toggleDaily(): void {
     sfx.unlock();
-    sfx.click();
+    sfx.play('click');
     if (dailyDay !== null) {
       dailyDay = null;
       newGame();
@@ -304,8 +313,9 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
 
     window.setTimeout(() => {
       if (state.status !== 'won') return;
-      sfx.success();
-      haptic([12, 40, 12]);
+      sfx.play('success');
+      if (newRecord) sfx.play('record', { delay: 0.22 });
+      hapticCue('success');
       const label = DIFF_LABEL[state.difficulty];
       setText(modalTitle, dailyResult ? '每日一题完成！' : '解出来了！');
       setText(modalText, `难度：${label} · 失误 ${state.mistakes} 次${newRecord ? ' · 新纪录！' : ''}`);
@@ -343,7 +353,7 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   function onCellClick(idx: number): void {
     if (state.status !== 'playing') return;
     selected = idx;
-    sfx.click();
+    sfx.play('click');
     render();
   }
 
@@ -357,18 +367,18 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
     const idx = selected;
     if (state.puzzle[idx] !== 0) {
       pulseClass(cells[idx] as HTMLButtonElement, 'is-shake');
-      sfx.click();
+      sfx.play('click');
       return;
     }
     if (noteMode) {
       if (state.values[idx] !== 0) {
         pulseClass(cells[idx] as HTMLButtonElement, 'is-shake');
-        sfx.click();
+        sfx.play('click');
         return;
       }
       startTimer();
       notes[idx] = (notes[idx] ?? 0) ^ (1 << (d - 1));
-      sfx.click();
+      sfx.play('click');
       render();
       return;
     }
@@ -377,12 +387,12 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
     startTimer();
     state = res.state;
     if (res.events.some((e) => e.type === 'mistake')) {
-      sfx.tone(190, 190, { type: 'sawtooth', gain: 0.05, slideTo: 110 });
-      haptic(24);
+      sfx.play('warn');
+      hapticCue('warning');
       pulseClass(mistakesEl, 'is-bumped');
     } else {
-      sfx.tone(620, 70, { type: 'sine', gain: 0.045 });
-      haptic(4);
+      sfx.play('digit');
+      hapticCue('tap');
       notes[idx] = 0;
       clearPeerNotes(idx, d);
     }
@@ -406,13 +416,13 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
       startTimer();
       state = res.state;
       notes[idx] = 0;
-      sfx.tone(300, 60, { type: 'sine', gain: 0.04 });
+      sfx.play('erase');
       render();
       return;
     }
     if ((notes[idx] ?? 0) !== 0) {
       notes[idx] = 0;
-      sfx.click();
+      sfx.play('click');
       render();
     }
   }
@@ -432,8 +442,8 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
     notes[ev.index] = 0;
     clearPeerNotes(ev.index, ev.value);
     selected = ev.index;
-    sfx.match();
-    haptic(6);
+    sfx.play('match');
+    hapticCue('tap');
     render(ev.index);
     if (res.events.some((e) => e.type === 'win')) onWin();
   }
@@ -441,7 +451,7 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   function toggleNotes(): void {
     if (state.status === 'won') return;
     noteMode = !noteMode;
-    sfx.click();
+    sfx.play('click');
     render();
   }
 
@@ -469,7 +479,7 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   hintBtn.addEventListener('click', handleHint);
   dailyBtn.addEventListener('click', toggleDaily);
   modalRestart.addEventListener('click', () => {
-    sfx.click();
+    sfx.play('click');
     newGame();
   });
   window.addEventListener('keydown', (e) => {
