@@ -1,0 +1,168 @@
+# Games · 开源移动端游戏底座（白标 + 品类模板 + 网页生成器）
+
+一套可开源、可白标的移动端 2D 游戏底座：**平台底座（`packages/*`）100% 共用，玩法按品类做成内核与模板，生成器（`apps/studio`）把模板变成用户点选即得的成品游戏**。同模板只改名字/规则/皮肤就能上线；换玩法只写一个新内核，底座照用。
+
+当前仓库包含可运行底座、**14 款模板**（2048、打地鼠，以及 12 个薄模板/内核模板：2248 连并、倒水排序、数独、扫雷、记忆翻牌、贪吃蛇、穿越缝隙、推箱子、接水管、方块拼盘、五子棋、猜成语）、**6 套皮肤**、以及一个**网页端游戏生成器**：搜索/按分类选玩法 → 调规则 → 挑皮肤 → 起名字 → 实时预览 → 下载单文件 HTML（零依赖、可离线双击打开）或复制分享链接。
+
+![游戏生成器：14 个模板在线（2 个 S 级样板 + 12 个薄模板/内核模板）+ 六套皮肤 + 实时预览](docs/screenshots/studio-04-templates-14.png)
+
+第三批 5 个新模板的导出成品（生成器里改名/换肤/调规则，单文件 28–36KB，离线 `file://` 390×844 实测）：
+
+| 推箱子（经典 20 关 · 余烬） | 接水管（5×5 · 60 秒 · 薄荷） | 方块拼盘（8×8 · 连消 · 午夜） |
+| --- | --- | --- |
+| ![导出 推箱子](docs/screenshots/exported-sokoban-ember.png) | ![导出 接水管](docs/screenshots/exported-pipe-mint.png) | ![导出 方块拼盘](docs/screenshots/exported-block-midnight.png) |
+
+| 五子棋（13 路 · 普通 AI · 奶油） | 猜成语（经典题库 · 15 题 · 提示 · 樱花） | 生成器分享链接恢复 |
+| --- | --- | --- |
+| ![导出 五子棋](docs/screenshots/exported-gomoku-cream.png) | ![导出 猜成语](docs/screenshots/exported-idiom-sakura.png) | ![分享链接恢复](docs/screenshots/studio-06-share-restored.png) |
+
+前两批 9 个模板的导出成品（单文件 27–610KB）：
+
+| 2248 连并（5×5 · 4096 · 八向 · 奶油） | 倒水排序（4 色 · 2 空管 · 薄荷） | 数独（轻松 · 5 提示 · 午夜） | 扫雷（初级 · 暗夜） |
+| --- | --- | --- | --- |
+| ![导出 2248](docs/screenshots/exported-2248-cream.png) | ![导出 倒水排序](docs/screenshots/exported-water-mint.png) | ![导出 数独](docs/screenshots/exported-sudoku-midnight.png) | ![导出 扫雷](docs/screenshots/exported-mines-noir.png) |
+
+| 记忆翻牌（12 张 · 动物 · 樱花） | 贪吃蛇（20×20 · 快速 · 穿墙 · 余烬） | 穿越缝隙（轻松 · 奶油） |
+| --- | --- | --- |
+| ![导出 记忆翻牌](docs/screenshots/exported-memory-sakura.png) | ![导出 贪吃蛇](docs/screenshots/exported-snake-ember.png) | ![导出 穿越缝隙](docs/screenshots/exported-dodge-cream.png) |
+
+> 更早一批的 Studio 配置与导出截图（2048、打地鼠）保留在 `docs/screenshots/` 与 [生成器指南](docs/05-游戏生成器使用与扩展指南.md)。
+
+## 快速开始
+
+要求 Node ≥ 20.19 或 ≥ 22.12（当前环境 Node 22.23）。
+
+```powershell
+npm install
+npm run dev:studio   # 网页游戏生成器（先自动构建模板运行时）：http://localhost:4174
+npm run dev          # 2048 独立模板开发：http://localhost:5173
+npm run dev:whack    # 打地鼠独立模板开发
+npm run dev -w @games/grid-sudoku   # 其余薄模板独立开发（端口 4176–4187，见下表/ docs/05）
+npm test             # 单元测试：20 个文件 225 个（core 24 + 14 个内核包 + @games/level 等）
+npm run typecheck    # TypeScript 严格检查
+npm run build        # build:runtimes（14 个运行时）→ 14 个模板 app → studio，全部产物到各自 dist/
+npm run preview:studio  # 预览构建好的生成器：http://localhost:4174
+npm run preview      # 预览构建好的 2048 独立版：http://localhost:4173
+npm run smoke        # 另开终端运行：2048 的 390×844 手机视口冒烟测试（需 preview 正在运行）
+npm run e2e:studio   # 生成器端到端：自动起 preview + 无头浏览器跑 287 项检查（E2E_OUT=目录 可留截图/导出物）
+npm run build:runtimes  # 只重建 14 个模板运行时 -> apps/studio/public/runtimes/*.js
+npm run catalog      # 按 docs/data/games-catalog.mjs 刷新 docs/06 的统计表与 CSV
+npm run rebrand -- --name "合成大西瓜" --id merge-watermelon --theme noir   # 白标改名 CLI（独立版）
+```
+
+## 当前有什么
+
+### 模板（生成器里可选）
+
+| 模板 | 内核 | 渲染 | 生成器里可调 | 独立版（端口） | 导出体积 |
+| --- | --- | --- | --- | --- | --- |
+| 数字合并（2048） | `@games/kernel-2048`（回合制，纯函数可回放） | DOM HUD + PixiJS 棋盘 | 棋盘 4×4 / 5×5 / 3×3；目标 1024 / 2048 / 4096 | `apps/demo-2048`（4173） | ~610KB |
+| 打地鼠 | `@games/kernel-whack`（实时 `tick`，确定性 RNG） | 纯 DOM + CSS | 每局 15 / 30 / 45 / 60 秒；难度 轻松 / 标准 / 手速；洞位 6 / 9 / 12 | `apps/arcade-whack`（4175） | ~37KB |
+| 2248 连并 | `@games/kernel-2248` | 纯 DOM + CSS（绝对定位方块） | 棋盘 3×3 / 4×4 / 5×5；目标 2048 / 4096 / 8192；四向 / 八向 | `apps/grid-2248`（4176） | ~30KB |
+| 倒水排序 | `@games/kernel-water`（内置求解器，每关验证可解） | 纯 DOM + CSS | 颜色 4 / 5 / 6；空管 1 / 2 | `apps/grid-water`（4177） | ~29KB |
+| 数独 | `@games/kernel-sudoku`（随机出题 + 唯一解校验） | 纯 DOM + CSS | 难度 轻松 / 标准 / 大师；提示 3 / 5 次 | `apps/grid-sudoku`（4178） | ~34KB |
+| 扫雷 | `@games/kernel-mines`（首点安全 + 零格扩散） | 纯 DOM + CSS | 初级 9×9·10雷 / 中级 12×12·24雷 / 高级 16×16·40雷 | `apps/grid-mines`（4179） | ~30KB |
+| 记忆翻牌 | `@games/kernel-memory` | 纯 DOM + CSS（3D 翻牌） | 牌数 12 / 16 / 20 张；主题 水果 / 动物 / 太空 | `apps/grid-memory`（4180） | ~27KB |
+| 贪吃蛇 | `@games/kernel-snake`（60Hz 固定步长） | 纯 DOM + CSS（DOM 网格 diff） | 棋盘 16 / 20 / 24；速度 慢 / 标准 / 快；撞墙 / 穿墙 | `apps/arcade-snake`（4181） | ~32KB |
+| 穿越缝隙 | `@games/kernel-dodge`（物理 10ms 切片） | Canvas 2D（跟随皮肤换配色） | 难度 轻松 / 标准 / 硬核 | `apps/arcade-dodge`（4182） | ~31KB |
+| 推箱子 | `@games/kernel-sokoban`（内置 BFS 求解器校验可解） | 纯 DOM + CSS | 关卡包 入门 / 经典 / 专家；撤销 开 / 关 | `apps/grid-sokoban`（4183） | ~36KB |
+| 接水管 | `@games/kernel-pipe`（旋转连通 + 流量判定） | 纯 DOM + SVG 管件 | 棋盘 4×4 / 5×5 / 6×6；限时 不限 / 60s / 120s | `apps/grid-pipe`（4184） | ~29KB |
+| 方块拼盘 | `@games/kernel-block`（三槽补块 + 行列消除） | 纯 DOM + CSS（拖拽 ghost） | 棋盘 8×8 / 9×9；形状 经典 / 扩充；模式 经典 / 连消 | `apps/grid-block`（4185） | ~33KB |
+| 五子棋 | `@games/kernel-gomoku`（三档 AI） | 纯 DOM + CSS | 棋盘 13 / 15 路；AI 轻松 / 普通 / 困难；先手 人 / AI | `apps/grid-gomoku`（4186） | ~31KB |
+| 猜成语 | `@games/kernel-idiom`（三档题库 60 条成语） | 纯 DOM + CSS | 题库 入门 / 经典 / 大师；题量 10 / 15 / 20；首字提示 开 / 关 | `apps/quiz-idiom`（4187） | ~32KB |
+
+- **2048**：滑动/方向键/WASD、合并粒子/飘字/分级震屏/合成音效、10 步撤销、断点续玩、最高分；提示语里的目标值随配置变化。
+- **打地鼠**：连击加成、金色地鼠三倍分、炸弹扣分清连击、最后 5 秒倒计时音、结算弹窗（分数/最高连击/命中与溜走）、最高分与皮肤偏好记忆、pointerdown 即时响应 + 键盘可玩。
+- **2248 连并**：3×3–5×5 棋盘、目标最高 8192、四向/八向滑动（八向支持斜滑与 Q/E/Z/C 键）、10 步撤销、新块弹跳/合并动效、按配置维度记最高分。
+- **倒水排序**：逐关升级、每关随机生成并由求解器校验可解、提示一步、20 步撤销、最高关卡存档。
+- **数独**：唯一解出题、三档难度、笔记模式（N 键）、提示、失误统计、计时、按难度记最佳用时、键盘 1–9/方向键/退格全可玩。
+- **扫雷**：首点必安全、零格自动扩散、长按 380ms / 右键 / 标旗模式三种插旗方式、按难度记最佳用时。
+- **记忆翻牌**：4 列 3D 翻牌、水果/动物/太空三套 emoji 主题、配对弹跳反馈、计时与最少步数存档。
+- **贪吃蛇**：固定步长模拟、滑动棋盘 / 方向键 / 屏幕十字方向键三种输入、提前转向缓冲、穿墙模式、最高分存档；死亡弹窗与 R 键重开。
+- **穿越缝隙**：点屏 / 空格 / ↑ 拍翼、按 DPR 绘制的 Canvas 2D 场景（云、管道、小鸟、地面随皮肤换色）、三档难度、最高分存档。
+- **推箱子**：入门/经典/专家三包关卡（每关经 BFS 求解器验证可解）、逐关解锁与最少步数存档（走 `@games/level` 进度槽）、滑动/方向键/屏幕方向键、撤销、目标点与在点高亮、通关弹窗。
+- **接水管**：随机生成保证连通解、点按旋转 + 右键/长按反向旋转、流量高亮、源/终标记、限时倒计时与三档尺寸、最佳步数存档。
+- **方块拼盘**：三槽随机补块、点选托盘再点棋盘或直接拖拽（带落点 ghost 与合法性预览）、整行整列消除、连消加倍、16 色积木、最高分存档、键盘 1/2/3 选槽。
+- **五子棋**：三档 AI（有胜即胜 / 必挡 / 一步回击搜索）、13/15 路棋盘、先手/后手、悔棋（可撤到己方上一手）、最后一手与胜利五连高亮、按配置记胜场。
+- **猜成语**：看释义四选一，三档共 60 条成语题库、首字提示、即时对错反馈与连对计分、历史最佳、键盘 A–D/1–4 作答、Enter 下一题。
+- 以上 12 个薄模板/内核模板都基于 `@games/ui` 共享壳工具 `kit.ts`（统一顶栏、皮肤/静音偏好、toast、WebAudio 合成音效、触感）、共用 `@games/level` 进度/每日工具，零图片资源、零音频文件。
+- 路线图（生成器里显示为「在路上」虚线卡片，不假装可用）：三消、打砖块、合成大西瓜、知识问答。完整选型与全量清单（16 大类 173 个玩法模板、质量分级与产量评估，当前 14 个已交付 / 首批 P1 还剩 11 个）见 [全量可做游戏清单](docs/06-全量可做游戏清单与产量质量评估.md)（概览版：[游戏品类与适配总表](docs/04-游戏品类与适配总表.md)）。
+
+### 皮肤（6 套，三浅三深）
+
+`奶油 cream` / `暗夜 noir` / `薄荷 mint` / `樱花 sakura` / `午夜 midnight` / `余烬 ember`。生成器里选一套作为默认皮肤；玩家进游戏后点右上角月亮按钮可在 6 套间循环切换，选择会被记住（存在 `-prefs` 槽）。
+
+### 网页游戏生成器（`apps/studio`）
+
+- 纯静态 Vite 单页应用，不连后端：左侧 4 步配置，右侧手机样机里是真实运行时的实时预览，导出一个**单文件 HTML**（运行时 JS+CSS、品牌配置、SVG 图标全部内联，零外部请求）。
+- 模板区支持**关键词搜索**（空格分词，可搜名称/玩法/特点）与**分类筛选**（全部 / 合并 / 街机 / 解谜 / 棋盘 / 问答）；配置自动写入 URL `#c=…`，刷新、收藏或发给别人打开都能原样恢复，「复制分享链接」一键复制。
+- 还能下载 `<id>.config.json`（与 `game.config.json` 同构的配置底稿）。
+- 详细说明、原理、如何加新模板：见 [05-游戏生成器使用与扩展指南](docs/05-游戏生成器使用与扩展指南.md)。
+- **可直接双击游玩的示例成品**（就是生成器导出的那份单文件，共 14 个）：`examples/` 下
+  - 第一批：`whack-sakura-15s.html`（疯狂打地鼠 · 15 秒手速 · 樱花 · 37KB）、`2048-midnight-4096.html`（Nebula 4096 · 5×5 · 午夜 · 610KB）
+  - 第二批（27–34KB）：`2248-cream-4096.html`、`water-mint-4colors.html`、`sudoku-midnight-easy.html`、`mines-noir-easy.html`、`memory-sakura-12.html`、`snake-ember-20x20.html`、`dodge-cream-easy.html`
+  - 第三批（28–36KB）：`sokoban-ember-classic.html`、`pipe-mint-5x5-60s.html`、`block-midnight-8x8-combo.html`、`gomoku-cream-13-easy.html`、`idiom-sakura-15-hint.html`
+
+### 换名 / 白标：两条路径
+
+1. **网页点选（给所有人）**：`npm run dev:studio` → 选模板/规则/皮肤/起名 → 下载单文件 HTML，双击就能玩，也能丢到任意静态托管。
+2. **改一个 JSON（给开发者，独立版）**：模板的名字、副标题、描述、默认主题、主题色、存档槽位隔离都来自 `apps/<template>/game.config.json`；改 JSON 或 `npm run rebrand -- --name … --id … --theme …`，`npm run build` 后页面标题、`<html data-theme>`、meta 描述与主题色、品牌名、存档/偏好槽位都会跟着变。想换得更彻底，再改 `tokens.css`、`palettes.ts`、`index.html` 文案与图标即可。
+
+> 边界说清楚：**"只改名字"对同品类模板成立**（2048 模板改名后仍是 2048 玩法，但棋盘大小、目标值、皮肤、名字都可以换）。想变成消消乐、射击、卡牌，要写对应的玩法内核/模板——平台底座、UI 体系、生成器全部复用。
+
+## 目录
+
+```
+packages/core           L0 平台底座：固定步长循环、随机、存档迁移、事件、补间、手势分类、回放、内核契约（零依赖）
+packages/level          L0 关卡与进度：关卡包校验、逐关解锁、星级/步数存档、日期→seed 每日挑战、日期工具
+packages/render         PixiJS 8 适配器：舞台、粒子/飘字特效层、震屏
+packages/ui             设计 token（6 套皮肤）、HUD/按钮/弹窗样式、白标与 DOM 工具、共享游戏壳工具 kit.ts（顶栏/Chrome/合成音效/触感）
+packages/kernel-2048    L1 网格内核：2048 规则（纯函数、可序列化、可回放）
+packages/kernel-whack   L1 街机内核：打地鼠实时规则（tick、连击、金鼠、炸弹、确定性 RNG）
+packages/kernel-2248    L1 网格内核：2248 连并（3–5 棋盘、四向/八向、目标 2048–8192）
+packages/kernel-water   L1 网格内核：倒水排序（颜色分层、随机发牌、求解器校验与提示）
+packages/kernel-sudoku  L1 网格内核：数独（随机生成、唯一解校验、笔记、错误检测）
+packages/kernel-mines   L1 网格内核：扫雷（首点安全、零格扩散、标旗）
+packages/kernel-memory  L1 网格内核：记忆翻牌（洗牌、翻开/配对/不匹配状态机）
+packages/kernel-snake   L1 街机内核：贪吃蛇（固定步长、转向缓冲、穿墙、食物生成）
+packages/kernel-dodge   L1 街机内核：穿越缝隙（10ms 物理切片、管道生成、缝隙碰撞）
+packages/kernel-sokoban L1 网格内核：推箱子（关卡解析、BFS 求解校验、撤销栈）
+packages/kernel-pipe    L1 网格内核：接水管（随机连通生成、旋转、流量/连通判定）
+packages/kernel-block   L1 网格内核：方块拼盘（形状库、放置校验、行列消除与连消）
+packages/kernel-gomoku  L1 棋类内核：五子棋（胜负判定、三档 AI）
+packages/kernel-idiom   L1 问答题库内核：猜成语（三档题库、干扰项生成、出题）
+apps/demo-2048          L2 模板：2048 独立版 + 生成器运行时（shell / boot / runtime）
+  └─ game.config.json   白标配置（名字/副标题/描述/id/默认主题/主题色/存储前缀）
+apps/arcade-whack       L2 模板：打地鼠独立版 + 生成器运行时（纯 DOM/CSS）
+apps/grid-2248          L2 模板：2248 连并独立版 + 生成器运行时（纯 DOM/CSS）
+apps/grid-water         L2 模板：倒水排序独立版 + 生成器运行时
+apps/grid-sudoku        L2 模板：数独独立版 + 生成器运行时
+apps/grid-mines         L2 模板：扫雷独立版 + 生成器运行时
+apps/grid-memory        L2 模板：记忆翻牌独立版 + 生成器运行时
+apps/arcade-snake       L2 模板：贪吃蛇独立版 + 生成器运行时
+apps/arcade-dodge       L2 模板：穿越缝隙独立版 + 生成器运行时（Canvas 2D）
+apps/grid-sokoban       L2 模板：推箱子独立版 + 生成器运行时
+apps/grid-pipe          L2 模板：接水管独立版 + 生成器运行时（SVG 管件）
+apps/grid-block         L2 模板：方块拼盘独立版 + 生成器运行时
+apps/grid-gomoku        L2 模板：五子棋独立版 + 生成器运行时
+apps/quiz-idiom         L2 模板：猜成语独立版 + 生成器运行时
+apps/studio             L3 网页游戏生成器：catalog（模板/分类/关键词/皮肤清单）+ compose（单文件 HTML 组装）+ main（交互/搜索/分类/分享链接）
+  └─ public/runtimes/   构建产物：14 个 <name>.js（由 npm run build:runtimes 生成，已 gitignore）
+scripts/build-runtimes.mjs  把各模板打成单文件 IIFE 运行时
+scripts/mobile-smoke.mjs    手机视口冒烟测试（CDP 驱动无头 Edge/Chrome，输出截图与 JSON 结果）
+scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，287 项检查：14 模板/分类搜索/分享链接/12 个导出成品离线实玩）
+scripts/rebrand.mjs         白标改名 CLI
+examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 14 个）
+docs/                       总体计划、架构与核心边界、AI 交接文档、品类总表、生成器指南、全量清单与数据、截图
+.github/workflows/ci.yml    CI：typecheck · test · build · catalog 无漂移校验
+LICENSE / CONTRIBUTING.md   开源许可（MIT）与贡献指南
+```
+
+## 文档
+
+- [总体计划（v2 · 开源白标版）：白标路径、品类内核选型、全品类覆盖策略与边界、P0/P1/P2 路线图、开源治理](docs/01-总体计划.md)
+- [全量可做游戏清单与产量质量评估：16 大类 173 个玩法模板明细（玩法/形式/内核/可调参数/质量上限/工作量/优先级/题材包），总量分期估算、S/A/B/C 质量分级、能力补齐清单与分波路线；数据源 `docs/data/games-catalog.mjs`，Excel 版 `docs/data/games-catalog.csv`，`npm run catalog` 刷新](docs/06-全量可做游戏清单与产量质量评估.md)
+- [游戏品类与适配总表：12 大类 119 行细分玩法 × 形式 × 内核/模板匹配 × 适配度 × 优先级，含形式矩阵与首发 12 模板](docs/04-游戏品类与适配总表.md)
+- [游戏生成器（Studio）使用与扩展指南：四步配置、原理、单文件导出、加新模板的 6 步、验证记录](docs/05-游戏生成器使用与扩展指南.md)
+- [架构与核心边界：白标层、内核契约、目录依赖、代码放哪、新增游戏步骤](docs/02-架构与核心边界.md)
+- [AI 交接文档：当前状态、设计决定、环境坑、下一步清单](docs/03-AI交接文档.md)

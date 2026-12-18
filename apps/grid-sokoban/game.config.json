@@ -1,0 +1,20 @@
+{
+  "id": "grid-sokoban",
+  "name": "推箱子",
+  "tagline": "推箱入位 · 步步为营",
+  "description": "经典推箱子：入门、经典、挑战三组关卡，支持撤销与最佳步数记录，把每个箱子推到目标点。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pack": "starter",
+    "undo": true
+  }
+}

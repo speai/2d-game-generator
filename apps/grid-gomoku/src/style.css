@@ -1,0 +1,139 @@
+/* 五子棋 — wooden-grid board with glossy black/white stones */
+
+.ggomoku .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.go-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+  min-height: 18px;
+}
+
+.go-status[data-state="won"] {
+  color: var(--accent-strong);
+}
+
+.go-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.goboard {
+  --cols: 13;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 1px;
+  width: min(100%, 450px, max(280px, calc(100dvh - 335px)));
+  aspect-ratio: 1;
+  padding: clamp(4px, 1.2vw, 7px);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, #b98a4e 26%, var(--surface-3));
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gocell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  background: color-mix(in srgb, #e7c896 62%, var(--surface));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-theme="noir"] .gocell,
+:root[data-theme="midnight"] .gocell,
+:root[data-theme="ember"] .gocell {
+  background: color-mix(in srgb, #8a6a44 34%, var(--surface-3));
+}
+
+.gocell.is-black,
+.gocell.is-white {
+  cursor: default;
+}
+
+.gostone {
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  animation: go-drop 140ms var(--ease-out);
+}
+
+@keyframes go-drop {
+  from {
+    transform: scale(1.25);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.is-black .gostone {
+  background: radial-gradient(circle at 34% 28%, #6b7280 0%, #1f2937 32%, #030712 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+}
+
+.is-white .gostone {
+  background: radial-gradient(circle at 34% 28%, #ffffff 0%, #f1f5f9 46%, #cbd5e1 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.32), inset 0 -1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.gocell.is-last .gostone {
+  box-shadow: 0 0 0 2px var(--accent), 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.gocell.is-win .gostone {
+  box-shadow: 0 0 0 3px #ef4444, 0 0 12px rgba(239, 68, 68, 0.7);
+}
+
+.gocell.is-win.is-last .gostone {
+  box-shadow: 0 0 0 3px #ef4444, 0 0 14px rgba(239, 68, 68, 0.8);
+}
+
+.gocell:not(.is-black):not(.is-white):hover {
+  background: color-mix(in srgb, #e7c896 50%, var(--surface));
+}
+
+.gocell:not(.is-black):not(.is-white):active {
+  transform: scale(0.94);
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0 26px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+.ggomoku .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+@media (max-height: 720px) {
+  .goboard {
+    width: min(100%, 360px, calc(100dvh - 320px));
+  }
+}

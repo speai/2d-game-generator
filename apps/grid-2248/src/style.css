@@ -1,0 +1,147 @@
+/* 2248 连并 — DOM tile board with sliding + merge feedback */
+
+.g2248 .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.board-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.board {
+  --gap: clamp(6px, 2.2vw, 10px);
+  --pad: var(--gap);
+  position: relative;
+  width: min(100%, 440px, calc(100dvh - 300px));
+  aspect-ratio: 1;
+  padding: var(--pad);
+  border-radius: var(--radius-lg);
+  background: var(--surface-3);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  touch-action: none;
+  cursor: grab;
+}
+
+.board__grid,
+.board__tiles {
+  position: absolute;
+  inset: var(--pad);
+}
+
+.board__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), 1fr);
+  grid-template-rows: repeat(var(--n, 4), 1fr);
+  gap: var(--gap);
+}
+
+.board__cell {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 46%, transparent);
+}
+
+.board__tiles {
+  pointer-events: none;
+}
+
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: calc((100% - (var(--n, 4) - 1) * var(--gap)) / var(--n, 4));
+  height: calc((100% - (var(--n, 4) - 1) * var(--gap)) / var(--n, 4));
+  border-radius: var(--radius-sm);
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: clamp(26px, 8.6vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  will-change: left, top;
+  left: calc(var(--c, 0) * (100% + var(--gap)) / var(--n, 4));
+  top: calc(var(--r, 0) * (100% + var(--gap)) / var(--n, 4));
+  transition: left 115ms var(--ease-out), top 115ms var(--ease-out), background 160ms ease, color 160ms ease;
+}
+
+.tile[data-len="3"] {
+  font-size: clamp(21px, 6.8vw, 36px);
+}
+
+.tile[data-len="4"] {
+  font-size: clamp(17px, 5.4vw, 29px);
+}
+
+.tile[data-len="5"],
+.tile[data-len="6"] {
+  font-size: clamp(14px, 4.3vw, 23px);
+}
+
+.board[data-n="3"] .tile {
+  font-size: clamp(30px, 10vw, 56px);
+}
+
+.board[data-n="5"] .tile {
+  font-size: clamp(18px, 6vw, 34px);
+}
+
+.board[data-n="5"] .tile[data-len="4"] {
+  font-size: clamp(14px, 4.6vw, 25px);
+}
+
+.tile.is-new {
+  animation: t-pop 170ms var(--ease-spring);
+}
+
+.tile.is-merged {
+  animation: t-merge 210ms var(--ease-spring);
+  z-index: 2;
+}
+
+@keyframes t-pop {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes t-merge {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: 1.14;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+.g2248 .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}

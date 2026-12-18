@@ -1,0 +1,178 @@
+/* 扫雷 — raised/hidden tiles, flat revealed cells, classic number colors */
+
+.gmines .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.mines-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.mboard {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr));
+  gap: clamp(2px, 0.7vw, 4px);
+  width: min(100%, 460px, max(250px, calc(100dvh - 370px)));
+  aspect-ratio: 1;
+  padding: clamp(4px, 1.4vw, 7px);
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  touch-action: manipulation;
+  margin: 0 auto;
+}
+
+.mboard.is-shake {
+  animation: m-shake 380ms ease;
+}
+
+@keyframes m-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-5px, 2px);
+  }
+  40% {
+    transform: translate(5px, -2px);
+  }
+  60% {
+    transform: translate(-4px, 1px);
+  }
+  80% {
+    transform: translate(3px, -1px);
+  }
+}
+
+.mcell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: clamp(3px, 0.9vw, 6px);
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 20%, var(--surface)) 0%,
+    color-mix(in srgb, var(--accent) 8%, var(--surface-2)) 100%
+  );
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: var(--text);
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: clamp(11px, 3.5vw, 18px);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 100ms ease, transform 90ms var(--ease-out);
+}
+
+.mcell:active:not(.is-revealed) {
+  transform: scale(0.94);
+}
+
+.mcell.is-revealed {
+  background: color-mix(in srgb, var(--surface) 76%, var(--surface-2));
+  box-shadow: none;
+  cursor: default;
+}
+
+.mcell.is-revealed:active {
+  transform: none;
+}
+
+.mcell svg {
+  width: 68%;
+  height: 68%;
+  display: block;
+}
+
+.mcell.is-flag {
+  color: var(--accent-strong);
+}
+
+.mcell.is-flag.is-wrong {
+  background: color-mix(in srgb, #ef4444 18%, var(--surface));
+  color: #dc2626;
+}
+
+.mcell.is-mine {
+  color: #334155;
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+}
+
+.mcell.is-exploded {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.mcell.is-n1 {
+  color: #3b82f6;
+}
+.mcell.is-n2 {
+  color: #16a34a;
+}
+.mcell.is-n3 {
+  color: #ef4444;
+}
+.mcell.is-n4 {
+  color: #818cf8;
+}
+.mcell.is-n5 {
+  color: #d97706;
+}
+.mcell.is-n6 {
+  color: #06b6d4;
+}
+.mcell.is-n7 {
+  color: var(--text);
+}
+.mcell.is-n8 {
+  color: var(--text-dim);
+}
+
+.mboard[data-difficulty="hard"] .mcell {
+  font-size: clamp(9px, 2.9vw, 15px);
+  border-radius: 4px;
+}
+
+.mboard[data-difficulty="hard"] {
+  gap: 2px;
+  padding: 4px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+.btn--sm[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.gmines .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}

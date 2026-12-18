@@ -1,0 +1,19 @@
+{
+  "name": "@games/grid-2248",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4176 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/kernel-2248": "*",
+    "@games/ui": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

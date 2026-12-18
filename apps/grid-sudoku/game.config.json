@@ -1,0 +1,20 @@
+{
+  "id": "grid-sudoku",
+  "name": "数独",
+  "tagline": "九宫格 · 一题一解",
+  "description": "三档难度的经典数独，每道题都由内核保证唯一解，支持笔记模式、擦除、提示与计时挑战。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "hints": 3
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "grid-gomoku",
+  "name": "五子棋",
+  "tagline": "落子成五，人机对弈",
+  "description": "经典五子棋人机对战：13×13 / 15×15 棋盘，轻松、标准、大师三档 AI，可选先手或后手。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 13,
+    "ai": "normal",
+    "first": "human"
+  }
+}

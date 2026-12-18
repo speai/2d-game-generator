@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+// Builds every game template into a single IIFE runtime bundle that the Studio
+// (apps/studio) loads for live preview and inlines into exported single-file games.
+//
+//   apps/demo-2048/vite.runtime.config.ts      -> apps/studio/public/runtimes/2048.js
+//   apps/arcade-whack/vite.runtime.config.ts   -> apps/studio/public/runtimes/whack.js
+//
+// Usage: node scripts/build-runtimes.mjs   (or `npm run build:runtimes`)
+
+import { spawn } from 'node:child_process';
+import { existsSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+const TEMPLATES = [
+  { app: 'apps/demo-2048', out: 'apps/studio/public/runtimes/2048.js' },
+  { app: 'apps/arcade-whack', out: 'apps/studio/public/runtimes/whack.js' },
+  { app: 'apps/grid-2248', out: 'apps/studio/public/runtimes/2248.js' },
+  { app: 'apps/grid-water', out: 'apps/studio/public/runtimes/water.js' },
+  { app: 'apps/grid-sudoku', out: 'apps/studio/public/runtimes/sudoku.js' },
+  { app: 'apps/grid-mines', out: 'apps/studio/public/runtimes/mines.js' },
+  { app: 'apps/grid-memory', out: 'apps/studio/public/runtimes/memory.js' },
+  { app: 'apps/arcade-snake', out: 'apps/studio/public/runtimes/snake.js' },
+  { app: 'apps/arcade-dodge', out: 'apps/studio/public/runtimes/dodge.js' },
+  { app: 'apps/grid-sokoban', out: 'apps/studio/public/runtimes/sokoban.js' },
+  { app: 'apps/grid-pipe', out: 'apps/studio/public/runtimes/pipe.js' },
+  { app: 'apps/grid-block', out: 'apps/studio/public/runtimes/block.js' },
+  { app: 'apps/grid-gomoku', out: 'apps/studio/public/runtimes/gomoku.js' },
+  { app: 'apps/quiz-idiom', out: 'apps/studio/public/runtimes/idiom.js' },
+];
+
+const viteBin = [
+  join(root, 'node_modules', 'vite', 'bin', 'vite.js'),
+  join(root, 'apps', 'demo-2048', 'node_modules', 'vite', 'bin', 'vite.js'),
+].find((p) => existsSync(p));
+
+if (!viteBin) {
+  console.error('vite not found. Run `npm install` at the repo root first.');
+  process.exit(1);
+}
+
+function run(cwd, args) {
+  return new Promise((resolveRun, rejectRun) => {
+    const child = spawn(process.execPath, args, { cwd, stdio: 'inherit' });
+    child.on('error', rejectRun);
+    child.on('exit', (code) => (code === 0 ? resolveRun() : rejectRun(new Error(`exit ${code}`))));
+  });
+}
+
+const failures = [];
+
+for (const template of TEMPLATES) {
+  const cwd = join(root, template.app);
+  console.log(`\n▸ building runtime: ${template.app} → ${template.out}`);
+  try {
+    await run(cwd, [viteBin, 'build', '--config', 'vite.runtime.config.ts']);
+    const outFile = join(root, template.out);
+    if (!existsSync(outFile)) {
+      throw new Error(`expected output missing: ${template.out}`);
+    }
+    const kb = (statSync(outFile).size / 1024).toFixed(1);
+    console.log(`  ✓ ${template.out} (${kb} KB)`);
+  } catch (error) {
+    failures.push(`${template.app}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+if (failures.length > 0) {
+  console.error(`\n✗ runtime build failed:\n  ${failures.join('\n  ')}`);
+  process.exit(1);
+}
+
+console.log(`\n✓ ${TEMPLATES.length} template runtimes ready in apps/studio/public/runtimes/`);

@@ -1,0 +1,719 @@
+import type { ThemeName } from '@games/ui';
+
+/** One visual skin. Colors mirror packages/ui/src/tokens.css ([data-theme="…"]). */
+export interface SkinSpec {
+  id: ThemeName;
+  name: string;
+  mood: string;
+  dark: boolean;
+  /** Page background (= browser theme-color / skin swatch). */
+  bg: string;
+  accent: string;
+  /** Text color placed on top of the accent color. */
+  ink: string;
+  /** Canvas board color for the 2048 template swatch. */
+  board: string;
+}
+
+export const SKINS: readonly SkinSpec[] = [
+  { id: 'cream', name: '奶油', mood: '暖白 · 原版手感', dark: false, bg: '#faf8ef', accent: '#f5a623', ink: '#1b1405', board: '#b9aa99' },
+  { id: 'noir', name: '暗夜', mood: '深黑 · 霓虹高亮', dark: true, bg: '#0c0f15', accent: '#fbbf24', ink: '#1b1405', board: '#1a202b' },
+  { id: 'mint', name: '薄荷', mood: '清爽 · 薄荷绿', dark: false, bg: '#f0faf7', accent: '#14b8a6', ink: '#03201c', board: '#7fb3a6' },
+  { id: 'sakura', name: '樱花', mood: '甜系 · 樱花粉', dark: false, bg: '#fff5f7', accent: '#ec4899', ink: '#2a0616', board: '#e3afc0' },
+  { id: 'midnight', name: '午夜', mood: '深蓝 · 冷调科技', dark: true, bg: '#070b18', accent: '#60a5fa', ink: '#051226', board: '#111c33' },
+  { id: 'ember', name: '余烬', mood: '暗红 · 暖调炉火', dark: true, bg: '#140d0b', accent: '#fb923c', ink: '#2a1305', board: '#2a1a15' },
+];
+
+export const THEME_COLORS: Record<ThemeName, string> = {
+  cream: '#faf8ef',
+  noir: '#0c0f15',
+  mint: '#f0faf7',
+  sakura: '#fff5f7',
+  midnight: '#070b18',
+  ember: '#140d0b',
+};
+
+export type TemplateId =
+  | '2048'
+  | 'whack'
+  | '2248'
+  | 'water'
+  | 'sudoku'
+  | 'mines'
+  | 'memory'
+  | 'snake'
+  | 'dodge'
+  | 'sokoban'
+  | 'pipe'
+  | 'block'
+  | 'gomoku'
+  | 'idiom';
+
+export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz';
+
+export const CATEGORIES: readonly { id: TemplateCategory | 'all'; label: string }[] = [
+  { id: 'all', label: '全部' },
+  { id: 'merge', label: '数字合并' },
+  { id: 'arcade', label: '街机反应' },
+  { id: 'puzzle', label: '网格益智' },
+  { id: 'board', label: '棋类对弈' },
+  { id: 'quiz', label: '问答知识' },
+];
+
+export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
+  '2048': 'merge',
+  '2248': 'merge',
+  whack: 'arcade',
+  snake: 'arcade',
+  dodge: 'arcade',
+  water: 'puzzle',
+  sudoku: 'puzzle',
+  mines: 'puzzle',
+  memory: 'puzzle',
+  sokoban: 'puzzle',
+  pipe: 'puzzle',
+  block: 'puzzle',
+  gomoku: 'board',
+  idiom: 'quiz',
+};
+
+/** Extra search keywords per template (beyond name / summary / kernel / badge). */
+export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
+  '2048': ['2048', '数字', '合并', '滑动', '益智'],
+  '2248': ['2248', '连并', '2048', '数字', '滑动', '合并'],
+  whack: ['打地鼠', '地鼠', '反应', '手速', '街机', 'whack'],
+  snake: ['贪吃蛇', '蛇', 'snake', '街机', '方向键'],
+  dodge: ['穿越缝隙', '飞翔', '小鸟', '管道', 'dodge', '街机'],
+  water: ['倒水', '排序', '试管', '分类', 'water', 'sort'],
+  sudoku: ['数独', 'sudoku', '九宫格', '逻辑'],
+  mines: ['扫雷', 'minesweeper', '雷', '标旗'],
+  memory: ['记忆', '翻牌', '配对', 'memory', '翻翻乐'],
+  sokoban: ['推箱子', '箱子', '仓库', 'sokoban', '关卡'],
+  pipe: ['接水管', '水管', '管道', '旋转', 'pipe', '连通'],
+  block: ['方块', '拼盘', '俄罗斯方块', 'block', '拼图', '消除'],
+  gomoku: ['五子棋', '五子', '连珠', '棋', 'gomoku', '人机', 'AI'],
+  idiom: ['猜成语', '成语', '问答', 'quiz', '知识', '答题'],
+};
+
+export interface ChoiceSpec {
+  value: string;
+  label: string;
+  note?: string;
+}
+
+export interface OptionSpec {
+  key: string;
+  label: string;
+  default: string;
+  choices: readonly ChoiceSpec[];
+}
+
+export interface TemplateSpec {
+  id: TemplateId;
+  /** Runtime bundle file name under /runtimes/ (built by `npm run build:runtimes`). */
+  runtime: string;
+  name: string;
+  badge: string;
+  kernel: string;
+  summary: string;
+  features: readonly string[];
+  defName: string;
+  defTagline: string;
+  defDescription: string;
+  /** Generic card art: one display glyph on a two-stop gradient (used by batch-2 templates). */
+  glyph: string;
+  toneA: string;
+  toneB: string;
+  options: readonly OptionSpec[];
+  /** Converts wizard answers (strings) into the template's `game` config JSON. */
+  toGameConfig(answers: Record<string, string>): Record<string, unknown>;
+}
+
+export const TEMPLATES: readonly TemplateSpec[] = [
+  {
+    id: '2048',
+    runtime: '2048.js',
+    name: '数字合并',
+    badge: '网格内核',
+    kernel: 'kernel-grid',
+    summary: '滑动合并相同数字，一路合到目标值。三秒上手，停不下来。',
+    features: ['滑动 + 方向键操作', '合并粒子 / 震屏 / 音效', '10 步撤销 · 断点续玩 · 最高分'],
+    defName: '2048',
+    defTagline: '滑动合并，冲击 2048',
+    defDescription: '滑动合并相同数字，看看你能不能合出 2048。',
+    glyph: '2',
+    toneA: '#eee4da',
+    toneB: '#f2b179',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '4',
+        choices: [
+          { value: '4', label: '4 × 4', note: '经典' },
+          { value: '5', label: '5 × 5', note: '大棋盘' },
+          { value: '3', label: '3 × 3', note: '速战' },
+        ],
+      },
+      {
+        key: 'target',
+        label: '通关目标',
+        default: '2048',
+        choices: [
+          { value: '1024', label: '1024', note: '轻松' },
+          { value: '2048', label: '2048', note: '标准' },
+          { value: '4096', label: '4096', note: '硬核' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), target: Number(a.target) }),
+  },
+  {
+    id: 'whack',
+    runtime: 'whack.js',
+    name: '打地鼠',
+    badge: '街机内核',
+    kernel: 'kernel-whack',
+    summary: '地鼠随机冒头，点中得分；金色地鼠三倍分，炸弹会扣分还断连击。',
+    features: ['实时固定步长模拟', '连击加成 + 金鼠 + 炸弹', '音效 / 震屏 / 触觉 · 最高分'],
+    defName: '打地鼠',
+    defTagline: '看准了再敲',
+    defDescription: '看准了再敲：连击加分、金鼠三倍、别碰炸弹。',
+    glyph: '鼠',
+    toneA: '#edf6ee',
+    toneB: '#a06c42',
+    options: [
+      {
+        key: 'duration',
+        label: '每局时长',
+        default: '30',
+        choices: [
+          { value: '15', label: '15 秒', note: '速战' },
+          { value: '30', label: '30 秒', note: '标准' },
+          { value: '45', label: '45 秒', note: '耐力' },
+          { value: '60', label: '60 秒', note: '马拉松' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '慢节奏 · 少炸弹' },
+          { value: 'normal', label: '标准', note: '均衡' },
+          { value: 'hard', label: '手速', note: '更快 · 更多炸弹' },
+        ],
+      },
+      {
+        key: 'holes',
+        label: '洞位数',
+        default: '9',
+        choices: [
+          { value: '6', label: '6 洞', note: '2 行' },
+          { value: '9', label: '9 洞', note: '3 行' },
+          { value: '12', label: '12 洞', note: '4 行' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ durationMs: Number(a.duration) * 1000, difficulty: a.difficulty, holes: Number(a.holes) }),
+  },
+  {
+    id: '2248',
+    runtime: '2248.js',
+    name: '2248 连并',
+    badge: '网格内核',
+    kernel: 'kernel-2248',
+    summary: '2048 的加强版：3×3 到 5×5 棋盘，目标最高 8192，还能开启八向斜滑。',
+    features: ['四向 / 八向滑动 + 方向键', '10 步撤销 · 新块弹跳 / 合并动效', '本地最高分 · 六套皮肤'],
+    defName: '2248 连并',
+    defTagline: '滑动合并，冲击 2048',
+    defDescription: '滑动合并相同数字：4×4 到 5×5、目标 2048 到 8192，还能开启八向滑动。',
+    glyph: '合',
+    toneA: '#ffe8c2',
+    toneB: '#f7b955',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '4',
+        choices: [
+          { value: '4', label: '4 × 4', note: '经典' },
+          { value: '5', label: '5 × 5', note: '大棋盘' },
+          { value: '3', label: '3 × 3', note: '速战' },
+        ],
+      },
+      {
+        key: 'target',
+        label: '达成目标',
+        default: '2048',
+        choices: [
+          { value: '2048', label: '2048', note: '标准' },
+          { value: '4096', label: '4096', note: '进阶' },
+          { value: '8192', label: '8192', note: '硬核' },
+        ],
+      },
+      {
+        key: 'diagonals',
+        label: '滑动方向',
+        default: '0',
+        choices: [
+          { value: '0', label: '四向', note: '经典 2048 手感' },
+          { value: '1', label: '八向', note: '斜着滑也能合并' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({
+      size: Number(a.size),
+      target: Number(a.target),
+      diagonals: a.diagonals === '1',
+    }),
+  },
+  {
+    id: 'water',
+    runtime: 'water.js',
+    name: '倒水排序',
+    badge: '网格内核',
+    kernel: 'kernel-water',
+    summary: '点选两支试管倒水，把五颜六色的液体各归各位；每一关都由求解器验证可解。',
+    features: ['求解器校验可解 · 提示一步', '20 步撤销 · 逐关升级', '零图片资源 · 六套皮肤'],
+    defName: '倒水排序',
+    defTagline: '倒一倒，颜色各归各位',
+    defDescription: '把混在一起的彩色液体按颜色分好，倒水排序一关接一关。',
+    glyph: '分',
+    toneA: '#dbeafe',
+    toneB: '#7dd3fc',
+    options: [
+      {
+        key: 'colors',
+        label: '颜色数量',
+        default: '5',
+        choices: [
+          { value: '4', label: '4 色', note: '轻松' },
+          { value: '5', label: '5 色', note: '标准' },
+          { value: '6', label: '6 色', note: '挑战' },
+        ],
+      },
+      {
+        key: 'empties',
+        label: '空管数量',
+        default: '2',
+        choices: [
+          { value: '2', label: '2 支空管', note: '更从容' },
+          { value: '1', label: '1 支空管', note: '一步都不能错' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ colors: Number(a.colors), empties: Number(a.empties) }),
+  },
+  {
+    id: 'sudoku',
+    runtime: 'sudoku.js',
+    name: '数独',
+    badge: '网格内核',
+    kernel: 'kernel-sudoku',
+    summary: '每道题由内核随机生成并保证唯一解；三档难度，支持笔记、擦除与计时挑战。',
+    features: ['唯一解校验 · 三档难度', '笔记模式 / 提示 / 失误统计', '按难度记录最佳用时'],
+    defName: '数独',
+    defTagline: '九宫格，一题一解',
+    defDescription: '轻松、标准、大师三档数独，支持笔记、提示和计时挑战。',
+    glyph: '数',
+    toneA: '#ede9fe',
+    toneB: '#c4b5fd',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '42 个已知数' },
+          { value: 'normal', label: '标准', note: '34 个已知数' },
+          { value: 'hard', label: '大师', note: '27 个已知数' },
+        ],
+      },
+      {
+        key: 'hints',
+        label: '提示次数',
+        default: '3',
+        choices: [
+          { value: '3', label: '3 次', note: '标准' },
+          { value: '5', label: '5 次', note: '更友好' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, hints: Number(a.hints) }),
+  },
+  {
+    id: 'mines',
+    runtime: 'mines.js',
+    name: '扫雷',
+    badge: '网格内核',
+    kernel: 'kernel-mines',
+    summary: '首点必安全的经典扫雷：零格自动扩散，长按标旗，从 9×9 一路扫到 16×16。',
+    features: ['首点安全 · 零格自动扩散', '长按 / 右键 / 标旗模式', '按难度记录最佳用时'],
+    defName: '扫雷',
+    defTagline: '方格之间，步步为营',
+    defDescription: '经典扫雷三档难度，首点必安全，支持标旗与最佳用时。',
+    glyph: '雷',
+    toneA: '#fee2e2',
+    toneB: '#fca5a5',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'easy',
+        choices: [
+          { value: 'easy', label: '初级', note: '9×9 · 10 雷' },
+          { value: 'normal', label: '中级', note: '12×12 · 24 雷' },
+          { value: 'hard', label: '高级', note: '16×16 · 40 雷' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty }),
+  },
+  {
+    id: 'memory',
+    runtime: 'memory.js',
+    name: '记忆翻牌',
+    badge: '网格内核',
+    kernel: 'kernel-memory',
+    summary: '翻两张牌找相同图案：12 / 16 / 20 张牌，水果、动物、太空三套主题。',
+    features: ['3D 翻牌动画 · 配对反馈', '三套 emoji 主题', '按牌数记录最少步数'],
+    defName: '记忆翻牌',
+    defTagline: '翻开回忆，配对成双',
+    defDescription: '翻牌配对：12–20 张牌、水果动物太空三套主题，用最少步数全部配完。',
+    glyph: '牌',
+    toneA: '#fce7f3',
+    toneB: '#f9a8d4',
+    options: [
+      {
+        key: 'cards',
+        label: '牌数',
+        default: '16',
+        choices: [
+          { value: '12', label: '12 张', note: '6 对 · 轻松' },
+          { value: '16', label: '16 张', note: '8 对 · 标准' },
+          { value: '20', label: '20 张', note: '10 对 · 挑战' },
+        ],
+      },
+      {
+        key: 'theme',
+        label: '图案主题',
+        default: 'fruit',
+        choices: [
+          { value: 'fruit', label: '水果', note: '🍎 🍌 🍇' },
+          { value: 'animal', label: '动物', note: '🐶 🐱 🐼' },
+          { value: 'space', label: '太空', note: '🚀 🪐 ⭐' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pairs: Number(a.cards) / 2, theme: a.theme }),
+  },
+  {
+    id: 'snake',
+    runtime: 'snake.js',
+    name: '贪吃蛇',
+    badge: '街机内核',
+    kernel: 'kernel-snake',
+    summary: '滑动、方向键或屏幕方向键操控，越吃越长；三档节奏，可开穿墙模式。',
+    features: ['60Hz 固定步长模拟', '滑动 + 键盘 + 屏幕方向键', '穿墙 / 撞墙 · 本地最高分'],
+    defName: '贪吃蛇',
+    defTagline: '越吃越长，别咬到自己',
+    defDescription: '经典贪吃蛇：16–24 格棋盘，慢 / 标准 / 快三档速度，可开启穿墙模式。',
+    glyph: '蛇',
+    toneA: '#dcfce7',
+    toneB: '#86efac',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '16',
+        choices: [
+          { value: '16', label: '16 × 16', note: '标准' },
+          { value: '20', label: '20 × 20', note: '大棋盘' },
+          { value: '24', label: '24 × 24', note: '超大' },
+        ],
+      },
+      {
+        key: 'speed',
+        label: '速度',
+        default: 'normal',
+        choices: [
+          { value: 'slow', label: '慢速', note: '220ms / 步' },
+          { value: 'normal', label: '标准', note: '160ms / 步' },
+          { value: 'fast', label: '快速', note: '110ms / 步' },
+        ],
+      },
+      {
+        key: 'wrap',
+        label: '边界规则',
+        default: '0',
+        choices: [
+          { value: '0', label: '撞墙结束', note: '经典' },
+          { value: '1', label: '穿墙模式', note: '从另一侧钻出来' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), speed: a.speed, wrap: a.wrap === '1' }),
+  },
+  {
+    id: 'dodge',
+    runtime: 'dodge.js',
+    name: '穿越缝隙',
+    badge: '街机内核',
+    kernel: 'kernel-dodge',
+    summary: '点一下起飞，穿过一道道管道缝隙；物理固定 10ms 切片，任何刷新率手感一致。',
+    features: ['Canvas 2D · 跟随皮肤换配色', '点屏 / 空格 / 方向键拍翼', '三档难度 · 本地最高分'],
+    defName: '穿越缝隙',
+    defTagline: '轻点起飞，穿过每一道缝',
+    defDescription: '轻点起飞，穿过管道缝隙，轻松、标准、硬核三档难度挑战最高分。',
+    glyph: '飞',
+    toneA: '#cffafe',
+    toneB: '#67e8f9',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '宽缝 · 慢速' },
+          { value: 'normal', label: '标准', note: '均衡' },
+          { value: 'hard', label: '硬核', note: '窄缝 · 高速' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty }),
+  },
+  {
+    id: 'sokoban',
+    runtime: 'sokoban.js',
+    name: '推箱子',
+    badge: '网格内核',
+    kernel: 'kernel-sokoban',
+    summary: '经典仓库番：把所有箱子推到目标点。三档关卡包共 20 关，每一关都经求解器验证可解。',
+    features: ['20 关 · 全部可解校验', '撤销 / 重开 / 滑动操作', '逐关解锁 · 进度存档'],
+    defName: '推箱子',
+    defTagline: '把箱子推到目标点',
+    defDescription: '三档关卡包共 20 关推箱子，支持撤销与滑动操作，逐关解锁自动存档。',
+    glyph: '推',
+    toneA: '#fef3c7',
+    toneB: '#f59e0b',
+    options: [
+      {
+        key: 'pack',
+        label: '关卡包',
+        default: 'starter',
+        choices: [
+          { value: 'starter', label: '入门', note: '6 关 · 轻松上手' },
+          { value: 'classic', label: '经典', note: '8 关 · 标准' },
+          { value: 'expert', label: '高手', note: '6 关 · 烧脑' },
+        ],
+      },
+      {
+        key: 'undo',
+        label: '撤销',
+        default: '1',
+        choices: [
+          { value: '1', label: '可撤销', note: '随意反悔' },
+          { value: '0', label: '无撤销', note: '一步定生死' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pack: a.pack, undo: a.undo === '1' }),
+  },
+  {
+    id: 'pipe',
+    runtime: 'pipe.js',
+    name: '接水管',
+    badge: '网格内核',
+    kernel: 'kernel-pipe',
+    summary: '旋转每一格的弯管与直管，把左上角的源头一路接通到右下角的终点。',
+    features: ['4×4 – 6×6 随机生成', '右键 / Shift 反向旋转', '限时模式 · 最佳步数'],
+    defName: '接水管',
+    defTagline: '转一转，把水接通',
+    defDescription: '旋转管道把源头和终点接通：4×4 到 6×6，可选 60 / 120 秒限时挑战。',
+    glyph: '管',
+    toneA: '#ccfbf1',
+    toneB: '#14b8a6',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '4',
+        choices: [
+          { value: '4', label: '4 × 4', note: '轻松' },
+          { value: '5', label: '5 × 5', note: '标准' },
+          { value: '6', label: '6 × 6', note: '挑战' },
+        ],
+      },
+      {
+        key: 'limit',
+        label: '限时',
+        default: '0',
+        choices: [
+          { value: '0', label: '不限时', note: '慢慢想' },
+          { value: '60', label: '60 秒', note: '速战' },
+          { value: '120', label: '120 秒', note: '耐力' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), limitSec: Number(a.limit) }),
+  },
+  {
+    id: 'block',
+    runtime: 'block.js',
+    name: '方块拼盘',
+    badge: '网格内核',
+    kernel: 'kernel-block',
+    summary: '把三块随机形状拖进棋盘，整行整列摆满就消除；连消加倍模式越消越爽。',
+    features: ['8×8 / 9×9 棋盘', '经典 / 大块两套形状', '连消加倍 · 最高分'],
+    defName: '方块拼盘',
+    defTagline: '拖一拖，摆满就消',
+    defDescription: '拖拽方块拼满整行整列消除：经典与大块两套形状，8×8 / 9×9 棋盘，连消加倍。',
+    glyph: '块',
+    toneA: '#e0e7ff',
+    toneB: '#6366f1',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '8',
+        choices: [
+          { value: '8', label: '8 × 8', note: '标准' },
+          { value: '9', label: '9 × 9', note: '大棋盘' },
+        ],
+      },
+      {
+        key: 'shapes',
+        label: '形状包',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '经典', note: '16 种形状' },
+          { value: 'big', label: '大块', note: '含 3×3 与 5 格长条' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '计分模式',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '经典', note: '稳扎稳打' },
+          { value: 'combo', label: '连消加倍', note: '连续清行翻倍' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), shapes: a.shapes, mode: a.mode }),
+  },
+  {
+    id: 'gomoku',
+    runtime: 'gomoku.js',
+    name: '五子棋',
+    badge: '棋类内核',
+    kernel: 'kernel-gomoku',
+    summary: '经典五子棋人机对战：三档 AI 从轻松到大师，可选先手后手，支持悔棋。',
+    features: ['13×13 / 15×15 棋盘', '轻松 / 标准 / 大师三档 AI', '先手后手可选 · 悔棋'],
+    defName: '五子棋',
+    defTagline: '落子成五，人机对弈',
+    defDescription: '五子棋人机对战：13×13 或 15×15 棋盘，三档 AI，先手后手可选，支持悔棋。',
+    glyph: '棋',
+    toneA: '#f5e6c8',
+    toneB: '#b98a4e',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '13',
+        choices: [
+          { value: '13', label: '13 × 13', note: '经典' },
+          { value: '15', label: '15 × 15', note: '标准棋盘' },
+        ],
+      },
+      {
+        key: 'ai',
+        label: '电脑水平',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '新手友好' },
+          { value: 'normal', label: '标准', note: '有攻有守' },
+          { value: 'hard', label: '大师', note: '会算一步回击' },
+        ],
+      },
+      {
+        key: 'first',
+        label: '谁先手',
+        default: 'human',
+        choices: [
+          { value: 'human', label: '我先手', note: '你执黑棋' },
+          { value: 'ai', label: '电脑先手', note: '你执白棋' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), ai: a.ai, first: a.first }),
+  },
+  {
+    id: 'idiom',
+    runtime: 'idiom.js',
+    name: '猜成语',
+    badge: '问答内核',
+    kernel: 'kernel-idiom',
+    summary: '看释义四选一猜成语：60 个常用成语分三档题库，可选首字提示，每局 10 / 15 / 20 题。',
+    features: ['三档题库 · 60 个成语', '首字提示可开关', '连对计分 · 历史最佳'],
+    defName: '猜成语',
+    defTagline: '看释义，选成语',
+    defDescription: '看释义四选一猜成语：三档题库、首字提示可开关、连对计分，每局 10–20 题。',
+    glyph: '成',
+    toneA: '#ffe4ec',
+    toneB: '#ec4899',
+    options: [
+      {
+        key: 'bank',
+        label: '题库',
+        default: 'starter',
+        choices: [
+          { value: 'starter', label: '入门', note: '耳熟能详的 20 个' },
+          { value: 'classic', label: '进阶', note: '常用成语 20 个' },
+          { value: 'master', label: '高手', note: '稍冷门 20 个' },
+        ],
+      },
+      {
+        key: 'count',
+        label: '题目数量',
+        default: '10',
+        choices: [
+          { value: '10', label: '10 题', note: '标准' },
+          { value: '15', label: '15 题', note: '加长' },
+          { value: '20', label: '20 题', note: '整库挑战' },
+        ],
+      },
+      {
+        key: 'hint',
+        label: '首字提示',
+        default: '0',
+        choices: [
+          { value: '0', label: '关闭', note: '全靠自己' },
+          { value: '1', label: '开启', note: '显示首字 ○○○' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ bank: a.bank, count: Number(a.count), hint: a.hint === '1' }),
+  },
+];
+
+export interface UpcomingSpec {
+  name: string;
+  badge: string;
+  note: string;
+}
+
+/** Roadmap templates (see docs/04-游戏品类与适配总表.md). Shown as disabled cards. */
+export const UPCOMING: readonly UpcomingSpec[] = [
+  { name: '三消', badge: '网格内核', note: 'Match-3' },
+  { name: '打砖块', badge: '街机内核', note: 'Breakout' },
+  { name: '合成大西瓜', badge: '物理内核', note: 'Suika' },
+  { name: '知识问答', badge: '问答内核', note: 'Quiz' },
+];
+
+export function templateById(id: TemplateId): TemplateSpec {
+  const found = TEMPLATES.find((t) => t.id === id);
+  if (!found) throw new Error(`Unknown template: ${id}`);
+  return found;
+}

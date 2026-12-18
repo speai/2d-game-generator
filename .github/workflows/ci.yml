@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    name: typecheck · test · build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build runtimes, apps and studio
+        run: npm run build
+
+      - name: Catalog is up to date
+        run: |
+          npm run catalog
+          git diff --exit-code -- docs/06-全量可做游戏清单与产量质量评估.md docs/data/games-catalog.mjs docs/data/games-catalog.csv

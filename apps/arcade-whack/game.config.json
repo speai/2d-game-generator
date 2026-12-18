@@ -1,0 +1,16 @@
+{
+  "id": "arcade-whack",
+  "name": "打地鼠",
+  "tagline": "街机内核 · 看准了再敲",
+  "description": "街机实时内核驱动的打地鼠：连击加分、金鼠三倍、别碰炸弹",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:"
+}

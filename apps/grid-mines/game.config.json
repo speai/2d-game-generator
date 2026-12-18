@@ -1,0 +1,19 @@
+{
+  "id": "grid-mines",
+  "name": "扫雷",
+  "tagline": "方格之间 · 步步为营",
+  "description": "经典扫雷三档难度：首点必安全，零格自动扩散，支持标旗模式与长按标旗，挑战最快通关时间。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "easy"
+  }
+}

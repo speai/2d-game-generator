@@ -1,0 +1,215 @@
+/* 贪吃蛇 — DOM grid, diff-rendered cells, compact D-pad */
+
+.gsnake .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.snake-wrap {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.snake-board {
+  width: min(100%, 440px, max(240px, calc(100dvh - 380px)));
+  aspect-ratio: 1;
+  padding: clamp(5px, 1.6vw, 8px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-3);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  touch-action: none;
+}
+
+.snake-board.is-shake {
+  animation: sn-shake 340ms ease;
+}
+
+@keyframes sn-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-4px, 2px);
+  }
+  50% {
+    transform: translate(4px, -2px);
+  }
+  75% {
+    transform: translate(-3px, 1px);
+  }
+}
+
+.snake-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 16), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 16), minmax(0, 1fr));
+  gap: clamp(1px, 0.45vw, 2.5px);
+  width: 100%;
+  height: 100%;
+}
+
+.sq {
+  display: block;
+  border-radius: 24%;
+  background: color-mix(in srgb, var(--surface) 46%, transparent);
+  transition: background-color 80ms linear;
+}
+
+.sq.is-body {
+  background: color-mix(in srgb, var(--accent) 64%, var(--surface-2));
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+}
+
+.sq.is-head {
+  position: relative;
+  z-index: 1;
+  border-radius: 30%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-strong) 55%, transparent);
+}
+
+.sq.is-head::before,
+.sq.is-head::after {
+  content: '';
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--accent-ink);
+}
+
+.sq.is-head[data-dir="right"]::before {
+  left: 56%;
+  top: 22%;
+}
+.sq.is-head[data-dir="right"]::after {
+  left: 56%;
+  top: 56%;
+}
+.sq.is-head[data-dir="left"]::before {
+  left: 22%;
+  top: 22%;
+}
+.sq.is-head[data-dir="left"]::after {
+  left: 22%;
+  top: 56%;
+}
+.sq.is-head[data-dir="up"]::before {
+  left: 22%;
+  top: 22%;
+}
+.sq.is-head[data-dir="up"]::after {
+  left: 56%;
+  top: 22%;
+}
+.sq.is-head[data-dir="down"]::before {
+  left: 22%;
+  top: 56%;
+}
+.sq.is-head[data-dir="down"]::after {
+  left: 56%;
+  top: 56%;
+}
+
+.sq.is-food {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fca5a5 0%, #ef4444 72%);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.55);
+  animation: sn-food 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes sn-food {
+  from {
+    scale: 0.82;
+  }
+  to {
+    scale: 1.06;
+  }
+}
+
+.start-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  z-index: 2;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 84%, transparent);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-2);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.start-tip.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, clamp(44px, 12.5vw, 52px));
+  grid-template-rows: repeat(3, clamp(44px, 12.5vw, 52px));
+  gap: 6px;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.dpad__btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--surface);
+  color: var(--accent-strong);
+  box-shadow: var(--shadow-1), inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms var(--ease-out), background-color 110ms ease;
+}
+
+.dpad__btn:active {
+  transform: scale(0.92);
+  background: var(--accent-soft);
+}
+
+.dpad__btn--up {
+  grid-area: 1 / 2;
+}
+.dpad__btn--left {
+  grid-area: 2 / 1;
+}
+.dpad__btn--right {
+  grid-area: 2 / 3;
+}
+.dpad__btn--down {
+  grid-area: 3 / 2;
+}
+
+.dpad__hub {
+  grid-area: 2 / 2;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface-3) 70%, transparent);
+  border: 1px solid var(--border);
+}
+
+.gsnake .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}

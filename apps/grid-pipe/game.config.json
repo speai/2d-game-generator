@@ -1,0 +1,20 @@
+{
+  "id": "grid-pipe",
+  "name": "接水管",
+  "tagline": "转一转，把水送过去",
+  "description": "旋转管件接通起点到终点：4×4 到 6×6 三种尺寸，可选限时挑战，每一局都由生成算法保证可解。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 4,
+    "limitSec": 0
+  }
+}

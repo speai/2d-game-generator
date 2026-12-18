@@ -1,0 +1,136 @@
+/*
+ * Design tokens shared by every game.
+ * A "skin" is just a [data-theme] block overriding these variables.
+ * Add a new theme here; canvas palettes live next to each game.
+ */
+:root {
+  --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-num: "SF Pro Rounded", "Inter", "Segoe UI", system-ui, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+  --dur-slow: 360ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --app-max-width: 520px;
+}
+
+:root[data-theme="cream"] {
+  --bg: #faf8ef;
+  --bg-glow: #fff3dc;
+  --surface: #ffffff;
+  --surface-2: #f3eee4;
+  --surface-3: #e7e0d3;
+  --border: rgba(94, 76, 56, 0.12);
+  --text: #3b332b;
+  --text-dim: #8a7f72;
+  --accent: #f5a623;
+  --accent-strong: #d97706;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-ink: #1b1405;
+  --shadow-1: 0 1px 2px rgba(60, 42, 20, 0.06), 0 8px 24px rgba(60, 42, 20, 0.08);
+  --shadow-2: 0 18px 50px rgba(60, 42, 20, 0.2);
+  --scrim: rgba(48, 36, 22, 0.45);
+}
+
+:root[data-theme="noir"] {
+  --bg: #0c0f15;
+  --bg-glow: #16233c;
+  --surface: #161b25;
+  --surface-2: #1e2532;
+  --surface-3: #283142;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eef2f8;
+  --text-dim: #8e9bb0;
+  --accent: #fbbf24;
+  --accent-strong: #f59e0b;
+  --accent-soft: rgba(251, 191, 36, 0.14);
+  --accent-ink: #1b1405;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(4, 6, 10, 0.62);
+}
+
+:root[data-theme="mint"] {
+  --bg: #f0faf7;
+  --bg-glow: #d7f5ed;
+  --surface: #ffffff;
+  --surface-2: #e6f6f1;
+  --surface-3: #d3ebe3;
+  --border: rgba(18, 92, 80, 0.12);
+  --text: #143a33;
+  --text-dim: #5c8279;
+  --accent: #14b8a6;
+  --accent-strong: #0d9488;
+  --accent-soft: rgba(20, 184, 166, 0.14);
+  --accent-ink: #03201c;
+  --shadow-1: 0 1px 2px rgba(10, 70, 60, 0.06), 0 8px 24px rgba(10, 70, 60, 0.09);
+  --shadow-2: 0 18px 50px rgba(10, 70, 60, 0.22);
+  --scrim: rgba(8, 48, 42, 0.45);
+}
+
+:root[data-theme="sakura"] {
+  --bg: #fff5f7;
+  --bg-glow: #ffe0ea;
+  --surface: #ffffff;
+  --surface-2: #fdeef3;
+  --surface-3: #f9dde7;
+  --border: rgba(160, 56, 92, 0.12);
+  --text: #432230;
+  --text-dim: #94697a;
+  --accent: #ec4899;
+  --accent-strong: #db2777;
+  --accent-soft: rgba(236, 72, 153, 0.13);
+  --accent-ink: #2a0616;
+  --shadow-1: 0 1px 2px rgba(120, 30, 60, 0.06), 0 8px 24px rgba(120, 30, 60, 0.09);
+  --shadow-2: 0 18px 50px rgba(120, 30, 60, 0.22);
+  --scrim: rgba(70, 16, 38, 0.45);
+}
+
+:root[data-theme="midnight"] {
+  --bg: #070b18;
+  --bg-glow: #16265a;
+  --surface: #101828;
+  --surface-2: #17223a;
+  --surface-3: #1f2d4a;
+  --border: rgba(255, 255, 255, 0.09);
+  --text: #e8eefc;
+  --text-dim: #8a9ac0;
+  --accent: #60a5fa;
+  --accent-strong: #3b82f6;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --accent-ink: #051226;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.38);
+  --shadow-2: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(2, 5, 12, 0.62);
+}
+
+:root[data-theme="ember"] {
+  --bg: #140d0b;
+  --bg-glow: #3a1a10;
+  --surface: #1f1512;
+  --surface-2: #2a1c17;
+  --surface-3: #37241d;
+  --border: rgba(255, 226, 206, 0.09);
+  --text: #fbeee6;
+  --text-dim: #b39788;
+  --accent: #fb923c;
+  --accent-strong: #f97316;
+  --accent-soft: rgba(251, 146, 60, 0.16);
+  --accent-ink: #2a1305;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.42), 0 10px 30px rgba(0, 0, 0, 0.36);
+  --shadow-2: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(10, 5, 3, 0.62);
+}

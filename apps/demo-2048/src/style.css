@@ -1,0 +1,51 @@
+/* Layout specific to the 2048 demo. Shared tokens & components come from @games/ui. */
+
+body {
+  overflow: hidden;
+}
+
+.board-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 260px;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.hint {
+  padding-bottom: 2px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+@media (hover: none) {
+  .hint__kbd {
+    display: none;
+  }
+}
+
+@media (max-height: 640px) {
+  .brand__sub,
+  .hint {
+    display: none;
+  }
+  .g-app {
+    gap: 10px;
+    padding-top: calc(var(--safe-top) + 10px);
+  }
+  .stat {
+    padding: 7px 12px;
+  }
+  .stat__value {
+    font-size: 20px;
+  }
+  .btn {
+    min-height: 42px;
+  }
+}

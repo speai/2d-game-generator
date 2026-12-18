@@ -1,0 +1,833 @@
+import './style.css';
+import type { ThemeName } from '@games/ui';
+import {
+  CATEGORIES,
+  SKINS,
+  TEMPLATES,
+  TEMPLATE_CATEGORY,
+  TEMPLATE_KEYWORDS,
+  THEME_COLORS,
+  UPCOMING,
+  templateById,
+  type SkinSpec,
+  type TemplateCategory,
+  type TemplateId,
+  type TemplateSpec,
+} from './catalog';
+import { composeGameHtml, type RuntimeConfig, type SkinLook } from './compose';
+
+const root = document.getElementById('studio');
+if (!root) throw new Error('Missing #studio root');
+
+function qs<T extends Element>(selector: string): T {
+  const el = document.querySelector<T>(selector);
+  if (!el) throw new Error(`Missing element: ${selector}`);
+  return el;
+}
+
+const ID_RE = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+
+interface StudioState {
+  templateId: TemplateId;
+  answers: Record<string, string>;
+  name: string;
+  tagline: string;
+  desc: string;
+  id: string;
+  suffix: string;
+  nameTouched: boolean;
+  taglineTouched: boolean;
+  descTouched: boolean;
+  idTouched: boolean;
+  skin: ThemeName;
+  /** Template picker filters (not part of shared links). */
+  query: string;
+  category: TemplateCategory | 'all';
+}
+
+function randomSuffix(): string {
+  const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+  const buf = new Uint8Array(4);
+  crypto.getRandomValues(buf);
+  return Array.from(buf, (b) => alphabet[b % alphabet.length]).join('');
+}
+
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 24)
+    .replace(/-+$/g, '');
+}
+
+function defaultsFor(t: TemplateSpec): Record<string, string> {
+  return Object.fromEntries(t.options.map((o) => [o.key, o.default]));
+}
+
+// ---------- markup ----------
+
+root.innerHTML = /* html */ `
+<header class="hero">
+  <div class="hero__inner">
+    <div class="hero__brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i class="logo__on"></i></span>
+      <span class="hero__eyebrow">GAME STUDIO · 开源游戏底座</span>
+    </div>
+    <h1>游戏生成器</h1>
+    <p class="hero__lede">选玩法、调规则、挑皮肤、起个名字 —— 旁边实时试玩，点一下生成一个单文件 HTML 游戏，双击就能玩。</p>
+    <div class="hero__pills">
+      <span class="pill">${TEMPLATES.length} 个模板在线</span>
+      <span class="pill">${SKINS.length} 套皮肤</span>
+      <span class="pill">单文件 · 零依赖 · 可离线</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="steps">
+    <section class="step" aria-labelledby="step1-title">
+      <div class="step__head">
+        <span class="step__no">01</span>
+        <div><h2 id="step1-title">先选一个玩法</h2><p>每个模板 = 一个独立玩法内核 + 一套完整手机 UI；共 <b id="tpl-total">${TEMPLATES.length}</b> 个在线，后面会持续往上加。</p></div>
+      </div>
+      <div class="tpl-tools">
+        <label class="search" for="tpl-search">
+          <span class="search__icon" aria-hidden="true">⌕</span>
+          <input id="tpl-search" class="input search__input" type="search" placeholder="搜玩法：推箱子 / 成语 / 五子棋 / AI …" autocomplete="off" spellcheck="false" />
+        </label>
+        <div id="tpl-cats" class="cats" role="group" aria-label="玩法分类"></div>
+      </div>
+      <div id="tpl-grid" class="tpl-grid"></div>
+      <p id="tpl-empty" class="tpl-empty" hidden>没找到匹配的玩法，换个关键词或切回「全部」试试。</p>
+    </section>
+
+    <section class="step" aria-labelledby="step2-title">
+      <div class="step__head">
+        <span class="step__no">02</span>
+        <div><h2 id="step2-title">调一调玩法规则</h2><p>同一个模板，改规则、改数值，就变成另一个游戏。</p></div>
+      </div>
+      <div id="options" class="options"></div>
+    </section>
+
+    <section class="step" aria-labelledby="step3-title">
+      <div class="step__head">
+        <span class="step__no">03</span>
+        <div><h2 id="step3-title">挑一套皮肤</h2><p>作为默认皮肤；玩家进游戏后还能点右上角，在 ${SKINS.length} 套里随便换。</p></div>
+      </div>
+      <div id="skins" class="skin-grid"></div>
+    </section>
+
+    <section class="step" aria-labelledby="step4-title">
+      <div class="step__head">
+        <span class="step__no">04</span>
+        <div><h2 id="step4-title">给它起个名字</h2><p>只改这里就够了 —— 标题、图标、存档名都会跟着变。</p></div>
+      </div>
+      <div class="brand-grid">
+        <label class="field">
+          <span class="field__label">游戏名称</span>
+          <input id="in-name" class="input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="例如：2048" />
+        </label>
+        <label class="field">
+          <span class="field__label">副标题</span>
+          <input id="in-tagline" class="input" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="一句话卖点" />
+        </label>
+        <label class="field field--wide">
+          <span class="field__label">应用描述 <em>写进网页描述，可以留空</em></span>
+          <input id="in-desc" class="input" type="text" maxlength="90" autocomplete="off" spellcheck="false" placeholder="一句话介绍这个游戏" />
+        </label>
+        <label class="field field--wide">
+          <span class="field__label">存档标识 <em>英文小写 + 连字符，自动生成，可手改；不同标识的存档互不打扰</em></span>
+          <input id="in-id" class="input input--mono" type="text" maxlength="40" autocomplete="off" spellcheck="false" />
+        </label>
+      </div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </section>
+  </div>
+
+  <aside class="preview-col" aria-label="实时预览与导出">
+    <div class="preview-card">
+      <div class="preview-head">
+        <span class="preview-title"><i class="live-dot" aria-hidden="true"></i>实时预览<span id="preview-tpl" class="chip"></span></span>
+        <span class="preview-tools">
+          <button id="btn-refresh" class="mini-btn" type="button" title="重新载入预览">↻ 重开</button>
+          <button id="btn-open" class="mini-btn" type="button">新窗口试玩 ↗</button>
+        </span>
+      </div>
+      <div class="phone">
+        <iframe id="preview" title="游戏实时预览" sandbox="allow-scripts"></iframe>
+        <div id="preview-error" class="preview-error" hidden></div>
+      </div>
+      <p class="preview-foot">预览跑在沙盒里，不读写你的浏览器存档；导出后存档正常工作。</p>
+    </div>
+    <div class="export-card">
+      <button id="btn-generate" class="btn btn--primary btn--block" type="button">生成并下载 HTML</button>
+      <div class="export-row">
+        <button id="btn-config" class="btn btn--ghost" type="button">下载配置 JSON</button>
+        <button id="btn-share" class="btn btn--ghost" type="button">复制分享链接</button>
+      </div>
+      <span id="export-meta" class="export-meta"></span>
+      <div id="result" class="result" hidden></div>
+    </div>
+  </aside>
+</main>
+<footer class="foot">开源白标底座：改 <code>game.config.json</code> 就能换皮；想上新品，往模板库里加一个模板即可。</footer>
+`;
+
+// ---------- elements ----------
+const tplGrid = qs<HTMLDivElement>('#tpl-grid');
+const tplSearch = qs<HTMLInputElement>('#tpl-search');
+const tplCats = qs<HTMLDivElement>('#tpl-cats');
+const tplEmpty = qs<HTMLParagraphElement>('#tpl-empty');
+const optionsEl = qs<HTMLDivElement>('#options');
+const skinsEl = qs<HTMLDivElement>('#skins');
+const nameInput = qs<HTMLInputElement>('#in-name');
+const taglineInput = qs<HTMLInputElement>('#in-tagline');
+const descInput = qs<HTMLInputElement>('#in-desc');
+const idInput = qs<HTMLInputElement>('#in-id');
+const formError = qs<HTMLParagraphElement>('#form-error');
+const previewFrame = qs<HTMLIFrameElement>('#preview');
+const previewError = qs<HTMLDivElement>('#preview-error');
+const previewTplChip = qs<HTMLSpanElement>('#preview-tpl');
+const exportMeta = qs<HTMLSpanElement>('#export-meta');
+const resultEl = qs<HTMLDivElement>('#result');
+const generateBtn = qs<HTMLButtonElement>('#btn-generate');
+const configBtn = qs<HTMLButtonElement>('#btn-config');
+const shareBtn = qs<HTMLButtonElement>('#btn-share');
+const refreshBtn = qs<HTMLButtonElement>('#btn-refresh');
+const openBtn = qs<HTMLButtonElement>('#btn-open');
+
+// ---------- state ----------
+const firstTpl = TEMPLATES[0] as TemplateSpec;
+const studio: StudioState = {
+  templateId: firstTpl.id,
+  answers: defaultsFor(firstTpl),
+  name: firstTpl.defName,
+  tagline: firstTpl.defTagline,
+  desc: firstTpl.defDescription,
+  id: '',
+  suffix: randomSuffix(),
+  nameTouched: false,
+  taglineTouched: false,
+  descTouched: false,
+  idTouched: false,
+  skin: 'cream',
+  query: '',
+  category: 'all',
+};
+
+function suggestId(): string {
+  const suffix = `-${studio.suffix}`;
+  const currentBase = studio.id.endsWith(suffix) ? studio.id.slice(0, -suffix.length) : '';
+  const fallbackBase = studio.templateId === '2048' ? 'my-2048' : `my-${studio.templateId}`;
+  const slug = studio.nameTouched ? slugify(studio.name) : '';
+  // A pure-Chinese name has no latin slug — keep the last meaningful base instead of resetting.
+  let base = slug || currentBase || fallbackBase;
+  if (!/^[a-z]/.test(base)) base = `g-${base}`;
+  base = base.slice(0, 30).replace(/-+$/g, '');
+  return `${base}${suffix}`;
+}
+studio.id = suggestId();
+
+function currentTemplate(): TemplateSpec {
+  return templateById(studio.templateId);
+}
+
+function currentLook(): SkinLook {
+  const skin: SkinSpec = SKINS.find((s) => s.id === studio.skin) ?? (SKINS[0] as SkinSpec);
+  return { bg: skin.bg, accent: skin.accent, ink: skin.ink, dark: skin.dark };
+}
+
+// ---------- rendering: templates ----------
+
+const WHACK_ART_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="19" cy="34" r="11" fill="#8a5a36"/><circle cx="81" cy="34" r="11" fill="#8a5a36"/>
+  <path d="M12 60c0-25 17-43 38-43s38 18 38 43c0 23-15 36-38 36S12 83 12 60z" fill="#a06c42"/>
+  <ellipse cx="50" cy="64" rx="27" ry="23" fill="#e7c19b"/>
+  <ellipse cx="36" cy="49" rx="5.2" ry="6.2" fill="#2a1a12"/><ellipse cx="64" cy="49" rx="5.2" ry="6.2" fill="#2a1a12"/>
+  <circle cx="34.2" cy="47" r="1.9" fill="#fff"/><circle cx="62.2" cy="47" r="1.9" fill="#fff"/>
+  <ellipse cx="50" cy="61" rx="8" ry="5.6" fill="#3a2318"/>
+  <path d="M44.5 69h11v5.5a5.5 5.5 0 0 1-11 0z" fill="#fffdf8"/>
+  <ellipse cx="23" cy="66" rx="6.5" ry="4.2" fill="#f4a7a1" opacity=".55"/><ellipse cx="77" cy="66" rx="6.5" ry="4.2" fill="#f4a7a1" opacity=".55"/>
+</svg>`;
+
+function templateArt(id: TemplateId): string {
+  if (id === '2048') {
+    return `<span class="tpl__art tpl__art--2048" aria-hidden="true"><i class="t2">2</i><i class="t4">4</i><i class="t8">8</i><i class="t16">16</i></span>`;
+  }
+  if (id === 'whack') {
+    return `<span class="tpl__art tpl__art--whack" aria-hidden="true"><i class="wa-pit wa-pit--1"></i><i class="wa-pit wa-pit--2"></i><i class="wa-pit wa-pit--3"></i>${WHACK_ART_SVG}</span>`;
+  }
+  const t = templateById(id);
+  return `<span class="tpl__art tpl__art--generic" style="--art-a:${t.toneA};--art-b:${t.toneB}" aria-hidden="true"><b>${t.glyph}</b></span>`;
+}
+
+function matchesFilter(t: TemplateSpec): boolean {
+  if (studio.category !== 'all' && TEMPLATE_CATEGORY[t.id] !== studio.category) return false;
+  const q = studio.query.trim().toLowerCase();
+  if (!q) return true;
+  const haystack = [t.name, t.summary, t.badge, t.kernel, t.id, ...t.features, ...TEMPLATE_KEYWORDS[t.id]]
+    .join(' ')
+    .toLowerCase();
+  return q.split(/\s+/).every((part) => haystack.includes(part));
+}
+
+function renderCats(): void {
+  tplCats.innerHTML = CATEGORIES.map((c) => {
+    const active = studio.category === c.id;
+    return `<button type="button" class="cat${active ? ' is-active' : ''}" data-cat="${c.id}" aria-pressed="${active}">${c.label}</button>`;
+  }).join('');
+}
+
+function renderTemplates(): void {
+  const visible = TEMPLATES.filter(matchesFilter);
+  const cards = visible
+    .map((t) => {
+      const active = t.id === studio.templateId;
+      return `<button type="button" class="tpl${active ? ' is-active' : ''}" data-tpl="${t.id}" aria-pressed="${active}">
+      ${templateArt(t.id)}
+      <span class="tpl__head"><span class="tpl__name">${t.name}</span><span class="tpl__badge">${t.badge}</span></span>
+      <span class="tpl__summary">${t.summary}</span>
+      <span class="tpl__feats">${t.features.map((f) => `<span>${f}</span>`).join('')}</span>
+    </button>`;
+    })
+    .join('');
+
+  const soon = UPCOMING.map(
+    (u) => `<div class="tpl tpl--soon" aria-disabled="true">
+      <span class="tpl__soon-plus" aria-hidden="true">＋</span>
+      <span class="tpl__soon-name">${u.name}</span>
+      <span class="tpl__soon-note">${u.note} · ${u.badge}</span>
+    </div>`,
+  ).join('');
+
+  tplGrid.innerHTML =
+    visible.length > 0
+      ? `<div class="tpl-main">${cards}</div>
+    <div class="tpl-soon"><span class="tpl-soon__label">模板在路上</span><div class="tpl-soon__items">${soon}</div></div>`
+      : '';
+  tplEmpty.hidden = visible.length > 0;
+  renderCats();
+}
+
+// ---------- rendering: options ----------
+
+function renderOptions(): void {
+  const t = currentTemplate();
+  optionsEl.innerHTML = t.options
+    .map((o) => {
+      const selected = studio.answers[o.key] ?? o.default;
+      const items = o.choices
+        .map(
+          (c) => `<button type="button" class="seg__item${c.value === selected ? ' is-active' : ''}" role="radio" aria-checked="${c.value === selected}" data-value="${c.value}">
+            <b>${c.label}</b>${c.note ? `<span>${c.note}</span>` : ''}
+          </button>`,
+        )
+        .join('');
+      return `<div class="field"><div class="field__label">${o.label}</div><div class="seg" role="radiogroup" aria-label="${o.label}" data-key="${o.key}">${items}</div></div>`;
+    })
+    .join('');
+}
+
+// ---------- rendering: skins ----------
+
+function renderSkins(): void {
+  skinsEl.innerHTML = SKINS.map((s) => {
+    const active = s.id === studio.skin;
+    return `<button type="button" class="skin${active ? ' is-active' : ''}" data-skin="${s.id}" aria-pressed="${active}" title="${s.name} · ${s.mood}" style="--s-bg:${s.bg};--s-accent:${s.accent};--s-ink:${s.ink};--s-board:${s.board}">
+      <span class="skin__swatch" aria-hidden="true">
+        <i style="background:var(--s-board)"></i>
+        <i style="background:color-mix(in srgb, var(--s-board) 58%, var(--s-bg))"></i>
+        <i style="background:var(--s-accent);color:var(--s-ink)">8</i>
+      </span>
+      <span class="skin__name">${s.name}<em>${s.mood}</em></span>
+    </button>`;
+  }).join('');
+}
+
+// ---------- validation & config ----------
+
+function validationError(): string | null {
+  if (!studio.name.trim()) return '给游戏起个名字吧。';
+  if (studio.name.trim().length > 20) return '游戏名称最多 20 个字。';
+  if (studio.tagline.trim().length > 32) return '副标题最多 32 个字。';
+  if (studio.desc.trim().length > 90) return '应用描述最多 90 个字。';
+  if (!ID_RE.test(studio.id) || studio.id.length > 40) {
+    return '存档标识要用英文小写、数字和连字符，并以字母开头（例如 my-2048）。';
+  }
+  return null;
+}
+
+function refreshValidation(): boolean {
+  const error = validationError();
+  formError.hidden = !error;
+  formError.textContent = error ?? '';
+  generateBtn.disabled = Boolean(error);
+  configBtn.disabled = Boolean(error);
+  exportMeta.textContent = `导出：${studio.id || '—'}.html`;
+  return !error;
+}
+
+function buildRuntimeConfig(): RuntimeConfig {
+  const t = currentTemplate();
+  const themeColors: Record<string, string> = {};
+  for (const s of SKINS) themeColors[s.id] = THEME_COLORS[s.id];
+  return {
+    brand: {
+      id: studio.id,
+      name: studio.name.trim(),
+      tagline: studio.tagline.trim(),
+      description: studio.desc.trim(),
+      defaultTheme: studio.skin,
+      themeColors,
+      storagePrefix: 'games:',
+    },
+    game: t.toGameConfig(studio.answers),
+  };
+}
+
+function syncBrandInputs(): void {
+  nameInput.value = studio.name;
+  taglineInput.value = studio.tagline;
+  descInput.value = studio.desc;
+  idInput.value = studio.id;
+}
+
+// ---------- share links (state <-> #c=<base64url JSON>) ----------
+
+interface SharePayload {
+  v?: number;
+  t?: string;
+  a?: Record<string, unknown>;
+  n?: string;
+  g?: string;
+  d?: string;
+  i?: string;
+  s?: string;
+}
+
+const HASH_RE = /^#c=([A-Za-z0-9_-]+)$/;
+let hashTimer: number | undefined;
+let lastHash = '';
+
+function encodeShare(): string | null {
+  try {
+    const t = currentTemplate();
+    const answers: Record<string, string> = {};
+    for (const o of t.options) answers[o.key] = studio.answers[o.key] ?? o.default;
+    const payload = {
+      v: 1,
+      t: studio.templateId,
+      a: answers,
+      n: studio.name,
+      g: studio.tagline,
+      d: studio.desc,
+      i: studio.id,
+      s: studio.skin,
+    };
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  } catch {
+    return null;
+  }
+}
+
+function readShareFromLocation(): SharePayload | null {
+  const match = HASH_RE.exec(location.hash);
+  if (!match?.[1]) return null;
+  try {
+    const b64 = match[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    const bin = atob(padded);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const parsed: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    return parsed && typeof parsed === 'object' ? (parsed as SharePayload) : null;
+  } catch {
+    return null;
+  }
+}
+
+function syncHash(immediate = false): void {
+  window.clearTimeout(hashTimer);
+  const write = (): void => {
+    const code = encodeShare();
+    if (!code) return;
+    const hash = `#c=${code}`;
+    if (hash === lastHash) return;
+    lastHash = hash;
+    try {
+      history.replaceState(null, '', hash);
+    } catch {
+      /* file:// or sandboxed contexts may refuse history updates */
+    }
+  };
+  if (immediate) write();
+  else hashTimer = window.setTimeout(write, 260);
+}
+
+function applyShare(payload: SharePayload): boolean {
+  const t = TEMPLATES.find((x) => x.id === payload.t);
+  if (!t) return false;
+  studio.templateId = t.id;
+  studio.answers = defaultsFor(t);
+  if (payload.a && typeof payload.a === 'object') {
+    for (const o of t.options) {
+      const v = payload.a[o.key];
+      if (typeof v === 'string' && o.choices.some((c) => c.value === v)) studio.answers[o.key] = v;
+    }
+  }
+  if (typeof payload.n === 'string' && payload.n.trim()) {
+    studio.name = payload.n.trim().slice(0, 20);
+    studio.nameTouched = true;
+  } else {
+    studio.name = t.defName;
+    studio.nameTouched = false;
+  }
+  if (typeof payload.g === 'string') {
+    studio.tagline = payload.g.slice(0, 32);
+    studio.taglineTouched = studio.tagline.trim().length > 0;
+    if (!studio.taglineTouched) studio.tagline = t.defTagline;
+  } else {
+    studio.tagline = t.defTagline;
+    studio.taglineTouched = false;
+  }
+  if (typeof payload.d === 'string') {
+    studio.desc = payload.d.slice(0, 90);
+    studio.descTouched = studio.desc.trim().length > 0;
+    if (!studio.descTouched) studio.desc = t.defDescription;
+  } else {
+    studio.desc = t.defDescription;
+    studio.descTouched = false;
+  }
+  if (typeof payload.i === 'string' && ID_RE.test(payload.i) && payload.i.length <= 40) {
+    studio.id = payload.i;
+    studio.idTouched = true;
+  } else {
+    studio.idTouched = false;
+    studio.suffix = randomSuffix();
+    studio.id = '';
+    studio.id = suggestId();
+  }
+  const skin = SKINS.find((s) => s.id === payload.s);
+  if (skin) studio.skin = skin.id;
+  renderTemplates();
+  renderOptions();
+  renderSkins();
+  syncBrandInputs();
+  refreshValidation();
+  previewTplChip.textContent = t.name;
+  return true;
+}
+
+async function copyShareLink(): Promise<void> {
+  syncHash(true);
+  const url = `${location.href.split('#')[0] ?? location.href}${location.hash}`;
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(url);
+    ok = true;
+  } catch {
+    ok = false;
+  }
+  if (!ok) {
+    const area = document.createElement('textarea');
+    area.value = url;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    area.remove();
+  }
+  shareBtn.textContent = ok ? '已复制分享链接 ✓' : '复制失败，请手动复制地址栏';
+  shareBtn.dataset.state = ok ? 'ok' : 'fail';
+  window.setTimeout(() => {
+    shareBtn.textContent = '复制分享链接';
+    delete shareBtn.dataset.state;
+  }, 1800);
+}
+
+// ---------- preview ----------
+
+const runtimeCache = new Map<TemplateId, string>();
+let previewSeq = 0;
+let previewTimer: number | undefined;
+let lastHtml = '';
+
+async function fetchRuntime(t: TemplateSpec): Promise<string> {
+  const cached = runtimeCache.get(t.id);
+  if (cached) return cached;
+  const url = new URL(`runtimes/${t.runtime}`, document.baseURI).href;
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) {
+    throw new Error(`找不到模板运行时 runtimes/${t.runtime}。请先在项目根目录运行 npm run build:runtimes，然后刷新本页。`);
+  }
+  const text = await res.text();
+  runtimeCache.set(t.id, text);
+  return text;
+}
+
+function showPreviewError(message: string): void {
+  previewError.hidden = false;
+  previewError.textContent = message;
+}
+
+function hidePreviewError(): void {
+  previewError.hidden = true;
+  previewError.textContent = '';
+}
+
+async function refreshPreview(): Promise<void> {
+  const seq = ++previewSeq;
+  if (!refreshValidation()) return;
+  const t = currentTemplate();
+  try {
+    const runtime = await fetchRuntime(t);
+    if (seq !== previewSeq) return;
+    const cfg = buildRuntimeConfig();
+    const html = composeGameHtml(cfg, runtime, currentLook());
+    lastHtml = html;
+    hidePreviewError();
+    previewFrame.srcdoc = html;
+    previewTplChip.textContent = t.name;
+  } catch (error) {
+    if (seq !== previewSeq) return;
+    showPreviewError(error instanceof Error ? error.message : String(error));
+  }
+}
+
+function schedulePreview(delay = 360): void {
+  resultEl.hidden = true;
+  syncHash();
+  window.clearTimeout(previewTimer);
+  previewTimer = window.setTimeout(() => void refreshPreview(), delay);
+}
+
+function reloadPreview(): void {
+  if (!lastHtml) {
+    void refreshPreview();
+    return;
+  }
+  previewFrame.srcdoc = '<!doctype html><html><body style="margin:0;background:#f6f2ea"></body></html>';
+  window.setTimeout(() => {
+    previewFrame.srcdoc = lastHtml;
+  }, 60);
+}
+
+function openInNewTab(): void {
+  if (!lastHtml) return;
+  const url = URL.createObjectURL(new Blob([lastHtml], { type: 'text/html' }));
+  const win = window.open(url, '_blank');
+  if (!win) triggerDownload(`${studio.id}.html`, lastHtml, 'text/html;charset=utf-8');
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+// ---------- export ----------
+
+function triggerDownload(filename: string, content: string, mime: string): void {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function showResult(cfg: RuntimeConfig, html: string): void {
+  const t = currentTemplate();
+  const skin = SKINS.find((s) => s.id === cfg.brand.defaultTheme);
+  const kb = Math.max(1, Math.round(new Blob([html]).size / 1024));
+  resultEl.hidden = false;
+  resultEl.replaceChildren();
+  const icon = document.createElement('span');
+  icon.className = 'result__icon';
+  icon.textContent = '✓';
+  const body = document.createElement('div');
+  body.className = 'result__body';
+  const title = document.createElement('b');
+  title.textContent = `已生成 ${cfg.brand.id}.html`;
+  const meta = document.createElement('span');
+  meta.textContent = `${t.name} · ${skin?.name ?? ''}皮肤 · ${kb} KB · 双击打开就能玩，也能直接丢到任意静态托管`;
+  body.append(title, meta);
+  resultEl.append(icon, body);
+}
+
+let generating = false;
+
+async function handleGenerate(): Promise<void> {
+  if (generating || !refreshValidation()) return;
+  generating = true;
+  const label = generateBtn.textContent;
+  generateBtn.disabled = true;
+  generateBtn.textContent = '正在打包…';
+  const t = currentTemplate();
+  try {
+    previewSeq++;
+    const runtime = await fetchRuntime(t);
+    const cfg = buildRuntimeConfig();
+    const html = composeGameHtml(cfg, runtime, currentLook());
+    // Generating is not a reason to restart a round the user may be playing in the preview.
+    if (lastHtml !== html) {
+      lastHtml = html;
+      hidePreviewError();
+      previewFrame.srcdoc = html;
+    }
+    triggerDownload(`${cfg.brand.id}.html`, html, 'text/html;charset=utf-8');
+    showResult(cfg, html);
+  } catch (error) {
+    showPreviewError(error instanceof Error ? error.message : String(error));
+  } finally {
+    generating = false;
+    generateBtn.textContent = label ?? '生成并下载 HTML';
+    refreshValidation();
+  }
+}
+
+function handleDownloadConfig(): void {
+  if (!refreshValidation()) return;
+  const cfg = buildRuntimeConfig();
+  triggerDownload(`${cfg.brand.id}.config.json`, `${JSON.stringify(cfg, null, 2)}\n`, 'application/json;charset=utf-8');
+}
+
+// ---------- template switching ----------
+
+function selectTemplate(id: TemplateId): void {
+  if (id === studio.templateId) return;
+  const next = templateById(id);
+  if (!studio.nameTouched) studio.name = next.defName;
+  if (!studio.taglineTouched) studio.tagline = next.defTagline;
+  if (!studio.descTouched) studio.desc = next.defDescription;
+  studio.templateId = id;
+  studio.answers = defaultsFor(next);
+  studio.suffix = randomSuffix();
+  studio.idTouched = false;
+  studio.id = suggestId();
+  renderTemplates();
+  renderOptions();
+  syncBrandInputs();
+  refreshValidation();
+  schedulePreview(120);
+  previewTplChip.textContent = next.name;
+}
+
+// ---------- events ----------
+
+tplSearch.addEventListener('input', () => {
+  studio.query = tplSearch.value;
+  renderTemplates();
+});
+
+tplCats.addEventListener('click', (event) => {
+  const btn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-cat]') : null;
+  if (!btn) return;
+  const cat = btn.dataset.cat as TemplateCategory | 'all' | undefined;
+  if (!cat || cat === studio.category) return;
+  studio.category = cat;
+  renderTemplates();
+});
+
+tplGrid.addEventListener('click', (event) => {
+  const btn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-tpl]') : null;
+  if (!btn) return;
+  const id = btn.dataset.tpl as TemplateId | undefined;
+  if (id) selectTemplate(id);
+});
+
+optionsEl.addEventListener('click', (event) => {
+  const btn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('.seg__item') : null;
+  if (!btn) return;
+  const seg = btn.closest<HTMLElement>('.seg');
+  const key = seg?.dataset.key;
+  const value = btn.dataset.value;
+  if (!key || value === undefined || studio.answers[key] === value) return;
+  studio.answers[key] = value;
+  renderOptions();
+  schedulePreview(140);
+});
+
+skinsEl.addEventListener('click', (event) => {
+  const btn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-skin]') : null;
+  if (!btn) return;
+  const skin = btn.dataset.skin as ThemeName | undefined;
+  if (!skin || skin === studio.skin) return;
+  studio.skin = skin;
+  renderSkins();
+  schedulePreview(140);
+});
+
+nameInput.addEventListener('input', () => {
+  studio.name = nameInput.value;
+  studio.nameTouched = true;
+  if (!studio.idTouched) {
+    studio.id = suggestId();
+    idInput.value = studio.id;
+  }
+  refreshValidation();
+  schedulePreview(420);
+});
+
+taglineInput.addEventListener('input', () => {
+  studio.tagline = taglineInput.value;
+  studio.taglineTouched = true;
+  refreshValidation();
+  schedulePreview(420);
+});
+
+descInput.addEventListener('input', () => {
+  studio.desc = descInput.value;
+  studio.descTouched = true;
+  refreshValidation();
+  schedulePreview(460);
+});
+
+idInput.addEventListener('input', () => {
+  studio.id = idInput.value.trim().toLowerCase();
+  studio.idTouched = true;
+  refreshValidation();
+  schedulePreview(420);
+});
+idInput.addEventListener('blur', () => {
+  idInput.value = studio.id;
+});
+
+refreshBtn.addEventListener('click', reloadPreview);
+openBtn.addEventListener('click', openInNewTab);
+generateBtn.addEventListener('click', () => void handleGenerate());
+configBtn.addEventListener('click', handleDownloadConfig);
+shareBtn.addEventListener('click', () => void copyShareLink());
+window.addEventListener('hashchange', () => {
+  if (location.hash === lastHash) return;
+  const payload = readShareFromLocation();
+  if (!payload) return;
+  if (applyShare(payload)) {
+    syncHash(true);
+    schedulePreview(100);
+  }
+});
+previewFrame.addEventListener('load', () => {
+  previewFrame.dataset.state = previewFrame.srcdoc.length > 64 ? 'ready' : 'blank';
+});
+
+// ---------- boot ----------
+
+const initialShare = readShareFromLocation();
+if (initialShare) applyShare(initialShare);
+renderTemplates();
+renderOptions();
+renderSkins();
+syncBrandInputs();
+refreshValidation();
+previewTplChip.textContent = currentTemplate().name;
+syncHash(true);
+void refreshPreview();

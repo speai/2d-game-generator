@@ -1,0 +1,176 @@
+/* 倒水排序 — glass tubes with stacked liquid segments */
+
+.gwater .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tubes-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 10px 0;
+}
+
+.tubes {
+  --seg-max: 40px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
+  gap: clamp(14px, 4vw, 22px) clamp(8px, 2.4vw, 14px);
+  align-items: end;
+  justify-items: center;
+  width: min(100%, calc(var(--cols, 5) * 78px + (var(--cols, 5) - 1) * 12px));
+  margin: 0 auto;
+}
+
+.tube {
+  --seg: clamp(26px, 8.2vw, var(--seg-max));
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  width: 100%;
+  max-width: 74px;
+  height: calc(var(--seg) * 4 + 8px);
+  padding: 0 6px 6px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid color-mix(in srgb, var(--text) 24%, transparent);
+  border-top: 0;
+  border-radius: 8px 8px 24px 24px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 40%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 82%, transparent) 100%
+  );
+  box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.05), var(--shadow-1);
+  cursor: pointer;
+  overflow: visible;
+  touch-action: manipulation;
+  transition: transform 180ms var(--ease-spring), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tube::after {
+  /* thin glass rim highlight */
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: -3px;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+.liquid {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: var(--seg);
+  min-height: 6px;
+  border-radius: 5px;
+  background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0) 42%,
+      rgba(0, 0, 0, 0.14) 100%
+    ),
+    var(--c, #94a3b8);
+  transition: border-radius 140ms ease;
+}
+
+.liquid:first-child {
+  border-bottom-left-radius: 17px;
+  border-bottom-right-radius: 17px;
+}
+
+.liquid.is-top {
+  border-radius: 12px 12px 5px 5px;
+}
+
+.liquid:first-child.is-top {
+  border-radius: 12px 12px 17px 17px;
+}
+
+.tube.is-selected {
+  transform: translateY(-14px);
+  border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.16), 0 0 0 3px var(--accent-soft);
+}
+
+.tube.is-receiving .liquid.is-top {
+  animation: w-splash 300ms var(--ease-spring);
+}
+
+@keyframes w-splash {
+  0% {
+    transform: translateY(-8px) scaleY(0.72);
+    filter: brightness(1.3);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+.tube.is-shake {
+  animation: w-shake 300ms ease;
+}
+
+@keyframes w-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.tube.is-hint-from {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 3px var(--accent), var(--shadow-1);
+  animation: w-bob 0.7s ease-in-out infinite alternate;
+}
+
+.tube.is-hint-to {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-1);
+}
+
+@keyframes w-bob {
+  0% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(-12px);
+  }
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+.gwater .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}

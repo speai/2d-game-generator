@@ -1,0 +1,19 @@
+{
+  "id": "arcade-dodge",
+  "name": "穿越缝隙",
+  "tagline": "轻点起飞 · 穿过每一道缝",
+  "description": "轻点起飞、穿过管道缝隙的经典街机玩法：轻松 / 标准 / 硬核三档难度，物理内核固定切片，任何刷新率下手感一致。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal"
+  }
+}

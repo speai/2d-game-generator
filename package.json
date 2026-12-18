@@ -1,0 +1,30 @@
+{
+  "name": "games",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @games/demo-2048",
+    "dev:studio": "npm run build:runtimes && npm run dev -w @games/studio",
+    "dev:whack": "npm run dev -w @games/arcade-whack",
+    "build:runtimes": "node scripts/build-runtimes.mjs",
+    "build": "npm run build:runtimes && npm run build -w @games/demo-2048 && npm run build -w @games/arcade-whack && npm run build -w @games/grid-2248 && npm run build -w @games/grid-water && npm run build -w @games/grid-sudoku && npm run build -w @games/grid-mines && npm run build -w @games/grid-memory && npm run build -w @games/arcade-snake && npm run build -w @games/arcade-dodge && npm run build -w @games/grid-sokoban && npm run build -w @games/grid-pipe && npm run build -w @games/grid-block && npm run build -w @games/grid-gomoku && npm run build -w @games/quiz-idiom && npm run build -w @games/studio",
+    "preview": "npm run preview -w @games/demo-2048",
+    "preview:studio": "npm run preview -w @games/studio",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "smoke": "node scripts/mobile-smoke.mjs",
+    "rebrand": "node scripts/rebrand.mjs",
+    "catalog": "node scripts/build-game-catalog.mjs",
+    "e2e:studio": "node scripts/e2e-studio.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "3.2.7"
+  }
+}

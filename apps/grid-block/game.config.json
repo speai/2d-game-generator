@@ -1,0 +1,21 @@
+{
+  "id": "grid-block",
+  "name": "方块拼盘",
+  "tagline": "摆方块，消整行",
+  "description": "把三块形状摆进棋盘，填满整行或整列就能消除；8×8 / 9×9、经典 / 大块形状、连消加倍模式。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 8,
+    "shapes": "classic",
+    "mode": "classic"
+  }
+}

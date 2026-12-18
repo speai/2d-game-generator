@@ -1,0 +1,20 @@
+{
+  "id": "grid-memory",
+  "name": "记忆翻牌",
+  "tagline": "翻开回忆 · 配对成双",
+  "description": "经典记忆配对：12 / 16 / 20 张牌，水果、动物、太空三套主题，用最少步数全部配对。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pairs": 8,
+    "theme": "fruit"
+  }
+}

@@ -1,0 +1,154 @@
+/* 猜成语 — paper card with meaning, big lettered options, instant feedback */
+
+.gidiom .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.qz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.qz-card__label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+}
+
+.qz-card__meaning {
+  margin: 0;
+  font-size: clamp(19px, 5.4vw, 24px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  min-height: 2.4em;
+}
+
+.qz-card__hint {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.qz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.qz-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms var(--ease-out), border-color 120ms ease, background-color 120ms ease, opacity 160ms ease;
+}
+
+.qz-opt:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.qz-opt:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.qz-opt__k {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.qz-opt__t {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.qz-opt:disabled {
+  cursor: default;
+}
+
+.qz-opt.is-dim {
+  opacity: 0.45;
+}
+
+.qz-opt.is-correct {
+  border-color: #16a34a;
+  background: color-mix(in srgb, #22c55e 16%, var(--surface));
+}
+
+.qz-opt.is-correct .qz-opt__k {
+  background: #16a34a;
+  color: #fff;
+}
+
+.qz-opt.is-wrong {
+  border-color: #dc2626;
+  background: color-mix(in srgb, #ef4444 14%, var(--surface));
+}
+
+.qz-opt.is-wrong .qz-opt__k {
+  background: #dc2626;
+  color: #fff;
+}
+
+.qz-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.qz-feedback {
+  margin: 0;
+  min-height: 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.qz-feedback[data-tone="good"] {
+  color: #15803d;
+}
+
+.qz-feedback[data-tone="bad"] {
+  color: #b91c1c;
+}
+
+.qz-foot .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gidiom .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
