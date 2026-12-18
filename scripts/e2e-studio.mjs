@@ -1768,6 +1768,14 @@ async function main() {
     await sleep(250);
     const d2 = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, stock: document.querySelector('#stock .sol-badge')?.textContent, waste: document.querySelectorAll('#waste .scard').length, undoDisabled: document.querySelector('#btn-undo')?.disabled })`);
     check('solitaire: undo restores stock and waste', d2.moves === '0' && d2.stock === '24' && d2.waste === 0 && d2.undoDisabled === true, JSON.stringify(d2));
+    await click('#btn-daily');
+    await sleep(180);
+    const dl1 = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), active: document.querySelector('#btn-daily')?.classList.contains('is-active'), moves: document.querySelector('#moves')?.textContent, stock: document.querySelector('#stock .sol-badge')?.textContent, cards: document.querySelectorAll('#tableau .scard').length })`);
+    check('solitaire: daily mode seeds a fresh deterministic deal', dl1.pressed === 'true' && dl1.active === true && dl1.moves === '0' && dl1.stock === '24' && dl1.cards === 28, JSON.stringify(dl1));
+    await click('#btn-daily');
+    await sleep(180);
+    const dl2 = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), stock: document.querySelector('#stock .sol-badge')?.textContent })`);
+    check('solitaire: exiting daily returns to random deal', dl2.pressed === 'false' && dl2.stock === '24', JSON.stringify(dl2));
   }
 
   // ---------- 17. idle-clicker ----------
@@ -1898,6 +1906,14 @@ async function main() {
       check('match3: valid swap clears gems, scores and spends a move', Number(a.score) > 0 && a.moves === '29' && a.selected === 0 && a.cells === 64, JSON.stringify(a));
       await shoot('b2-match3-02-matched.png');
     }
+    await click('#btn-daily');
+    await sleep(180);
+    const dl1 = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), active: document.querySelector('#btn-daily')?.classList.contains('is-active'), moves: document.querySelector('#moves')?.textContent, score: document.querySelector('#score')?.textContent, cells: document.querySelectorAll('#board .m3cell').length })`);
+    check('match3: daily mode restarts with deterministic 30-move board', dl1.pressed === 'true' && dl1.active === true && dl1.moves === '30' && dl1.score === '0' && dl1.cells === 64, JSON.stringify(dl1));
+    await click('#btn-daily');
+    await sleep(180);
+    const dl2 = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), moves: document.querySelector('#moves')?.textContent })`);
+    check('match3: exiting daily returns to random board', dl2.pressed === 'false' && dl2.moves === '30', JSON.stringify(dl2));
   }
 
   // ---------- 22. physics-suika ----------
@@ -1936,6 +1952,14 @@ async function main() {
     console.log('  runner boot:', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
     check('runner: canvas drawing, HUD live, hard/sparse config', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && /^\d+$/.test(b.score ?? '') && /^\d+m$/.test(b.dist ?? '') && /^\d+$/.test(b.best ?? '') && b.vstage === 'contain' && b.modalOpen === false, JSON.stringify({ ...b, w: c0.w, h: c0.h }));
     await shoot('b2-runner-01.png');
+    await click('#btn-daily');
+    await sleep(220);
+    const dl1 = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), active: document.querySelector('#btn-daily')?.classList.contains('is-active'), modalOpen: !!document.querySelector('#modal.is-open') })`);
+    check('runner: daily mode starts a fresh deterministic run', dl1.pressed === 'true' && dl1.active === true && dl1.modalOpen === false, JSON.stringify(dl1));
+    await click('#btn-daily');
+    await sleep(220);
+    const dl2 = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), score: document.querySelector('#score')?.textContent })`);
+    check('runner: exiting daily returns to random run', dl2.pressed === 'false' && /^\d+$/.test(dl2.score ?? ''), JSON.stringify(dl2));
     await sleep(750);
     const d1 = await evaluate(`document.querySelector('#dist')?.textContent ?? ''`);
     check('runner: distance advances automatically after boot', /^[1-9]\d*m$/.test(d1), d1);

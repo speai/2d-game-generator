@@ -283,3 +283,59 @@
     display: none;
   }
 }
+
+/* ---------- daily challenge ---------- */
+
+.gsol .toolbar .btn.is-active {
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  border-color: var(--accent);
+}
+
+.gsol .daily-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.gsol .daily-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.gsol .daily-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 0 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2, var(--surface)) 70%, transparent);
+  border: 1px solid var(--line, transparent);
+  font-size: 10px;
+  color: var(--text-dim);
+  line-height: 1.1;
+}
+
+.gsol .daily-day b {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.gsol .daily-day.is-done {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+.gsol .daily-day.is-done b {
+  color: var(--accent-ink);
+}
+
+.gsol .daily-day.is-today {
+  box-shadow: 0 0 0 2px var(--accent);
+}

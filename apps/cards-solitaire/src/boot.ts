@@ -11,6 +11,19 @@ import {
   type BrandConfig,
 } from '@games/ui';
 import {
+  dailyScope,
+  dailySeed,
+  dateKey,
+  formatDayLabel,
+  leaderboardSlot,
+  markDailyDone,
+  parseLeaderboard,
+  parseStreak,
+  recentDays,
+  streakSlot,
+  submitScore,
+} from '@games/level';
+import {
   kernelSolitaire,
   normalizeConfigSolitaire,
   cardRank,
@@ -74,12 +87,15 @@ export function bootSolitaire({ brand, game }: BootSolitaireConfig): void {
   const drawBtn = $<HTMLButtonElement>('#btn-draw');
   const undoBtn = $<HTMLButtonElement>('#btn-undo');
   const collectBtn = $<HTMLButtonElement>('#btn-collect');
+  const dailyBtn = $<HTMLButtonElement>('#btn-daily');
   const modal = $('#modal');
   const modalTitle = $('#modal-title');
   const modalText = $('#modal-text');
   const modalMoves = $('#modal-moves');
   const modalTime = $('#modal-time');
   const modalBest = $('#modal-best');
+  const modalDaily = $('#modal-daily');
+  const modalDays = $('#modal-days');
   const modalRestart = $<HTMLButtonElement>('#modal-restart');
   const dialog = new DialogController(modal, {
     onOpen: () => sfx.duck(true),
@@ -99,6 +115,10 @@ export function bootSolitaire({ brand, game }: BootSolitaireConfig): void {
   let endedAt: number | null = null;
   let best: BestRecord | null = loadBest();
   let colEls: HTMLDivElement[] = [];
+  let dailyDay: string | null = null;
+  let runId = '';
+  let dailyResult: { rank: number | null; isBest: boolean; current: number; best: number; day: string } | null = null;
+  const dailySalt = `solitaire:${cfg.drawCount}`;
 
   function loadBest(): BestRecord | null {
     const raw = store.load<unknown>(bestSlot, null);
@@ -261,6 +281,56 @@ export function bootSolitaire({ brand, game }: BootSolitaireConfig): void {
     sel = null;
   }
 
+  function toggleDaily(): void {
+    sfx.unlock();
+    sfx.play('click');
+    if (dailyDay !== null) {
+      dailyDay = null;
+      newGame();
+      chrome.toast('已退出每日挑战，回到随机牌局', 1500);
+      return;
+    }
+    const today = dateKey(new Date());
+    dailyDay = today;
+    newGame();
+    chrome.toast(`每日挑战 · ${formatDayLabel(today)} · 发 ${cfg.drawCount} 张`, 1800);
+  }
+
+  function recordDailyWin(): void {
+    if (!dailyDay) {
+      dailyResult = null;
+      return;
+    }
+    const day = dailyDay;
+    const sec = Math.max(0, Math.round(elapsedMs() / 1000));
+    const scope = dailyScope(day);
+    const boardSlot = leaderboardSlot('solitaire', scope);
+    const board = parseLeaderboard(store.load<unknown>(boardSlot, null), scope, 'asc');
+    const out = submitScore(
+      board,
+      { id: runId || `r-${newSeed().toString(36)}`, score: state.moves, at: Date.now(), label: `发${state.drawCount}张 · ${fmtTime(sec)}` },
+      10,
+    );
+    store.save(boardSlot, out.board);
+
+    const sSlot = streakSlot('solitaire');
+    const marked = markDailyDone(parseStreak(store.load<unknown>(sSlot, null)), day);
+    store.save(sSlot, marked.streak);
+    dailyResult = { rank: out.rank, isBest: out.isBest, current: marked.status.current, best: marked.status.best, day };
+  }
+
+  function renderDailyDays(day: string): void {
+    const streak = parseStreak(store.load<unknown>(streakSlot('solitaire'), null));
+    const list = recentDays(streak, day, 7);
+    modalDays.innerHTML = list
+      .map(
+        (c) =>
+          `<span class="daily-day${c.done ? ' is-done' : ''}${c.isToday ? ' is-today' : ''}" title="${c.label} · ${c.done ? '已打卡' : '未打卡'}"><b>${c.weekday}</b>${c.label.replace(' 月 ', '/').replace(' 日', '')}</span>`,
+      )
+      .join('');
+    modalDays.hidden = false;
+  }
+
   function onWin(): void {
     endedAt = Date.now();
     const sec = Math.max(0, Math.round(elapsedMs() / 1000));
@@ -269,16 +339,29 @@ export function bootSolitaire({ brand, game }: BootSolitaireConfig): void {
       best = { moves: state.moves, sec };
       store.save(bestSlot, best);
     }
+    recordDailyWin();
     sfx.play('win');
     if (newRecord) sfx.play('record', { delay: 0.22 });
     hapticCue('record');
     window.setTimeout(() => {
       if (state.status !== 'won') return;
-      setText(modalTitle, '通关啦！');
+      setText(modalTitle, dailyResult ? '每日挑战完成！' : '通关啦！');
       setText(modalText, `发 ${state.drawCount} 张 · 用 ${state.moves} 步收齐 52 张牌${newRecord ? ' · 新纪录！' : ''}`);
       setText(modalMoves, String(state.moves));
       setText(modalTime, fmtTime(elapsedMs()));
       setText(modalBest, best ? `${best.moves} 步` : '--');
+      if (dailyResult) {
+        const rankText = dailyResult.rank ? `今日第 ${dailyResult.rank} 名` : '未进今日榜';
+        setText(
+          modalDaily,
+          `${formatDayLabel(dailyResult.day)} 每日挑战 · ${rankText}${dailyResult.isBest ? ' · 今日最佳！' : ''} · 连续打卡 ${dailyResult.current} 天（最长 ${dailyResult.best} 天）`,
+        );
+        modalDaily.hidden = false;
+        renderDailyDays(dailyResult.day);
+      } else {
+        modalDaily.hidden = true;
+        modalDays.hidden = true;
+      }
       dialog.open();
     }, 260);
   }
@@ -465,7 +548,15 @@ export function bootSolitaire({ brand, game }: BootSolitaireConfig): void {
     startedAt = null;
     endedAt = null;
     best = loadBest();
-    state = kernelSolitaire.createInitialState(newSeed(), cfg);
+    dailyResult = null;
+    modalDaily.hidden = true;
+    modalDays.hidden = true;
+    modalDays.innerHTML = '';
+    dailyBtn.setAttribute('aria-pressed', String(dailyDay !== null));
+    dailyBtn.classList.toggle('is-active', dailyDay !== null);
+    runId = `r-${Date.now().toString(36)}-${newSeed().toString(36)}`;
+    const seed = dailyDay ? dailySeed(dailyDay, dailySalt) : newSeed();
+    state = kernelSolitaire.createInitialState(seed, cfg);
     render();
   }
 
@@ -487,6 +578,7 @@ export function bootSolitaire({ brand, game }: BootSolitaireConfig): void {
   drawBtn.addEventListener('click', onStockClick);
   undoBtn.addEventListener('click', doUndo);
   collectBtn.addEventListener('click', doCollect);
+  dailyBtn.addEventListener('click', toggleDaily);
   modalRestart.addEventListener('click', () => {
     sfx.play('click');
     newGame();

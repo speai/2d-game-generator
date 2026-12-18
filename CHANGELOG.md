@@ -4,7 +4,23 @@
 
 ## [Unreleased]
 
-- 阶段 C 遗留：三消（`grid-match3`）/ 跑酷（`arcade-runner`）接 `@games/level` 每日挑战与本地榜；纸牌接龙每日榜；真机听感/触感与屏幕人工验收。下一步阶段 D（0.7.0）：`create-game` + Studio 2.0。
+- 真机听感/触感与屏幕人工验收待人工确认；下一步阶段 D（0.7.0）：`create-game` + Studio 2.0。
+
+## [0.6.1] - 2026-12-18
+
+阶段 C 补齐：三消（`grid-match3`）、2D 跑酷（`arcade-runner`）、纸牌接龙（`cards-solitaire`）接入 `@games/level` 每日挑战，至此阶段 C 清单中的每日挑战要求全部落实。
+
+### 新增
+
+- **三消每日挑战**：`apps/grid-match3` 新增 `#btn-daily` 每日按钮（`aria-pressed`/`.is-active`）、`dailySeed(dailyDay, "match3:size:colors:moves:target")` 确定性棋盘、达成目标后提交当日 Top-10 本地榜（分数降序）、连续打卡与 7 天日历（`#modal-daily` / `#modal-days`）；弹窗标题与提示区分每日/随机。
+- **跑酷每日挑战**：`apps/arcade-runner` 新增 `#btn-daily`，每日种子派生确定性障碍序列，结束（撞障碍）时按分数降序提交当日榜与打卡；弹窗展示今日排名/最佳/连续天数；画布布局为新增工具栏做了尺寸预算（`ONLY_GAME=match3,runner,solitaire` 审计 129 runs 0 flagged）。
+- **纸牌接龙每日挑战**：`apps/cards-solitaire` 新增 `#btn-daily`，每日种子生成确定性牌局，通关按步数升序提交当日榜（label 记录发牌数与用时）与打卡；工具栏 4 按钮在横屏右栏 2×2 自动换行。
+
+### 变更
+
+- **e2e 508 → 514**：三消/跑酷/纸牌接龙各新增 2 条每日模式切换断言；刷新 3 个导出示例（`solitaire-ember-draw3.html` 71KB、`match3-sakura-8x8-5colors-30moves.html` 66KB、`runner-ember-hard-sparse-1jump.html` 76KB）与对应截图。
+- **全量审计**：25 模板 + Studio 全量 `adapt:smoke` **1086 runs 0 flagged**（模板数不变，按模板扩量的计数仍为 1086；另重建三款独立版 dist 后对 `match3,runner,solitaire` 复测 `ONLY_GAME` 覆盖新增 `#btn-daily` 工具栏）。
+- 根 `package.json` / `package-lock.json` 版本 `0.6.1`；README、docs 同步（每日挑战完成、e2e 514、审计 1086）。
 
 ## [0.6.0] - 2026-12-18
 

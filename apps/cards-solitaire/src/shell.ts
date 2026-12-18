@@ -35,6 +35,7 @@ export const SHELL_SOLITAIRE = gameFrameHtml(
     <button id="btn-draw" class="btn btn--ghost btn--sm" type="button">发牌</button>
     <button id="btn-undo" class="btn btn--ghost btn--sm" type="button">撤销</button>
     <button id="btn-collect" class="btn btn--primary btn--sm" type="button">一键收牌</button>
+    <button id="btn-daily" class="btn btn--ghost btn--sm" type="button" aria-pressed="false">每日</button>
   </div>`,
   { hint: '点牌堆发牌 · 点牌或牌组选中，再点目标牌列或基础牌堆 · 只有 K 能放进空列' },
 ) + /* html */ `
@@ -57,6 +58,8 @@ export const SHELL_SOLITAIRE = gameFrameHtml(
         <span class="stat__value" id="modal-best">--</span>
       </div>
     </div>
+    <p id="modal-daily" class="daily-line" hidden></p>
+    <div id="modal-days" class="daily-days" hidden></div>
     <div class="modal__actions">
       <button id="modal-restart" class="btn btn--primary btn--block" type="button">再来一局</button>
     </div>

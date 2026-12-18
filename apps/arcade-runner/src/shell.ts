@@ -22,7 +22,11 @@ export const SHELL_RUNNER = gameFrameHtml(
     <div id="stage" class="stage" role="application" aria-label="2D 跑酷游戏画面，轻点或按空格起跳，下滑或按向下键滑铲">
       <canvas id="canvas"></canvas>
     </div>
-  </main>`,
+  </main>
+
+  <div class="toolbar">
+    <button id="btn-daily" class="btn btn--ghost btn--sm" type="button" aria-pressed="false">每日</button>
+  </div>`,
   { hint: '轻点 / 空格起跳（空中再点二段跳）· 下滑 / ↓ 滑铲 · 收集金币加分' },
 ) + /* html */ `
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
@@ -40,6 +44,8 @@ export const SHELL_RUNNER = gameFrameHtml(
         <span class="stat__value" id="modal-best">0</span>
       </div>
     </div>
+    <p id="modal-daily" class="daily-line" hidden></p>
+    <div id="modal-days" class="daily-days" hidden></div>
     <div class="modal__actions">
       <button id="modal-restart" class="btn btn--primary btn--block" type="button">再来一局</button>
     </div>

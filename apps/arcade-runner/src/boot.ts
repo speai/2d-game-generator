@@ -14,6 +14,19 @@ import {
   type BrandConfig,
 } from '@games/ui';
 import {
+  dailyScope,
+  dailySeed,
+  dateKey,
+  formatDayLabel,
+  leaderboardSlot,
+  markDailyDone,
+  parseLeaderboard,
+  parseStreak,
+  recentDays,
+  streakSlot,
+  submitScore,
+} from '@games/level';
+import {
   GROUND_Y,
   PLAYER_X,
   WORLD_H,
@@ -94,6 +107,9 @@ export function bootRunner({ brand, game }: BootRunnerConfig): void {
   const modalText = $('#modal-text');
   const modalScore = $('#modal-score');
   const modalBest = $('#modal-best');
+  const modalDaily = $('#modal-daily');
+  const modalDays = $('#modal-days');
+  const dailyBtn = $<HTMLButtonElement>('#btn-daily');
   const modalRestart = $<HTMLButtonElement>('#modal-restart');
   const dialog = new DialogController(modal, {
     onOpen: () => sfx.duck(true),
@@ -116,6 +132,10 @@ export function bootRunner({ brand, game }: BootRunnerConfig): void {
   let endTimer: number | undefined;
   let roundToken = 0;
   let roundEnded = false;
+  let dailyDay: string | null = null;
+  let runId = '';
+  let dailyResult: { rank: number | null; isBest: boolean; current: number; best: number; day: string } | null = null;
+  const dailySalt = `runner:${cfg.speed}:${cfg.density}:${cfg.doubleJump ? '2j' : '1j'}`;
   let palette: Palette;
   let reducedMotion = prefersReducedMotion();
   let lastDpr = window.devicePixelRatio || 1;
@@ -254,6 +274,55 @@ export function bootRunner({ brand, game }: BootRunnerConfig): void {
     if (dirty || state.score !== lastScore || state.distance !== lastDist) updateStats();
   }
 
+  function toggleDaily(): void {
+    sfx.unlock();
+    sfx.play('click');
+    if (dailyDay !== null) {
+      dailyDay = null;
+      newGame();
+      chrome.toast('已退出每日挑战，回到随机对局', 1500);
+      return;
+    }
+    const today = dateKey(new Date());
+    dailyDay = today;
+    newGame();
+    chrome.toast(`每日挑战 · ${formatDayLabel(today)} · ${SPEED_LABEL[cfg.speed]}`, 1800);
+  }
+
+  function recordDailyRun(): void {
+    if (!dailyDay) {
+      dailyResult = null;
+      return;
+    }
+    const day = dailyDay;
+    const scope = dailyScope(day);
+    const boardSlot = leaderboardSlot('runner', scope);
+    const board = parseLeaderboard(store.load<unknown>(boardSlot, null), scope, 'desc');
+    const out = submitScore(
+      board,
+      { id: runId || `r-${newSeed().toString(36)}`, score: Math.round(state.score), at: Date.now(), label: SPEED_LABEL[cfg.speed] },
+      10,
+    );
+    store.save(boardSlot, out.board);
+
+    const sSlot = streakSlot('runner');
+    const marked = markDailyDone(parseStreak(store.load<unknown>(sSlot, null)), day);
+    store.save(sSlot, marked.streak);
+    dailyResult = { rank: out.rank, isBest: out.isBest, current: marked.status.current, best: marked.status.best, day };
+  }
+
+  function renderDailyDays(day: string): void {
+    const streak = parseStreak(store.load<unknown>(streakSlot('runner'), null));
+    const list = recentDays(streak, day, 7);
+    modalDays.innerHTML = list
+      .map(
+        (c) =>
+          `<span class="daily-day${c.done ? ' is-done' : ''}${c.isToday ? ' is-today' : ''}" title="${c.label} · ${c.done ? '已打卡' : '未打卡'}"><b>${c.weekday}</b>${c.label.replace(' 月 ', '/').replace(' 日', '')}</span>`,
+      )
+      .join('');
+    modalDays.hidden = false;
+  }
+
   function handleEnd(): void {
     if (roundEnded) return;
     roundEnded = true;
@@ -261,6 +330,7 @@ export function bootRunner({ brand, game }: BootRunnerConfig): void {
       bestDirty = false;
       store.save(bestSlot, best);
     }
+    recordDailyRun();
     sfx.play('over');
     if (best > bestAtStart && state.score === best) sfx.play('record', { delay: 0.25 });
     const token = roundToken;
@@ -269,10 +339,22 @@ export function bootRunner({ brand, game }: BootRunnerConfig): void {
       endTimer = undefined;
       if (token !== roundToken) return;
       setText(modalEyebrow, 'GAME OVER');
-      setText(modalTitle, '撞到障碍啦');
+      setText(modalTitle, dailyResult ? '每日挑战结束' : '撞到障碍啦');
       setText(modalText, `跑了 ${Math.floor(state.distance / 10)} 米 · 金币 ${state.coins} 枚`);
       setText(modalScore, String(state.score));
       setText(modalBest, String(best));
+      if (dailyResult) {
+        const rankText = dailyResult.rank ? `今日第 ${dailyResult.rank} 名` : '未进今日榜';
+        setText(
+          modalDaily,
+          `${formatDayLabel(dailyResult.day)} 每日挑战 · ${rankText}${dailyResult.isBest ? ' · 今日最佳！' : ''} · 连续打卡 ${dailyResult.current} 天（最长 ${dailyResult.best} 天）`,
+        );
+        modalDaily.hidden = false;
+        renderDailyDays(dailyResult.day);
+      } else {
+        modalDaily.hidden = true;
+        modalDays.hidden = true;
+      }
       dialog.open();
     }, 560);
   }
@@ -328,6 +410,12 @@ export function bootRunner({ brand, game }: BootRunnerConfig): void {
     if (endTimer !== undefined) window.clearTimeout(endTimer);
     endTimer = undefined;
     dialog.close();
+    dailyResult = null;
+    modalDaily.hidden = true;
+    modalDays.hidden = true;
+    modalDays.innerHTML = '';
+    dailyBtn.setAttribute('aria-pressed', String(dailyDay !== null));
+    dailyBtn.classList.toggle('is-active', dailyDay !== null);
     if (bestDirty) {
       bestDirty = false;
       store.save(bestSlot, best);
@@ -337,12 +425,17 @@ export function bootRunner({ brand, game }: BootRunnerConfig): void {
     slideTriggered = false;
     particles = [];
     popups = [];
-    state = kernelRunner.createInitialState(newSeed(), cfg);
+    runId = `r-${Date.now().toString(36)}-${newSeed().toString(36)}`;
+    const seed = dailyDay ? dailySeed(dailyDay, dailySalt) : newSeed();
+    state = kernelRunner.createInitialState(seed, cfg);
     lastScore = -1;
     lastDist = -1;
     updateStats();
     draw();
-    chrome.toast(`速度：${SPEED_LABEL[cfg.speed]} · 障碍：${DENSITY_LABEL[cfg.density]}${cfg.doubleJump ? ' · 二段跳开启' : ''}`, 1800);
+    chrome.toast(
+      `速度：${SPEED_LABEL[cfg.speed]} · 障碍：${DENSITY_LABEL[cfg.density]}${cfg.doubleJump ? ' · 二段跳开启' : ''}${dailyDay ? ' · 每日挑战' : ''}`,
+      1800,
+    );
   }
 
   // ---------- canvas drawing (logical world 360 × 600) ----------
@@ -815,6 +908,7 @@ export function bootRunner({ brand, game }: BootRunnerConfig): void {
   });
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });
 
+  dailyBtn.addEventListener('click', toggleDaily);
   modalRestart.addEventListener('click', () => {
     sfx.play('click');
     newGame();

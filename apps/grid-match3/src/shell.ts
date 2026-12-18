@@ -29,7 +29,11 @@ export const SHELL_MATCH3 = gameFrameHtml(
 
   <main class="m3-wrap">
     <div id="board" class="matchboard" role="group" aria-label="三消棋盘"></div>
-  </main>`,
+  </main>
+
+  <div class="toolbar">
+    <button id="btn-daily" class="btn btn--ghost btn--sm" type="button" aria-pressed="false">每日</button>
+  </div>`,
   { hint: '点选相邻两颗宝石交换 · 三颗同色连线消除 · 连锁越高得分越多' },
 ) + /* html */ `
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
@@ -47,6 +51,8 @@ export const SHELL_MATCH3 = gameFrameHtml(
         <span class="stat__value" id="modal-best">0</span>
       </div>
     </div>
+    <p id="modal-daily" class="daily-line" hidden></p>
+    <div id="modal-days" class="daily-days" hidden></div>
     <div class="modal__actions">
       <button id="modal-restart" class="btn btn--primary btn--block" type="button">再来一局</button>
     </div>
