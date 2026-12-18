@@ -1,0 +1,20 @@
+{
+  "id": "idle-miner",
+  "name": "挖矿放置",
+  "tagline": "点矿开采 · 离线也进账",
+  "description": "点击矿脉开采矿石，升级工具提升自动产出，越挖越深并结算离线收益。",
+  "defaultTheme": "ember",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "richness": "normal",
+    "mode": "calm"
+  }
+}

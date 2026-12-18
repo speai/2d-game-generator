@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
 // Phase A  Studio desktop 1440x900: 25 template cards, category filter, search, share-link encode/restore,
-//          then walk 29 templates through option tweaks → skin → rename → export single-file HTML.
+//          then walk 35 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -447,6 +447,84 @@ const FLOW = [
     theme: 'midnight',
     name: '极速刀客',
   },
+  {
+    id: 'tower-defense',
+    chip: '塔防',
+    defCfg: '"game":{"difficulty":"normal","towers":"all"}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['towers', 'basic'],
+    ],
+    cfg: '"game":{"difficulty":"hard","towers":"basic"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '钢铁防线',
+  },
+  {
+    id: 'cards-roguelike',
+    chip: '肉鸽牌组',
+    defCfg: '"game":{"hero":"warrior","difficulty":"normal"}',
+    tweaks: [
+      ['hero', 'mage'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"hero":"mage","difficulty":"hard"}',
+    skin: 'noir',
+    theme: 'noir',
+    name: '暗夜牌手',
+  },
+  {
+    id: 'idle-miner',
+    chip: '挖矿放置',
+    defCfg: '"game":{"richness":"normal","mode":"calm"}',
+    tweaks: [
+      ['richness', 'high'],
+      ['mode', 'active'],
+    ],
+    cfg: '"game":{"richness":"high","mode":"active"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '熔岩矿工',
+  },
+  {
+    id: 'sim-farm',
+    chip: '农场种植',
+    defCfg: '"game":{"size":3,"season":"spring"}',
+    tweaks: [
+      ['size', '4'],
+      ['season', 'autumn'],
+    ],
+    cfg: '"game":{"size":4,"season":"autumn"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '金秋农场',
+  },
+  {
+    id: 'gadget-hidden',
+    chip: '寻找隐藏物',
+    defCfg: '"game":{"scene":"desk","items":5}',
+    tweaks: [
+      ['scene', 'garage'],
+      ['items', '8'],
+    ],
+    cfg: '"game":{"scene":"garage","items":8}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '车库寻宝',
+  },
+  {
+    id: 'roguelike-grid',
+    chip: '回合地牢',
+    defCfg: '"game":{"dungeon":"small","enemies":"few"}',
+    tweaks: [
+      ['dungeon', 'large'],
+      ['enemies', 'many'],
+    ],
+    cfg: '"game":{"dungeon":"large","enemies":"many"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '深渊回廊',
+  },
 ];
 
 async function main() {
@@ -595,12 +673,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'wordle', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'suika', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice'];
-  check('29 template cards online', init.tplCards === 29, String(init.tplCards));
-  check('template ids include all 29', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'wordle', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'suika', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid'];
+  check('35 template cards online', init.tplCards === 35, String(init.tplCards));
+  check('template ids include all 35', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('27 generic art tiles with glyphs', init.genericArt === 27 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切', JSON.stringify(init.glyphs));
+  check('33 generic art tiles with glyphs', init.genericArt === 33 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -618,7 +696,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 9, puzzle: 11, board: 2, quiz: 3, casual: 2, all: 29 };
+  const CAT_WANT = { merge: 2, arcade: 9, puzzle: 13, board: 2, quiz: 3, casual: 6, all: 35 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -629,7 +707,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/9/11/2/3/2/29)', catsOk);
+  check('picker: each category filters to the right templates (2/9/13/2/3/6/35)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -650,7 +728,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 29 cards', (await countCards()) === 29);
+  check('picker: clearing search restores 35 cards', (await countCards()) === 35);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -778,7 +856,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 29,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 35,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -2306,6 +2384,245 @@ async function main() {
     check('slice: exiting daily returns to normal run', dl2.pressed === 'false' && dl2.modalOpen === false, JSON.stringify(dl2));
   }
 
+  // ---------- 28. tower-defense ----------
+  {
+    const f = exp['tower-defense'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'tower');
+    const b = await evalJson(`({
+      spots: document.querySelectorAll('#spots .td-spot').length,
+      gold: document.querySelector('#gold')?.textContent,
+      lives: document.querySelector('#lives')?.textContent,
+      wave: document.querySelector('#wave')?.textContent,
+      cannonHidden: document.querySelector('#kind-cannon')?.hidden === true,
+      start: document.querySelector('#btn-start')?.textContent,
+      startDisabled: document.querySelector('#btn-start')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  tower boot:', JSON.stringify(b));
+    check('tower: 6 build spots, hard/basic config (55 gold, 12 lives), cannon hidden', b.spots === 6 && b.gold === '55' && b.lives === '12' && b.wave === '1/3' && b.cannonHidden === true && b.startDisabled === false && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b3-tower-01.png');
+    await click('#spots .td-spot[data-spot="0"]');
+    await sleep(150);
+    const t1 = await evalJson(`({ gold: document.querySelector('#gold')?.textContent, built: document.querySelectorAll('#spots .td-spot.is-built').length, lvl: document.querySelector('#spots .td-spot[data-spot="0"] .td-tower__lvl')?.textContent })`);
+    check('tower: build arrow tower spends 20 gold', t1.gold === '35' && t1.built === 1 && t1.lvl === 'Lv1', JSON.stringify(t1));
+    await click('#spots .td-spot[data-spot="0"]');
+    await sleep(150);
+    const t2 = await evalJson(`({ gold: document.querySelector('#gold')?.textContent, lvl: document.querySelector('#spots .td-spot[data-spot="0"] .td-tower__lvl')?.textContent })`);
+    check('tower: upgrading spends 30 gold and marks Lv2', t2.gold === '5' && t2.lvl === 'Lv2', JSON.stringify(t2));
+    await click('#btn-start');
+    await sleep(900);
+    const t3 = await evalJson(`({ wave: document.querySelector('#wave')?.textContent, startDisabled: document.querySelector('#btn-start')?.disabled, start: document.querySelector('#btn-start')?.textContent, enemies: document.querySelectorAll('#enemies .td-enemy').length, status: document.querySelector('#status')?.textContent })`);
+    check('tower: wave starts, enemies spawn and start button locks', t3.wave === '1/3' && t3.startDisabled === true && (t3.enemies >= 1 || (t3.status ?? '').includes('剩余')), JSON.stringify(t3));
+    await shoot('b3-tower-02-wave.png');
+    await click('#btn-restart');
+    await sleep(250);
+    const t4 = await evalJson(`({ gold: document.querySelector('#gold')?.textContent, built: document.querySelectorAll('#spots .td-spot.is-built').length, enemies: document.querySelectorAll('#enemies .td-enemy').length })`);
+    check('tower: restart resets gold, towers and enemies', t4.gold === '55' && t4.built === 0 && t4.enemies === 0, JSON.stringify(t4));
+  }
+
+  // ---------- 29. cards-roguelike ----------
+  {
+    const f = exp['cards-roguelike'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'cards');
+    const b = await evalJson(`({
+      hand: document.querySelectorAll('#hand .cr-card').length,
+      hp: document.querySelector('#hp')?.textContent,
+      floor: document.querySelector('#floor')?.textContent,
+      gold: document.querySelector('#gold')?.textContent,
+      energy: document.querySelector('#energy')?.textContent,
+      turn: document.querySelector('#turn')?.textContent,
+      enemyName: document.querySelector('#enemy-name')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  cards boot:', JSON.stringify(b));
+    check('cards: mage/hard config (32 HP, 4 energy, 5 cards, floor 1/3)', b.hand === 5 && b.hp === '32/32' && b.floor === '1/3' && b.gold === '0' && b.energy === '4/4' && b.turn === '第 1 回合' && (b.enemyName ?? '').length > 0 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b3-cards-01.png');
+    await click('#hand .cr-card:not(:disabled)');
+    await sleep(150);
+    const c1 = await evalJson(`({ hand: document.querySelectorAll('#hand .cr-card').length, energy: document.querySelector('#energy')?.textContent, played: document.querySelectorAll('#hand .cr-card').length < 5 })`);
+    check('cards: playing a card reduces hand size and energy', c1.hand === 4 && c1.energy !== '4/4' && c1.played === true, JSON.stringify(c1));
+    await click('#btn-end');
+    await sleep(150);
+    const c2 = await evalJson(`({ turn: document.querySelector('#turn')?.textContent, hand: document.querySelectorAll('#hand .cr-card').length, energy: document.querySelector('#energy')?.textContent, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    check('cards: ending turn draws a fresh hand and refills energy', c2.turn === '第 2 回合' && c2.hand === 5 && c2.energy === '4/4' && c2.modalOpen === false, JSON.stringify(c2));
+    let died = false;
+    for (let i = 0; i < 8 && !died; i++) {
+      await click('#btn-end');
+      await sleep(120);
+      died = await evaluate(`!!document.querySelector('#modal.is-open')`);
+    }
+    const over = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), title: document.querySelector('#modal-title')?.textContent, score: document.querySelector('#modal-score')?.textContent, best: document.querySelector('#modal-best')?.textContent })`);
+    console.log('  cards defeat:', JSON.stringify(over));
+    check('cards: repeated end turns lead to defeat modal with score', over.modalOpen === true && (over.title ?? '').length > 0 && /^\d+$/.test(over.score ?? '') && /^\d+$/.test(over.best ?? ''), JSON.stringify(over));
+    await shoot('b3-cards-02-over.png');
+    await click('#modal-restart');
+    await sleep(200);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), hp: document.querySelector('#hp')?.textContent })`);
+    check('cards: modal restart restores full HP run', again.modalOpen === false && again.hp === '32/32', JSON.stringify(again));
+  }
+
+  // ---------- 30. idle-miner ----------
+  {
+    const f = exp['idle-miner'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'miner');
+    const b = await evalJson(`({
+      ore: document.querySelector('#ore')?.textContent,
+      rate: document.querySelector('#rate')?.textContent,
+      depth: document.querySelector('#depth')?.textContent,
+      tool: document.querySelector('#tool-name')?.textContent,
+      upgradeDisabled: document.querySelector('#btn-upgrade')?.disabled,
+    })`);
+    console.log('  miner boot:', JSON.stringify(b));
+    check('miner: high/active config (5/s rate, depth 1, upgrade locked early)', Number(b.ore) < 5 && b.rate === '+5/秒' && b.depth === '1' && (b.tool ?? '').includes('Lv.0') && b.upgradeDisabled === true, JSON.stringify(b));
+    await shoot('b3-miner-01.png');
+    await click('#btn-mine');
+    await click('#btn-mine');
+    await click('#btn-mine');
+    await sleep(150);
+    const m1 = await evalJson(`({ ore: document.querySelector('#ore')?.textContent, upgradeDisabled: document.querySelector('#btn-upgrade')?.disabled, label: document.querySelector('#btn-upgrade')?.textContent })`);
+    check('miner: three taps earn 45+ ore and unlock the upgrade', Number(m1.ore) >= 45 && Number(m1.ore) < 60 && m1.upgradeDisabled === false && (m1.label ?? '').includes('30'), JSON.stringify(m1));
+    await click('#btn-upgrade');
+    await sleep(150);
+    const m2 = await evalJson(`({ ore: document.querySelector('#ore')?.textContent, rate: document.querySelector('#rate')?.textContent, tool: document.querySelector('#tool-name')?.textContent })`);
+    check('miner: upgrade spends 30 ore, raises rate to 9.5/s and level 1', Number(m2.ore) >= 15 && Number(m2.ore) < 30 && m2.rate === '+9.5/秒' && (m2.tool ?? '').includes('Lv.1'), JSON.stringify(m2));
+    await sleep(1200);
+    const m3 = await evalJson(`({ ore: Number(document.querySelector('#ore')?.textContent), offline: document.querySelector('#offline')?.textContent })`);
+    check('miner: passive income accrues over time and auto-saves', m3.ore > 15 && (m3.offline ?? '').includes('自动产出'), JSON.stringify(m3));
+    await shoot('b3-miner-02-upgraded.png');
+    await click('#btn-restart');
+    await sleep(200);
+    const reset = await evalJson(`({ ore: document.querySelector('#ore')?.textContent, depth: document.querySelector('#depth')?.textContent })`);
+    check('miner: restart resets ore and depth', Number(reset.ore) < 3 && reset.depth === '1', JSON.stringify(reset));
+  }
+
+  // ---------- 31. sim-farm ----------
+  {
+    const f = exp['sim-farm'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'farm');
+    const b = await evalJson(`({
+      size: document.querySelector('#plots')?.dataset.size,
+      plots: document.querySelectorAll('#plots .plot').length,
+      coins: document.querySelector('#coins')?.textContent,
+      harvested: document.querySelector('#harvested')?.textContent,
+      empty: document.querySelectorAll('#plots .plot.is-empty').length,
+    })`);
+    console.log('  farm boot:', JSON.stringify(b));
+    check('farm: autumn 4x4 config renders 16 empty plots with 12+ coins', b.size === '4' && b.plots === 16 && b.empty === 16 && Number(b.coins) >= 12 && Number(b.coins) < 16 && b.harvested === '0', JSON.stringify(b));
+    await shoot('b3-farm-01.png');
+    await click('#crop-pumpkin');
+    await sleep(100);
+    const sel = await evalJson(`({ pressed: document.querySelector('#crop-pumpkin')?.getAttribute('aria-pressed'), label: document.querySelector('#crop-pumpkin')?.textContent })`);
+    check('farm: pumpkin crop selected with autumn reward label', sel.pressed === 'true' && (sel.label ?? '').includes('30'), JSON.stringify(sel));
+    const beforePlant = Number(await evaluate(`document.querySelector('#coins')?.textContent ?? '0'`));
+    await click('#plots .plot[data-i="0"]');
+    await sleep(150);
+    const p1 = await evalJson(`({ coins: Number(document.querySelector('#coins')?.textContent), growing: document.querySelectorAll('#plots .plot.is-growing').length })`);
+    const plantDelta = beforePlant - p1.coins;
+    check('farm: planting pumpkin spends 9 coins and starts growth', plantDelta >= 9 && plantDelta < 11 && p1.growing === 1, JSON.stringify({ beforePlant, ...p1 }));
+    await sleep(5100);
+    const ripe = await evalJson(`({ ripe: document.querySelectorAll('#plots .plot.is-ripe').length, coins: Number(document.querySelector('#coins')?.textContent) })`);
+    check('farm: autumn pumpkin ripens in ~4.9s and stand earns coins', ripe.ripe === 1 && ripe.coins > 3, JSON.stringify(ripe));
+    await click('#plots .plot[data-i="0"]');
+    await sleep(200);
+    const p2 = await evalJson(`({ harvested: document.querySelector('#harvested')?.textContent, empty: document.querySelectorAll('#plots .plot.is-empty').length, coins: Number(document.querySelector('#coins')?.textContent) })`);
+    console.log('  farm harvest:', JSON.stringify(p2));
+    check('farm: harvesting adds harvest count, reward and clears plot', p2.harvested === '1' && p2.empty === 16 && p2.coins > 30, JSON.stringify(p2));
+    await shoot('b3-farm-02-harvest.png');
+    await click('#btn-restart');
+    await sleep(200);
+    const reset = await evalJson(`({ harvested: document.querySelector('#harvested')?.textContent, coins: document.querySelector('#coins')?.textContent, empty: document.querySelectorAll('#plots .plot.is-empty').length })`);
+    check('farm: restart resets field and coins', reset.harvested === '0' && Number(reset.coins) >= 12 && Number(reset.coins) < 16 && reset.empty === 16, JSON.stringify(reset));
+  }
+
+  // ---------- 32. gadget-hidden ----------
+  {
+    const f = exp['gadget-hidden'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'hidden');
+    const b = await evalJson(`({
+      scene: document.querySelector('#scene')?.dataset.scene,
+      items: document.querySelectorAll('#items .hitem').length,
+      chips: document.querySelectorAll('#checklist .hidden-chip').length,
+      found: document.querySelector('#found')?.textContent,
+      misses: document.querySelector('#misses')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  hidden boot:', JSON.stringify(b));
+    check('hidden: garage config with 8 hidden items and checklist', b.scene === 'garage' && b.items === 8 && b.chips === 8 && b.found === '0/8' && b.misses === '0' && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b3-hidden-01.png');
+    await evaluate(`document.querySelector('#items .hitem')?.click(); true`);
+    await sleep(150);
+    const h1 = await evalJson(`({ found: document.querySelector('#found')?.textContent, chipFound: document.querySelectorAll('#checklist .hidden-chip.is-found').length, itemFound: document.querySelectorAll('#items .hitem.is-found').length })`);
+    check('hidden: tapping a hidden item marks it found', h1.found === '1/8' && h1.chipFound === 1 && h1.itemFound === 1, JSON.stringify(h1));
+    await evaluate(`document.querySelector('#scene')?.click(); true`);
+    await sleep(120);
+    const miss = await evalJson(`({ misses: document.querySelector('#misses')?.textContent })`);
+    check('hidden: missing the scene records a mistake', miss.misses === '1', JSON.stringify(miss));
+    await click('#btn-hint');
+    await sleep(150);
+    const hint = await evalJson(`({ misses: document.querySelector('#misses')?.textContent, hints: document.querySelectorAll('#items .hitem.is-hint').length })`);
+    check('hidden: hint highlights one item and adds a mistake', hint.misses === '2' && hint.hints === 1, JSON.stringify(hint));
+    await evaluate(`(() => { for (const el of document.querySelectorAll('#items .hitem:not(.is-found)')) el.click(); return true; })()`);
+    await sleep(250);
+    const won = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), found: document.querySelector('#found')?.textContent, title: document.querySelector('#modal-title')?.textContent, score: document.querySelector('#modal-score')?.textContent, best: document.querySelector('#modal-best')?.textContent })`);
+    console.log('  hidden complete:', JSON.stringify(won));
+    check('hidden: finding all 8 opens the result modal with 770 score', won.modalOpen === true && won.found === '8/8' && won.title === '全部找齐！' && won.score === '770' && won.best === '770', JSON.stringify(won));
+    await shoot('b3-hidden-02-complete.png');
+    await click('#modal-restart');
+    await sleep(200);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), found: document.querySelector('#found')?.textContent, misses: document.querySelector('#misses')?.textContent })`);
+    check('hidden: modal restart deals a fresh 8-item round', again.modalOpen === false && again.found === '0/8' && again.misses === '0', JSON.stringify(again));
+  }
+
+  // ---------- 33. roguelike-grid ----------
+  {
+    const f = exp['roguelike-grid'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'dungeon');
+    const b = await evalJson(`({
+      size: document.querySelector('#board')?.dataset.size,
+      cells: document.querySelectorAll('#board .dcell').length,
+      enemies: document.querySelectorAll('#board .dcell.is-enemy').length,
+      player: document.querySelectorAll('#board .dcell.is-player').length,
+      exit: document.querySelectorAll('#board .dcell.is-exit').length,
+      walls: document.querySelectorAll('#board .dcell.is-wall').length,
+      dpad: document.querySelectorAll('.dg-dpad .dpad__btn').length,
+      hp: document.querySelector('#hp')?.textContent,
+      turn: document.querySelector('#turn')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  dungeon boot:', JSON.stringify(b));
+    check('dungeon: large/many config = 8x8 board, 5 enemies, 1 player, 1 exit, 4 dpad', b.size === '8' && b.cells === 64 && b.enemies === 5 && b.player === 1 && b.exit === 1 && b.walls >= 20 && b.dpad === 4 && b.hp === '40/40' && b.turn === '0' && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b3-dungeon-01.png');
+    await click('.dg-dpad .dpad__btn[data-dir="up"]');
+    await sleep(140);
+    const blocked = await evalJson(`({ turn: document.querySelector('#turn')?.textContent })`);
+    check('dungeon: wall blocks movement without spending a turn', blocked.turn === '0', JSON.stringify(blocked));
+    await click('.dg-dpad .dpad__btn[data-dir="right"]');
+    await sleep(160);
+    const moved = await evalJson(`({ turn: document.querySelector('#turn')?.textContent, player: [...document.querySelectorAll('#board .dcell')].findIndex((e) => e.classList.contains('is-player')) })`);
+    check('dungeon: moving right spends one turn and moves the hero', moved.turn === '1' && moved.player > 0, JSON.stringify(moved));
+    await key('ArrowLeft');
+    await sleep(160);
+    const moved2 = await evalJson(`({ turn: document.querySelector('#turn')?.textContent, gold: document.querySelector('#gold')?.textContent })`);
+    check('dungeon: keyboard movement advances turns', moved2.turn === '2' && /^\d+$/.test(moved2.gold ?? ''), JSON.stringify(moved2));
+    await shoot('b3-dungeon-02-moved.png');
+    await click('#btn-restart');
+    await sleep(200);
+    const reset = await evalJson(`({ turn: document.querySelector('#turn')?.textContent, hp: document.querySelector('#hp')?.textContent, enemies: document.querySelectorAll('#board .dcell.is-enemy').length })`);
+    check('dungeon: restart resets turns, HP and monsters', reset.turn === '0' && reset.hp === '40/40' && reset.enemies === 5, JSON.stringify(reset));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -2332,7 +2649,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 29 cards + phone preview fits', mob.cards === 29 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 35 cards + phone preview fits', mob.cards === 35 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

@@ -1,0 +1,20 @@
+{
+  "id": "tower-defense",
+  "name": "塔防",
+  "tagline": "布防建塔 · 守到最后一波",
+  "description": "沿路径布防建塔，升级箭塔与炮塔，抵挡三波进攻。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "towers": "all"
+  }
+}

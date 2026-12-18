@@ -1,0 +1,187 @@
+/* 塔防 — path map + build spots + moving enemies */
+
+.gtower .stats {
+  grid-template-columns: 1fr 1fr 1.15fr;
+}
+
+.td-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+}
+
+.td-stage {
+  position: relative;
+  width: min(100%, 400px, calc((100dvh - 340px) * 1.4));
+  min-width: min(100%, 280px);
+  aspect-ratio: 7 / 5;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    color-mix(in srgb, var(--surface-3) 82%, var(--surface));
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--border);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.td-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: color-mix(in srgb, var(--text-dim) 26%, var(--surface));
+  pointer-events: none;
+}
+
+.td-enemies,
+.td-spots {
+  position: absolute;
+  inset: 0;
+}
+
+.td-spots {
+  pointer-events: none;
+}
+
+.td-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(38px, 11.5vw, 48px);
+  height: clamp(38px, 11.5vw, 48px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px dashed color-mix(in srgb, var(--text-dim) 42%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--text-dim);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 100ms var(--ease-out), background-color 120ms ease, border-color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.td-spot:active {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.td-spot.is-built {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+}
+
+.td-spot.is-level2 {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent), var(--shadow-1);
+}
+
+.td-tower__icon {
+  font-size: clamp(16px, 4.8vw, 21px);
+  line-height: 1;
+}
+
+.td-tower__lvl {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.td-tower__plus {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.td-enemy {
+  position: absolute;
+  width: clamp(22px, 6vw, 28px);
+  height: clamp(22px, 6vw, 28px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: left 60ms linear, top 60ms linear;
+}
+
+.td-enemy__dot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fca5a5, #b91c1c 70%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.td-enemy__bar {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -7px;
+  height: 4px;
+  display: block;
+  border-radius: 3px;
+  background: #22c55e;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  transition: width 80ms linear;
+}
+
+.td-status {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+.btn--sm.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.btn--sm:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (orientation: landscape) and (min-width: 560px) {
+  .td-wrap {
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+  }
+  .td-stage {
+    width: min(64vw, 460px, calc((100dvh - 150px) * 1.4));
+  }
+}

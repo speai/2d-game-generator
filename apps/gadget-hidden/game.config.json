@@ -1,0 +1,20 @@
+{
+  "id": "gadget-hidden",
+  "name": "寻找隐藏物",
+  "tagline": "眼力全开 · 找齐清单",
+  "description": "在书桌或车库场景中按清单找出隐藏的小物件，误点会计入失误并影响评分。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "scene": "desk",
+    "items": 5
+  }
+}

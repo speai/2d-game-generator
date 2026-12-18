@@ -48,6 +48,12 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'grid-slide': { name: 'Klotski Slide', tagline: 'Slide blocks, free the hero', description: 'Slide blocks to guide the 2x2 hero to the exit across three boards and two move limits.' },
   'physics-slingshot': { name: 'Slingshot', tagline: 'Pull, aim, smash the targets', description: 'Pull the slingshot, preview the arc and break every target with limited ammo.' },
   'arcade-slice': { name: 'Fruit Slice', tagline: 'Swipe fast, chain combos', description: 'Slice tossed fruit, dodge bombs and chain combos in three speeds plus daily mode.' },
+  'tower-defense': { name: 'Tower Defense', tagline: 'Build towers, hold three waves', description: 'Build arrow and cannon towers along the path, upgrade them and hold off three waves.' },
+  'cards-roguelike': { name: 'Rogue Deckbuilder', tagline: 'Draw, play cards, climb floors', description: 'Draw cards, block attacks and pick rewards across three floors as warrior or mage.' },
+  'idle-miner': { name: 'Idle Miner', tagline: 'Tap to mine, earn offline', description: 'Tap the vein for ore, upgrade tools and go deeper while idle income keeps flowing.' },
+  'sim-farm': { name: 'Farm Harvest', tagline: 'Plant, wait, harvest crops', description: 'Plant carrots, tomatoes and pumpkins, harvest when ripe and earn passive stand income.' },
+  'gadget-hidden': { name: 'Hidden Objects', tagline: 'Find every item on the list', description: 'Spot hidden items around a desk or garage scene; misses lower your final score.' },
+  'roguelike-grid': { name: 'Dungeon Turns', tagline: 'Step-by-step grid dungeon crawl', description: 'Move turn by turn, fight monsters, grab potions and relics, and reach the exit.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -91,6 +97,14 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   tries: 'Tries',
   undo: 'Undo',
   wrap: 'Wrap around',
+  towers: 'Tower types',
+  hero: 'Class',
+  richness: 'Ore richness',
+  scene: 'Scene',
+  items: 'Checklist',
+  season: 'Season',
+  dungeon: 'Dungeon size',
+  enemies: 'Monster count',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -129,6 +143,21 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   疾速: 'Fast',
   低: 'Low',
   高: 'High',
+  全部: 'All',
+  仅箭塔: 'Arrows only',
+  战士: 'Warrior',
+  法师: 'Mage',
+  贫矿: 'Low ore',
+  富矿: 'Rich ore',
+  活跃: 'Active',
+  春季: 'Spring',
+  秋季: 'Autumn',
+  书桌: 'Desk',
+  车库: 'Garage',
+  少量: 'Few',
+  '3 件': '3 items',
+  '5 件': '5 items',
+  '8 件': '8 items',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

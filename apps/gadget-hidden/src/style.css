@@ -1,0 +1,215 @@
+/* 寻找隐藏物 — cluttered scene, hidden item buttons, checklist */
+
+.ghidden .stats {
+  grid-template-columns: 1.1fr 0.8fr 0.8fr;
+}
+
+.hidden-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 0;
+}
+
+.hidden-scene {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 5 / 4;
+  max-height: min(50dvh, 360px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--border);
+  background:
+    radial-gradient(circle at 25% 20%, color-mix(in srgb, #fde68a 35%, transparent), transparent 55%),
+    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 55%),
+    color-mix(in srgb, var(--surface-3) 84%, var(--surface));
+  cursor: crosshair;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hidden-scene[data-scene="garage"] {
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, #94a3b8 38%, transparent), transparent 55%),
+    linear-gradient(160deg, #cbd5e1 0%, #94a3b8 100%);
+}
+
+[data-theme="noir"] .hidden-scene[data-scene="garage"],
+[data-theme="midnight"] .hidden-scene[data-scene="garage"] {
+  background: linear-gradient(160deg, #334155 0%, #1e293b 100%);
+}
+
+.hidden-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hidden-deco__item {
+  position: absolute;
+  line-height: 1;
+  opacity: 0.42;
+  filter: grayscale(0.35);
+  user-select: none;
+}
+
+.hidden-deco__block {
+  position: absolute;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 46%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-dim) 12%, transparent);
+}
+
+.hidden-items {
+  position: absolute;
+  inset: 0;
+}
+
+.hitem {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  display: grid;
+  place-items: center;
+  width: clamp(20px, 9%, 36px);
+  height: clamp(20px, 9%, 36px);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 110ms var(--ease-out), background-color 120ms ease, opacity 160ms ease;
+}
+
+.hitem__glyph {
+  font-size: clamp(11px, 2.4vw, 17px);
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.86;
+  filter: saturate(0.85);
+  transition: opacity 140ms ease, filter 140ms ease;
+}
+
+.hitem:active:not(.is-found) {
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)) scale(0.88);
+}
+
+.hitem.is-found {
+  background: color-mix(in srgb, #22c55e 22%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, #16a34a 65%, transparent);
+  cursor: default;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.06);
+}
+
+.hitem.is-found .hitem__glyph {
+  opacity: 1;
+  filter: none;
+}
+
+.hitem.is-hint {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: 0 0 0 2px var(--accent);
+  animation: hint-ping 620ms ease-in-out infinite alternate;
+}
+
+.hitem.is-hint .hitem__glyph {
+  opacity: 1;
+  filter: none;
+}
+
+@keyframes hint-ping {
+  from {
+    transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)) scale(1.16);
+  }
+}
+
+.hidden-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  width: min(100%, 400px);
+}
+
+.hidden-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-1);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.hidden-chip.is-found {
+  background: color-mix(in srgb, #22c55e 16%, var(--surface));
+  border-color: color-mix(in srgb, #16a34a 55%, var(--border));
+  color: color-mix(in srgb, #15803d 80%, var(--text));
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+[data-theme="noir"] .hidden-chip.is-found,
+[data-theme="midnight"] .hidden-chip.is-found,
+[data-theme="ember"] .hidden-chip.is-found {
+  color: #86efac;
+}
+
+.hidden-chip__glyph {
+  font-size: 14px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+}
+
+.btn--sm:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hitem.is-hint {
+    animation: none;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 560px) {
+  .hidden-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  .hidden-scene {
+    width: min(58vw, 420px, calc((100dvh - 160px) * 1.25));
+  }
+  .hidden-list {
+    width: min(30vw, 190px);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

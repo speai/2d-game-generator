@@ -1,0 +1,20 @@
+{
+  "id": "cards-roguelike",
+  "name": "肉鸽牌组",
+  "tagline": "抽牌出牌 · 逐层登顶",
+  "description": "抽牌、费用、出牌与格挡，击败三层敌人并挑选奖励，构筑你的牌组。",
+  "defaultTheme": "noir",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "hero": "warrior",
+    "difficulty": "normal"
+  }
+}

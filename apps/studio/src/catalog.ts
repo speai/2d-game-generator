@@ -62,7 +62,13 @@ export type TemplateId =
   | 'grid-nonogram'
   | 'grid-slide'
   | 'physics-slingshot'
-  | 'arcade-slice';
+  | 'arcade-slice'
+  | 'tower-defense'
+  | 'cards-roguelike'
+  | 'idle-miner'
+  | 'sim-farm'
+  | 'gadget-hidden'
+  | 'roguelike-grid';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -106,6 +112,12 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'grid-slide': 'puzzle',
   'physics-slingshot': 'arcade',
   'arcade-slice': 'arcade',
+  'tower-defense': 'casual',
+  'cards-roguelike': 'casual',
+  'idle-miner': 'casual',
+  'sim-farm': 'casual',
+  'gadget-hidden': 'puzzle',
+  'roguelike-grid': 'puzzle',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -139,6 +151,12 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'grid-slide': ['华容道', 'grid-slide', '模板', '自定义'],
   'physics-slingshot': ['弹弓抛射', 'physics-slingshot', '模板', '自定义'],
   'arcade-slice': ['切水果', 'arcade-slice', '模板', '自定义'],
+  'tower-defense': ['塔防', 'tower-defense', '建塔', '防守', '波次', '策略'],
+  'cards-roguelike': ['肉鸽', '牌组', '卡牌', 'cards-roguelike', '构筑', 'roguelike'],
+  'idle-miner': ['挖矿', '放置', 'idle-miner', '离线', '矿脉', '点击'],
+  'sim-farm': ['农场', '种植', 'sim-farm', '播种', '收获', '经营'],
+  'gadget-hidden': ['寻物', '隐藏物品', 'gadget-hidden', '眼力', '找东西'],
+  'roguelike-grid': ['回合地牢', '地牢', 'roguelike-grid', '迷宫', '回合制', 'roguelike'],
 };
 
 export interface ChoiceSpec {
@@ -1358,6 +1376,225 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ speed: a.speed, bombs: a.bombs }),
+  },
+  {
+    id: 'tower-defense',
+    runtime: 'tower-defense.js',
+    name: '塔防',
+    badge: '策略内核',
+    kernel: 'kernel-tower-defense',
+    summary: '沿路径布防建塔，升级箭塔与炮塔，抵挡三波进攻，三档难度与塔种限制。',
+    features: ['点空位建塔 · 满 30 金币升级 Lv2', '箭塔 / 炮塔双塔种与范围伤害', '三档难度 · 3 波进攻 · 最高分记录'],
+    defName: '塔防',
+    defTagline: '布防建塔 · 守到最后一波',
+    defDescription: '沿路径布防建塔，升级箭塔与炮塔，抵挡三波进攻。',
+    glyph: '塔',
+    toneA: '#ccfbf1',
+    toneB: '#5eead4',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '20 生命 · 85 金币起步' },
+          { value: 'normal', label: '标准', note: '15 生命 · 68 金币起步' },
+          { value: 'hard', label: '困难', note: '12 生命 · 55 金币 · 怪更多更硬' },
+        ],
+      },
+      {
+        key: 'towers',
+        label: '塔种',
+        default: 'all',
+        choices: [
+          { value: 'all', label: '全部', note: '箭塔 + 炮塔' },
+          { value: 'basic', label: '仅箭塔', note: '单塔种 · 更考验布防' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, towers: a.towers }),
+  },
+  {
+    id: 'cards-roguelike',
+    runtime: 'cards-roguelike.js',
+    name: '肉鸽牌组',
+    badge: '构筑内核',
+    kernel: 'kernel-cards-roguelike',
+    summary: '抽牌、费用、护盾与出牌，击败三层敌人并挑选奖励，开局可选战士或法师。',
+    features: ['@games/deck 抽牌费用与牌库循环', '@games/roguelike 遗物与三选一奖励', '战士 / 法师双职业 · 普通 / 困难'],
+    defName: '肉鸽牌组',
+    defTagline: '抽牌出牌 · 逐层登顶',
+    defDescription: '抽牌、费用、出牌与格挡，击败三层敌人并挑选奖励，构筑你的牌组。',
+    glyph: '牌',
+    toneA: '#fef3c7',
+    toneB: '#fbbf24',
+    options: [
+      {
+        key: 'hero',
+        label: '职业',
+        default: 'warrior',
+        choices: [
+          { value: 'warrior', label: '战士', note: '42 生命 · 伤害 +2' },
+          { value: 'mage', label: '法师', note: '32 生命 · 4 能量 · 伤害 +1' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'normal', label: '普通', note: '标准敌人血量与攻击' },
+          { value: 'hard', label: '困难', note: '敌人血量 ×1.35 · 攻击 ×1.25' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ hero: a.hero, difficulty: a.difficulty }),
+  },
+  {
+    id: 'idle-miner',
+    runtime: 'idle-miner.js',
+    name: '挖矿放置',
+    badge: '放置内核',
+    kernel: 'kernel-idle-miner',
+    summary: '点击矿脉开采矿石，升级工具提升自动产出，每 8 次下探一层并结算离线收益。',
+    features: ['@games/idle 离线收益与升级曲线', '点矿即时进账 · 每 8 次下探一层', '三档矿脉冲度 · 悠闲 / 活跃两种节奏'],
+    defName: '挖矿放置',
+    defTagline: '点矿开采 · 离线也进账',
+    defDescription: '点击矿脉开采矿石，升级工具提升自动产出，越挖越深并结算离线收益。',
+    glyph: '矿',
+    toneA: '#ffedd5',
+    toneB: '#fdba74',
+    options: [
+      {
+        key: 'richness',
+        label: '矿脉冲度',
+        default: 'normal',
+        choices: [
+          { value: 'low', label: '贫矿', note: '产出 ×0.6 · 升级更便宜' },
+          { value: 'normal', label: '普通', note: '标准产出与成本' },
+          { value: 'high', label: '富矿', note: '产出 ×2 · 升级更贵' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '节奏',
+        default: 'calm',
+        choices: [
+          { value: 'calm', label: '悠闲', note: '点击收益 ×1.2' },
+          { value: 'active', label: '活跃', note: '点击收益 ×3 · 手点更赚' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ richness: a.richness, mode: a.mode }),
+  },
+  {
+    id: 'sim-farm',
+    runtime: 'sim-farm.js',
+    name: '农场种植',
+    badge: '经营内核',
+    kernel: 'kernel-farm',
+    summary: '在田块里播种胡萝卜、番茄与南瓜，等待成熟后收获，摊位还会持续带来收益。',
+    features: ['3 / 4 格宽农田 · 三种作物与成本收益', '@games/idle 摊位自动收益与离线结算', '春季 / 秋季两季 · 秋收南瓜更值钱'],
+    defName: '农场种植',
+    defTagline: '播种等待 · 收获满仓',
+    defDescription: '在田块里播种胡萝卜、番茄与南瓜，等待成熟后收获，摊位还会持续带来收益。',
+    glyph: '田',
+    toneA: '#dcfce7',
+    toneB: '#86efac',
+    options: [
+      {
+        key: 'size',
+        label: '农田规模',
+        default: '3',
+        choices: [
+          { value: '3', label: '3×3', note: '9 块田 · 入门经营' },
+          { value: '4', label: '4×4', note: '16 块田 · 更多轮作' },
+        ],
+      },
+      {
+        key: 'season',
+        label: '季节',
+        default: 'spring',
+        choices: [
+          { value: 'spring', label: '春季', note: '生长标准 · 收益标准' },
+          { value: 'autumn', label: '秋季', note: '生长 ×0.9（南瓜 ×0.75）· 收益 ×1.25' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), season: a.season }),
+  },
+  {
+    id: 'gadget-hidden',
+    runtime: 'gadget-hidden.js',
+    name: '寻找隐藏物',
+    badge: '寻物内核',
+    kernel: 'kernel-hidden',
+    summary: '在书桌或车库场景中按清单找出隐藏的小物件，误点计入失误并影响评分。',
+    features: ['书桌 / 车库双场景 · 随机物品位置', '3 / 5 / 8 件三档清单长度', '提示高亮一件 · 失误扣分 · 计时'],
+    defName: '寻找隐藏物',
+    defTagline: '眼力全开 · 找齐清单',
+    defDescription: '在书桌或车库场景中按清单找出隐藏的小物件，误点会计入失误并影响评分。',
+    glyph: '寻',
+    toneA: '#fce7f3',
+    toneB: '#f9a8d4',
+    options: [
+      {
+        key: 'scene',
+        label: '场景',
+        default: 'desk',
+        choices: [
+          { value: 'desk', label: '书桌', note: '钥匙 / 回形针 / 铅笔等 8 种小物' },
+          { value: 'garage', label: '车库', note: '扳手 / 螺母 / 灯泡等 8 种工具' },
+        ],
+      },
+      {
+        key: 'items',
+        label: '清单数量',
+        default: '5',
+        choices: [
+          { value: '3', label: '3 件', note: '轻松找齐' },
+          { value: '5', label: '5 件', note: '标准清单' },
+          { value: '8', label: '8 件', note: '眼力大考' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ scene: a.scene, items: Number(a.items) }),
+  },
+  {
+    id: 'roguelike-grid',
+    runtime: 'roguelike-grid.js',
+    name: '回合地牢',
+    badge: '地牢内核',
+    kernel: 'kernel-roguelike-grid',
+    summary: '在随机生成的地牢中回合制移动，攻击怪物、拾取药水与遗物并找到出口。',
+    features: ['6×6 / 8×8 随机地牢与柱子布局', '@games/roguelike 伤害加成与生命成长', '回合制怪物追击 · 药水 / 遗物 · 方向键与触控'],
+    defName: '回合地牢',
+    defTagline: '步步为营 · 地牢寻出口',
+    defDescription: '在随机生成的地牢中回合制移动，攻击怪物、拾取药水与遗物并找到出口。',
+    glyph: '牢',
+    toneA: '#dbeafe',
+    toneB: '#93c5fd',
+    options: [
+      {
+        key: 'dungeon',
+        label: '地牢大小',
+        default: 'small',
+        choices: [
+          { value: 'small', label: '6×6', note: '紧凑 · 一局更快' },
+          { value: 'large', label: '8×8', note: '更大 · 更多周旋空间' },
+        ],
+      },
+      {
+        key: 'enemies',
+        label: '怪物数量',
+        default: 'few',
+        choices: [
+          { value: 'few', label: '少量', note: '2–3 只怪物' },
+          { value: 'many', label: '密集', note: '4–5 只怪物' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ dungeon: a.dungeon, enemies: a.enemies }),
   },
 ];
 

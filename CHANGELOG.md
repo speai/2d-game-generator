@@ -5,8 +5,39 @@
 ## [Unreleased]
 
 - 真机听感/触感与屏幕人工验收待人工确认；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：`@games/roguelike`、卡牌/牌组数据引擎、放置数值框架与后续 P2 模板批次（塔防、卡牌肉鸽、放置经营、寻物叙事、体育竞速、节奏解压等）未开始。
+- 阶段 F 持续项：其余 P2 候选品类（体育竞速、节奏解压等）未开始；`@games/platform` 尚未替换旧 `mobile.ts`；合成大西瓜尚未回改 `@games/physics`。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
+
+## [0.10.0] - 2026-12-18
+
+阶段 F 第二批：阶段计划点名的三块共用框架（`@games/roguelike` / `@games/deck` / `@games/idle`）+ 6 个新内核与 6 个 P2 模板（模板 29→35），并完成全量门禁、示例、截图与文档收口。
+
+### 新增
+
+- **3 个共用框架包（均 private、零 DOM、纯 TS、带单测，共 18 条）**：
+  - `@games/roguelike`（依赖 `@games/core`，6 单测）：局内构筑——选项池抽取、词条/遗物叠加与数值修正、三选一奖励（金币与词条分离）、楼层推进与难度缩放。
+  - `@games/deck`（依赖 `@games/core`，6 单测）：卡牌/牌组数据引擎——`CardDef`、确定性洗牌/抽牌/弃牌/消耗堆、手牌上限与费用、`DECK_CARD_POOL`。
+  - `@games/idle`（零依赖，6 单测）：放置/经营数值框架——离线收益结算（上限裁剪）、升级成本/产出曲线、`defineIdleTable` 表校验、统一 tick/claimOffline。
+- **6 个玩法内核（共 29 单测）**：`@games/kernel-tower-defense`（6）、`@games/kernel-cards-roguelike`（5，使用 deck/roguelike）、`@games/kernel-idle-miner`（4，使用 idle）、`@games/kernel-farm`（6，使用 idle）、`@games/kernel-hidden`（3）、`@games/kernel-roguelike-grid`（5，使用 roguelike）。
+- **6 个新模板（端口 4199–4204，全部过阶段 C 清单）**：`apps/tower-defense` 塔防（难度 × 塔池）、`apps/cards-roguelike` 肉鸽牌组（职业 × 难度）、`apps/idle-miner` 挖矿放置（矿层 × 节奏）、`apps/sim-farm` 农场种植（3×3/4×4 × 春秋季）、`apps/gadget-hidden` 寻找隐藏物（书桌/车库 × 3/5/8 件）、`apps/roguelike-grid` 回合地牢（6×6/8×8 × 敌人数）。各模板含独立版 + runtime、`game.config.json`、本地最佳/存档槽；全部接入 `AudioDirector` / `DialogController` / `a11y`（挖矿与农场调用 `ensureLiveRegion`）。
+- **Studio 与脚本登记**：catalog 模板 29→35、分类计数 `merge 2 / arcade 9 / puzzle 13 / board 2 / quiz 3 / casual 6 / all 35`、通用 glyph 27→33；i18n 增 6 条英文模板文案（名称 ≤20 / 副标题 ≤32 / 描述 ≤90）与 `towers/hero/richness/scene/items/season/dungeon/enemies` 选项键及值；`build-runtimes.mjs`、根 `build` 链、`adapt-smoke.mjs` GAMES、`e2e-studio.mjs` FLOW（6 段导出离线实玩 + Phase B 第 28–33 节）全部登记；`docs/data/games-catalog.mjs` 六行改 P0 并 `npm run catalog` 刷新。
+- **文档与资产**：新增 `docs/16-阶段F批次二与共用框架指南.md`；同步 README / CHANGELOG / docs 01/02/03/05/07/10/11；`examples/` 新增 6 份（共 35 份，55.6–63.4KB）；`docs/screenshots/` 新增 6 张导出实玩图 + `studio-04-templates-35.png`（共 49 张）。
+
+### 修复
+
+- `@games/roguelike` `takeReward` 金币累加类型错误改为 `addGold`。
+- `@games/kernel-roguelike-grid`：`buildWalls` 保护出生点、出口、拾取物与 5 个敌人哨位，敌人槽位过滤墙体；测试改用可控空墙场景。
+- `@games/kernel-hidden`：取消物品随机抖动，固定 5×4 网格中心，修复窄视口 `.hitem` 重叠；CSS 尺寸按视口 `clamp()`。
+- `apps/cards-roguelike`：移除单卡 click 监听，仅保留手牌容器事件委托，修复一次点击出两张牌；补紧凑横屏规则与切屏隐藏手牌。
+- `apps/idle-miner` / `apps/sim-farm`：补 `ensureLiveRegion` 通过 a11y；`apps/roguelike-grid` 横屏媒体查询改为 `orientation: landscape and min-width: 440px` 修复 480×320 溢出。
+
+### 验证与变更
+
+- `npm run typecheck` 通过；`npm test` **59 文件 719 条**全过（0.9.0 为 50 文件 672 条，新增 9 文件 47 条）；`npm run build` 成功（35 runtime + 35 app + Studio）。
+- 6 个新模板单独 `ONLY_GAME=<id> node scripts/adapt-smoke.mjs` 均 **43 runs / 0 flagged**；全量 `npm run adapt:smoke` **1516 runs / 0 flagged**（matrix 805 + safe 105 + rotate 70 + dpr 70 + resize 70 + stress 105 + modal 105 + touch 4 + theme 35 + sound 35 + a11y 35 + zoom 70 + studio 7）。
+- `npm run e2e:studio` **713 passed / 0 failed**（0.9.0 为 597）；`npm run budget` **0 fail / 3 warn**（Studio gzip 46KB / raw 131.8KB；35 runtime 合计 2636.7KB，超 2560KB 建议线告警；35 个示例 0 fail）；`npm run build:pages` **39 文件 2.70MB**。
+- 根 `package.json` / `package-lock.json` 版本 `0.10.0`。
+- **如实边界**：均为无头 Chromium 结果，真机验收/APK/iOS 仍待人工环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、合成大西瓜回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/16`。
 
 ## [0.9.0] - 2026-12-18
 

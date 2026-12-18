@@ -1,0 +1,20 @@
+{
+  "id": "roguelike-grid",
+  "name": "回合地牢",
+  "tagline": "步步为营 · 地牢寻出口",
+  "description": "在随机生成的地牢中回合制移动，攻击怪物、拾取药水与遗物并找到出口。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "dungeon": "small",
+    "enemies": "few"
+  }
+}

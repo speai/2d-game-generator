@@ -44,6 +44,12 @@ const TEMPLATES = [
   { app: 'apps/grid-slide', out: 'apps/studio/public/runtimes/grid-slide.js' },
   { app: 'apps/physics-slingshot', out: 'apps/studio/public/runtimes/physics-slingshot.js' },
   { app: 'apps/arcade-slice', out: 'apps/studio/public/runtimes/arcade-slice.js' },
+  { app: 'apps/tower-defense', out: 'apps/studio/public/runtimes/tower-defense.js' },
+  { app: 'apps/cards-roguelike', out: 'apps/studio/public/runtimes/cards-roguelike.js' },
+  { app: 'apps/idle-miner', out: 'apps/studio/public/runtimes/idle-miner.js' },
+  { app: 'apps/sim-farm', out: 'apps/studio/public/runtimes/sim-farm.js' },
+  { app: 'apps/gadget-hidden', out: 'apps/studio/public/runtimes/gadget-hidden.js' },
+  { app: 'apps/roguelike-grid', out: 'apps/studio/public/runtimes/roguelike-grid.js' },
 ];
 
 const viteBin = [
