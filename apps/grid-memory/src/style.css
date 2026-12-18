@@ -15,7 +15,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(8px, 2.4vw, 12px);
-  width: min(100%, 420px, calc((100dvh - 275px) * 0.72));
+  width: min(100%, var(--stage-max), calc((100dvh - 260px) * 0.72));
   margin: 0 auto;
 }
 
@@ -114,4 +114,14 @@
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: 0.02em;
+}
+
+/* Landscape: card grid is height-driven so all 3 rows stay visible. */
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.gmemory .memory-wrap {
+    height: 100%;
+  }
+  #app.gmemory .memory-board {
+    width: min(100%, var(--stage-max), calc((100dvh - 72px) * 0.78));
+  }
 }

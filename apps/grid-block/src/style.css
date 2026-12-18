@@ -16,7 +16,7 @@
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: clamp(2px, 0.7vw, 4px);
-  width: min(100%, 440px, max(260px, calc(100dvh - 360px)));
+  width: min(100%, var(--stage-max), max(240px, calc(100dvh - 360px)));
   aspect-ratio: 1;
   padding: clamp(5px, 1.4vw, 8px);
   border-radius: var(--radius-md);
@@ -167,9 +167,9 @@
   letter-spacing: 0.02em;
 }
 
-@media (max-height: 720px) {
+@media (max-height: 720px) and (orientation: portrait) {
   .bboard {
-    width: min(100%, 330px, calc(100dvh - 340px));
+    width: min(100%, var(--stage-max), max(230px, calc(100dvh - 326px)));
   }
   .tray {
     min-height: 66px;
@@ -181,5 +181,23 @@
   .mini {
     width: calc(var(--w) * 12px);
     height: calc(var(--h) * 12px);
+  }
+}
+
+/* Landscape: board left, tray centered in the side column. */
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.gblock .blk-wrap {
+    height: 100%;
+  }
+  #app.gblock .bboard {
+    width: min(100%, var(--stage-max), calc(100dvh - 96px));
+  }
+  #app.gblock > .tray {
+    gap: 6px;
+    min-height: 72px;
+    padding: 6px 8px;
+  }
+  #app.gblock > .tray .tray__slot {
+    height: 56px;
   }
 }

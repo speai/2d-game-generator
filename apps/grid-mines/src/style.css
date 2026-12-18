@@ -15,7 +15,7 @@
   display: grid;
   grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr));
   gap: clamp(2px, 0.7vw, 4px);
-  width: min(100%, 460px, max(250px, calc(100dvh - 370px)));
+  width: min(100%, var(--stage-max), max(236px, calc(100dvh - 400px)));
   aspect-ratio: 1;
   padding: clamp(4px, 1.4vw, 7px);
   border-radius: var(--radius-md);
@@ -175,4 +175,19 @@
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: 0.02em;
+}
+
+@media (orientation: portrait) and (max-width: 380px) and (max-height: 680px) {
+  #app.gmines .mboard {
+    width: min(100%, var(--stage-max), max(250px, calc(100dvh - 340px)));
+  }
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.gmines .mines-wrap {
+    height: 100%;
+  }
+  #app.gmines .mboard {
+    width: min(100%, var(--stage-max), calc(100dvh - 96px));
+  }
 }

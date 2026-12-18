@@ -25,6 +25,7 @@
   --safe-left: env(safe-area-inset-left, 0px);
 
   --app-max-width: 520px;
+  --stage-max: 440px;
 }
 
 :root[data-theme="cream"] {

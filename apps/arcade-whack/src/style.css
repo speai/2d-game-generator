@@ -76,7 +76,7 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(8px, 2.6vw, 14px);
   width: 100%;
-  max-width: 460px;
+  max-width: min(100%, var(--stage-max));
 }
 
 .hole {
@@ -281,5 +281,19 @@ body {
   }
   .stat__value {
     font-size: 20px;
+  }
+}
+
+/* Landscape: 3×3 board sized from the available height; timer lives in the side column. */
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.whack .whack-board-wrap {
+    height: 100%;
+  }
+  #app.whack .whack-board {
+    width: min(100%, var(--stage-max), calc((100dvh - 98px) * 1.11));
+    max-width: 100%;
+  }
+  #app.whack > .timer {
+    gap: 8px;
   }
 }

@@ -15,7 +15,7 @@
   --gap: clamp(6px, 2.2vw, 10px);
   --pad: var(--gap);
   position: relative;
-  width: min(100%, 440px, calc(100dvh - 300px));
+  width: min(100%, var(--stage-max), max(236px, calc(100dvh - 410px)));
   aspect-ratio: 1;
   padding: var(--pad);
   border-radius: var(--radius-lg);
@@ -144,4 +144,21 @@
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: 0.02em;
+}
+
+/* Short portrait phones: compact chrome leaves room for a bigger board. */
+@media (orientation: portrait) and (max-width: 380px) and (max-height: 680px) {
+  #app.g2248 .board {
+    width: min(100%, var(--stage-max), calc(100dvh - 276px));
+  }
+}
+
+/* Landscape: stage fills the left column height; toolbar lives in the side column. */
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.g2248 .board-wrap {
+    height: 100%;
+  }
+  #app.g2248 .board {
+    width: min(100%, var(--stage-max), calc(100dvh - 96px));
+  }
 }

@@ -12,7 +12,7 @@
 }
 
 .sboard {
-  width: min(100%, 440px, max(240px, calc(100dvh - 440px)));
+  width: min(100%, var(--stage-max), max(220px, calc(100dvh - 450px)));
   aspect-ratio: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -152,7 +152,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: min(100%, 440px);
+  width: min(100%, var(--stage-max));
   margin: 0 auto;
 }
 
@@ -286,4 +286,40 @@
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: 0.02em;
+}
+
+/* Short portrait phones */
+@media (orientation: portrait) and (max-width: 380px) and (max-height: 680px) {
+  #app.gsudoku .sboard {
+    width: min(100%, var(--stage-max), max(250px, calc(100dvh - 410px)));
+  }
+}
+
+/* Landscape: board in the left column; 3×3 keypad + 2×2 tools in the right column. */
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.gsudoku .sudoku-wrap {
+    height: 100%;
+  }
+  #app.gsudoku .sboard {
+    width: min(100%, var(--stage-max), calc(100dvh - 96px));
+  }
+  #app.gsudoku > .sudoku-pad {
+    gap: 4px;
+  }
+  #app.gsudoku .keypad {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #app.gsudoku .numpad__key {
+    height: clamp(34px, 9.4vh, 46px);
+    font-size: clamp(18px, 5vh, 22px);
+  }
+  #app.gsudoku .sudoku-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #app.gsudoku .sudoku-tools .btn--sm {
+    min-height: 34px;
+    font-size: 12px;
+  }
 }

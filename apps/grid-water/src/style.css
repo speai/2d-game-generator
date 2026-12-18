@@ -174,3 +174,39 @@
   color: var(--text-dim);
   letter-spacing: 0.02em;
 }
+
+/* Wider devices (foldables, tablets, landscape): bigger tubes, still width-driven. */
+@media (min-width: 600px) {
+  .tubes {
+    --seg-max: 54px;
+    width: min(100%, calc(var(--cols, 5) * 100px + (var(--cols, 5) - 1) * 12px));
+  }
+  .tube {
+    max-width: 98px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.gwater .tubes-wrap {
+    height: 100%;
+    padding: 4px 0;
+  }
+  #app.gwater .tubes {
+    --seg-max: 62px;
+    width: min(100%, calc(var(--cols, 5) * 116px + (var(--cols, 5) - 1) * 12px));
+  }
+  #app.gwater .tube {
+    max-width: 114px;
+  }
+}
+
+/* Short landscape phones: 8-tube levels wrap to 2 rows, so shrink segments to fit. */
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 560px) {
+  #app.gwater .tubes {
+    --seg-max: 30px;
+    width: min(100%, calc(var(--cols, 5) * 68px + (var(--cols, 5) - 1) * 12px));
+  }
+  #app.gwater .tube {
+    max-width: 66px;
+  }
+}

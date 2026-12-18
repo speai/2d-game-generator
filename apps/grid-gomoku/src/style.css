@@ -30,7 +30,7 @@
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 1px;
-  width: min(100%, 450px, max(280px, calc(100dvh - 335px)));
+  width: min(100%, var(--stage-max), max(230px, calc(100dvh - 330px)));
   aspect-ratio: 1;
   padding: clamp(4px, 1.2vw, 7px);
   border-radius: var(--radius-md);
@@ -132,8 +132,18 @@
   letter-spacing: 0.02em;
 }
 
-@media (max-height: 720px) {
+@media (max-height: 720px) and (orientation: portrait) {
   .goboard {
-    width: min(100%, 360px, calc(100dvh - 320px));
+    width: min(100%, var(--stage-max), max(230px, calc(100dvh - 300px)));
+  }
+}
+
+/* Landscape: board left; status + undo in the side column. */
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.ggomoku .go-wrap {
+    height: 100%;
+  }
+  #app.ggomoku .goboard {
+    width: min(100%, var(--stage-max), calc(100dvh - 96px));
   }
 }

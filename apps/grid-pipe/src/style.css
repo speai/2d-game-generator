@@ -18,7 +18,7 @@
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: clamp(3px, 1vw, 6px);
-  width: min(100%, 430px, max(270px, calc(100dvh - 365px)));
+  width: min(100%, var(--stage-max), max(240px, calc(100dvh - 425px)));
   aspect-ratio: 1;
   padding: clamp(5px, 1.5vw, 8px);
   border-radius: var(--radius-md);
@@ -145,8 +145,24 @@
   letter-spacing: 0.02em;
 }
 
-@media (max-height: 720px) {
+@media (max-height: 720px) and (orientation: portrait) {
   .pboard {
-    width: min(100%, 330px, calc(100dvh - 350px));
+    width: min(100%, var(--stage-max), max(220px, calc(100dvh - 322px)));
+  }
+}
+
+@media (orientation: portrait) and (max-width: 380px) and (max-height: 680px) {
+  #app.gpipe .pboard {
+    width: min(100%, var(--stage-max), max(220px, calc(100dvh - 322px)));
+  }
+}
+
+/* Landscape: board left; hint button centered in the side column. */
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.gpipe .pipe-wrap {
+    height: 100%;
+  }
+  #app.gpipe .pboard {
+    width: min(100%, var(--stage-max), calc(100dvh - 96px));
   }
 }

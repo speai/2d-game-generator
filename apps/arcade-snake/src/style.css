@@ -13,7 +13,7 @@
 }
 
 .snake-board {
-  width: min(100%, 440px, max(240px, calc(100dvh - 380px)));
+  width: min(100%, var(--stage-max), max(220px, calc(100dvh - 400px)));
   aspect-ratio: 1;
   padding: clamp(5px, 1.6vw, 8px);
   border-radius: var(--radius-lg);
@@ -212,4 +212,25 @@
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: 0.02em;
+}
+
+@media (orientation: portrait) and (max-width: 380px) and (max-height: 680px) {
+  #app.gsnake .snake-board {
+    width: min(100%, var(--stage-max), max(240px, calc(100dvh - 352px)));
+  }
+}
+
+/* Landscape: board on the left, D-pad centered in the side column. */
+@media (orientation: landscape) and (min-width: 640px) {
+  #app.gsnake .snake-wrap {
+    height: 100%;
+  }
+  #app.gsnake .snake-board {
+    width: min(100%, var(--stage-max), calc(100dvh - 96px));
+  }
+  #app.gsnake > .dpad {
+    grid-template-columns: repeat(3, clamp(38px, 9.5vh, 50px));
+    grid-template-rows: repeat(3, clamp(38px, 9.5vh, 50px));
+    gap: 5px;
+  }
 }

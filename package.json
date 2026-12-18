@@ -1,6 +1,6 @@
 {
   "name": "games",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -18,6 +18,7 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "smoke": "node scripts/mobile-smoke.mjs",
+    "adapt:smoke": "node scripts/adapt-smoke.mjs",
     "rebrand": "node scripts/rebrand.mjs",
     "catalog": "node scripts/build-game-catalog.mjs",
     "e2e:studio": "node scripts/e2e-studio.mjs"
