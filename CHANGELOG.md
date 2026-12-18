@@ -12,18 +12,18 @@
 
 ### 新增
 
-- **`create-game` CLI**（`scripts/create-game.mjs`）：`npm run create-game -- --list` / `--template grid-2048 --name "我的2048" --id my-2048 --theme noir [--tagline … --desc …]`。复制 app 壳（排除 node_modules/dist）、改 workspace 包名 `@games/<id>` 与 `game.config.json` 品牌、生成占位 `public/icon.svg`，并自动登记 `scripts/build-runtimes.mjs`、`apps/studio/src/catalog.ts`（TemplateId union / 分类 / 关键词 / 克隆模板定义）、`scripts/adapt-smoke.mjs` GAMES 与根 `build` 脚本；支持 app 目录名 / 模板 id / `grid-` 别名；8 条单测覆盖。
+- **`create-game` CLI**（`scripts/create-game.mjs`）：`npm run create-game -- --list` / `--template grid-2048 --name "我的2048" --id my-2048 --theme noir [--tagline … --desc …]`。复制 app 壳（排除 node_modules/dist）、改 workspace 包名 `@games/<id>` 与 `game.config.json` 品牌、生成占位 `public/icon.svg`，改写 `vite.runtime.config.ts` 的运行时输出名（`<id>.js`）与 IIFE 全局名，并自动登记 `scripts/build-runtimes.mjs`、`apps/studio/src/catalog.ts`（TemplateId union / 分类 / 关键词 / 克隆模板定义）、`apps/studio/src/i18n.ts`（EN_TEMPLATES 回退条目）、`scripts/adapt-smoke.mjs` GAMES 与根 `build` 脚本；支持 app 目录名 / 模板 id / `grid-` 别名，读取时统一 CRLF→LF；10 条单测覆盖。已在干净仓库用临时探针模板实跑 `npm install` → `build:runtimes` → `typecheck` → `build -w @games/tmp-probe` → `build -w @games/studio` → `ONLY_GAME=tmp-probe adapt:smoke`（43 runs 0 flagged），随后清理探针。
 - **Studio 2.0 品牌能力**：6 套皮肤之外支持自定义品牌主色（取色器 + hex 输入，自动派生 `--accent-strong/soft/ink`，实时显示与文字/底色 WCAG 对比度并在偏低时提示，导出 HTML 以更高优先级 CSS 变量覆盖所选皮肤）；支持本地上传图标/Logo（PNG/JPG/WebP/SVG ≤ 200KB，纯本地 FileReader 不上传；作为单文件 favicon 与 PWA 192/512 图标，移除恢复自动生成首字图标）；可一键回到皮肤原色。
 - **Studio 2.0 分享与配置**：分享链接 payload v2 增加自定义主色、搜索词、分类、语言，并保持原字段兼容；新增本机生成二维码面板（`qrcode-generator` 依赖，Canvas 绘制，不请求外部服务）；「下载配置 JSON」升级为 schema 2（含 `studio` 模板/选项/皮肤/主色/语言/筛选快照），新增「恢复配置 JSON」通过文件输入完整还原模板、选项、品牌、皮肤、主色、图标与语言（含校验与错误提示）。
 - **Studio 2.0 文案与性能**：新增 `src/i18n.ts` 基础中英双语文案字典（25 模板英文名/副标题/描述 + 36 个选项键标签 + 常用选项值），切换导出语言时同步未手改的模板文案、选项标签、`<html lang>`、PWA manifest `lang` 与分享 payload；预览 iframe `loading="lazy"`，切换模板时先清空 iframe srcdoc 销毁旧运行时；PWA 套件 Service Worker 改为等待确认的 `SKIP_WAITING`，页面底部出现「有新版本，点击更新」提示后刷新，README 补离线更新与安装说明。
 - **包体与首屏预算**：`npm run budget`（`scripts/check-budgets.mjs`）检查 Studio JS+CSS gzip ≤ 200KB（不含按需 runtimes）、单 runtime ≤ 700KB（警告线 150KB）、runtimes 总计 ≤ 4MB、示例单文件 HTML ≤ 700KB 与首屏可交互估算（300ms + 1.2ms/KB，硬上限 1500ms / 警告 800ms）；`--json` 可机读，`BUDGET_STRICT=1` 将警告视为失败；已接入 `.github/workflows/ci.yml`。
-- **在线 Demo 部署**：`npm run build:pages`（`scripts/build-pages.mjs`）构建 Studio + runtimes 并输出 `dist-pages/`；重写 `.github/workflows/deploy-pages.yml`（GitHub Pages Actions 自动部署，`dist-pages` 为产物）；Cloudflare Pages 构建命令 `npm run build:pages`、输出目录 `dist-pages`。
+- **在线 Demo 部署**：`npm run build:pages`（`scripts/build-pages.mjs`）构建 Studio + runtimes 并输出 `dist-pages/`；重写 `.github/workflows/deploy-pages.yml`（GitHub Pages Actions 自动部署，`dist-pages` 为产物）；Cloudflare Pages 构建命令 `npm run build:pages`、输出目录 `dist-pages`。已实跑验证：输出 `dist-pages/` 29 文件 2.14MB（index.html + assets + runtimes + favicon）。
 
 ### 变更
 
-- 新增 3 个 Studio 测试文件（`create-game.test.ts` 8 条、`brand.test.ts` 9 条、`i18n.test.ts` 3 条）：单测 **39 文件 548 条 → 42 文件 568 条**。
+- 新增 3 个 Studio 测试文件（`create-game.test.ts` 10 条、`brand.test.ts` 9 条、`i18n.test.ts` 3 条）：单测 **39 文件 548 条 → 42 文件 570 条**。
 - `e2e:studio` **514 → 524**：新增 10 条 Studio 2.0 断言（自定义主色注入与提示、iframe 懒加载、本地上传图标与清除、二维码生成与收起、配置 JSON 导出与恢复、中英切换与还原）。
-- Studio 构建体积：JS 99.8KB / gzip 36.3KB（含 `qrcode-generator`，仍远低于 200KB 预算）；`npm run budget` 结果 0 fail / 2 warn（`2048.js` 与含 PixiJS 的 2048 示例按预期落在警告带）。
+- Studio 构建体积：JS 99.8KB / gzip 36.3KB、CSS 17.2KB / gzip 4.5KB（JS+CSS 合计 gzip 39.8KB / raw 114.2KB，含 `qrcode-generator`，仍远低于 200KB 预算）；`npm run budget` 结果 0 fail / 2 warn（`2048.js` 与含 PixiJS 的 2048 示例按预期落在警告带）。
 - Studio 布局审计（`ONLY_GAME=studio`）7 视口 **0 flagged**；游戏运行时本轮未改，全量 `adapt:smoke` 沿用 0.6.1 的 **1086 runs 0 flagged**。
 - 根 `package.json` / `package-lock.json` 版本 `0.7.0`；README、docs 同步生成器 2.0 与 0.7.0 基线。
 

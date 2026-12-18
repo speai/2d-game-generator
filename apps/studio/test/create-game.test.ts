@@ -7,8 +7,10 @@ import {
   patchAdaptSmoke,
   patchBuildRuntimes,
   patchCatalogTs,
+  patchI18nTs,
   patchRecordEntry,
   patchRootBuildScript,
+  patchRuntimeViteConfig,
   patchTemplateIdUnion,
   resolveTemplate,
 } from '../../../scripts/create-game.mjs';
@@ -145,6 +147,34 @@ describe('create-game CLI helpers', () => {
     const pkg = patchRootBuildScript(pkgFixture, 'my-2048');
     expect(pkg).toContain('npm run build -w @games/my-2048 && npm run build -w @games/studio');
     expect(patchRootBuildScript(pkg, 'my-2048')).toBe(pkg);
+  });
+
+  it('appends a fallback EN_TEMPLATES entry for the cloned template', () => {
+    const i18nFixture = `export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
+  '2048': { name: '2048', tagline: 't', description: 'd' },
+};
+
+/** English labels for every option key used in catalog.ts. */
+export const EN_OPTION_LABELS = {};`;
+    const out = patchI18nTs(i18nFixture, { id: 'my-block', name: "Bob's", tagline: '副标题', description: '描述' });
+    expect(out).toContain("  '2048': { name: '2048', tagline: 't', description: 'd' },\n  'my-block': { name: 'Bob\\'s', tagline: '副标题', description: '描述' },\n};");
+    expect(out).toContain('/** English labels for every option key used in catalog.ts. */');
+    expect(() => patchI18nTs(i18nFixture, { id: '2048', name: 'x', tagline: '', description: '' })).toThrow(/already/);
+  });
+
+  it('rewrites runtime output fileName and IIFE global name', () => {
+    const viteFixture = `/** Output: apps/studio/public/runtimes/block.js */
+export default defineConfig({
+  build: {
+    lib: { name: 'GameBlockRuntime', formats: ['iife'], fileName: () => 'block.js' },
+  },
+});`;
+    const out = patchRuntimeViteConfig(viteFixture, 'my-block');
+    expect(out).toContain("fileName: () => 'my-block.js'");
+    expect(out).toContain("name: 'GameMyBlockRuntime'");
+    expect(out).toContain('Output: apps/studio/public/runtimes/my-block.js');
+    expect(out).not.toContain("'block.js'");
+    expect(() => patchRuntimeViteConfig('export default {}', 'x')).toThrow(/fileName/);
   });
 
   it('refuses duplicate registrations', () => {

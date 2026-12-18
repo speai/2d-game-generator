@@ -129,6 +129,17 @@ export function patchCatalogTs(src, opts) {
   return out;
 }
 
+/** Add a fallback English-slot entry for a newly cloned template (users can refine copy later). */
+export function patchI18nTs(src, opts) {
+  const { id, name, tagline, description } = opts;
+  if (new RegExp(`^  '${id}': \\{`, 'm').test(src)) throw new Error(`i18n.ts: ${id} already registered`);
+  const marker = '\n};\n\n/** English labels for every option key';
+  const close = src.indexOf(marker);
+  if (close < 0) throw new Error('i18n.ts: EN_TEMPLATES closing boundary not found');
+  const line = `  '${id}': { name: '${quoteTs(name.slice(0, 20))}', tagline: '${quoteTs(tagline.slice(0, 32))}', description: '${quoteTs(description.slice(0, 90))}' },`;
+  return `${src.slice(0, close)}\n${line}${src.slice(close)}`;
+}
+
 export function patchBuildRuntimes(src, id) {
   const marker = '\n];\n\nconst viteBin';
   if (!src.includes(marker)) throw new Error('build-runtimes.mjs: TEMPLATES closing boundary not found');
@@ -154,6 +165,19 @@ export function patchRootBuildScript(pkgSrc, id) {
   if (!build.includes(studio)) throw new Error('package.json: studio build step missing');
   pkg.scripts.build = build.replace(studio, `${entry} && ${studio}`);
   return `${JSON.stringify(pkg, null, 2)}\n`;
+}
+
+export function patchRuntimeViteConfig(src, id) {
+  const name = `Game${id
+    .split(/[^a-zA-Z0-9]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('')}Runtime`;
+  let out = src.replace(/(fileName:\s*\(\)\s*=>\s*')[^']+(')/, `$1${id}.js$2`);
+  if (!out.includes(`'${id}.js'`)) throw new Error('vite.runtime.config.ts: fileName output not found');
+  out = out.replace(/(name:\s*')[^']+(')/, `$1${name}$2`);
+  out = out.replace(/(Output:\s*apps\/studio\/public\/runtimes\/)[^\s*]+(\.js)/, `$1${id}$2`);
+  return out;
 }
 
 export function makePlaceholderIcon(name, theme, themeColor) {
@@ -189,15 +213,19 @@ function parseArgs(argv) {
   return out;
 }
 
+function readText(path) {
+  return readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+}
+
 export function createGame({ root, template, id, name, theme, tagline, desc }) {
   const catalogPath = join(root, 'apps', 'studio', 'src', 'catalog.ts');
   const adaptPath = join(root, 'scripts', 'adapt-smoke.mjs');
   const runtimesPath = join(root, 'scripts', 'build-runtimes.mjs');
-  const catalogSrc = readFileSync(catalogPath, 'utf8');
-  const adaptSrc = readFileSync(adaptPath, 'utf8');
-  const runtimesSrc = readFileSync(runtimesPath, 'utf8');
+  const catalogSrc = readText(catalogPath);
+  const adaptSrc = readText(adaptPath);
+  const runtimesSrc = readText(runtimesPath);
   const pkgPath = join(root, 'package.json');
-  const pkgSrc = readFileSync(pkgPath, 'utf8');
+  const pkgSrc = readText(pkgPath);
 
   const templates = listTemplates(catalogSrc, adaptSrc);
   const base = resolveTemplate(templates, template);
@@ -256,6 +284,9 @@ export function createGame({ root, template, id, name, theme, tagline, desc }) {
   };
   writeFileSync(join(appDir, 'game.config.json'), `${JSON.stringify(config, null, 2)}\n`, 'utf8');
 
+  const runtimeVitePath = join(appDir, 'vite.runtime.config.ts');
+  writeFileSync(runtimeVitePath, patchRuntimeViteConfig(readText(runtimeVitePath), cleanId), 'utf8');
+
   // 3) placeholder icon
   const iconDir = join(appDir, 'public');
   mkdirSync(iconDir, { recursive: true });
@@ -275,6 +306,8 @@ export function createGame({ root, template, id, name, theme, tagline, desc }) {
     'utf8',
   );
   writeFileSync(runtimesPath, patchBuildRuntimes(runtimesSrc, cleanId), 'utf8');
+  const i18nPath = join(root, 'apps', 'studio', 'src', 'i18n.ts');
+  writeFileSync(i18nPath, patchI18nTs(readText(i18nPath), { id: cleanId, name: cleanName, tagline: finalTagline, description: finalDesc }), 'utf8');
   writeFileSync(adaptPath, patchAdaptSmoke(adaptSrc, cleanId, base.main), 'utf8');
   writeFileSync(pkgPath, patchRootBuildScript(pkgSrc, cleanId), 'utf8');
 
@@ -291,8 +324,8 @@ function main() {
 提示：--template 可写 app 目录名（grid-2048/demo-2048/grid-link…）或模板 id（2048/link…）。`);
     process.exit(args.help ? 0 : 1);
   }
-  const catalogSrc = readFileSync(join(root, 'apps', 'studio', 'src', 'catalog.ts'), 'utf8');
-  const adaptSrc = readFileSync(join(root, 'scripts', 'adapt-smoke.mjs'), 'utf8');
+  const catalogSrc = readText(join(root, 'apps', 'studio', 'src', 'catalog.ts'));
+  const adaptSrc = readText(join(root, 'scripts', 'adapt-smoke.mjs'));
   if (args.list) {
     for (const t of listTemplates(catalogSrc, adaptSrc)) {
       console.log(`${t.id.padEnd(10)} app=apps/${t.app.padEnd(18)} main=${t.main} runtime=${t.runtime}.js`);
