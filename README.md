@@ -2,7 +2,7 @@
 
 一套可开源、可白标的移动端 2D 游戏底座：**平台底座（`packages/*`）100% 共用，玩法按品类做成内核与模板，生成器（`apps/studio`）把模板变成用户点选即得的成品游戏**。同模板只改名字/规则/皮肤就能上线；换玩法只写一个新内核，底座照用。
 
-当前仓库包含可运行底座、**25 款模板**（2048、打地鼠，12 个第一批薄模板/内核模板，以及 0.6.0 新增、0.6.1 补齐每日挑战的 11 个 P1 模板：连连看、猜词、知识答题、纸牌接龙、点击放置、打砖块、飞机射击、泡泡龙、三消、合成大西瓜、2D 跑酷）、**6 套皮肤**、**每日挑战/本地榜/连续打卡**与**PWA 安装套件导出**，以及一个**网页端游戏生成器**：搜索/按分类选玩法 → 调规则 → 挑皮肤 → 起名字 → 实时预览 → 下载单文件 HTML（零依赖、可离线双击打开）、打包 PWA 安装套件（可装到桌面、断网可玩）或复制分享链接。
+当前仓库包含可运行底座、**25 款模板**（2048、打地鼠，12 个第一批薄模板/内核模板，以及 0.6.0 新增、0.6.1 补齐每日挑战的 11 个 P1 模板：连连看、猜词、知识答题、纸牌接龙、点击放置、打砖块、飞机射击、泡泡龙、三消、合成大西瓜、2D 跑酷）、**6 套皮肤**、**每日挑战/本地榜/连续打卡**与**PWA 安装套件导出**，以及 **Studio 2.0 网页端游戏生成器**（0.7.0：自定义品牌主色/本地上传图标、分享链接带筛选 + 本机二维码、配置 JSON 导出/恢复、中英基础文案、PWA 更新提示、包体预算门禁）：搜索/按分类选玩法 → 调规则 → 挑皮肤 → 起名字 → 实时预览 → 下载单文件 HTML（零依赖、可离线双击打开）、打包 PWA 安装套件（可装到桌面、断网可玩）或复制分享链接。
 
 ![游戏生成器：25 个模板在线 + 六套皮肤 + 实时预览](docs/screenshots/studio-04-templates-25.png)
 
@@ -52,17 +52,20 @@ npm run dev:studio   # 网页游戏生成器（先自动构建模板运行时）
 npm run dev          # 2048 独立模板开发：http://localhost:5173
 npm run dev:whack    # 打地鼠独立模板开发
 npm run dev -w @games/grid-sudoku   # 其余模板独立开发（端口 4176–4198，见下表/ docs/05）
-npm test             # 单元测试：39 个文件 548 个（含 11 个新内核 174 条、@games/audio 26 条、@games/render VirtualStage 61 条、@games/ui a11y 6 条）
+npm test             # 单元测试：42 个文件 568 个（含 25 内核、@games/audio 26 条、@games/render VirtualStage 61 条、@games/ui a11y 6 条、Studio 2.0 品牌/字典/create-game 20 条）
 npm run typecheck    # TypeScript 严格检查
 npm run build        # build:runtimes（25 个运行时）→ 25 个模板 app → studio，全部产物到各自 dist/
 npm run preview:studio  # 预览构建好的生成器：http://localhost:4174
 npm run preview      # 预览构建好的 2048 独立版：http://localhost:4173
 npm run smoke        # 另开终端运行：2048 的 390×844 手机视口冒烟测试（需 preview 正在运行）
 npm run adapt:smoke  # 全屏与多屏适配审计：25 模板 + Studio 共 1086 次（23 视口/安全区/旋转/DPR/动态高度/长文案/弹窗/触摸/皮肤/声音/无障碍与生命周期/缩放/逻辑视口/报错），本次 0 flagged（先 npm run build）
-npm run e2e:studio   # 生成器端到端：自动起 preview + 无头浏览器跑 514 项检查（E2E_OUT=目录 可留截图/导出物）
+npm run e2e:studio   # 生成器端到端：自动起 preview + 无头浏览器跑 524 项检查（E2E_OUT=目录 可留截图/导出物）
 npm run build:runtimes  # 只重建 25 个模板运行时 -> apps/studio/public/runtimes/*.js
 npm run catalog      # 按 docs/data/games-catalog.mjs 刷新 docs/06 的统计表与 CSV
 npm run rebrand -- --name "合成大西瓜" --id merge-watermelon --theme noir   # 白标改名 CLI（独立版）
+npm run create-game -- --list   # 新模板工厂：列出可克隆模板；--template grid-2048 --name "我的2048" --id my-2048 --theme noir 生成并登记新 app
+npm run budget       # 包体与首屏预算门禁（Studio gzip ≤200KB、runtime/示例体积、估算首屏可交互；CI 已接入）
+npm run build:pages  # 构建在线 Demo 到 dist-pages/（GitHub Pages workflow 自动发布，Cloudflare Pages 同命令）
 ```
 
 ## 当前有什么
@@ -117,6 +120,7 @@ npm run rebrand -- --name "合成大西瓜" --id merge-watermelon --theme noir  
 - 以上 23 个薄模板/内核模板都基于 `@games/ui` 共享壳工具 `kit.ts`（统一顶栏、皮肤/静音偏好、toast）与 `@games/audio` 的 `AudioDirector`（WebAudio 合成音效 / 程序化 BGM / 静音持久化）、`DialogController`（弹窗焦点管理与 `aria-live` 成绩播报），共用 `@games/level` 进度/每日挑战/本地榜/打卡工具，零图片资源、零音频文件。
 - **音频、生命周期与旗舰手感（0.5.0 阶段 B）**：全部 25 个模板接入 `@games/audio`——零素材合成音效 + 程序化 BGM（`calm` / `pulse`，弹窗时自动 `duck`）、单音增益上限防炸耳、静音开关刷新后保持；2048 / 打地鼠 / 贪吃蛇 / 穿越缝隙切后台自动暂停、回前台恢复（打地鼠计时冻结实测 700ms）；尊重系统 `prefers-reduced-motion`（停用震屏/粒子/位移动画，打地鼠与 dodge 关闭动态装饰）；触觉按语义分级（`tap/select/step/hit/combo/success/fail/record/warning`）并在降级环境静默；弹窗打开自动聚焦/关闭还原焦点/Tab 循环/背景 `inert`，结算成绩经 `#live-region` 播报。正式契约见 [docs/09 音频与手感契约](docs/09-音频与手感契约.md)。
 - **多屏与全屏适配（0.4.0 适配 2.0）**：25 个模板支持 23 个代表视口：320×568 小屏、360–430px 主流直板、344×882 折叠屏外屏、673×841 展开内屏、480×320 / 568×320 / 667×375 / 812×375 / 932×430 / 882×344 各类手机横屏（含超矮横屏）、844×390 横屏，以及 iPad mini / Air / 11 寸 / 12.9 寸竖屏与横屏。基座 `ui.css` 提供四层响应式（紧凑竖屏 / 平板竖屏 / 横屏双栏 / 超矮横屏，横屏双栏断点 480px），横屏时棋盘在左、状态与操作在右。**全屏原生体验**：`html/body` 锁滚动、防回弹、防双击/双指缩放、禁长按菜单与文本选中，刘海与 Home 指示条四向安全区（含模态框与弹窗滚动），系统状态栏颜色跟随皮肤（缺省色回退到真实 `--bg`），顶栏在支持的环境提供「进入全屏」按钮；导出 PWA 套件后安装到主屏幕即无地址栏独立全屏、横竖屏自适应、离线可玩。**场景类适配底座 `@games/render` → `VirtualStage`**（固定逻辑坐标 + contain/cover/expand + 安全框 + 指针反算 + DPR 上限，穿越缝隙已迁移试点）。`npm run adapt:smoke` 覆盖 613 次运行：14 模板 × 23 视口 + 安全区 + 免刷新旋转 + DPR 2×/3× + 动态视口高度 + 长文案/弹窗压力 + 真实触摸 + 6 套皮肤 + 静音持久化与开关状态 + reduced-motion/Modal 焦点与 live 播报/切后台暂停 + 120%/150% 缩放等价视口 + 逻辑视口探针 + Studio 7 视口 + 运行时报错/控件重叠，当前 0 失败。正式标准见 [docs/08 屏幕适配契约](docs/08-屏幕适配契约.md)，音频与手感见 [docs/09 音频与手感契约](docs/09-音频与手感契约.md)，细化说明见 [docs/05 多屏适配节](docs/05-游戏生成器使用与扩展指南.md)。
+- **Studio 2.0 与模板工厂（0.7.0 阶段 D）**：`create-game` CLI 从现有模板克隆新 app 并自动登记 build-runtimes / Studio catalog / adapt-smoke / 根 build（8 条单测）；Studio 支持自定义品牌主色（自动派生 CSS 变量 + WCAG 对比度提示）、本地上传图标（favicon + PWA 图标，不上传服务器）、分享链接 v2（模板/选项/品牌/主色/搜索/分类/语言）+ 本机 Canvas 二维码、配置 JSON schema 2 导出与恢复、中英基础文案字典（25 模板 + 36 选项键标签）、预览懒加载与切模板销毁旧运行时、PWA「有新版本，点击更新」提示；`npm run budget` 已进 CI；`npm run build:pages` + GitHub Pages workflow 可发布在线 Demo。单测 568（42 文件）、e2e 524/524、Studio 7 视口审计 0 flagged。详见 [docs/05](docs/05-游戏生成器使用与扩展指南.md)。
 - **阶段 C 全部 P1 模板（0.6.0 / 0.6.1）**：11 个新模板全部上线，生成器「在路上」占位清空（`UPCOMING = []`）。新模板同步登记 build-runtimes、Studio catalog、adapt-smoke 与 e2e 导出成品离线实玩（0.6.0 时 e2e 508/508，0.6.1 补每日挑战后 e2e 514 项全过；全量 `adapt:smoke` 1086 次 0 flagged）。0.6.1 补齐三消/跑酷/纸牌接龙每日挑战（确定性每日种子 + 本地 Top-10 榜 + 连续打卡 7 天）。已知遗留（如实标注）：合成大西瓜物理为轻量近似；真机听感/触感与 23 视口人工验收待确认。完整选型与全量清单（16 大类 173 个玩法模板，当前 25 个已交付；下一阶段为生成器 2.0 / 平台适配层 / P2 品类）见 [全量可做游戏清单](docs/06-全量可做游戏清单与产量质量评估.md)（概览版：[游戏品类与适配总表](docs/04-游戏品类与适配总表.md)）。
 
 ### 皮肤（6 套，三浅三深）
@@ -189,11 +193,15 @@ apps/studio             L3 网页游戏生成器：catalog（模板/分类/关�
 scripts/build-runtimes.mjs  把各模板打成单文件 IIFE 运行时
 scripts/mobile-smoke.mjs    手机视口冒烟测试（CDP 驱动无头 Edge/Chrome，输出截图与 JSON 结果）
 scripts/adapt-smoke.mjs     全屏与多屏适配审计（25 模板 × 43 + Studio 7：矩阵/安全区/旋转/DPR/动态高度/长内容/弹窗/触摸/皮肤/声音/无障碍/缩放；壳层契约/VirtualStage 探针/重叠/报错/静音状态/Modal 焦点与播报/切后台暂停检查；失败退出码 1）
-scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，514 项检查：25 模板/7 分类搜索/分享链接/PWA 套件/数独每日一题/每日挑战切换/23 个导出成品离线实玩）
+scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，524 项检查：25 模板/7 分类搜索/分享链接/Studio 2.0 主色·图标·二维码·配置恢复·中英切换/PWA 套件/数独每日一题/每日挑战切换/23 个导出成品离线实玩）
 scripts/rebrand.mjs         白标改名 CLI
+scripts/create-game.mjs     模板工厂 CLI：克隆 app / 写配置 / 占位图标 / 自动登记 build-runtimes·catalog·adapt-smoke·root build
+scripts/check-budgets.mjs   包体与首屏预算门禁（Studio JS+CSS gzip ≤200KB、runtime ≤700KB/总 ≤4MB、示例 ≤700KB、估算 TTI）
+scripts/build-pages.mjs     构建 dist-pages/ 在线 Demo（Studio + 按需 runtimes）
 examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 25 个）
 docs/                       总体计划与核心原则、游戏基座完善计划、屏幕适配契约（唯一正式适配标准）、音频与手感契约（唯一正式音频/无障碍标准）、架构与核心边界、AI 交接文档、品类总表、生成器指南、全量清单与数据、截图
-.github/workflows/ci.yml    CI：typecheck · test · build · adapt:smoke（25 模板 × 23 视口及多维度审计）· catalog 无漂移校验
+.github/workflows/ci.yml    CI：typecheck · test · build · budget 预算门禁 · adapt:smoke（25 模板 + Studio 多维度审计）· catalog 无漂移校验
+.github/workflows/deploy-pages.yml  GitHub Pages 自动部署（npm run build:pages → dist-pages）
 LICENSE / CONTRIBUTING.md   开源许可（MIT）与贡献指南
 ```
 
@@ -204,7 +212,7 @@ LICENSE / CONTRIBUTING.md   开源许可（MIT）与贡献指南
 - [总体计划（v3 · 屏幕体验第一优先）：屏幕适配五条硬规则与当前基线、白标路径、品类内核选型、全品类覆盖策略与边界、P0/P1/P2 路线图、开源治理](docs/01-总体计划.md)
 - [**屏幕适配契约（v1 · 0.4.0；0.5.0 增补）**：唯一正式适配标准——23 视口档位、10 项全屏壳层契约、四层响应式与核心区宽高双约束、`VirtualStage` 三模式/公式/接入约定/审计探针、Studio 适配、触控与缩放、613 次审计通过线、真机回归清单](docs/08-屏幕适配契约.md)
 - [**音频与手感契约（v1 · 0.5.0）**：唯一正式音频/手感/无障碍标准——`@games/audio` 分层与 `AudioDirector` API、`AudioDriver` 接口、默认 38 个 cue 与 `calm`/`pulse` BGM、不炸耳四道约束、切后台生命周期、reduced-motion/`Haptics` 九种语义与降级、Modal 焦点与 `#live-region`、14 模板接入清单、613 次审计口径、新模板接入清单、真机待验收边界](docs/09-音频与手感契约.md)
-- [游戏基座完善计划（v3）：阶段 A 屏幕适配 2.0（0.4.0）、阶段 B 音频/手感（0.5.0）、阶段 C P1 11 模板（0.6.0）已完成 → 下一步阶段 D 生成器 2.0 / create-game → 阶段 E 平台适配壳 → 阶段 F P2 品类与阶段 G 可选云；含每阶段交付、验收门槛、1.0 标准、风险与执行顺序](docs/07-游戏基座完善计划.md)
+- [游戏基座完善计划（v3）：阶段 A 屏幕适配 2.0（0.4.0）、阶段 B 音频/手感（0.5.0）、阶段 C P1 11 模板（0.6.0/0.6.1）、阶段 D 生成器 2.0 / create-game（0.7.0）已完成 → 下一步阶段 E 平台适配壳 → 阶段 F P2 品类与阶段 G 可选云；含每阶段交付、验收门槛、1.0 标准、风险与执行顺序](docs/07-游戏基座完善计划.md)
 - [全量可做游戏清单与产量质量评估：16 大类 173 个玩法模板明细（玩法/形式/内核/可调参数/质量上限/工作量/优先级/题材包），总量分期估算、S/A/B/C 质量分级、能力补齐清单与分波路线；数据源 `docs/data/games-catalog.mjs`，Excel 版 `docs/data/games-catalog.csv`，`npm run catalog` 刷新](docs/06-全量可做游戏清单与产量质量评估.md)
 - [游戏品类与适配总表：12 大类 119 行细分玩法 × 形式 × 内核/模板匹配 × 适配度 × 优先级，含形式矩阵与首发 12 模板](docs/04-游戏品类与适配总表.md)
 - [游戏生成器（Studio）使用与扩展指南：四步配置、原理、单文件导出、加新模板的 6 步、验证记录](docs/05-游戏生成器使用与扩展指南.md)

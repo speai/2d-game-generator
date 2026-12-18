@@ -749,6 +749,133 @@ async function main() {
   }
   check('share: copy button reports success and copies the share URL', shareBtnState.state === 'ok' && (shareBtnState.text ?? '').includes('已复制') && clip === sharedUrl, JSON.stringify({ shareBtnState, clip, sharedUrl }));
 
+  // ---------- Studio 2.0: custom accent, logo, QR, config export/restore ----------
+  console.log('\n-- studio 2.0: brand accent / logo / QR / config restore --');
+  await setInput('#in-accent-hex', '#2563eb');
+  await srcdocHas('--accent:#2563eb', 'custom accent css');
+  const accentInfo = await evalJson(`({
+    style: Boolean(document.querySelector('#preview')?.getAttribute('srcdoc')?.includes('studio-brand-accent')),
+    hint: document.querySelector('#accent-hint')?.textContent ?? '',
+    hex: document.querySelector('#in-accent-hex')?.value ?? '',
+    lazy: document.querySelector('#preview')?.getAttribute('loading') ?? '',
+  })`);
+  check(
+    'Studio 2.0: custom accent injects derived CSS variables + contrast hint',
+    accentInfo.style && accentInfo.hex === '#2563eb' && accentInfo.hint.includes('主色 #2563eb') && accentInfo.hint.includes('对比') && (await srcdoc()).includes('--accent-ink:'),
+    JSON.stringify(accentInfo),
+  );
+  check('Studio 2.0: preview iframe uses lazy loading', accentInfo.lazy === 'lazy', accentInfo.lazy);
+
+  await evaluate(`(() => {
+    const bytes = atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=');
+    const arr = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+    const file = new File([arr], 'logo.png', { type: 'image/png' });
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    const input = document.querySelector('#in-logo');
+    input.files = dt.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  })()`);
+  await waitFor(`document.querySelector('#logo-preview') && !document.querySelector('#logo-preview').hidden`, 5000, 'logo preview');
+  await waitFor(`(document.querySelector('#preview')?.getAttribute('srcdoc') ?? '').includes('rel="icon" type="image/png"')`, 5000, 'logo favicon');
+  const logoInfo = await evalJson(`({
+    preview: !document.querySelector('#logo-preview')?.hidden,
+    clear: !document.querySelector('#btn-logo-clear')?.hidden,
+    srcdoc: (document.querySelector('#preview')?.getAttribute('srcdoc') ?? '').includes('data:image/png;base64,'),
+    hint: document.querySelector('#logo-hint')?.textContent ?? '',
+  })`);
+  check('Studio 2.0: local logo upload becomes favicon without network', logoInfo.preview && logoInfo.clear && logoInfo.srcdoc && logoInfo.hint.includes('不上传服务器'), JSON.stringify(logoInfo));
+  await click('#btn-logo-clear');
+  await srcdocHas('rel="icon" type="image/svg+xml"', 'logo cleared');
+  check('Studio 2.0: removing the logo restores generated SVG favicon', (await evalJson(`({ hidden: document.querySelector('#logo-preview')?.hidden ?? false })`)).hidden === true);
+
+  await click('#btn-qr');
+  await waitFor(`!document.querySelector('#qr-panel')?.hidden`, 3000, 'QR panel');
+  const qrInfo = await evalJson(`(() => {
+    const c = document.querySelector('#qr-canvas');
+    const ctx = c.getContext('2d');
+    const d = ctx.getImageData(0, 0, c.width, c.height).data;
+    let dark = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] < 64 && d[i + 3] > 0) dark++;
+    return { w: c.width, h: c.height, dark, expanded: document.querySelector('#btn-qr')?.getAttribute('aria-expanded') };
+  })()`);
+  check('Studio 2.0: QR canvas is generated locally from the share URL', qrInfo.w > 100 && qrInfo.w === qrInfo.h && qrInfo.dark > 100 && qrInfo.expanded === 'true', JSON.stringify(qrInfo));
+  await shoot('e2e-studio-04b-qr.png');
+  await click('#btn-qr');
+  check('Studio 2.0: QR panel toggles closed', (await evalJson(`({ hidden: document.querySelector('#qr-panel')?.hidden ?? false, expanded: document.querySelector('#btn-qr')?.getAttribute('aria-expanded') })`)).hidden === true);
+
+  await evaluate(`(() => {
+    const orig = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (blob) => { window.__cfgBlob = blob; return orig(blob); };
+    window.__cfgBlob = null;
+    return true;
+  })()`);
+  await click('#btn-config');
+  await waitFor(`!!window.__cfgBlob`, 4000, 'config blob');
+  const configText = await evaluate(`window.__cfgBlob.text()`);
+  let exportedCfg = null;
+  try { exportedCfg = JSON.parse(configText); } catch { exportedCfg = null; }
+  check(
+    'Studio 2.0: exported config JSON carries schema/studio snapshot/custom accent',
+    exportedCfg?.schema === 2 && exportedCfg?.studio?.templateId === 'gomoku' && exportedCfg?.studio?.answers?.ai === 'hard' && exportedCfg?.studio?.customAccent === '#2563eb' && exportedCfg?.brand?.name === '分享测试棋',
+    JSON.stringify({ schema: exportedCfg?.schema, studio: exportedCfg?.studio, brandName: exportedCfg?.brand?.name }),
+  );
+
+  // Mutate the studio state, then restore from the exported JSON via the real file input.
+  await click('[data-tpl="2048"]');
+  await waitFor(`document.querySelector('#preview-tpl')?.textContent === '数字合并'`, 5000, 'mutated template');
+  await click('[data-skin="cream"]');
+  await setInput('#in-accent-hex', '#16a34a');
+  await srcdocHas('--accent:#16a34a', 'mutated accent');
+  await evaluate(`(() => {
+    const file = new File([${JSON.stringify(configText)}], 'restore.config.json', { type: 'application/json' });
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    const input = document.querySelector('#in-config-file');
+    input.files = dt.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  })()`);
+  await waitFor(`document.querySelector('#preview-tpl')?.textContent === '五子棋'`, 6000, 'config restored template');
+  await srcdocHas('--accent:#2563eb', 'config restored accent');
+  const restoredCfg = await evalJson(`({
+    chip: document.querySelector('#preview-tpl')?.textContent,
+    name: document.querySelector('#in-name')?.value,
+    skin: document.querySelector('.skin.is-active')?.dataset.skin,
+    accent: document.querySelector('#in-accent-hex')?.value,
+    ai: document.querySelector('[data-key="ai"] .seg__item.is-active')?.dataset.value,
+    status: document.querySelector('#config-status')?.textContent ?? '',
+    srcdoc: (document.querySelector('#preview')?.getAttribute('srcdoc') ?? '').includes('"name":"分享测试棋"'),
+  })`);
+  check(
+    'Studio 2.0: importing config JSON restores template, options, brand, skin and accent',
+    restoredCfg.chip === '五子棋' && restoredCfg.name === '分享测试棋' && restoredCfg.skin === 'ember' && restoredCfg.accent === '#2563eb' && restoredCfg.ai === 'hard' && restoredCfg.status.includes('已恢复配置') && restoredCfg.srcdoc,
+    JSON.stringify(restoredCfg),
+  );
+  await click('#btn-accent-clear');
+  await waitFor(`!(document.querySelector('#preview')?.getAttribute('srcdoc') ?? '').includes('studio-brand-accent')`, 5000, 'accent cleared');
+
+  // Basic bilingual dictionary: switch export language to English, then back.
+  await evaluate(`(() => { const el = document.querySelector('#in-lang'); el.value = 'en'; el.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+  await waitFor(`(document.querySelector('#preview')?.getAttribute('srcdoc') ?? '').includes('<html lang="en"')`, 5000, 'english html lang');
+  const enInfo = await evalJson(`({
+    labels: [...document.querySelectorAll('#options .field__label')].map((e) => e.textContent).join('|'),
+    hard: document.querySelector('[data-key="ai"] [data-value="hard"] b')?.textContent ?? '',
+    name: document.querySelector('#in-name')?.value ?? '',
+    htmlLang: (document.querySelector('#preview')?.getAttribute('srcdoc') ?? '').includes('"htmlLang":"en"'),
+  })`);
+  check(
+    'Studio 2.0: English export language switches option labels and html lang, keeping custom brand',
+    enInfo.labels.includes('Opponent AI') && enInfo.hard === 'Master' && enInfo.name === '分享测试棋' && enInfo.htmlLang,
+    JSON.stringify(enInfo),
+  );
+  await evaluate(`(() => { const el = document.querySelector('#in-lang'); el.value = 'zh'; el.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+  await waitFor(`(document.querySelector('#preview')?.getAttribute('srcdoc') ?? '').includes('<html lang="zh-CN"')`, 5000, 'chinese html lang restored');
+  const zhLabelsAgain = await evaluate(`[...document.querySelectorAll('#options .field__label')].map((e) => e.textContent).join('|')`);
+  check('Studio 2.0: switching back restores Chinese labels', zhLabelsAgain.includes('电脑水平') && zhLabelsAgain.includes('棋盘大小'), zhLabelsAgain);
+
   // ---------- PWA install kit export (zip) ----------
   console.log('\n-- studio: PWA install kit export --');
   await evaluate(`(() => {

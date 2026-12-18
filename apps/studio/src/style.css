@@ -1102,6 +1102,127 @@ button.tpl:active {
 
 /* ---------- Responsive ---------- */
 
+/* ---------- Studio 2.0: custom accent, logo upload, config restore, QR ---------- */
+
+.accent-row {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.field--accent {
+  margin: 0;
+  min-width: 0;
+}
+
+.accent-pick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.accent-pick input[type="color"] {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  padding: 3px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.accent-pick .input {
+  flex: 0 1 120px;
+  min-width: 0;
+  width: 120px;
+  height: 46px;
+}
+
+.accent-pick .mini-btn {
+  min-height: 38px;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.field-hint.is-warn {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.field-hint.is-error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo-file {
+  flex: 1 1 190px;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.logo-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.logo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.qr-panel canvas {
+  display: block;
+  width: min(180px, 100%);
+  height: auto;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+
+.qr-tip {
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
 @media (max-width: 1080px) {
   .layout {
     grid-template-columns: 1fr;

@@ -26,7 +26,7 @@ export function buildManifest(config: RuntimeConfig, look: SkinLook, icons: read
     name: brand.name,
     short_name: Array.from(brand.name).slice(0, 12).join(''),
     description: brand.description ?? '',
-    lang: 'zh-CN',
+    lang: config.htmlLang === 'en' ? 'en' : 'zh-CN',
     id: './index.html',
     start_url: './index.html',
     scope: './',
@@ -59,12 +59,16 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  /* Wait for the page's "有新版本，点击更新" prompt before taking over. */
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting()),
+      .then((cache) => cache.addAll(ASSETS)),
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -119,6 +123,12 @@ const README = `Games Studio · PWA 安装套件
 
 存档：
   仍使用浏览器 localStorage（槽位前缀 games:），与单文件 HTML 版互通。
+
+离线与更新：
+  · 首次打开并联网加载一次后，断网也能启动（Service Worker 预缓存整套文件）。
+  · 以后更新游戏文件时，请同时修改 sw.js 里的 CACHE 版本号（如 v1 → v2），
+    页面底部会出现「有新版本，点击更新」按钮，点击后自动刷新到新版本。
+  · 安装引导：Android Chrome 菜单「添加到主屏幕 / 安装应用」；iOS Safari 分享 →「添加到主屏幕」。
 `;
 
 /** Same single-file HTML as normal export, plus manifest link and service-worker registration. */
@@ -152,14 +162,32 @@ export function buildPwaZip(
   return buildZip(buildPwaFiles(config, runtimeJs, look, icons), modified);
 }
 
+function pngBytes(canvas: HTMLCanvasElement, message: string): Promise<Uint8Array> {
+  return new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png')).then((blob) => {
+    if (!blob) throw new Error(message);
+    return blob.arrayBuffer().then((buf) => new Uint8Array(buf));
+  });
+}
+
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 /**
- * Browser-only: draws the rounded-square icon (accent background + first glyph)
- * on a canvas and encodes it as PNG bytes at `size × size`.
+ * Browser-only: draws the rounded-square icon on a canvas and encodes it as PNG.
+ * When a local uploaded logo data URL is supplied it is drawn inside the rounded square
+ * (contain, with safe padding); otherwise the first glyph sits on the brand accent.
  */
 export async function renderPwaIconPng(
   glyph: string,
   look: Pick<SkinLook, 'accent' | 'ink'>,
   size: number,
+  logoDataUrl?: string,
 ): Promise<Uint8Array> {
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -167,20 +195,42 @@ export async function renderPwaIconPng(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('无法创建画布，不能生成 PWA 图标');
 
-  const radius = Math.round(size * 0.22);
-  ctx.beginPath();
-  ctx.moveTo(radius, 0);
-  ctx.lineTo(size - radius, 0);
-  ctx.quadraticCurveTo(size, 0, size, radius);
-  ctx.lineTo(size, size - radius);
-  ctx.quadraticCurveTo(size, size, size - radius, size);
-  ctx.lineTo(radius, size);
-  ctx.quadraticCurveTo(0, size, 0, size - radius);
-  ctx.lineTo(0, radius);
-  ctx.quadraticCurveTo(0, 0, radius, 0);
-  ctx.closePath();
+  const trace = (): void => {
+    const radius = Math.round(size * 0.22);
+    ctx.beginPath();
+    ctx.moveTo(radius, 0);
+    ctx.lineTo(size - radius, 0);
+    ctx.quadraticCurveTo(size, 0, size, radius);
+    ctx.lineTo(size, size - radius);
+    ctx.quadraticCurveTo(size, size, size - radius, size);
+    ctx.lineTo(radius, size);
+    ctx.quadraticCurveTo(0, size, 0, size - radius);
+    ctx.lineTo(0, radius);
+    ctx.quadraticCurveTo(0, 0, radius, 0);
+    ctx.closePath();
+  };
+  trace();
   ctx.fillStyle = look.accent;
   ctx.fill();
+
+  if (logoDataUrl) {
+    const img = await loadImage(logoDataUrl);
+    if (img) {
+      const pad = Math.round(size * 0.1);
+      const box = size - pad * 2;
+      const scale = Math.min(box / Math.max(1, img.naturalWidth), box / Math.max(1, img.naturalHeight));
+      const w = img.naturalWidth * scale;
+      const h = img.naturalHeight * scale;
+      ctx.save();
+      trace();
+      ctx.clip();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+      ctx.restore();
+      return pngBytes(canvas, '图标导出 PNG 失败');
+    }
+  }
 
   ctx.fillStyle = look.ink;
   ctx.textAlign = 'center';
@@ -188,7 +238,5 @@ export async function renderPwaIconPng(
   ctx.font = `800 ${Math.round(size * 0.52)}px system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
   ctx.fillText(Array.from(glyph.trim())[0] ?? 'G', size / 2, size * 0.53);
 
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-  if (!blob) throw new Error('图标导出 PNG 失败');
-  return new Uint8Array(await blob.arrayBuffer());
+  return pngBytes(canvas, '图标导出 PNG 失败');
 }

@@ -1,5 +1,8 @@
 import './style.css';
 import type { ThemeName } from '@games/ui';
+import qrcode from 'qrcode-generator';
+import { deriveBrandStyle, isAllowedLogoDataUrl, normalizeHex, type BrandColorStyle } from './brand';
+import { EXPORT_LANGS, choiceLabelFor, optionLabelFor, templateCopyFor, type ExportLang } from './i18n';
 import {
   CATEGORIES,
   SKINS,
@@ -41,7 +44,12 @@ interface StudioState {
   descTouched: boolean;
   idTouched: boolean;
   skin: ThemeName;
-  /** Template picker filters (not part of shared links). */
+  /** Studio 2.0: optional custom brand accent (normalized #rrggbb) overriding the selected skin's --accent. */
+  customAccent: string | null;
+  /** Studio 2.0: local-only uploaded logo data URL (used as favicon / icon). */
+  logoDataUrl: string | null;
+  /** Studio 2.0 basic export language (zh/en dictionary for template copy + option labels). */
+  lang: ExportLang;
   query: string;
   category: TemplateCategory | 'all';
 }
@@ -118,6 +126,17 @@ root.innerHTML = /* html */ `
         <div><h2 id="step3-title">挑一套皮肤</h2><p>作为默认皮肤；玩家进游戏后还能点右上角，在 ${SKINS.length} 套里随便换。</p></div>
       </div>
       <div id="skins" class="skin-grid"></div>
+      <div class="accent-row">
+        <label class="field field--accent">
+          <span class="field__label">品牌主色 <em>可选 · 覆盖当前皮肤的强调色（按钮/高亮）</em></span>
+          <span class="accent-pick">
+            <input id="in-accent" type="color" value="#f5a623" aria-label="品牌主色取色器" />
+            <input id="in-accent-hex" class="input input--mono" type="text" maxlength="7" placeholder="#f5a623" autocomplete="off" spellcheck="false" aria-label="品牌主色十六进制值" />
+            <button id="btn-accent-clear" class="mini-btn" type="button">用皮肤原色</button>
+          </span>
+        </label>
+        <p id="accent-hint" class="field-hint" role="status"></p>
+      </div>
     </section>
 
     <section class="step" aria-labelledby="step4-title">
@@ -142,6 +161,19 @@ root.innerHTML = /* html */ `
           <span class="field__label">存档标识 <em>英文小写 + 连字符，自动生成，可手改；不同标识的存档互不打扰</em></span>
           <input id="in-id" class="input input--mono" type="text" maxlength="40" autocomplete="off" spellcheck="false" />
         </label>
+        <label class="field">
+          <span class="field__label">导出语言 <em>基础文案字典（未手改的模板名/副标题/描述与选项标签）</em></span>
+          <select id="in-lang" class="input">${EXPORT_LANGS.map((l) => `<option value="${l.id}">${l.label}</option>`).join('')}</select>
+        </label>
+        <div class="field field--wide">
+          <span class="field__label">应用图标 / Logo <em>纯本地处理，不上传服务器；PNG / JPG / WebP / SVG，≤ 200KB</em></span>
+          <span class="logo-row">
+            <input id="in-logo" class="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="选择应用图标文件" />
+            <span id="logo-preview" class="logo-preview" hidden><img id="logo-img" alt="应用图标预览" /></span>
+            <button id="btn-logo-clear" class="mini-btn" type="button" hidden>移除图标</button>
+          </span>
+          <p id="logo-hint" class="field-hint" role="status"></p>
+        </div>
       </div>
       <p id="form-error" class="form-error" role="alert" hidden></p>
     </section>
@@ -157,7 +189,7 @@ root.innerHTML = /* html */ `
         </span>
       </div>
       <div class="phone">
-        <iframe id="preview" title="游戏实时预览" sandbox="allow-scripts"></iframe>
+        <iframe id="preview" title="游戏实时预览" sandbox="allow-scripts" loading="lazy"></iframe>
         <div id="preview-error" class="preview-error" hidden></div>
       </div>
       <p class="preview-foot">预览跑在沙盒里，不读写你的浏览器存档；导出后存档正常工作。</p>
@@ -167,6 +199,16 @@ root.innerHTML = /* html */ `
       <div class="export-row">
         <button id="btn-config" class="btn btn--ghost" type="button">下载配置 JSON</button>
         <button id="btn-share" class="btn btn--ghost" type="button">复制分享链接</button>
+      </div>
+      <div class="export-row">
+        <button id="btn-import-config" class="btn btn--ghost" type="button">恢复配置 JSON</button>
+        <button id="btn-qr" class="btn btn--ghost" type="button" aria-expanded="false">分享二维码</button>
+      </div>
+      <input id="in-config-file" type="file" accept="application/json,.json" hidden />
+      <p id="config-status" class="field-hint" role="status" hidden></p>
+      <div id="qr-panel" class="qr-panel" hidden>
+        <canvas id="qr-canvas" width="240" height="240" aria-label="当前配置的分享二维码"></canvas>
+        <span class="qr-tip">本机生成 · 扫码打开同一套模板/规则/品牌配置</span>
       </div>
       <button id="btn-pwa" class="btn btn--ghost btn--block btn--pwa" type="button">下载 PWA 安装套件（可装到桌面、断网可玩）</button>
       <span id="export-meta" class="export-meta"></span>
@@ -188,6 +230,22 @@ const nameInput = qs<HTMLInputElement>('#in-name');
 const taglineInput = qs<HTMLInputElement>('#in-tagline');
 const descInput = qs<HTMLInputElement>('#in-desc');
 const idInput = qs<HTMLInputElement>('#in-id');
+const langSelect = qs<HTMLSelectElement>('#in-lang');
+const accentInput = qs<HTMLInputElement>('#in-accent');
+const accentHexInput = qs<HTMLInputElement>('#in-accent-hex');
+const accentClearBtn = qs<HTMLButtonElement>('#btn-accent-clear');
+const accentHint = qs<HTMLParagraphElement>('#accent-hint');
+const logoInput = qs<HTMLInputElement>('#in-logo');
+const logoPreview = qs<HTMLSpanElement>('#logo-preview');
+const logoImg = qs<HTMLImageElement>('#logo-img');
+const logoClearBtn = qs<HTMLButtonElement>('#btn-logo-clear');
+const logoHint = qs<HTMLParagraphElement>('#logo-hint');
+const importConfigBtn = qs<HTMLButtonElement>('#btn-import-config');
+const importConfigInput = qs<HTMLInputElement>('#in-config-file');
+const qrBtn = qs<HTMLButtonElement>('#btn-qr');
+const qrPanel = qs<HTMLDivElement>('#qr-panel');
+const qrCanvas = qs<HTMLCanvasElement>('#qr-canvas');
+const configStatus = qs<HTMLParagraphElement>('#config-status');
 const formError = qs<HTMLParagraphElement>('#form-error');
 const previewFrame = qs<HTMLIFrameElement>('#preview');
 const previewError = qs<HTMLDivElement>('#preview-error');
@@ -216,6 +274,9 @@ const studio: StudioState = {
   descTouched: false,
   idTouched: false,
   skin: 'cream',
+  customAccent: null,
+  logoDataUrl: null,
+  lang: 'zh',
   query: '',
   category: 'all',
 };
@@ -237,9 +298,86 @@ function currentTemplate(): TemplateSpec {
   return templateById(studio.templateId);
 }
 
+function chipName(t: TemplateSpec): string {
+  return studio.lang === 'en' ? templateCopyFor(t, 'en').name : t.name;
+}
+
 function currentLook(): SkinLook {
   const skin: SkinSpec = SKINS.find((s) => s.id === studio.skin) ?? (SKINS[0] as SkinSpec);
-  return { bg: skin.bg, accent: skin.accent, ink: skin.ink, dark: skin.dark };
+  const base: SkinLook = { bg: skin.bg, accent: skin.accent, ink: skin.ink, dark: skin.dark };
+  if (!studio.customAccent) return base;
+  const style = deriveBrandStyle(studio.customAccent, skin.bg);
+  if (!style) return base;
+  return {
+    ...base,
+    accent: style.accent,
+    ink: style.accentInk,
+    accentStrong: style.accentStrong,
+    accentSoft: style.accentSoft,
+    customAccent: true,
+  };
+}
+
+function currentAccentStyle(): BrandColorStyle | null {
+  if (!studio.customAccent) return null;
+  const skin: SkinSpec = SKINS.find((s) => s.id === studio.skin) ?? (SKINS[0] as SkinSpec);
+  return deriveBrandStyle(studio.customAccent, skin.bg);
+}
+
+function renderAccent(): void {
+  const skin: SkinSpec = SKINS.find((s) => s.id === studio.skin) ?? (SKINS[0] as SkinSpec);
+  const style = currentAccentStyle();
+  if (!style) {
+    accentInput.value = normalizeHex(skin.accent) ?? '#f5a623';
+    accentHexInput.value = '';
+    accentHint.textContent = `正在使用「${skin.name}」皮肤原色 ${skin.accent}`;
+    accentHint.classList.remove('is-warn');
+    return;
+  }
+  accentInput.value = style.accent;
+  accentHexInput.value = style.accent;
+  accentHint.textContent = accentHintText(style);
+  accentHint.classList.toggle('is-warn', style.lowContrast);
+}
+
+function renderLogo(): void {
+  const has = isAllowedLogoDataUrl(studio.logoDataUrl);
+  logoPreview.hidden = !has;
+  logoClearBtn.hidden = !has;
+  if (has && studio.logoDataUrl) logoImg.src = studio.logoDataUrl;
+  else logoImg.removeAttribute('src');
+  logoHint.textContent = has
+    ? '已使用本地上传图标（仅保存在当前页面与导出文件里，不上传服务器）'
+    : '不上传服务器；未上传时使用名称首字 + 皮肤主色自动生成图标';
+}
+
+function accentHintText(style: BrandColorStyle): string {
+  return (
+    `主色 ${style.accent} · 与文字对比 ${style.contrastInk}:1 · 与底色对比 ${style.contrastBg}:1` +
+    (style.lowContrast ? ' · 对比度偏低，建议调深或调浅' : '')
+  );
+}
+
+function applyAccentFromHexInput(norm: string): void {
+  studio.customAccent = norm;
+  accentInput.value = norm;
+  const style = currentAccentStyle();
+  if (!style) return;
+  accentHint.textContent = accentHintText(style);
+  accentHint.classList.toggle('is-warn', style.lowContrast);
+  schedulePreview(140);
+}
+
+function setCustomAccent(value: string | null): void {
+  studio.customAccent = value ? normalizeHex(value) : null;
+  renderAccent();
+  schedulePreview(140);
+}
+
+function syncConfigStatus(text: string, isError = false): void {
+  configStatus.hidden = !text;
+  configStatus.textContent = text;
+  configStatus.classList.toggle('is-error', isError);
 }
 
 // ---------- rendering: templates ----------
@@ -321,14 +459,15 @@ function renderOptions(): void {
   optionsEl.innerHTML = t.options
     .map((o) => {
       const selected = studio.answers[o.key] ?? o.default;
+      const optLabel = optionLabelFor(o.key, o.label, studio.lang);
       const items = o.choices
         .map(
           (c) => `<button type="button" class="seg__item${c.value === selected ? ' is-active' : ''}" role="radio" aria-checked="${c.value === selected}" data-value="${c.value}">
-            <b>${c.label}</b>${c.note ? `<span>${c.note}</span>` : ''}
+            <b>${choiceLabelFor(c.label, studio.lang)}</b>${c.note ? `<span>${c.note}</span>` : ''}
           </button>`,
         )
         .join('');
-      return `<div class="field"><div class="field__label">${o.label}</div><div class="seg" role="radiogroup" aria-label="${o.label}" data-key="${o.key}">${items}</div></div>`;
+      return `<div class="field"><div class="field__label">${optLabel}</div><div class="seg" role="radiogroup" aria-label="${optLabel}" data-key="${o.key}">${items}</div></div>`;
     })
     .join('');
 }
@@ -388,6 +527,8 @@ function buildRuntimeConfig(): RuntimeConfig {
       storagePrefix: 'games:',
     },
     game: t.toGameConfig(studio.answers),
+    ...(isAllowedLogoDataUrl(studio.logoDataUrl) ? { logoDataUrl: studio.logoDataUrl } : {}),
+    ...(studio.lang === 'en' ? { htmlLang: 'en' as const } : {}),
   };
 }
 
@@ -409,6 +550,11 @@ interface SharePayload {
   d?: string;
   i?: string;
   s?: string;
+  /** Studio 2.0: custom accent / search query / category / UI language. */
+  c?: string;
+  q?: string;
+  k?: string;
+  l?: string;
 }
 
 const HASH_RE = /^#c=([A-Za-z0-9_-]+)$/;
@@ -421,7 +567,7 @@ function encodeShare(): string | null {
     const answers: Record<string, string> = {};
     for (const o of t.options) answers[o.key] = studio.answers[o.key] ?? o.default;
     const payload = {
-      v: 1,
+      v: 2,
       t: studio.templateId,
       a: answers,
       n: studio.name,
@@ -429,6 +575,10 @@ function encodeShare(): string | null {
       d: studio.desc,
       i: studio.id,
       s: studio.skin,
+      c: studio.customAccent ?? '',
+      q: studio.query,
+      k: studio.category,
+      l: studio.lang,
     };
     const bytes = new TextEncoder().encode(JSON.stringify(payload));
     let bin = '';
@@ -483,27 +633,29 @@ function applyShare(payload: SharePayload): boolean {
       if (typeof v === 'string' && o.choices.some((c) => c.value === v)) studio.answers[o.key] = v;
     }
   }
+  studio.lang = payload.l === 'en' ? 'en' : 'zh';
+  const copy = templateCopyFor(t, studio.lang);
   if (typeof payload.n === 'string' && payload.n.trim()) {
     studio.name = payload.n.trim().slice(0, 20);
     studio.nameTouched = true;
   } else {
-    studio.name = t.defName;
+    studio.name = copy.name;
     studio.nameTouched = false;
   }
   if (typeof payload.g === 'string') {
     studio.tagline = payload.g.slice(0, 32);
     studio.taglineTouched = studio.tagline.trim().length > 0;
-    if (!studio.taglineTouched) studio.tagline = t.defTagline;
+    if (!studio.taglineTouched) studio.tagline = copy.tagline;
   } else {
-    studio.tagline = t.defTagline;
+    studio.tagline = copy.tagline;
     studio.taglineTouched = false;
   }
   if (typeof payload.d === 'string') {
     studio.desc = payload.d.slice(0, 90);
     studio.descTouched = studio.desc.trim().length > 0;
-    if (!studio.descTouched) studio.desc = t.defDescription;
+    if (!studio.descTouched) studio.desc = copy.description;
   } else {
-    studio.desc = t.defDescription;
+    studio.desc = copy.description;
     studio.descTouched = false;
   }
   if (typeof payload.i === 'string' && ID_RE.test(payload.i) && payload.i.length <= 40) {
@@ -517,12 +669,20 @@ function applyShare(payload: SharePayload): boolean {
   }
   const skin = SKINS.find((s) => s.id === payload.s);
   if (skin) studio.skin = skin.id;
+  studio.customAccent = typeof payload.c === 'string' && payload.c ? normalizeHex(payload.c) : null;
+  studio.query = typeof payload.q === 'string' ? payload.q.slice(0, 60) : '';
+  const cat = typeof payload.k === 'string' ? payload.k : 'all';
+  studio.category = CATEGORIES.some((c) => c.id === cat) ? (cat as TemplateCategory | 'all') : 'all';
+  tplSearch.value = studio.query;
+  langSelect.value = studio.lang;
   renderTemplates();
   renderOptions();
   renderSkins();
+  renderAccent();
+  renderLogo();
   syncBrandInputs();
   refreshValidation();
-  previewTplChip.textContent = t.name;
+  previewTplChip.textContent = chipName(t);
   return true;
 }
 
@@ -701,8 +861,9 @@ async function handleDownloadPwa(): Promise<void> {
     const look = currentLook();
     const glyph = Array.from(cfg.brand.name.trim())[0] ?? 'G';
     const icons: PwaIcon[] = [];
+    const logo = isAllowedLogoDataUrl(studio.logoDataUrl) ? studio.logoDataUrl : undefined;
     for (const size of [192, 512]) {
-      icons.push({ size, png: await renderPwaIconPng(glyph, look, size) });
+      icons.push({ size, png: await renderPwaIconPng(glyph, look, size, logo) });
     }
     const zip = buildPwaZip(cfg, runtime, look, icons);
     triggerBlobDownload(`${cfg.brand.id}-pwa.zip`, new Blob([new Uint8Array(zip)], { type: 'application/zip' }));
@@ -750,7 +911,119 @@ async function handleGenerate(): Promise<void> {
 function handleDownloadConfig(): void {
   if (!refreshValidation()) return;
   const cfg = buildRuntimeConfig();
-  triggerDownload(`${cfg.brand.id}.config.json`, `${JSON.stringify(cfg, null, 2)}\n`, 'application/json;charset=utf-8');
+  const exported = {
+    schema: 2,
+    ...cfg,
+    studio: {
+      templateId: studio.templateId,
+      answers: { ...studio.answers },
+      skin: studio.skin,
+      customAccent: studio.customAccent,
+      lang: studio.lang,
+      query: studio.query,
+      category: studio.category,
+    },
+  };
+  triggerDownload(`${cfg.brand.id}.config.json`, `${JSON.stringify(exported, null, 2)}\n`, 'application/json;charset=utf-8');
+}
+
+/** Restore a previously exported Studio config JSON (with studio snapshot). Returns an error message or null. */
+function applyImportedConfig(raw: unknown): string | null {
+  if (!raw || typeof raw !== 'object') return '配置文件内容不是 JSON 对象';
+  const obj = raw as { brand?: unknown; studio?: unknown; logoDataUrl?: unknown };
+  const st = obj.studio && typeof obj.studio === 'object' ? (obj.studio as Record<string, unknown>) : null;
+  if (!st) return '缺少 studio 快照：请使用本生成器「下载配置 JSON」导出的文件';
+  const t = TEMPLATES.find((x) => x.id === st.templateId);
+  if (!t) return '配置 JSON 中的模板不存在或已被移除';
+  const brand = obj.brand && typeof obj.brand === 'object' ? (obj.brand as Record<string, unknown>) : null;
+  if (!brand) return '配置 JSON 缺少 brand 品牌配置';
+
+  const rawId = typeof brand.id === 'string' ? brand.id.trim().toLowerCase() : '';
+  if (!ID_RE.test(rawId) || rawId.length > 40) return '配置 JSON 中的存档标识不合法（需英文小写/数字/连字符）';
+  const rawTheme = typeof brand.defaultTheme === 'string' ? brand.defaultTheme : '';
+  const skin = SKINS.find((s) => s.id === (typeof st.skin === 'string' ? st.skin : rawTheme));
+  if (!skin) return '配置 JSON 中的皮肤不在可选范围内';
+  if (st.customAccent !== null && st.customAccent !== undefined && typeof st.customAccent === 'string' && st.customAccent.trim() !== '') {
+    if (!normalizeHex(st.customAccent)) return '配置 JSON 中的品牌主色不是合法十六进制颜色';
+  }
+  if (obj.logoDataUrl !== null && obj.logoDataUrl !== undefined && !isAllowedLogoDataUrl(obj.logoDataUrl)) {
+    return '配置 JSON 中的图标数据不合法（仅支持 PNG/JPG/WebP/SVG，≤ 200KB）';
+  }
+
+  const answers = defaultsFor(t);
+  if (st.answers && typeof st.answers === 'object') {
+    for (const o of t.options) {
+      const v = (st.answers as Record<string, unknown>)[o.key];
+      if (typeof v === 'string' && o.choices.some((c) => c.value === v)) answers[o.key] = v;
+    }
+  }
+  studio.templateId = t.id;
+  studio.answers = answers;
+  studio.skin = skin.id;
+  studio.customAccent = typeof st.customAccent === 'string' && st.customAccent.trim() ? normalizeHex(st.customAccent) : null;
+  studio.name = typeof brand.name === 'string' && brand.name.trim() ? brand.name.trim().slice(0, 20) : t.defName;
+  studio.nameTouched = true;
+  studio.tagline = typeof brand.tagline === 'string' ? brand.tagline.slice(0, 32) : t.defTagline;
+  studio.taglineTouched = studio.tagline.trim().length > 0;
+  if (!studio.taglineTouched) studio.tagline = t.defTagline;
+  studio.desc = typeof brand.description === 'string' ? brand.description.slice(0, 90) : t.defDescription;
+  studio.descTouched = studio.desc.trim().length > 0;
+  if (!studio.descTouched) studio.desc = t.defDescription;
+  studio.id = rawId;
+  studio.idTouched = true;
+  studio.query = typeof st.query === 'string' ? st.query.slice(0, 60) : '';
+  const cat = typeof st.category === 'string' ? st.category : 'all';
+  studio.category = CATEGORIES.some((c) => c.id === cat) ? (cat as TemplateCategory | 'all') : 'all';
+  studio.logoDataUrl = typeof obj.logoDataUrl === 'string' ? obj.logoDataUrl : null;
+  studio.lang = st.lang === 'en' ? 'en' : 'zh';
+  langSelect.value = studio.lang;
+
+  tplSearch.value = studio.query;
+  renderTemplates();
+  renderOptions();
+  renderSkins();
+  renderAccent();
+  renderLogo();
+  syncBrandInputs();
+  refreshValidation();
+  previewTplChip.textContent = chipName(t);
+  syncHash(true);
+  schedulePreview(120);
+  return null;
+}
+
+function currentShareUrl(): string {
+  syncHash(true);
+  return `${location.href.split('#')[0] ?? location.href}${location.hash}`;
+}
+
+function renderQr(url: string): void {
+  const qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  const count = qr.getModuleCount();
+  const margin = 4;
+  const cell = 4;
+  const size = (count + margin * 2) * cell;
+  qrCanvas.width = size;
+  qrCanvas.height = size;
+  const ctx = qrCanvas.getContext('2d');
+  if (!ctx) return;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#111111';
+  for (let r = 0; r < count; r++) {
+    for (let c = 0; c < count; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+    }
+  }
+}
+
+function toggleQrPanel(): void {
+  const open = qrPanel.hidden;
+  qrPanel.hidden = !open;
+  qrBtn.setAttribute('aria-expanded', String(open));
+  if (open) renderQr(currentShareUrl());
 }
 
 // ---------- template switching ----------
@@ -758,9 +1031,15 @@ function handleDownloadConfig(): void {
 function selectTemplate(id: TemplateId): void {
   if (id === studio.templateId) return;
   const next = templateById(id);
-  if (!studio.nameTouched) studio.name = next.defName;
-  if (!studio.taglineTouched) studio.tagline = next.defTagline;
-  if (!studio.descTouched) studio.desc = next.defDescription;
+  const copy = templateCopyFor(next, studio.lang);
+  // Destroy the previous template runtime inside the preview iframe before switching.
+  window.clearTimeout(previewTimer);
+  previewSeq++;
+  lastHtml = '';
+  previewFrame.srcdoc = '<!doctype html><html><head><title>loading</title></head><body></body></html>';
+  if (!studio.nameTouched) studio.name = copy.name;
+  if (!studio.taglineTouched) studio.tagline = copy.tagline;
+  if (!studio.descTouched) studio.desc = copy.description;
   studio.templateId = id;
   studio.answers = defaultsFor(next);
   studio.suffix = randomSuffix();
@@ -771,7 +1050,7 @@ function selectTemplate(id: TemplateId): void {
   syncBrandInputs();
   refreshValidation();
   schedulePreview(120);
-  previewTplChip.textContent = next.name;
+  previewTplChip.textContent = chipName(next);
 }
 
 // ---------- events ----------
@@ -816,8 +1095,141 @@ skinsEl.addEventListener('click', (event) => {
   if (!skin || skin === studio.skin) return;
   studio.skin = skin;
   renderSkins();
+  renderAccent();
   schedulePreview(140);
 });
+
+langSelect.addEventListener('change', () => {
+  const next: ExportLang = langSelect.value === 'en' ? 'en' : 'zh';
+  if (next === studio.lang) return;
+  studio.lang = next;
+  const t = currentTemplate();
+  const copy = templateCopyFor(t, next);
+  if (!studio.nameTouched) {
+    studio.name = copy.name;
+    nameInput.value = studio.name;
+  }
+  if (!studio.taglineTouched) {
+    studio.tagline = copy.tagline;
+    taglineInput.value = studio.tagline;
+  }
+  if (!studio.descTouched) {
+    studio.desc = copy.description;
+    descInput.value = studio.desc;
+  }
+  renderOptions();
+  previewTplChip.textContent = chipName(t);
+  refreshValidation();
+  schedulePreview(180);
+});
+
+accentInput.addEventListener('input', () => {
+  studio.customAccent = normalizeHex(accentInput.value);
+  renderAccent();
+  schedulePreview(140);
+});
+
+accentHexInput.addEventListener('input', () => {
+  const norm = normalizeHex(accentHexInput.value);
+  if (norm) applyAccentFromHexInput(norm);
+});
+
+accentHexInput.addEventListener('blur', () => {
+  const norm = normalizeHex(accentHexInput.value);
+  if (norm) {
+    studio.customAccent = norm;
+    renderAccent();
+    schedulePreview(140);
+  } else {
+    accentHexInput.value = studio.customAccent ?? '';
+  }
+});
+
+accentHexInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') accentHexInput.blur();
+});
+
+accentClearBtn.addEventListener('click', () => {
+  setCustomAccent(null);
+});
+
+logoInput.addEventListener('change', () => {
+  const file = logoInput.files?.[0];
+  if (!file) return;
+  if (file.size > 200 * 1024) {
+    logoHint.textContent = '图标文件超过 200KB，请压缩后再试';
+    logoHint.classList.add('is-warn');
+    logoInput.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const url = typeof reader.result === 'string' ? reader.result : '';
+    logoInput.value = '';
+    if (!isAllowedLogoDataUrl(url)) {
+      logoHint.textContent = '仅支持 PNG / JPG / WebP / SVG 图标文件';
+      logoHint.classList.add('is-warn');
+      return;
+    }
+    studio.logoDataUrl = url;
+    logoHint.classList.remove('is-warn');
+    renderLogo();
+    schedulePreview(120);
+  };
+  reader.onerror = () => {
+    logoInput.value = '';
+    logoHint.textContent = '读取图标失败，请重试';
+    logoHint.classList.add('is-warn');
+  };
+  reader.readAsDataURL(file);
+});
+
+logoClearBtn.addEventListener('click', () => {
+  studio.logoDataUrl = null;
+  logoInput.value = '';
+  logoHint.classList.remove('is-warn');
+  renderLogo();
+  schedulePreview(120);
+});
+
+importConfigBtn.addEventListener('click', () => {
+  importConfigInput.value = '';
+  importConfigInput.click();
+});
+
+importConfigInput.addEventListener('change', () => {
+  const file = importConfigInput.files?.[0];
+  if (!file) return;
+  if (file.size > 1_000_000) {
+    syncConfigStatus('配置文件过大（上限 1MB）', true);
+    importConfigInput.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    importConfigInput.value = '';
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(typeof reader.result === 'string' ? reader.result : '');
+    } catch {
+      syncConfigStatus('无法解析：配置文件不是合法 JSON', true);
+      return;
+    }
+    const error = applyImportedConfig(parsed);
+    if (error) {
+      syncConfigStatus(error, true);
+      return;
+    }
+    syncConfigStatus(`已恢复配置：${currentTemplate().name} · ${studio.name}`);
+  };
+  reader.onerror = () => {
+    importConfigInput.value = '';
+    syncConfigStatus('读取配置文件失败，请重试', true);
+  };
+  reader.readAsText(file);
+});
+
+qrBtn.addEventListener('click', toggleQrPanel);
 
 nameInput.addEventListener('input', () => {
   studio.name = nameInput.value;
@@ -880,8 +1292,11 @@ if (initialShare) applyShare(initialShare);
 renderTemplates();
 renderOptions();
 renderSkins();
+renderAccent();
+renderLogo();
 syncBrandInputs();
+langSelect.value = studio.lang;
 refreshValidation();
-previewTplChip.textContent = currentTemplate().name;
+previewTplChip.textContent = chipName(currentTemplate());
 syncHash(true);
 void refreshPreview();
