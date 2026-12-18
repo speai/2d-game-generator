@@ -1,6 +1,6 @@
 {
   "name": "games",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -24,7 +24,8 @@
     "e2e:studio": "node scripts/e2e-studio.mjs",
     "budget": "node scripts/check-budgets.mjs",
     "build:pages": "node scripts/build-pages.mjs",
-    "create-game": "node scripts/create-game.mjs"
+    "create-game": "node scripts/create-game.mjs",
+    "native:prepare": "node scripts/native-prepare.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3",

@@ -86,6 +86,9 @@ describe('PWA kit', () => {
     expect(sw).toContain("addEventListener('activate'");
     expect(sw).toContain("addEventListener('fetch'");
     expect(sw).toContain('caches.match(request)');
+    expect(sw).toContain('OFFLINE_HTML');
+    expect(sw).toContain('request.mode === \'navigate\'');
+    expect(sw).toContain('重新加载');
     expect(buildServiceWorker('!!!')).toContain('const CACHE = "game-game-v1";');
   });
 
@@ -103,6 +106,11 @@ describe('PWA kit', () => {
     expect(pwa).toContain('<link rel="manifest" href="./manifest.webmanifest" />');
     expect(pwa).toContain('<link rel="apple-touch-icon" href="./icon-192.png" />');
     expect(pwa).toContain("navigator.serviceWorker.register('./sw.js')");
+    expect(pwa).toContain('beforeinstallprompt');
+    expect(pwa).toContain('安装到桌面 · 离线可玩');
+    expect(pwa).toContain('添加到主屏幕');
+    expect(pwa).toContain("addEventListener('offline',syncOffline)");
+    expect(pwa).toContain('离线模式 · 已缓存内容仍可游玩');
     expect(pwa).toContain('window.__GAME_CONFIG__=');
     expect(pwa).toContain('"ai":"hard"');
     expect(pwa).toContain('console.log("<\\/script>")');

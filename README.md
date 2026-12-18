@@ -2,7 +2,7 @@
 
 一套可开源、可白标的移动端 2D 游戏底座：**平台底座（`packages/*`）100% 共用，玩法按品类做成内核与模板，生成器（`apps/studio`）把模板变成用户点选即得的成品游戏**。同模板只改名字/规则/皮肤就能上线；换玩法只写一个新内核，底座照用。
 
-当前仓库包含可运行底座、**25 款模板**（2048、打地鼠，12 个第一批薄模板/内核模板，以及 0.6.0 新增、0.6.1 补齐每日挑战的 11 个 P1 模板：连连看、猜词、知识答题、纸牌接龙、点击放置、打砖块、飞机射击、泡泡龙、三消、合成大西瓜、2D 跑酷）、**6 套皮肤**、**每日挑战/本地榜/连续打卡**与**PWA 安装套件导出**，以及 **Studio 2.0 网页端游戏生成器**（0.7.0：自定义品牌主色/本地上传图标、分享链接带筛选 + 本机二维码、配置 JSON 导出/恢复、中英基础文案、PWA 更新提示、包体预算门禁）：搜索/按分类选玩法 → 调规则 → 挑皮肤 → 起名字 → 实时预览 → 下载单文件 HTML（零依赖、可离线双击打开）、打包 PWA 安装套件（可装到桌面、断网可玩）或复制分享链接。
+当前仓库包含可运行底座、**25 款模板**（2048、打地鼠，12 个第一批薄模板/内核模板，以及 0.6.0 新增、0.6.1 补齐每日挑战的 11 个 P1 模板：连连看、猜词、知识答题、纸牌接龙、点击放置、打砖块、飞机射击、泡泡龙、三消、合成大西瓜、2D 跑酷）、**6 套皮肤**、**每日挑战/本地榜/连续打卡**与**PWA 安装套件导出**，以及 **Studio 2.0 网页端游戏生成器**（0.7.0：自定义品牌主色/本地上传图标、分享链接带筛选 + 本机二维码、配置 JSON 导出/恢复、中英基础文案、PWA 更新提示、包体预算门禁；0.8.0 新增 `@games/platform` 平台契约、Capacitor 原生发布壳、PWA 安装引导与离线回退、小游戏 NO-GO 报告）：搜索/按分类选玩法 → 调规则 → 挑皮肤 → 起名字 → 实时预览 → 下载单文件 HTML（零依赖、可离线双击打开）、打包 PWA 安装套件（可装到桌面、断网可玩）、复制分享链接，或经 Capacitor 壳打成 Android/iOS 工程。
 
 ![游戏生成器：25 个模板在线 + 六套皮肤 + 实时预览](docs/screenshots/studio-04-templates-25.png)
 
@@ -52,7 +52,7 @@ npm run dev:studio   # 网页游戏生成器（先自动构建模板运行时）
 npm run dev          # 2048 独立模板开发：http://localhost:5173
 npm run dev:whack    # 打地鼠独立模板开发
 npm run dev -w @games/grid-sudoku   # 其余模板独立开发（端口 4176–4198，见下表/ docs/05）
-npm test             # 单元测试：42 个文件 570 个（含 25 内核、@games/audio 26 条、@games/render VirtualStage 61 条、@games/ui a11y 6 条、Studio 2.0 品牌/字典/create-game 22 条）
+npm test             # 单元测试：44 个文件 586 个（含 25 内核、@games/audio 26 条、@games/render VirtualStage 61 条、@games/platform 12 条、@games/ui a11y 6 条、Studio 2.0 品牌/字典/create-game/PWA 29 条、native-prepare 4 条）
 npm run typecheck    # TypeScript 严格检查
 npm run build        # build:runtimes（25 个运行时）→ 25 个模板 app → studio，全部产物到各自 dist/
 npm run preview:studio  # 预览构建好的生成器：http://localhost:4174
@@ -66,6 +66,7 @@ npm run rebrand -- --name "合成大西瓜" --id merge-watermelon --theme noir  
 npm run create-game -- --list   # 新模板工厂：列出可克隆模板；--template grid-2048 --name "我的2048" --id my-2048 --theme noir 生成并登记新 app
 npm run budget       # 包体与首屏预算门禁（Studio gzip ≤200KB、runtime/示例体积、估算首屏可交互；CI 已接入）
 npm run build:pages  # 构建在线 Demo 到 dist-pages/（GitHub Pages workflow 自动发布，Cloudflare Pages 同命令）
+npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name "我的 2048" --orientation portrait   # 生成 Capacitor 壳的 www 与配置（详见 docs/12 与 platforms/capacitor/README.md）
 ```
 
 ## 当前有什么
@@ -120,7 +121,8 @@ npm run build:pages  # 构建在线 Demo 到 dist-pages/（GitHub Pages workflow
 - 以上 23 个薄模板/内核模板都基于 `@games/ui` 共享壳工具 `kit.ts`（统一顶栏、皮肤/静音偏好、toast）与 `@games/audio` 的 `AudioDirector`（WebAudio 合成音效 / 程序化 BGM / 静音持久化）、`DialogController`（弹窗焦点管理与 `aria-live` 成绩播报），共用 `@games/level` 进度/每日挑战/本地榜/打卡工具，零图片资源、零音频文件。
 - **音频、生命周期与旗舰手感（0.5.0 阶段 B）**：全部 25 个模板接入 `@games/audio`——零素材合成音效 + 程序化 BGM（`calm` / `pulse`，弹窗时自动 `duck`）、单音增益上限防炸耳、静音开关刷新后保持；2048 / 打地鼠 / 贪吃蛇 / 穿越缝隙切后台自动暂停、回前台恢复（打地鼠计时冻结实测 700ms）；尊重系统 `prefers-reduced-motion`（停用震屏/粒子/位移动画，打地鼠与 dodge 关闭动态装饰）；触觉按语义分级（`tap/select/step/hit/combo/success/fail/record/warning`）并在降级环境静默；弹窗打开自动聚焦/关闭还原焦点/Tab 循环/背景 `inert`，结算成绩经 `#live-region` 播报。正式契约见 [docs/09 音频与手感契约](docs/09-音频与手感契约.md)。
 - **多屏与全屏适配（0.4.0 适配 2.0）**：25 个模板支持 23 个代表视口：320×570 小屏、360–430px 主流直板、344×882 折叠屏外屏、673×841 展开内屏、480×320 / 570×320 / 667×375 / 812×375 / 932×430 / 882×344 各类手机横屏（含超矮横屏）、844×390 横屏，以及 iPad mini / Air / 11 寸 / 12.9 寸竖屏与横屏。基座 `ui.css` 提供四层响应式（紧凑竖屏 / 平板竖屏 / 横屏双栏 / 超矮横屏，横屏双栏断点 480px），横屏时棋盘在左、状态与操作在右。**全屏原生体验**：`html/body` 锁滚动、防回弹、防双击/双指缩放、禁长按菜单与文本选中，刘海与 Home 指示条四向安全区（含模态框与弹窗滚动），系统状态栏颜色跟随皮肤（缺省色回退到真实 `--bg`），顶栏在支持的环境提供「进入全屏」按钮；导出 PWA 套件后安装到主屏幕即无地址栏独立全屏、横竖屏自适应、离线可玩。**场景类适配底座 `@games/render` → `VirtualStage`**（固定逻辑坐标 + contain/cover/expand + 安全框 + 指针反算 + DPR 上限，穿越缝隙已迁移试点）。`npm run adapt:smoke` 覆盖 613 次运行：14 模板 × 23 视口 + 安全区 + 免刷新旋转 + DPR 2×/3× + 动态视口高度 + 长文案/弹窗压力 + 真实触摸 + 6 套皮肤 + 静音持久化与开关状态 + reduced-motion/Modal 焦点与 live 播报/切后台暂停 + 120%/150% 缩放等价视口 + 逻辑视口探针 + Studio 7 视口 + 运行时报错/控件重叠，当前 0 失败。正式标准见 [docs/08 屏幕适配契约](docs/08-屏幕适配契约.md)，音频与手感见 [docs/09 音频与手感契约](docs/09-音频与手感契约.md)，细化说明见 [docs/05 多屏适配节](docs/05-游戏生成器使用与扩展指南.md)。
-- **Studio 2.0 与模板工厂（0.7.0 阶段 D）**：`create-game` CLI 从现有模板克隆新 app 并自动登记 build-runtimes / Studio catalog / adapt-smoke / 根 build（10 条单测；已用临时探针实跑 生成→install→build→typecheck→43 runs adapt 0 flagged）；Studio 支持自定义品牌主色（自动派生 CSS 变量 + WCAG 对比度提示）、本地上传图标（favicon + PWA 图标，不上传服务器）、分享链接 v2（模板/选项/品牌/主色/搜索/分类/语言）+ 本机 Canvas 二维码、配置 JSON schema 2 导出与恢复、中英基础文案字典（25 模板 + 36 选项键标签）、预览懒加载与切模板销毁旧运行时、PWA「有新版本，点击更新」提示；`npm run budget` 已进 CI；`npm run build:pages` + GitHub Pages workflow 可发布在线 Demo。单测 570（42 文件）、e2e 524/524、Studio 7 视口审计 0 flagged。详见 [docs/05](docs/05-游戏生成器使用与扩展指南.md)。
+- **Studio 2.0 与模板工厂（0.7.0 阶段 D）**：`create-game` CLI 从现有模板克隆新 app 并自动登记 build-runtimes / Studio catalog / adapt-smoke / 根 build（10 条单测；已用临时探针实跑 生成→install→build→typecheck→43 runs adapt 0 flagged）；Studio 支持自定义品牌主色（自动派生 CSS 变量 + WCAG 对比度提示）、本地上传图标（favicon + PWA 图标，不上传服务器）、分享链接 v2（模板/选项/品牌/主色/搜索/分类/语言）+ 本机 Canvas 二维码、配置 JSON schema 2 导出与恢复、中英基础文案字典（25 模板 + 36 选项键标签）、预览懒加载与切模板销毁旧运行时、PWA「有新版本，点击更新」提示；`npm run budget` 已进 CI；`npm run build:pages` + GitHub Pages workflow 可发布在线 Demo。单测 570（42 文件，0.7.0 时）、e2e 524/524、Studio 7 视口审计 0 flagged。详见 [docs/05](docs/05-游戏生成器使用与扩展指南.md)。
+- **平台适配与原生发布（0.8.0 阶段 E）**：`@games/platform`（zero-dep 的 `PlatformDriver` 契约 + Web/Capacitor 驱动，12 条单测）；`platforms/capacitor` 发布壳（Capacitor 8.7.1 + 6 个官方插件，`native:prepare` 把 app dist/单文件 HTML 装入 `www` 并注入 bridge/配置/方向；已实跑依赖安装、`cap add android`、`cap sync android`；**APK 因本机无 JDK/Android SDK 未编译，iOS 需 macOS**）；Studio PWA 套件新增安装引导（`beforeinstallprompt` / iOS 分享路径提示）、断网横幅与 Service Worker 内置离线回退页；小游戏可行性报告结论 **NO-GO**。单测 586（44 文件）、e2e 524/524、Studio 7 视口 0 flagged、budget 0 fail / 2 warn。详见 [docs/12 平台适配与原生发布指南](docs/12-平台适配与原生发布指南.md) 与 [docs/13 小游戏适配可行性报告](docs/13-小游戏适配可行性报告.md)。
 - **阶段 C 全部 P1 模板（0.6.0 / 0.6.1）**：11 个新模板全部上线，生成器「在路上」占位清空（`UPCOMING = []`）。新模板同步登记 build-runtimes、Studio catalog、adapt-smoke 与 e2e 导出成品离线实玩（0.6.0 时 e2e 508/508，0.6.1 补每日挑战后 e2e 514 项全过；全量 `adapt:smoke` 1086 次 0 flagged）。0.6.1 补齐三消/跑酷/纸牌接龙每日挑战（确定性每日种子 + 本地 Top-10 榜 + 连续打卡 7 天）。已知遗留（如实标注）：合成大西瓜物理为轻量近似；真机听感/触感与 23 视口人工验收待确认。完整选型与全量清单（16 大类 173 个玩法模板，当前 25 个已交付；下一阶段为生成器 2.0 / 平台适配层 / P2 品类）见 [全量可做游戏清单](docs/06-全量可做游戏清单与产量质量评估.md)（概览版：[游戏品类与适配总表](docs/04-游戏品类与适配总表.md)）。
 
 ### 皮肤（6 套，三浅三深）
@@ -131,7 +133,7 @@ npm run build:pages  # 构建在线 Demo 到 dist-pages/（GitHub Pages workflow
 
 - 纯静态 Vite 单页应用，不连后端：左侧 4 步配置，右侧手机样机里是真实运行时的实时预览，导出一个**单文件 HTML**（运行时 JS+CSS、品牌配置、SVG 图标全部内联，零外部请求）。
 - 模板区支持**关键词搜索**（空格分词，可搜名称/玩法/特点）与**分类筛选**（全部 / 数字合并 / 街机反应 / 网格益智 / 棋类对弈 / 问答知识 / 休闲创意，共 7 个标签）；配置自动写入 URL `#c=…`，刷新、收藏或发给别人打开都能原样恢复，「复制分享链接」一键复制。
-- 还能下载 `<id>.config.json`（与 `game.config.json` 同构的配置底稿），或点**「下载 PWA 安装套件」**得到 `<id>-pwa.zip`：`index.html` + `manifest.webmanifest` + `sw.js` + 192/512 PNG 图标 + 部署说明，解压丢到任意 HTTPS 静态托管即可安装到桌面、离线启动、竖屏全屏运行。
+- 还能下载 `<id>.config.json`（与 `game.config.json` 同构的配置底稿），或点**「下载 PWA 安装套件」**得到 `<id>-pwa.zip`：`index.html` + `manifest.webmanifest` + `sw.js` + 192/512 PNG 图标 + 部署说明，解压丢到任意 HTTPS 静态托管即可安装到桌面、离线启动、竖屏全屏运行。0.8.0 起套件内含安装引导按钮（Android/桌面 Chromium 调起系统安装、iOS 显示分享路径提示）、断网横幅与 Service Worker 内置离线回退页。
 - 详细说明、原理、如何加新模板：见 [05-游戏生成器使用与扩展指南](docs/05-游戏生成器使用与扩展指南.md)。
 - **可直接双击游玩的示例成品**（就是生成器导出的那份单文件，共 25 个）：`examples/` 下
   - 第一批：`whack-sakura-15s.html`（疯狂打地鼠 · 15 秒手速 · 樱花 · 37KB）、`2048-midnight-4096.html`（Nebula 4096 · 5×5 · 午夜 · 610KB）
@@ -149,6 +151,7 @@ npm run build:pages  # 构建在线 Demo 到 dist-pages/（GitHub Pages workflow
 ## 目录
 
 ```
+packages/platform       L0 平台契约（0.8.0）：PlatformDriver（init/状态栏/触感/可见性/恢复/返回/分享/存储/dispose）+ Web 驱动 + Capacitor 驱动（零依赖，不污染 Web 包）
 packages/core           L0 平台底座：固定步长循环、随机、存档迁移、事件、补间、手势分类、回放、内核契约（零依赖）
 packages/level          L0 关卡与进度：关卡包校验、逐关解锁、星级/步数存档、日期→seed 每日挑战、本地 Top-10 排行榜、连续打卡与 7 天日历
 packages/kit            L0 街机工具箱：对象池、向量/矩形/圆碰撞与分离、扫掠连续碰撞、波次生成器、输入缓冲/轴向输入/HitStop（服务打砖块/射击/跑酷/合成）
@@ -198,8 +201,10 @@ scripts/rebrand.mjs         白标改名 CLI
 scripts/create-game.mjs     模板工厂 CLI：克隆 app / 写配置 / 占位图标 / 自动登记 build-runtimes·catalog·adapt-smoke·root build
 scripts/check-budgets.mjs   包体与首屏预算门禁（Studio JS+CSS gzip ≤200KB、runtime ≤700KB/总 ≤4MB、示例 ≤700KB、估算 TTI）
 scripts/build-pages.mjs     构建 dist-pages/ 在线 Demo（Studio + 按需 runtimes）
+scripts/native-prepare.mjs  Capacitor 壳打包脚本（0.8.0）：app dist/单文件 HTML → www + 注入 bridge + 写 Capacitor 配置 + 同步 Android 屏幕方向
+platforms/capacitor         Capacitor 8.7.1 原生发布壳（独立工程，不加入 workspaces；bridge/native-bridge.js + README；android/ios/www 不提交）
 examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 25 个）
-docs/                       总体计划与核心原则、游戏基座完善计划、屏幕适配契约（唯一正式适配标准）、音频与手感契约（唯一正式音频/无障碍标准）、架构与核心边界、AI 交接文档、品类总表、生成器指南、全量清单与数据、截图
+docs/                       总体计划与核心原则、游戏基座完善计划、屏幕适配契约（唯一正式适配标准）、音频与手感契约（唯一正式音频/无障碍标准）、架构与核心边界、AI 交接文档、品类总表、生成器指南、平台适配与原生发布指南（docs/12）、小游戏可行性报告（docs/13）、全量清单与数据、截图
 .github/workflows/ci.yml    CI：typecheck · test · build · budget 预算门禁 · adapt:smoke（25 模板 + Studio 多维度审计）· catalog 无漂移校验
 .github/workflows/deploy-pages.yml  GitHub Pages 自动部署（npm run build:pages → dist-pages）
 LICENSE / CONTRIBUTING.md   开源许可（MIT）与贡献指南

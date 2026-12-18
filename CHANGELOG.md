@@ -4,7 +4,26 @@
 
 ## [Unreleased]
 
-- 真机听感/触感与屏幕人工验收待人工确认；下一步阶段 E（0.8.0）：`@games/platform` 轻量契约 + Capacitor 发布壳（视环境如实记录原生构建）、小游戏适配 spike、PWA 引导完善。
+- 真机听感/触感与屏幕人工验收待人工确认；真机 Android APK 构建与 WebView 冒烟需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。下一步阶段 F（0.9.x）：`@games/physics` / `@games/roguelike` 等共用能力与 P2 品类模板批次。
+
+## [0.8.0] - 2026-12-18
+
+阶段 E 交付：`@games/platform` 平台契约、Capacitor 发布壳与打包脚本、Studio PWA 安装引导/离线回退、小游戏可行性 NO-GO 报告。
+
+### 新增
+
+- **`@games/platform`（`packages/platform`，zero-dep）**：`PlatformDriver` 契约（`init / setStatusBarTheme / haptic / onVisibility / onResume / onBack / share / getStorage / dispose`）、`PlatformHapticCue` 九档语义触感与 `WEB_HAPTIC_PATTERNS`、`resolveHapticPattern`、`shareText`；Web 驱动（可注入 host 单测；meta theme-color/status-bar 同步、`navigator.vibrate`、visibility/resume/back 哨兵、`navigator.share`→clipboard→unavailable、localStorage 不可用时内存回退）与 Capacitor 驱动（读取 `globalThis.Capacitor.Plugins` 的 StatusBar/Haptics/App/Share/SplashScreen/Keyboard，非原生回退 Web）；`createDefaultPlatform()` 自动选择；单测 12 条（Web 9 + Capacitor 3）。现有模板与 `mobile.ts` 未迁移，行为不变。
+- **Capacitor 原生发布壳（`platforms/capacitor`，独立工程不进 workspaces）**：`package.json` 锁定 Capacitor **8.7.1** 与官方插件（App 8.1.2 / StatusBar 8.0.4 / SplashScreen 8.0.2 / Haptics 8.0.2 / Keyboard 8.0.6 / Share 8.0.3）；`bridge/native-bridge.js`（纯 ES5：`data-platform`、`window.GamesNative`、主题色 MutationObserver 同步状态栏、隐藏 SplashScreen、返回键可取消 `game:back`、`appStateChange`→`game:visibility`/`game:resume`、键盘 `data-keyboard`）；`README.md` 记录从零到 APK/iOS 的步骤、环境要求、桥接事件与常见坑。**实测**：壳依赖安装 99 包、`npx cap add android` 生成工程（AGP 8.13.0 / Gradle 8.14.3 / compileSdk 36 / minSdk 24，识别 6 个插件）、`npx cap sync android` 成功；本机无 Java/JDK 与 Android SDK，Gradle 编译 APK 未执行（如实记录），iOS 需 macOS。
+- **`npm run native:prepare`（`scripts/native-prepare.mjs` + `.d.mts`）**：`--app <app>` / `--html <单文件>` / `--source <dist>` / `--list`，支持 `--app-id / --app-name / --version / --orientation / --theme-color / --no-bridge`；校验 appId、appName 1–40、semver、方向枚举、`#rrggbb`；清空并复制 `www`、幂等注入 `<script src="./native-bridge.js"></script>`、复制 bridge、写 `capacitor.config.json` 并回写 `native.config.json`，若 `android/` 已存在则同步 `AndroidManifest.xml` 的 `screenOrientation`；4 条单测。实跑 `demo-2048`：13 个文件、manifest 已改为 `portrait`。
+- **Studio PWA 完善**：`compose.ts` 的 PWA 内联脚本新增安装引导（Chromium 捕获 `beforeinstallprompt` 显示「安装到桌面 · 离线可玩」；iOS Safari 显示「分享 → 添加到主屏幕」提示并记住关闭；standalone 不显示）与离线横幅（`online/offline` 切换顶部「离线模式 · 已缓存内容仍可游玩」）；`pwa.ts` 的 `sw.js` 内置 `OFFLINE_HTML` 离线回退页（仅导航未命中缓存时返回 503 页面 + 重新加载按钮），README 同步说明；套件仍为 6 文件、`index.html` 仍恰好 3 段内联脚本、零外链。
+- **小游戏可行性报告（`docs/13`）**：对照微信/抖音小游戏「无 DOM/BOM、仅 Canvas + 平台 API」与现有 DOM+CSS 视图层（盘点 191 个 app TS 文件中 75 个访问 `document.`、310 处 `document.*`、154 处 `window.*`；运行时除 2048 621.3KB 外均 50.4–73.6KB，包体非瓶颈），估算整仓适配 30–50 人日、窄 spike 3–5 人日；结论 **NO-GO**，给出复发触发条件与 spike 验收底线。
+- **文档**：新增 `docs/12-平台适配与原生发布指南.md`（契约 API、驱动行为、原生壳步骤与实测记录、PWA 完善、阶段 E 验收对照）与 `docs/13-小游戏适配可行性报告.md`；同步 README / docs 01/02/03/05/07/10/11。
+
+### 变更
+
+- 新增 2 个测试文件（`packages/platform/test/platform.test.ts` 12 条、`apps/studio/test/native-prepare.test.ts` 4 条）：单测 **42 文件 570 条 → 44 文件 586 条**；`pwa.test.ts` 仍 9 条但补安装引导/离线回退断言。
+- Studio 重建后 `npm run budget`：Studio JS+CSS 合计 gzip **41.2KB** / raw **118.1KB**（≤200KB），0 fail / 2 warn（2048.js 与 2048 示例为预期警告）；`e2e:studio` **524/524**；`ONLY_GAME=studio` adapt **7 runs 0 flagged**（游戏运行时未改，全量 1086 runs 沿用 0.6.1 基线）。
+- 根 `package.json` / `package-lock.json` 版本 `0.8.0`；workspace 链接新增 `packages/platform`。
 
 ## [0.7.0] - 2026-12-18
 
