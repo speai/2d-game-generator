@@ -89,3 +89,11 @@ export {
   type FrameOptions,
   type ToneOptions,
 } from './kit';
+
+export {
+  installMobileShell,
+  isStandaloneDisplay,
+  syncSystemChrome,
+  systemChromeFor,
+  type SystemChrome,
+} from './mobile';

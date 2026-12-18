@@ -12,12 +12,27 @@
   display: none !important;
 }
 
-html,
-body {
+html {
   height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
 }
 
+html,
 body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Lock the page like an installed app: no rubber-band scroll, no pull-to-refresh, no pinch bounce. */
+body {
+  position: fixed;
+  inset: 0;
   margin: 0;
   font-family: var(--font-sans);
   color: var(--text);
@@ -25,8 +40,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   transition: background-color var(--dur-med) ease, color var(--dur-med) ease;
 }
 
@@ -44,7 +61,9 @@ button {
   gap: 14px;
   width: 100%;
   max-width: var(--app-max-width);
+  height: 100vh;
   height: 100dvh;
+  max-height: 100dvh;
   margin: 0 auto;
   padding: calc(var(--safe-top) + 14px) calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 12px)
     calc(var(--safe-left) + 16px);
@@ -61,17 +80,21 @@ button {
 
 .brand {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
 }
 
 .brand__title {
+  overflow: hidden;
   font-family: var(--font-num);
   font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .brand__sub {
@@ -82,6 +105,7 @@ button {
 
 .actions {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 8px;
 }
@@ -229,7 +253,12 @@ button {
   z-index: 50;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: calc(var(--safe-top) + 16px) calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 16px)
+    calc(var(--safe-left) + 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   background: var(--scrim);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
@@ -248,6 +277,9 @@ button {
   flex-direction: column;
   gap: 14px;
   width: min(100%, 360px);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -346,9 +378,16 @@ button {
   #app.g-app .brand__title {
     font-size: 26px;
   }
+  #app.g-app .actions {
+    gap: 4px;
+  }
   #app.g-app .icon-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+  }
+  #app.g-app .icon-btn svg {
+    width: 18px;
+    height: 18px;
   }
   #app.g-app .stats {
     gap: 8px;

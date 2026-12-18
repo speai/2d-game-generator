@@ -61,7 +61,9 @@ export function composeGameHtml(config: RuntimeConfig, runtimeJs: string, look: 
   const description = brand.description ?? '';
   const favicon = `data:image/svg+xml,${encodeURIComponent(buildFaviconSvg(brand.name, look))}`;
   const runtime = runtimeJs.replace(/<\/script/gi, '<\\/script');
-  const pwaHead = options.pwa ? `    <link rel="manifest" href="./manifest.webmanifest" />\n` : '';
+  const pwaHead = options.pwa
+    ? `    <link rel="manifest" href="./manifest.webmanifest" />\n    <link rel="apple-touch-icon" href="./icon-192.png" />\n`
+    : '';
   const pwaScript = options.pwa
     ? `    <script>(function(){if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}})();</script>\n`
     : '';
@@ -70,12 +72,14 @@ export function composeGameHtml(config: RuntimeConfig, runtimeJs: string, look: 
 <html lang="zh-CN" data-theme="${escapeHtml(theme)}">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="${escapeHtml(themeColor)}" />
     <meta name="description" content="${escapeHtml(description)}" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="${look.dark ? 'black-translucent' : 'default'}" />
     <meta name="apple-mobile-web-app-title" content="${escapeHtml(brand.name)}" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no, date=no" />
     <link rel="icon" type="image/svg+xml" href="${escapeHtml(favicon)}" />
 ${pwaHead}    <title>${escapeHtml(title)}</title>
   </head>

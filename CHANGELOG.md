@@ -4,6 +4,27 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-18
+
+第六批：全屏原生体验加固 —— 安装为 PWA / 进入全屏后按手机 App 与微信小程序的手感运行。
+
+### 新增
+
+- **共享移动壳层 `packages/ui/src/mobile.ts`**（从 `@games/ui` 导出 `installMobileShell` / `isStandaloneDisplay` / `syncSystemChrome` / `systemChromeFor`）：`GameChrome`、2048、打地鼠启动时自动调用一次；识别独立窗口模式（`data-standalone`），拦截 iOS 双指缩放手势与多指触控缩放、长按右键菜单（输入框除外）。
+- **全屏按钮 `#btn-fullscreen`**：14 个模板顶栏新增「进入全屏 / 退出全屏」图标按钮，默认 `hidden`；浏览器支持 Fullscreen API 且非预览 iframe、非已安装独立窗口时显示，点击切换全屏并同步 `aria-pressed` 与标签（iOS Safari 不支持元素全屏时自动隐藏，安装 PWA 后即独立全屏）。
+- **安全区与全屏锁底**：
+  - `html/body` 固定满屏、`overflow: hidden`、`overscroll-behavior: none`、`touch-action: manipulation`、`-webkit-touch-callout: none`、`text-size-adjust: 100%`，`html` 背景跟随皮肤（避免刘海/圆角区域露白）；`body` 用 `position: fixed; inset: 0` 消除 iOS 橡皮筋回弹与下拉刷新；
+  - `.g-app` 高度 `100vh` 回退 + `100dvh`；品牌标题单行省略、操作区不收缩，四按钮在 320 小屏也放得下（紧凑竖屏图标 36px、间距 4px）；
+  - 模态层 padding 计入四向安全区，遮罩与卡片可内部纵向滚动（`touch-action: pan-y; overscroll-behavior: contain`），矮横屏/小屏弹窗不再被刘海或 Home 指示条遮挡、也不会超出屏幕。
+- **系统栏跟随皮肤**：`syncSystemChrome` 同时更新 `theme-color`（Android Chrome 状态栏）与 `apple-mobile-web-app-status-bar-style`（深色 `black-translucent` / 浅色 `default`），切换皮肤即时同步。
+- **页面 meta 补齐**：全部模板与 Studio 导出 HTML 加入 `maximum-scale=1`、`mobile-web-app-capable`、`apple-mobile-web-app-status-bar-style`、`apple-mobile-web-app-title`、`format-detection`；PWA 套件额外输出 `<link rel="apple-touch-icon" href="./icon-192.png" />`。
+- **PWA 清单解除竖屏锁定**：`manifest.webmanifest` 的 `orientation` 由 `portrait` 改为 `any`，安装后横竖屏自适应（与多屏适配一致）；README 同步说明。
+
+### 变更
+
+- **多屏审计升级为全屏审计**（`scripts/adapt-smoke.mjs`）：在 210 次设备矩阵之外新增 **42 次安全区模拟**（iPhone 刘海竖屏 47/34、横屏 47/47/21、iPad 24/20，校验所有可交互控件与主区/提示不进入安全区）与 **28 次免刷新实时旋转/折叠切换**（390×844 → 844×390 → 390×844），并逐次校验全屏壳层契约（`viewport-fit=cover`、`theme-color`、`body fixed`、`html` 锁滚动、`touch-action`、禁止选中、全屏按钮存在、应用撑满视口）。合计 **280 次运行，0 项失败**。
+- 新增 `packages/ui/test/mobile.test.ts` 2 条单测（`systemChromeFor` 深浅色映射、`isStandaloneDisplay` 三种窗口形态）；单元测试变为 24 个文件 **274 条**；端到端仍 305 项。根 `package.json` 版本 0.3.2。
+
 ## [0.3.1] - 2026-12-18
 
 第五批：全模板多屏适配 —— 手机、横屏、折叠屏、平板竖屏/横屏全覆盖。

@@ -3,7 +3,16 @@
  * Keeps every app's shell/boot small: one consistent top bar, chrome bindings
  * (theme / mute / restart / prefs persistence), toast and a tiny WebAudio synth.
  */
-import { applyBrandToDocument, applyTheme, isThemeName, nextTheme, type BrandConfig, type ThemeName } from './index';
+import {
+  DARK_THEMES,
+  applyBrandToDocument,
+  applyTheme,
+  isThemeName,
+  nextTheme,
+  type BrandConfig,
+  type ThemeName,
+} from './index';
+import { installMobileShell, syncSystemChrome } from './mobile';
 
 export interface SeedCrypto {
   getRandomValues(array: Uint32Array): Uint32Array;
@@ -33,6 +42,7 @@ const ICON_SOUND_ON = `<svg id="ico-sound-on" viewBox="0 0 24 24" fill="none" st
 const ICON_SOUND_OFF = `<svg id="ico-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>`;
 const ICON_THEME = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>`;
 const ICON_RESTART = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>`;
+const ICON_FULLSCREEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>`;
 
 export interface FrameOptions {
   /** Footer hint text (short one-liner). */
@@ -57,6 +67,7 @@ export function gameFrameHtml(appClass: string, mainHtml: string, options: Frame
         ${ICON_SOUND_ON}${ICON_SOUND_OFF}
       </button>
       <button id="btn-theme" class="icon-btn" type="button" aria-label="切换皮肤" title="切换皮肤">${ICON_THEME}</button>
+      <button id="btn-fullscreen" class="icon-btn" type="button" aria-label="进入全屏" title="进入全屏" aria-pressed="false" hidden>${ICON_FULLSCREEN}</button>
       <button id="btn-restart" class="icon-btn" type="button" aria-label="重新开始" title="重新开始">${ICON_RESTART}</button>
     </div>
   </header>
@@ -117,6 +128,7 @@ export class GameChrome {
     this.theme = isThemeName(prefs.theme) ? prefs.theme : fallback;
     this.muted = prefs.muted === true;
 
+    installMobileShell(document);
     applyBrandToDocument(this.brand);
     applyTheme(this.theme);
     this.applyThemeColor();
@@ -152,7 +164,7 @@ export class GameChrome {
 
   applyThemeColor(): void {
     const color = this.brand.themeColors[this.theme] ?? '#ffffff';
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', color);
+    syncSystemChrome(color, DARK_THEMES.includes(this.theme));
   }
 
   toast(message: string, ms = 2200): void {

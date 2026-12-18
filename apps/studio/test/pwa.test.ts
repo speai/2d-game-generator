@@ -53,7 +53,7 @@ describe('zip writer', () => {
 });
 
 describe('PWA kit', () => {
-  it('manifest carries brand, standalone portrait, theme color and icons', () => {
+  it('manifest carries brand, standalone any-orientation, theme color and icons', () => {
     const manifest = JSON.parse(buildManifest(config, look, icons));
     expect(manifest.name).toBe('分享测试棋');
     expect(manifest.short_name).toBe('分享测试棋');
@@ -61,7 +61,7 @@ describe('PWA kit', () => {
     expect(manifest.start_url).toBe('./index.html');
     expect(manifest.scope).toBe('./');
     expect(manifest.display).toBe('standalone');
-    expect(manifest.orientation).toBe('portrait');
+    expect(manifest.orientation).toBe('any');
     expect(manifest.background_color).toBe('#1f1512');
     expect(manifest.theme_color).toBe('#1f1512');
     expect(manifest.icons).toEqual([
@@ -92,11 +92,16 @@ describe('PWA kit', () => {
   it('composeGameHtml stays single-file by default and adds PWA hooks on request', () => {
     const plain = composeGameHtml(config, runtimeJs, look);
     expect(plain).not.toContain('rel="manifest"');
+    expect(plain).not.toContain('apple-touch-icon');
     expect(plain).not.toContain('serviceWorker');
+    expect(plain).toContain('viewport-fit=cover');
+    expect(plain).toContain('name="mobile-web-app-capable"');
+    expect(plain).toContain('name="format-detection"');
     expect(plain.match(/<script>/g)?.length).toBe(2);
 
     const pwa = composeGameHtml(config, runtimeJs, look, { pwa: true });
     expect(pwa).toContain('<link rel="manifest" href="./manifest.webmanifest" />');
+    expect(pwa).toContain('<link rel="apple-touch-icon" href="./icon-192.png" />');
     expect(pwa).toContain("navigator.serviceWorker.register('./sw.js')");
     expect(pwa).toContain('window.__GAME_CONFIG__=');
     expect(pwa).toContain('"ai":"hard"');

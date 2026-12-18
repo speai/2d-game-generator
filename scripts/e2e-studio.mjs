@@ -664,8 +664,12 @@ async function main() {
   );
   const pwaHtml = pwaFiles['index.html']?.data.toString('utf8') ?? '';
   check(
-    'PWA: index.html links manifest and registers ./sw.js',
-    pwaHtml.includes('<link rel="manifest" href="./manifest.webmanifest" />') && pwaHtml.includes("navigator.serviceWorker.register('./sw.js')"),
+    'PWA: index.html links manifest + apple icon and registers ./sw.js',
+    pwaHtml.includes('<link rel="manifest" href="./manifest.webmanifest" />') &&
+      pwaHtml.includes('<link rel="apple-touch-icon" href="./icon-192.png" />') &&
+      pwaHtml.includes('viewport-fit=cover') &&
+      pwaHtml.includes('name="mobile-web-app-capable"') &&
+      pwaHtml.includes("navigator.serviceWorker.register('./sw.js')"),
     '',
   );
   check(
@@ -685,10 +689,10 @@ async function main() {
     pwaManifest = {};
   }
   check(
-    'PWA: manifest is standalone portrait with icons and brand name',
+    'PWA: manifest is standalone any-orientation with icons and brand name',
     pwaManifest.name === '分享测试棋' &&
       pwaManifest.display === 'standalone' &&
-      pwaManifest.orientation === 'portrait' &&
+      pwaManifest.orientation === 'any' &&
       pwaManifest.start_url === './index.html' &&
       pwaManifest.scope === './' &&
       pwaManifest.theme_color === '#140d0b' &&
@@ -747,7 +751,7 @@ async function main() {
   const commonCheck = (f, boot, label) => {
     check(`${f.id}: boots offline with title + brand + theme`, boot.title.includes(f.name) && boot.brandName === f.name && boot.theme === f.theme, JSON.stringify({ t: boot.title, n: boot.brandName, th: boot.theme }));
     check(`${f.id}: no horizontal overflow at 390`, boot.overflowX === false, JSON.stringify({ w: boot.innerW }));
-    check(`${f.id}: topbar controls present`, ['btn-sound', 'btn-theme', 'btn-restart'].every((b) => boot.buttons.includes(b)), JSON.stringify(boot.buttons));
+    check(`${f.id}: topbar controls present`, ['btn-sound', 'btn-theme', 'btn-fullscreen', 'btn-restart'].every((b) => boot.buttons.includes(b)), JSON.stringify(boot.buttons));
     console.log(`  [${label}] layout: inner=${boot.innerW}x${boot.innerH} scrollH=${boot.scrollH} fits=${boot.scrollH <= boot.innerH + 4} topbarH=${boot.topbarH}`);
   };
 

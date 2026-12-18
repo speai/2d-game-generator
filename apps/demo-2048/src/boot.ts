@@ -3,13 +3,16 @@ import { kernel2048, type Direction, type Event2048, type State2048 } from '@gam
 import { createStage } from '@games/render';
 import {
   $,
+  DARK_THEMES,
   applyBrandToDocument,
   applyTheme,
   formatNumber,
+  installMobileShell,
   isThemeName,
   nextTheme,
   pulseClass,
   setText,
+  syncSystemChrome,
   type BrandConfig,
   type ThemeName,
 } from '@games/ui';
@@ -87,6 +90,7 @@ function haptic(ms: number): void {
  * exactly the same code.
  */
 export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
+  installMobileShell();
   const brand = config.brand;
   const options = normalizeOptions(config.game);
   const SAVE_SLOT = `${brand.id}-save`;
@@ -186,7 +190,7 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
 
   function applyThemeColor(): void {
     const color = brand.themeColors[theme] ?? '#ffffff';
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', color);
+    syncSystemChrome(color, DARK_THEMES.includes(theme));
   }
 
   function reflectSoundUi(): void {

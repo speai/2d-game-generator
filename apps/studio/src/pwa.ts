@@ -18,7 +18,7 @@ function encodeText(text: string): Uint8Array {
   return encoder.encode(text);
 }
 
-/** Web App Manifest for the exported game (standalone, portrait, offline-first). */
+/** Web App Manifest for the exported game (standalone, any orientation, offline-first). */
 export function buildManifest(config: RuntimeConfig, look: SkinLook, icons: readonly PwaIcon[]): string {
   const brand = config.brand;
   const themeColor = brand.themeColors[brand.defaultTheme] ?? look.bg;
@@ -31,7 +31,7 @@ export function buildManifest(config: RuntimeConfig, look: SkinLook, icons: read
     start_url: './index.html',
     scope: './',
     display: 'standalone',
-    orientation: 'portrait',
+    orientation: 'any',
     background_color: look.bg,
     theme_color: themeColor,
     icons: icons.map((icon) => ({
@@ -103,7 +103,7 @@ const README = `Games Studio · PWA 安装套件
 这个文件夹就是一个可以直接部署到任意静态托管（HTTPS）的 PWA 小游戏：
 
   index.html            单文件游戏（已注册 Service Worker、引用 manifest）
-  manifest.webmanifest  应用清单（名称、主题色、竖屏、独立窗口）
+  manifest.webmanifest  应用清单（名称、主题色、横竖屏自适应、独立窗口）
   sw.js                 离线 Service Worker（预缓存整套文件，断网可玩）
   icon-192.png          桌面图标 192×192
   icon-512.png          桌面图标 512×512
@@ -115,7 +115,7 @@ const README = `Games Studio · PWA 安装套件
 
 在线部署：
   把本目录全部文件原样上传到 GitHub Pages / Cloudflare Pages / Vercel / 对象存储即可。
-  首次打开后浏览器会提示「安装应用 / 添加到主屏幕」，安装后离线启动、全屏竖屏运行。
+  首次打开后浏览器会提示「安装应用 / 添加到主屏幕」，安装后离线启动、独立全屏窗口运行（无浏览器地址栏，支持横竖屏与安全区）。
 
 存档：
   仍使用浏览器 localStorage（槽位前缀 games:），与单文件 HTML 版互通。

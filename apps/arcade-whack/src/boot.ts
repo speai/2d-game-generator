@@ -11,13 +11,16 @@ import {
 } from '@games/kernel-whack';
 import {
   $,
+  DARK_THEMES,
   applyBrandToDocument,
   applyTheme,
   formatNumber,
+  installMobileShell,
   isThemeName,
   nextTheme,
   pulseClass,
   setText,
+  syncSystemChrome,
   type BrandConfig,
   type ThemeName,
 } from '@games/ui';
@@ -72,6 +75,7 @@ function haptic(pattern: number | number[]): void {
  * and `runtime.ts`.
  */
 export function bootWhack(config: GameWhackRuntimeConfig): void {
+  installMobileShell();
   const brand = config.brand;
   const options = normalizeConfig(config.game);
   const SAVE_SLOT = `${brand.id}-save`;
@@ -220,7 +224,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
   // ---------- feedback helpers ----------
   function applyThemeColor(): void {
     const color = brand.themeColors[theme] ?? '#ffffff';
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', color);
+    syncSystemChrome(color, DARK_THEMES.includes(theme));
   }
 
   function reflectSoundUi(): void {
