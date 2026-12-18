@@ -28,6 +28,7 @@ export const SHELL_SUDOKU = gameFrameHtml(
       <button id="btn-notes" class="btn btn--ghost btn--sm" type="button" aria-pressed="false">笔记 关</button>
       <button id="btn-erase" class="btn btn--ghost btn--sm" type="button">擦除</button>
       <button id="btn-hint" class="btn btn--ghost btn--sm" type="button">提示 3</button>
+      <button id="btn-daily" class="btn btn--ghost btn--sm" type="button" aria-pressed="false" title="每天同一道题，完成计入今日榜与连续打卡">每日一题</button>
     </div>
   </div>`,
   { hint: '点格子，再按数字键填写 · N 键切换笔记' },
@@ -37,6 +38,8 @@ export const SHELL_SUDOKU = gameFrameHtml(
     <span class="modal__eyebrow">PUZZLE SOLVED</span>
     <h2 class="modal__title" id="modal-title">解出来了！</h2>
     <p class="modal__text" id="modal-text">这一局填得漂亮。</p>
+    <p class="modal__daily" id="modal-daily" hidden></p>
+    <div class="daily-days" id="modal-days" hidden aria-label="最近 7 天打卡"></div>
     <div class="modal__scores">
       <div class="stat">
         <span class="stat__label">用时</span>

@@ -1,5 +1,27 @@
 export { dateKey, parseDateKey, shiftDateKey, daysBetween, dailySeed, formatDayLabel } from './date';
 export {
+  createLeaderboard,
+  parseLeaderboard,
+  submitScore,
+  leaderboardSlot,
+  dailyScope,
+  createStreak,
+  parseStreak,
+  markDailyDone,
+  streakStatus,
+  recentDays,
+  streakSlot,
+} from './daily';
+export type {
+  LeaderboardOrder,
+  ScoreEntry,
+  Leaderboard,
+  SubmitOutcome,
+  StreakState,
+  StreakStatus,
+  DayCell,
+} from './daily';
+export {
   createProgress,
   validateLevelPack,
   levelIndex,

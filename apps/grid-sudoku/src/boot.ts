@@ -1,6 +1,19 @@
 import { SaveStore, browserStorage } from '@games/core';
 import { $, setText, pulseClass, GameChrome, SynthSfx, newSeed, haptic, type BrandConfig } from '@games/ui';
 import {
+  dailyScope,
+  dailySeed,
+  dateKey,
+  formatDayLabel,
+  leaderboardSlot,
+  markDailyDone,
+  parseLeaderboard,
+  parseStreak,
+  recentDays,
+  streakSlot,
+  submitScore,
+} from '@games/level';
+import {
   kernelSudoku,
   normalizeConfigSudoku,
   type ConfigSudoku,
@@ -47,11 +60,15 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   const notesBtn = $<HTMLButtonElement>('#btn-notes');
   const eraseBtn = $<HTMLButtonElement>('#btn-erase');
   const hintBtn = $<HTMLButtonElement>('#btn-hint');
+  const dailyBtn = $<HTMLButtonElement>('#btn-daily');
   const modal = $('#modal');
+  const modalTitle = $('#modal-title');
   const modalText = $('#modal-text');
+  const modalDaily = $('#modal-daily');
+  const modalDays = $('#modal-days');
   const modalTime = $('#modal-time');
   const modalBest = $('#modal-best');
-  const modalRestart = $('#modal-restart');
+  const modalRestart = $<HTMLButtonElement>('#modal-restart');
 
   let state: StateSudoku = kernelSudoku.createInitialState(newSeed(), cfg);
   let notes: number[] = new Array<number>(81).fill(0);
@@ -60,6 +77,10 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   let startedAt: number | null = null;
   let elapsedMs = 0;
   let timerId: number | undefined;
+  /** Active daily-challenge day key (`YYYY-MM-DD`), or null for free play. */
+  let dailyDay: string | null = null;
+  let runId = '';
+  let dailyResult: { rank: number | null; isBest: boolean; current: number; best: number; day: string } | null = null;
 
   const chrome = new GameChrome({
     brand,
@@ -189,6 +210,8 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
     hintBtn.disabled = state.hintsLeft <= 0 || state.status === 'won';
     setText(hintsEl, String(state.hintsLeft));
     setText(mistakesEl, String(state.mistakes));
+    dailyBtn.setAttribute('aria-pressed', String(dailyDay !== null));
+    dailyBtn.classList.toggle('is-active', dailyDay !== null);
   }
 
   // ---------- game flow ----------
@@ -210,12 +233,69 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
     closeModal();
     selected = null;
     notes = new Array<number>(81).fill(0);
-    state = kernelSudoku.createInitialState(newSeed(), cfg);
+    dailyResult = null;
+    modalDaily.hidden = true;
+    modalDays.hidden = true;
+    modalDays.innerHTML = '';
+    runId = `r-${Date.now().toString(36)}-${newSeed().toString(36)}`;
+    const seed = dailyDay ? dailySeed(dailyDay, `sudoku:${cfg.difficulty}`) : newSeed();
+    state = kernelSudoku.createInitialState(seed, cfg);
     render();
+  }
+
+  /** Toggles the daily challenge: same date + difficulty + salt → the same puzzle on every device. */
+  function toggleDaily(): void {
+    sfx.unlock();
+    sfx.click();
+    if (dailyDay !== null) {
+      dailyDay = null;
+      newGame();
+      chrome.toast('已退出每日一题，回到随机对局', 1500);
+      return;
+    }
+    const today = dateKey(new Date());
+    dailyDay = today;
+    newGame();
+    chrome.toast(`每日一题 · ${formatDayLabel(today)} · ${DIFF_LABEL[cfg.difficulty]}`, 1800);
+  }
+
+  function recordDailyWin(): void {
+    if (!dailyDay) {
+      dailyResult = null;
+      return;
+    }
+    const day = dailyDay;
+    const scope = dailyScope(day);
+    const boardSlot = leaderboardSlot('sudoku', scope);
+    const board = parseLeaderboard(store.load<unknown>(boardSlot, null), scope, 'asc');
+    const out = submitScore(
+      board,
+      { id: runId || `r-${newSeed().toString(36)}`, score: Math.round(elapsedMs), at: Date.now(), label: DIFF_LABEL[state.difficulty] },
+      10,
+    );
+    store.save(boardSlot, out.board);
+
+    const sSlot = streakSlot('sudoku');
+    const marked = markDailyDone(parseStreak(store.load<unknown>(sSlot, null)), day);
+    store.save(sSlot, marked.streak);
+    dailyResult = { rank: out.rank, isBest: out.isBest, current: marked.status.current, best: marked.status.best, day };
+  }
+
+  function renderDailyDays(day: string): void {
+    const streak = parseStreak(store.load<unknown>(streakSlot('sudoku'), null));
+    const cells = recentDays(streak, day, 7);
+    modalDays.innerHTML = cells
+      .map(
+        (c) =>
+          `<span class="daily-day${c.done ? ' is-done' : ''}${c.isToday ? ' is-today' : ''}" title="${c.label} · ${c.done ? '已打卡' : '未打卡'}"><b>${c.weekday}</b>${c.label.replace(' 月 ', '/').replace(' 日', '')}</span>`,
+      )
+      .join('');
+    modalDays.hidden = false;
   }
 
   function onWin(): void {
     stopTimer();
+    recordDailyWin();
     const slot = `sudoku:best:${state.difficulty}`;
     const prevBest = store.load<number>(slot, 0);
     const newRecord = prevBest <= 0 || elapsedMs < prevBest;
@@ -227,7 +307,20 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
       sfx.success();
       haptic([12, 40, 12]);
       const label = DIFF_LABEL[state.difficulty];
+      setText(modalTitle, dailyResult ? '每日一题完成！' : '解出来了！');
       setText(modalText, `难度：${label} · 失误 ${state.mistakes} 次${newRecord ? ' · 新纪录！' : ''}`);
+      if (dailyResult) {
+        const rankText = dailyResult.rank ? `今日第 ${dailyResult.rank} 名` : '未进今日榜';
+        setText(
+          modalDaily,
+          `${formatDayLabel(dailyResult.day)} 每日一题 · ${rankText}${dailyResult.isBest ? ' · 今日最佳！' : ''} · 连续打卡 ${dailyResult.current} 天（最长 ${dailyResult.best} 天）`,
+        );
+        modalDaily.hidden = false;
+        renderDailyDays(dailyResult.day);
+      } else {
+        modalDaily.hidden = true;
+        modalDays.hidden = true;
+      }
       setText(modalTime, fmtTime(elapsedMs));
       setText(modalBest, fmtTime(best));
       openModal();
@@ -374,6 +467,7 @@ export function bootSudoku({ brand, game }: BootSudokuConfig): void {
   notesBtn.addEventListener('click', toggleNotes);
   eraseBtn.addEventListener('click', handleErase);
   hintBtn.addEventListener('click', handleHint);
+  dailyBtn.addEventListener('click', toggleDaily);
   modalRestart.addEventListener('click', () => {
     sfx.click();
     newGame();

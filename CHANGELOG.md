@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
+第四批：P1 共用件三件套 —— 每日挑战/本地榜/打卡、街机工具箱、PWA 安装套件导出。
+
+### 新增
+
+- **每日挑战 + 本地榜 + 连续打卡**（`@games/level` 扩展）：`createLeaderboard/parseLeaderboard/submitScore/leaderboardSlot`（Top-10、升/降序、只保留更好成绩并返回名次）、`createStreak/parseStreak/markDailyDone/streakStatus/recentDays/streakSlot`、`dailyScope(day)`；坏档自动回退默认值；`test/daily.test.ts` 17 条单测。
+- **数独「每日一题」**（`apps/grid-sudoku`）：工具栏新增 `#btn-daily`，同一日期 + 难度 + salt 生成全网同一道题（重开/刷新不变），完成后写入当日榜单与打卡槽 `sudoku:streak`，结算弹窗显示今日名次/是否最佳/连续天数与最近 7 天打卡格；再次点击返回随机对局。
+- **街机工具箱 `@games/kit`**：`ObjectPool` 对象池、`clamp/lerp/vecLength/normalizeVec`、矩形/圆/圆角矩形碰撞与分离、`sweepCircleRect` 连续碰撞（外扩 + ray-AABB + 接触点法线）、`createSpawnerState/advanceSpawner/weightedPick` 波次调度、`InputBuffer/AxisInput/HitStop`；21 条单测。
+- **Studio 导出 PWA 安装套件**：`.export-row` 下方新增 `#btn-pwa`「下载 PWA 安装套件（可装到桌面、断网可玩）」，纯前端打包 `<id>-pwa.zip`（store 不压缩、UTF-8 文件名、CRC32）：`index.html`（额外注入 manifest 链接与 `./sw.js` 注册脚本）、`manifest.webmanifest`（standalone/portrait/主题色/192·512 图标）、`sw.js`（按 brand id 隔离缓存、预缓存整套文件、cache-first + 离线回退）、`icon-192.png` / `icon-512.png`（Canvas 绘制圆角方块 + 品牌首字）、`README.txt`（部署与安装说明）。新增 `apps/studio/src/zip.ts`、`pwa.ts` 与 `apps/studio/test/pwa.test.ts` 9 条单测；`vitest.config.ts` / `tsconfig.json` 纳入 `apps/studio/test`。
+
+### 变更
+
+- `composeGameHtml(config, runtimeJs, look, options?)` 新增可选第 4 参 `{ pwa?: boolean }`；默认导出仍恰好 2 个内联 `<script>`，PWA 模式为 3 个且无任何外部资源。
+- 端到端脚本 `scripts/e2e-studio.mjs` 扩到 **305 项检查**：新增 PWA 套件 13 项（按钮、结果横幅、浏览器真实下载 zip、zip 条目/CRC32、PWA 版 HTML 3 脚本与恢复配置、manifest 字段、SW 缓存键、PNG 192/512 尺寸校验、README）与数独每日一题 5 项（按钮、确定性出题与计时归零、未通关不写榜/打卡、刷新同题、退出回随机）。
+- 单元测试扩到 23 个文件 **272 条**；根 `package.json` 版本 0.3.0。
+
 ## [0.2.0] - 2026-12-18
 
 第三批：开源就绪 + 关卡框架 + 再上 5 个 P1 薄模板 + 生成器增强。

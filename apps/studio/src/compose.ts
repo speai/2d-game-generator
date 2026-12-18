@@ -13,6 +13,11 @@ export interface SkinLook {
   dark: boolean;
 }
 
+export interface ComposeOptions {
+  /** When true, link ./manifest.webmanifest and register ./sw.js (PWA kit mode). */
+  pwa?: boolean;
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -48,7 +53,7 @@ export function buildFaviconSvg(name: string, look: Pick<SkinLook, 'accent' | 'i
  * inlined template runtime (IIFE JS with CSS baked in). No external requests —
  * double-click the file or upload it to any static host.
  */
-export function composeGameHtml(config: RuntimeConfig, runtimeJs: string, look: SkinLook): string {
+export function composeGameHtml(config: RuntimeConfig, runtimeJs: string, look: SkinLook, options: ComposeOptions = {}): string {
   const brand = config.brand;
   const theme = brand.defaultTheme;
   const themeColor = brand.themeColors[theme] ?? look.bg;
@@ -56,6 +61,10 @@ export function composeGameHtml(config: RuntimeConfig, runtimeJs: string, look: 
   const description = brand.description ?? '';
   const favicon = `data:image/svg+xml,${encodeURIComponent(buildFaviconSvg(brand.name, look))}`;
   const runtime = runtimeJs.replace(/<\/script/gi, '<\\/script');
+  const pwaHead = options.pwa ? `    <link rel="manifest" href="./manifest.webmanifest" />\n` : '';
+  const pwaScript = options.pwa
+    ? `    <script>(function(){if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}})();</script>\n`
+    : '';
 
   return `<!doctype html>
 <html lang="zh-CN" data-theme="${escapeHtml(theme)}">
@@ -68,13 +77,13 @@ export function composeGameHtml(config: RuntimeConfig, runtimeJs: string, look: 
     <meta name="apple-mobile-web-app-status-bar-style" content="${look.dark ? 'black-translucent' : 'default'}" />
     <meta name="apple-mobile-web-app-title" content="${escapeHtml(brand.name)}" />
     <link rel="icon" type="image/svg+xml" href="${escapeHtml(favicon)}" />
-    <title>${escapeHtml(title)}</title>
+${pwaHead}    <title>${escapeHtml(title)}</title>
   </head>
   <body>
     <div id="game-root"></div>
     <script>window.__GAME_CONFIG__=${safeJson(config)};</script>
     <script>${runtime}</script>
-  </body>
+${pwaScript}  </body>
 </html>
 `;
 }

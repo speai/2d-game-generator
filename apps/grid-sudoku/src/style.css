@@ -208,8 +208,63 @@
 
 .sudoku-tools {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.sudoku-tools .btn--sm {
+  padding: 0 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.modal__daily {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.5;
+}
+
+.daily-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.daily-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 0 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2, var(--surface)) 70%, transparent);
+  border: 1px solid var(--line, transparent);
+  font-size: 10px;
+  color: var(--text-dim);
+  line-height: 1.1;
+}
+
+.daily-day b {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.daily-day.is-done {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+.daily-day.is-done b {
+  color: var(--accent-ink);
+}
+
+.daily-day.is-today {
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .btn--sm {

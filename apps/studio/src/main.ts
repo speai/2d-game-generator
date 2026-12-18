@@ -15,6 +15,7 @@ import {
   type TemplateSpec,
 } from './catalog';
 import { composeGameHtml, type RuntimeConfig, type SkinLook } from './compose';
+import { buildPwaZip, renderPwaIconPng, type PwaIcon } from './pwa';
 
 const root = document.getElementById('studio');
 if (!root) throw new Error('Missing #studio root');
@@ -167,6 +168,7 @@ root.innerHTML = /* html */ `
         <button id="btn-config" class="btn btn--ghost" type="button">下载配置 JSON</button>
         <button id="btn-share" class="btn btn--ghost" type="button">复制分享链接</button>
       </div>
+      <button id="btn-pwa" class="btn btn--ghost btn--block btn--pwa" type="button">下载 PWA 安装套件（可装到桌面、断网可玩）</button>
       <span id="export-meta" class="export-meta"></span>
       <div id="result" class="result" hidden></div>
     </div>
@@ -195,6 +197,7 @@ const resultEl = qs<HTMLDivElement>('#result');
 const generateBtn = qs<HTMLButtonElement>('#btn-generate');
 const configBtn = qs<HTMLButtonElement>('#btn-config');
 const shareBtn = qs<HTMLButtonElement>('#btn-share');
+const pwaBtn = qs<HTMLButtonElement>('#btn-pwa');
 const refreshBtn = qs<HTMLButtonElement>('#btn-refresh');
 const openBtn = qs<HTMLButtonElement>('#btn-open');
 
@@ -365,6 +368,7 @@ function refreshValidation(): boolean {
   formError.textContent = error ?? '';
   generateBtn.disabled = Boolean(error);
   configBtn.disabled = Boolean(error);
+  pwaBtn.disabled = Boolean(error);
   exportMeta.textContent = `导出：${studio.id || '—'}.html`;
   return !error;
 }
@@ -631,8 +635,7 @@ function openInNewTab(): void {
 
 // ---------- export ----------
 
-function triggerDownload(filename: string, content: string, mime: string): void {
-  const blob = new Blob([content], { type: mime });
+function triggerBlobDownload(filename: string, blob: Blob): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -644,10 +647,11 @@ function triggerDownload(filename: string, content: string, mime: string): void 
   window.setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-function showResult(cfg: RuntimeConfig, html: string): void {
-  const t = currentTemplate();
-  const skin = SKINS.find((s) => s.id === cfg.brand.defaultTheme);
-  const kb = Math.max(1, Math.round(new Blob([html]).size / 1024));
+function triggerDownload(filename: string, content: string, mime: string): void {
+  triggerBlobDownload(filename, new Blob([content], { type: mime }));
+}
+
+function showBanner(titleText: string, metaText: string): void {
   resultEl.hidden = false;
   resultEl.replaceChildren();
   const icon = document.createElement('span');
@@ -656,11 +660,60 @@ function showResult(cfg: RuntimeConfig, html: string): void {
   const body = document.createElement('div');
   body.className = 'result__body';
   const title = document.createElement('b');
-  title.textContent = `已生成 ${cfg.brand.id}.html`;
+  title.textContent = titleText;
   const meta = document.createElement('span');
-  meta.textContent = `${t.name} · ${skin?.name ?? ''}皮肤 · ${kb} KB · 双击打开就能玩，也能直接丢到任意静态托管`;
+  meta.textContent = metaText;
   body.append(title, meta);
   resultEl.append(icon, body);
+}
+
+function showResult(cfg: RuntimeConfig, html: string): void {
+  const t = currentTemplate();
+  const skin = SKINS.find((s) => s.id === cfg.brand.defaultTheme);
+  const kb = Math.max(1, Math.round(new Blob([html]).size / 1024));
+  showBanner(
+    `已生成 ${cfg.brand.id}.html`,
+    `${t.name} · ${skin?.name ?? ''}皮肤 · ${kb} KB · 双击打开就能玩，也能直接丢到任意静态托管`,
+  );
+}
+
+function showPwaResult(cfg: RuntimeConfig, zipBytes: number): void {
+  const kb = Math.max(1, Math.round(zipBytes / 1024));
+  showBanner(
+    `已生成 ${cfg.brand.id}-pwa.zip`,
+    `PWA 安装套件 · ${kb} KB · 含 index.html / manifest / sw.js / 192·512 图标 · 解压部署到 HTTPS 或 localhost 即可安装、离线玩`,
+  );
+}
+
+let pwaing = false;
+
+async function handleDownloadPwa(): Promise<void> {
+  if (pwaing || !refreshValidation()) return;
+  pwaing = true;
+  const label = pwaBtn.textContent;
+  pwaBtn.disabled = true;
+  pwaBtn.textContent = '正在打包 PWA…';
+  const t = currentTemplate();
+  try {
+    previewSeq++;
+    const runtime = await fetchRuntime(t);
+    const cfg = buildRuntimeConfig();
+    const look = currentLook();
+    const glyph = Array.from(cfg.brand.name.trim())[0] ?? 'G';
+    const icons: PwaIcon[] = [];
+    for (const size of [192, 512]) {
+      icons.push({ size, png: await renderPwaIconPng(glyph, look, size) });
+    }
+    const zip = buildPwaZip(cfg, runtime, look, icons);
+    triggerBlobDownload(`${cfg.brand.id}-pwa.zip`, new Blob([new Uint8Array(zip)], { type: 'application/zip' }));
+    showPwaResult(cfg, zip.byteLength);
+  } catch (error) {
+    showPreviewError(error instanceof Error ? error.message : String(error));
+  } finally {
+    pwaing = false;
+    pwaBtn.textContent = label ?? '下载 PWA 安装套件';
+    refreshValidation();
+  }
 }
 
 let generating = false;
@@ -806,6 +859,7 @@ openBtn.addEventListener('click', openInNewTab);
 generateBtn.addEventListener('click', () => void handleGenerate());
 configBtn.addEventListener('click', handleDownloadConfig);
 shareBtn.addEventListener('click', () => void copyShareLink());
+pwaBtn.addEventListener('click', () => void handleDownloadPwa());
 window.addEventListener('hashchange', () => {
   if (location.hash === lastHash) return;
   const payload = readShareFromLocation();

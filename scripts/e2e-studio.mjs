@@ -15,6 +15,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { crc32 as zlibCrc32 } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -601,6 +602,123 @@ async function main() {
   }
   check('share: copy button reports success and copies the share URL', shareBtnState.state === 'ok' && (shareBtnState.text ?? '').includes('已复制') && clip === sharedUrl, JSON.stringify({ shareBtnState, clip, sharedUrl }));
 
+  // ---------- PWA install kit export (zip) ----------
+  console.log('\n-- studio: PWA install kit export --');
+  await evaluate(`(() => {
+    const orig = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (blob) => { window.__lastBlob = blob; return orig(blob); };
+    window.__lastBlob = null;
+    window.__prevBlob = null;
+  })()`);
+  const pwaId = await evaluate(`document.querySelector('#in-id')?.value ?? ''`);
+  const pwaBtnInfo = await evalJson(`(() => { const b = document.querySelector('#btn-pwa'); return b ? { text: b.textContent, disabled: b.disabled } : null; })()`);
+  check('PWA: export button present and enabled', Boolean(pwaBtnInfo) && pwaBtnInfo.disabled === false && pwaBtnInfo.text.includes('PWA'), JSON.stringify(pwaBtnInfo));
+  const pwaClick = await click('#btn-pwa');
+  check('PWA: export button clicked', pwaClick === true);
+  await waitFor(
+    `window.__lastBlob && window.__prevBlob !== window.__lastBlob && document.querySelector('#result') && !document.querySelector('#result').hidden && document.querySelector('#result').textContent.includes('-pwa.zip')`,
+    15000,
+    'pwa zip result',
+  );
+  const pwaResult = await evaluate(`document.querySelector('#result').textContent`);
+  check('PWA: result banner names the zip + kit', pwaResult.includes(`${pwaId}-pwa.zip`) && pwaResult.includes('PWA 安装套件'), pwaResult);
+  let dlPwa = [];
+  for (let i = 0; i < 30; i++) {
+    dlPwa = existsSync(dlDir) ? readdirSync(dlDir) : [];
+    if (dlPwa.includes(`${pwaId}-pwa.zip`)) break;
+    await sleep(150);
+  }
+  check('PWA: browser downloaded the zip', dlPwa.includes(`${pwaId}-pwa.zip`), JSON.stringify(dlPwa));
+  const pwaB64 = await evaluate(`(async () => {
+    const bytes = new Uint8Array(await window.__lastBlob.arrayBuffer());
+    let s = '';
+    const CH = 0x8000;
+    for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  })()`);
+  const pwaZip = Buffer.from(pwaB64, 'base64');
+  const pwaZipFile = join(outDir, 'e2e-pwa-kit.zip');
+  writeFileSync(pwaZipFile, pwaZip);
+  const pwaFiles = {};
+  {
+    let off = 0;
+    while (off + 30 <= pwaZip.length && pwaZip.readUInt32LE(off) === 0x04034b50) {
+      const method = pwaZip.readUInt16LE(off + 8);
+      const crc = pwaZip.readUInt32LE(off + 14);
+      const size = pwaZip.readUInt32LE(off + 18);
+      const nameLen = pwaZip.readUInt16LE(off + 26);
+      const extraLen = pwaZip.readUInt16LE(off + 28);
+      const name = pwaZip.subarray(off + 30, off + 30 + nameLen).toString('utf8');
+      const start = off + 30 + nameLen + extraLen;
+      pwaFiles[name] = { method, crc, data: pwaZip.subarray(start, start + size) };
+      off = start + size;
+    }
+  }
+  const pwaNames = Object.keys(pwaFiles);
+  const wantPwaNames = ['index.html', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'README.txt'];
+  check('PWA: zip contains the 6 kit files', wantPwaNames.every((n) => pwaNames.includes(n)) && pwaNames.length === 6, JSON.stringify(pwaNames));
+  check(
+    'PWA: zip entries stored with valid CRC32',
+    pwaNames.length === 6 && pwaNames.every((n) => pwaFiles[n].method === 0 && pwaFiles[n].data.length > 0 && pwaFiles[n].crc === (zlibCrc32(pwaFiles[n].data) >>> 0)),
+    JSON.stringify(pwaNames.map((n) => ({ n, method: pwaFiles[n]?.method, size: pwaFiles[n]?.data.length }))),
+  );
+  const pwaHtml = pwaFiles['index.html']?.data.toString('utf8') ?? '';
+  check(
+    'PWA: index.html links manifest and registers ./sw.js',
+    pwaHtml.includes('<link rel="manifest" href="./manifest.webmanifest" />') && pwaHtml.includes("navigator.serviceWorker.register('./sw.js')"),
+    '',
+  );
+  check(
+    'PWA: index.html stays self-contained (3 inline scripts, no external assets)',
+    (pwaHtml.match(/<script>/g) ?? []).length === 3 && !/<script[^>]+src=/.test(pwaHtml) && !/<link[^>]+stylesheet/.test(pwaHtml),
+    '',
+  );
+  check(
+    'PWA: index.html carries the restored brand config',
+    pwaHtml.includes('"name":"分享测试棋"') && pwaHtml.includes('"ai":"hard"') && pwaHtml.includes('data-theme="ember"'),
+    '',
+  );
+  let pwaManifest = {};
+  try {
+    pwaManifest = JSON.parse(pwaFiles['manifest.webmanifest']?.data.toString('utf8') ?? '{}');
+  } catch {
+    pwaManifest = {};
+  }
+  check(
+    'PWA: manifest is standalone portrait with icons and brand name',
+    pwaManifest.name === '分享测试棋' &&
+      pwaManifest.display === 'standalone' &&
+      pwaManifest.orientation === 'portrait' &&
+      pwaManifest.start_url === './index.html' &&
+      pwaManifest.scope === './' &&
+      pwaManifest.theme_color === '#140d0b' &&
+      Array.isArray(pwaManifest.icons) &&
+      pwaManifest.icons.length === 2 &&
+      pwaManifest.icons[0].sizes === '192x192' &&
+      pwaManifest.icons[1].sizes === '512x512',
+    JSON.stringify(pwaManifest),
+  );
+  const pwaSw = pwaFiles['sw.js']?.data.toString('utf8') ?? '';
+  check(
+    'PWA: service worker cache is keyed by brand id and precaches the kit',
+    pwaSw.includes(`const CACHE = "game-${pwaId}-v1";`) &&
+      pwaSw.includes("'./index.html'") &&
+      pwaSw.includes("'./manifest.webmanifest'") &&
+      pwaSw.includes("addEventListener('install'") &&
+      pwaSw.includes("addEventListener('activate'") &&
+      pwaSw.includes("addEventListener('fetch'"),
+    '',
+  );
+  const pngOk = (name, size) => {
+    const d = pwaFiles[name]?.data;
+    if (!d || d.length < 24) return false;
+    const sig = d.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+    return sig && d.readUInt32BE(16) === size && d.readUInt32BE(20) === size;
+  };
+  check('PWA: icon PNGs decode as real 192 and 512 squares', pngOk('icon-192.png', 192) && pngOk('icon-512.png', 512), JSON.stringify({ i192: pwaFiles['icon-192.png']?.data.length, i512: pwaFiles['icon-512.png']?.data.length }));
+  const pwaReadme = pwaFiles['README.txt']?.data.toString('utf8') ?? '';
+  check('PWA: README explains deploy + HTTPS install', pwaReadme.includes('Service Worker') && pwaReadme.includes('HTTPS') && pwaReadme.includes('manifest.webmanifest'), '');
+
   // ================= PHASE B: exported files offline at 390x844@2x =================
   console.log('\n=== PHASE B: exported single-file games offline (390x844@2x) ===');
   const exp = Object.fromEntries(exports.map((e) => [e.id, e]));
@@ -789,6 +907,44 @@ async function main() {
     await sleep(250);
     const erased = await evaluate(`document.querySelector('#board .scell[data-i="${emptyIdx}"]')?.textContent.trim()`);
     check('sudoku: Backspace erases placed digit', erased === '', String(erased));
+
+    // daily challenge: deterministic puzzle per day, toggles back to random play
+    const dailyBtnInfo = await evalJson(`(() => { const b = document.querySelector('#btn-daily'); return b ? { text: b.textContent, pressed: b.getAttribute('aria-pressed') } : null; })()`);
+    check('sudoku daily: button exists with label + idle state', Boolean(dailyBtnInfo) && dailyBtnInfo.text.includes('每日一题') && dailyBtnInfo.pressed === 'false', JSON.stringify(dailyBtnInfo));
+    await click('#btn-daily');
+    await sleep(350);
+    const daily1 = await evalJson(`({
+      pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'),
+      given: document.querySelectorAll('#board .scell.is-given').length,
+      cells: [...document.querySelectorAll('#board .scell')].map((c) => c.textContent.trim()).join('|'),
+      time: document.querySelector('#time')?.textContent,
+      hints: document.querySelector('#hints')?.textContent,
+      mistakes: document.querySelector('#mistakes')?.textContent,
+    })`);
+    check(
+      'sudoku daily: switches to a fresh deterministic puzzle (42 clues, timer reset)',
+      daily1.pressed === 'true' && daily1.given === 42 && daily1.time === '0:00' && daily1.hints === '5' && daily1.mistakes === '0',
+      JSON.stringify({ ...daily1, cells: undefined }),
+    );
+    check('sudoku daily: no streak/leaderboard slot written before finishing', await evaluate(`Object.keys(localStorage).filter((k) => k.includes('streak') || k.includes('leaderboard')).length === 0`));
+    // reload and re-enter daily: the puzzle must be identical (same date + difficulty + salt)
+    await openGame(f);
+    await click('#btn-daily');
+    await sleep(350);
+    const daily2 = await evalJson(`({
+      pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'),
+      cells: [...document.querySelectorAll('#board .scell')].map((c) => c.textContent.trim()).join('|'),
+    })`);
+    check('sudoku daily: same day reload yields the exact same puzzle', daily2.pressed === 'true' && daily2.cells === daily1.cells, '');
+    await shoot('b2-sudoku-04-daily.png');
+    await click('#btn-daily');
+    await sleep(350);
+    const dailyOff = await evalJson(`({
+      pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'),
+      cells: [...document.querySelectorAll('#board .scell')].map((c) => c.textContent.trim()).join('|'),
+      given: document.querySelectorAll('#board .scell.is-given').length,
+    })`);
+    check('sudoku daily: toggling off returns to random play', dailyOff.pressed === 'false' && dailyOff.given === 42 && dailyOff.cells !== daily1.cells, JSON.stringify({ pressed: dailyOff.pressed, given: dailyOff.given }));
   }
 
   // ---------- 4. grid-mines ----------

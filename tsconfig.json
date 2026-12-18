@@ -4,6 +4,7 @@
     "packages/*/src/**/*.ts",
     "packages/*/test/**/*.ts",
     "apps/*/src/**/*.ts",
+    "apps/studio/test/**/*.ts",
     "apps/*/vite.config.ts",
     "apps/*/vite.runtime.config.ts",
     "vitest.config.ts"
