@@ -50,6 +50,10 @@ const TEMPLATES = [
   { app: 'apps/sim-farm', out: 'apps/studio/public/runtimes/sim-farm.js' },
   { app: 'apps/gadget-hidden', out: 'apps/studio/public/runtimes/gadget-hidden.js' },
   { app: 'apps/roguelike-grid', out: 'apps/studio/public/runtimes/roguelike-grid.js' },
+  { app: 'apps/arcade-jump', out: 'apps/studio/public/runtimes/arcade-jump.js' },
+  { app: 'apps/arcade-pong', out: 'apps/studio/public/runtimes/arcade-pong.js' },
+  { app: 'apps/physics-hoop', out: 'apps/studio/public/runtimes/physics-hoop.js' },
+  { app: 'apps/rhythm-simon', out: 'apps/studio/public/runtimes/rhythm-simon.js' },
 ];
 
 const viteBin = [

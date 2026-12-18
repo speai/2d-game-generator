@@ -1,0 +1,170 @@
+/* 节奏记忆 — 2×2 glowing pad grid */
+
+.gsimon .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.simon-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.simon-pads {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(8px, 2.4vw, 14px);
+  width: min(100%, 360px, calc(100dvh - 270px));
+  aspect-ratio: 1 / 1;
+}
+
+.simon-pad {
+  --pad: #f59e0b;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--pad) 58%, var(--border));
+  border-radius: clamp(16px, 5vw, 24px);
+  background: color-mix(in srgb, var(--pad) 36%, var(--surface));
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--text) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  touch-action: manipulation;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 110ms var(--ease-out), background-color 110ms ease, box-shadow 140ms ease, filter 110ms ease;
+}
+
+.simon-pad[data-pad="0"] {
+  --pad: #f59e0b;
+}
+.simon-pad[data-pad="1"] {
+  --pad: #14b8a6;
+}
+.simon-pad[data-pad="2"] {
+  --pad: #ec4899;
+}
+.simon-pad[data-pad="3"] {
+  --pad: #8b5cf6;
+}
+
+.simon-pad:disabled {
+  cursor: default;
+}
+
+.simon-pad:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.simon-pad:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.simon-pad__glyph {
+  font-size: clamp(30px, 9vw, 46px);
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.simon-pad__num {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.simon-pad.is-lit {
+  background: var(--pad);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pad) 45%, transparent), 0 0 26px color-mix(in srgb, var(--pad) 66%, transparent),
+    inset 0 0 0 100px rgba(255, 255, 255, 0.16);
+  transform: scale(0.955);
+  filter: brightness(1.1);
+}
+
+.simon-pad.is-hit {
+  background: color-mix(in srgb, var(--pad) 82%, white);
+  box-shadow: 0 0 0 3px var(--pad), 0 0 18px color-mix(in srgb, var(--pad) 55%, transparent);
+  transform: scale(0.965);
+}
+
+.simon-pad.is-hint {
+  box-shadow: 0 0 0 3px var(--text), 0 0 18px color-mix(in srgb, var(--text) 28%, transparent);
+}
+
+.simon-pad.is-wrong {
+  background: color-mix(in srgb, #ef4444 58%, var(--surface));
+  animation: simon-shake 320ms ease;
+}
+
+@keyframes simon-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+}
+
+.simon-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simon-pad.is-wrong {
+    animation: none;
+  }
+  .simon-pad {
+    transition: none;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .simon-pads {
+    width: min(100%, 260px, calc(100dvh - 110px));
+  }
+  .simon-pad__glyph {
+    font-size: clamp(22px, 5vw, 34px);
+  }
+  .simon-status {
+    min-height: 28px;
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+}

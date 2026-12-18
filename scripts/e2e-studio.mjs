@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
 // Phase A  Studio desktop 1440x900: 25 template cards, category filter, search, share-link encode/restore,
-//          then walk 35 templates through option tweaks → skin → rename → export single-file HTML.
+//          then walk 39 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -520,10 +520,62 @@ const FLOW = [
       ['dungeon', 'large'],
       ['enemies', 'many'],
     ],
-    cfg: '"game":{"dungeon":"large","enemies":"many"}',
+cfg: '"game":{"dungeon":"large","enemies":"many"}',
     skin: 'midnight',
     theme: 'midnight',
     name: '深渊回廊',
+  },
+  {
+    id: 'arcade-jump',
+    chip: '跳一跳',
+    defCfg: '"game":{"difficulty":"normal","hero":"fox"}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['hero', 'penguin'],
+    ],
+    cfg: '"game":{"difficulty":"hard","hero":"penguin"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '屋檐连跳',
+  },
+  {
+    id: 'arcade-pong',
+    chip: '乒乓球对打',
+    defCfg: '"game":{"ai":"normal","target":7}',
+    tweaks: [
+      ['ai', 'hard'],
+      ['target', '11'],
+    ],
+    cfg: '"game":{"ai":"hard","target":11}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '来回对拉',
+  },
+  {
+    id: 'physics-hoop',
+    chip: '投篮',
+    defCfg: '"game":{"distance":"mid","mode":"timed"}',
+    tweaks: [
+      ['distance', 'far'],
+      ['mode', 'streak'],
+    ],
+    cfg: '"game":{"distance":"far","mode":"streak"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '三分连中',
+  },
+  {
+    id: 'rhythm-simon',
+    chip: '节奏记忆',
+    defCfg: '"game":{"timbre":"wood","pace":"calm"}',
+    tweaks: [
+      ['timbre', 'glass'],
+      ['pace', 'brisk'],
+    ],
+    cfg: '"game":{"timbre":"glass","pace":"brisk"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '节拍复现',
   },
 ];
 
@@ -673,12 +725,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'wordle', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'suika', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid'];
-  check('35 template cards online', init.tplCards === 35, String(init.tplCards));
-  check('template ids include all 35', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'wordle', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'suika', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-simon'];
+  check('39 template cards online', init.tplCards === 39, String(init.tplCards));
+  check('template ids include all 39', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('33 generic art tiles with glyphs', init.genericArt === 33 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢', JSON.stringify(init.glyphs));
+  check('37 generic art tiles with glyphs', init.genericArt === 37 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -696,7 +748,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 9, puzzle: 13, board: 2, quiz: 3, casual: 6, all: 35 };
+  const CAT_WANT = { merge: 2, arcade: 12, puzzle: 13, board: 2, quiz: 3, casual: 7, all: 39 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -707,7 +759,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/9/13/2/3/6/35)', catsOk);
+  check('picker: each category filters to the right templates (2/12/13/2/3/7/39)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -728,7 +780,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 35 cards', (await countCards()) === 35);
+  check('picker: clearing search restores 39 cards', (await countCards()) === 39);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -856,7 +908,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 35,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 39,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -2623,7 +2675,234 @@ async function main() {
     check('dungeon: restart resets turns, HP and monsters', reset.turn === '0' && reset.hp === '40/40' && reset.enemies === 5, JSON.stringify(reset));
   }
 
-  const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
+// ---------- 34. arcade-jump ----------
+  {
+    const f = exp['arcade-jump'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'jump');
+    const b = await evalJson(`({
+      hero: document.querySelector('#hero')?.textContent,
+      score: document.querySelector('#score')?.textContent,
+      combo: document.querySelector('#combo')?.textContent,
+      best: document.querySelector('#best')?.textContent,
+      platforms: document.querySelectorAll('#platforms .jump-platform').length,
+      charge: document.querySelector('#charge-text')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  jump boot:', JSON.stringify(b));
+    check('jump: hard/penguin boot with 0 score and platforms', b.hero === '🐧' && b.score === '0' && b.combo === 'x0' && b.platforms >= 2 && b.charge === '0%' && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b3-jump-01.png');
+    // Compute the hold duration that lands on the center of the next platform (hard: base 48, power 228, charge 700ms).
+    const aim = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const u = stage.clientWidth / 420;
+      const cur = document.querySelector('.jump-platform.is-current');
+      const nxt = document.querySelector('.jump-platform.is-next');
+      const from = (parseFloat(cur.style.left) + parseFloat(cur.style.width) / 2) / u;
+      const nx = parseFloat(nxt.style.left) / u;
+      const nw = parseFloat(nxt.style.width) / u;
+      const charge = (nx + nw / 2 - from - 48) / 228;
+      return { holdMs: Math.round(Math.max(0, Math.min(700, charge * 700))), nextWidth: nw };
+    })()`);
+    await evaluate(`document.querySelector('#stage').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 2, isPrimary: true })); true`);
+    await sleep(Math.max(120, aim.holdMs));
+    const charging = await evalJson(`({ charge: Number((document.querySelector('#charge-text')?.textContent ?? '0').replace('%','')), held: document.querySelector('#btn-jump')?.classList.contains('is-held') })`);
+    await evaluate(`window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 2, isPrimary: true })); true`);
+    await sleep(200);
+    const landed = await evalJson(`({ score: Number(document.querySelector('#score')?.textContent), combo: document.querySelector('#combo')?.textContent, index: document.querySelector('.jump-platform.is-current')?.dataset.index ?? null, best: Number(document.querySelector('#best')?.textContent), tip: document.querySelector('#tip')?.textContent })`);
+    console.log('  jump after release:', JSON.stringify({ aim, charging, landed }));
+    check('jump: holding fills charge meter above 0%', charging.charge > 0 && charging.charge <= 100 && charging.held === true, JSON.stringify(charging));
+    check('jump: releasing inside the next platform scores and advances', landed.score >= 1 && landed.index === '1' && landed.best === landed.score, JSON.stringify(landed));
+    // Full charge on the following platform forces an overshoot, opening the result dialog.
+    await evaluate(`document.querySelector('#stage').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 3, isPrimary: true })); true`);
+    await sleep(1000);
+    await evaluate(`window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 3, isPrimary: true })); true`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 3000, 'jump game over modal');
+    const over = await evalJson(`({ title: document.querySelector('#modal-title')?.textContent, score: document.querySelector('#modal-score')?.textContent, best: document.querySelector('#modal-best')?.textContent, tip: document.querySelector('#tip')?.textContent })`);
+    console.log('  jump over:', JSON.stringify(over));
+    check('jump: overshoot ends the round with result modal and saved best', over.title === '没站稳！' && Number(over.score) === landed.score && Number(over.best) === landed.best, JSON.stringify(over));
+    await shoot('b3-jump-02-over.png');
+    await click('#modal-restart');
+    await sleep(250);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), score: document.querySelector('#score')?.textContent, combo: document.querySelector('#combo')?.textContent, best: document.querySelector('#best')?.textContent, hero: document.querySelector('#hero')?.textContent })`);
+    check('jump: modal restart resets score while keeping best', again.modalOpen === false && again.score === '0' && again.combo === 'x0' && Number(again.best) === landed.best && again.hero === '🐧', JSON.stringify(again));
+  }
+
+  // ---------- 35. arcade-pong ----------
+  {
+    const f = exp['arcade-pong'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'pong');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        p: document.querySelector('#p-score')?.textContent,
+        a: document.querySelector('#a-score')?.textContent,
+        rally: document.querySelector('#rally')?.textContent,
+        target: document.querySelector('#target')?.textContent,
+        mode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  pong boot:', JSON.stringify(b));
+    check('pong: hard/11 boot with 360x520 virtual stage and 0:0 score', b.p === '0' && b.a === '0' && b.rally === '0' && b.target === '11' && b.mode === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b3-pong-01.png');
+    // Let serve launch, drift left with the keyboard so the point resolves, then verify it does not end an 11-point match.
+    await waitFor(`document.querySelector('#serve-tip')?.classList.contains('is-hidden') || !!document.querySelector('#modal.is-open')`, 3000, 'pong serve launch');
+    await evaluate(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true })); true`);
+    await sleep(420);
+    await evaluate(`window.dispatchEvent(new KeyboardEvent('keyup', { key: 'ArrowLeft', bubbles: true, cancelable: true })); true`);
+    await waitFor(`Number(document.querySelector('#p-score')?.textContent) + Number(document.querySelector('#a-score')?.textContent) >= 1 || !!document.querySelector('#modal.is-open')`, 10000, 'pong first point');
+    const point = await evalJson(`({ p: Number(document.querySelector('#p-score')?.textContent), a: Number(document.querySelector('#a-score')?.textContent), rally: document.querySelector('#rally')?.textContent, target: document.querySelector('#target')?.textContent, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    console.log('  pong first point:', JSON.stringify(point));
+    check('pong: rally resolves to a point without ending an 11-point match', point.p + point.a >= 1 && point.modalOpen === false && point.target === '11', JSON.stringify(point));
+    await sleep(260);
+    await shoot('b3-pong-02-point.png');
+    await click('#btn-restart');
+    await sleep(260);
+    const reset = await evalJson(`({ p: document.querySelector('#p-score')?.textContent, a: document.querySelector('#a-score')?.textContent, rally: document.querySelector('#rally')?.textContent, target: document.querySelector('#target')?.textContent, modalOpen: !!document.querySelector('#modal.is-open'), tipHidden: document.querySelector('#serve-tip')?.classList.contains('is-hidden') })`);
+    check('pong: topbar restart resets the match to 0:0 with target 11', reset.p === '0' && reset.a === '0' && reset.rally === '0' && reset.target === '11' && reset.modalOpen === false && reset.tipHidden === false, JSON.stringify(reset));
+  }
+
+  // ---------- 36. physics-hoop ----------
+  {
+    const f = exp['physics-hoop'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'hoop');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        score: document.querySelector('#score')?.textContent,
+        made: document.querySelector('#made')?.textContent,
+        streak: document.querySelector('#streak')?.textContent,
+        time: document.querySelector('#time')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') ?? null,
+        mode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  hoop boot:', JSON.stringify(b));
+    check('hoop: far/streak boot with 360x520 stage, 0/0 and infinite clock', b.score === '0' && b.made === '0/0' && b.streak === 'x0' && b.time === '∞' && b.tipHidden === false && b.mode === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b3-hoop-01.png');
+    // Drag from the shooter spot to an aim point solved for a descending pass through the far rim (304, 182).
+    await evaluate(`(() => {
+      const stage = document.querySelector('#stage');
+      const rect = stage.getBoundingClientRect();
+      const p = JSON.parse(stage.dataset.vstage);
+      const toClient = (x, y) => ({ clientX: rect.left + p.offsetX + x * p.scale, clientY: rect.top + p.offsetY + y * p.scale });
+      const a = toClient(62, 430);
+      const z = toClient(142.8, 147.7);
+      const mk = (type, pt) => new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 9, pointerType: 'touch', isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, clientX: pt.clientX, clientY: pt.clientY });
+      stage.dispatchEvent(mk('pointerdown', a));
+      stage.dispatchEvent(mk('pointermove', z));
+      stage.dispatchEvent(mk('pointerup', z));
+      return true;
+    })()`);
+    await waitFor(`document.querySelector('#made')?.textContent === '1/1'`, 4000, 'hoop first shot made');
+    const made = await evalJson(`({ score: Number(document.querySelector('#score')?.textContent), made: document.querySelector('#made')?.textContent, streak: document.querySelector('#streak')?.textContent, time: document.querySelector('#time')?.textContent, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'), modalOpen: !!document.querySelector('#modal.is-open') })`);
+    console.log('  hoop first shot:', JSON.stringify(made));
+    check('hoop: far drag shot drops through the rim for 3+ points', made.score >= 3 && made.score <= 4 && made.made === '1/1' && made.streak === 'x1' && made.time === '∞' && made.tipHidden === true && made.modalOpen === false, JSON.stringify(made));
+    // Wait out the ball reset, then fire a weak-arc shot to end streak mode.
+    await sleep(900);
+    await evaluate(`(() => {
+      const stage = document.querySelector('#stage');
+      const rect = stage.getBoundingClientRect();
+      const p = JSON.parse(stage.dataset.vstage);
+      const toClient = (x, y) => ({ clientX: rect.left + p.offsetX + x * p.scale, clientY: rect.top + p.offsetY + y * p.scale });
+      const a = toClient(62, 430);
+      const z = toClient(90, 408);
+      const mk = (type, pt) => new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 10, pointerType: 'touch', isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, clientX: pt.clientX, clientY: pt.clientY });
+      stage.dispatchEvent(mk('pointerdown', a));
+      stage.dispatchEvent(mk('pointermove', z));
+      stage.dispatchEvent(mk('pointerup', z));
+      return true;
+    })()`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 4000, 'hoop streak over modal');
+    const over = await evalJson(`({ eyebrow: document.querySelector('#modal-eyebrow')?.textContent, title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent, score: document.querySelector('#modal-score')?.textContent, best: document.querySelector('#modal-best')?.textContent, made: document.querySelector('#made')?.textContent })`);
+    console.log('  hoop streak over:', JSON.stringify(over));
+    check('hoop: a missed shot ends streak mode with STREAK OVER modal', over.eyebrow === 'STREAK OVER' && over.title === '连中断了' && Number(over.score) === made.score && Number(over.best) === made.score && over.made === '1/2' && (over.text ?? '').includes('命中 1/2'), JSON.stringify(over));
+    await shoot('b3-hoop-02-over.png');
+    await click('#modal-restart');
+    await sleep(250);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), score: document.querySelector('#score')?.textContent, made: document.querySelector('#made')?.textContent, streak: document.querySelector('#streak')?.textContent, time: document.querySelector('#time')?.textContent, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'), best: document.querySelector('#modal-best')?.textContent })`);
+    check('hoop: modal restart restores 0/0 and the aim tip while keeping best', again.modalOpen === false && again.score === '0' && again.made === '0/0' && again.streak === 'x0' && again.time === '∞' && again.tipHidden === false && Number(again.best) === made.score, JSON.stringify(again));
+  }
+
+  // ---------- 37. rhythm-simon ----------
+  {
+    const f = exp['rhythm-simon'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'simon');
+    const b = await evalJson(`({
+      pads: document.querySelectorAll('#pads .simon-pad').length,
+      disabled: document.querySelectorAll('#pads .simon-pad:disabled').length,
+      score: document.querySelector('#score')?.textContent,
+      round: document.querySelector('#round')?.textContent,
+      best: document.querySelector('#best')?.textContent,
+      status: document.querySelector('#simon-status')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  simon boot:', JSON.stringify(b));
+    check('simon: glass/brisk boot shows 4 locked pads with a 2-note sequence', b.pads === 4 && b.disabled === 4 && b.score === '0' && b.round === '2' && b.best === '0' && b.modalOpen === false, JSON.stringify(b));
+    // Observe pad highlights, then restart to capture a fresh sequence from the start.
+    await evaluate(`(() => {
+      window.__seq = [];
+      window.__padObs = [];
+      for (const el of document.querySelectorAll('#pads .simon-pad')) {
+        const obs = new MutationObserver(() => {
+          const lit = el.classList.contains('is-lit');
+          if (lit && el.dataset.wasLit !== '1') { el.dataset.wasLit = '1'; window.__seq.push(Number(el.dataset.pad)); }
+          if (!lit) delete el.dataset.wasLit;
+        });
+        obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+        window.__padObs.push(obs);
+      }
+      return true;
+    })()`);
+    await click('#btn-restart');
+    await sleep(150);
+    await waitFor(`document.querySelector('#pads .simon-pad:not([disabled])') !== null`, 7000, 'simon input ready');
+    const s1 = await evalJson(`({ seq: [...window.__seq], status: document.querySelector('#simon-status')?.textContent, score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, enabled: document.querySelectorAll('#pads .simon-pad:not([disabled])').length })`);
+    console.log('  simon first show:', JSON.stringify(s1));
+    check('simon: brisk show lights 2 pads then unlocks input', s1.seq.length === 2 && s1.enabled === 4 && (s1.status ?? '').includes('0/2'), JSON.stringify(s1));
+    await shoot('b3-simon-01.png');
+    await evaluate(`(() => { for (const pad of window.__seq.slice(0, 2)) document.querySelector('.simon-pad[data-pad="' + pad + '"]').click(); return true; })()`);
+    await sleep(200);
+    const cleared = await evalJson(`({ score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, best: document.querySelector('#best')?.textContent, disabled: document.querySelectorAll('#pads .simon-pad:disabled').length })`);
+    check('simon: replaying the sequence raises score to 1 and round to 3', cleared.score === '1' && cleared.round === '3' && cleared.best === '1' && cleared.disabled === 4, JSON.stringify(cleared));
+    await sleep(1800);
+    await waitFor(`document.querySelector('#pads .simon-pad:not([disabled])') !== null`, 7000, 'simon round 2 input ready');
+    const s2 = await evalJson(`({ seq: [...window.__seq], round: document.querySelector('#round')?.textContent, status: document.querySelector('#simon-status')?.textContent })`);
+    console.log('  simon round 2:', JSON.stringify(s2));
+    check('simon: round 2 plays a 3-note sequence', s2.round === '3' && s2.seq.length === 5 && (s2.status ?? '').includes('0/3'), JSON.stringify(s2));
+    await shoot('b3-simon-02-round2.png');
+    // Wrong first pad on round 2 ends the run with hints on both pads.
+    const wrongPad = (s2.seq[2] + 1) % 4;
+    await evaluate(`document.querySelector('.simon-pad[data-pad="' + ${JSON.stringify(wrongPad)} + '"]')?.click(); true`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 3000, 'simon result modal');
+    const over = await evalJson(`({ title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent, score: document.querySelector('#modal-score')?.textContent, best: document.querySelector('#modal-best')?.textContent, wrong: document.querySelectorAll('.simon-pad.is-wrong').length, hint: document.querySelectorAll('.simon-pad.is-hint').length })`);
+    console.log('  simon over:', JSON.stringify(over));
+    check('simon: wrong pad ends the run with modal and pad feedback', over.title === '踩错节拍啦' && (over.text ?? '').includes('完整复现 1 轮') && (over.text ?? '').includes('音序长度 3') && over.score === '1' && over.best === '1' && over.wrong === 1 && over.hint === 1, JSON.stringify(over));
+    await shoot('b3-simon-03-over.png');
+    await click('#modal-restart');
+    await sleep(300);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, best: document.querySelector('#best')?.textContent, disabled: document.querySelectorAll('#pads .simon-pad:disabled').length, status: document.querySelector('#simon-status')?.textContent, wrong: document.querySelectorAll('.simon-pad.is-wrong').length, hint: document.querySelectorAll('.simon-pad.is-hint').length })`);
+    check('simon: modal restart starts a fresh 2-note round and keeps best', again.modalOpen === false && again.score === '0' && again.round === '2' && again.best === '1' && again.disabled === 4 && (again.status ?? '').startsWith('先看一遍') && again.wrong === 0 && again.hint === 0, JSON.stringify(again));
+  }  const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
   // ================= PHASE C: Studio mobile 390x844 =================
@@ -2649,7 +2928,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 35 cards + phone preview fits', mob.cards === 35 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 39 cards + phone preview fits', mob.cards === 39 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

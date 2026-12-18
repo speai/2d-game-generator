@@ -1,0 +1,20 @@
+{
+  "id": "arcade-jump",
+  "name": "跳一跳",
+  "tagline": "蓄力起跳 · 正中靶心",
+  "description": "按住蓄力、松开起跳，在平台间连续跳跃，落点越准连击越高。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "hero": "fox"
+  }
+}

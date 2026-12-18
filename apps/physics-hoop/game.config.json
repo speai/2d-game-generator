@@ -1,0 +1,20 @@
+{
+  "id": "physics-hoop",
+  "name": "投篮",
+  "tagline": "拖拽出手 · 空心入网",
+  "description": "拖拽蓄力把球投向篮筐，挑战定时得分或连续命中的手感。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "distance": "mid",
+    "mode": "timed"
+  }
+}

@@ -68,7 +68,11 @@ export type TemplateId =
   | 'idle-miner'
   | 'sim-farm'
   | 'gadget-hidden'
-  | 'roguelike-grid';
+  | 'roguelike-grid'
+  | 'arcade-jump'
+  | 'arcade-pong'
+  | 'physics-hoop'
+  | 'rhythm-simon';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -118,6 +122,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'sim-farm': 'casual',
   'gadget-hidden': 'puzzle',
   'roguelike-grid': 'puzzle',
+  'arcade-jump': 'arcade',
+  'arcade-pong': 'arcade',
+  'physics-hoop': 'arcade',
+  'rhythm-simon': 'casual',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -157,6 +165,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'sim-farm': ['农场', '种植', 'sim-farm', '播种', '收获', '经营'],
   'gadget-hidden': ['寻物', '隐藏物品', 'gadget-hidden', '眼力', '找东西'],
   'roguelike-grid': ['回合地牢', '地牢', 'roguelike-grid', '迷宫', '回合制', 'roguelike'],
+  'arcade-jump': ['跳一跳', '跳跃', '蓄力', 'arcade-jump', '平台', '节奏'],
+  'arcade-pong': ['乒乓球', '对打', '球拍', 'arcade-pong', '人机', '街机'],
+  'physics-hoop': ['投篮', '篮球', '抛射', 'physics-hoop', '抛物线', '空心'],
+  'rhythm-simon': ['节奏', '记忆', '音序', 'rhythm-simon', '西蒙', '复现'],
 };
 
 export interface ChoiceSpec {
@@ -1595,6 +1607,155 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ dungeon: a.dungeon, enemies: a.enemies }),
+  },
+  {
+    id: 'arcade-jump',
+    runtime: 'arcade-jump.js',
+    name: '跳一跳',
+    badge: '蓄力内核',
+    kernel: 'kernel-jump',
+    summary: '按住蓄力、松开起跳，在随机平台间连续跳跃，落点越准连击越高。',
+    features: ['3 档难度 × 3 个角色，平台间距随难度变化', '落在平台中心触发完美 +3 并累积连击', '触控长按 / 空格蓄力，最高分本地保存'],
+    defName: '跳一跳',
+    defTagline: '蓄力起跳 · 正中靶心',
+    defDescription: '按住蓄力、松开起跳，在平台间连续跳跃，落点越准连击越高。',
+    glyph: '跳',
+    toneA: '#fef3c7',
+    toneB: '#fbbf24',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '平台更宽 · 蓄力更慢' },
+          { value: 'normal', label: '标准', note: '常规节奏' },
+          { value: 'hard', label: '硬核', note: '平台更窄 · 间距更远' },
+        ],
+      },
+      {
+        key: 'hero',
+        label: '角色',
+        default: 'fox',
+        choices: [
+          { value: 'fox', label: '小狐狸' },
+          { value: 'penguin', label: '小企鹅' },
+          { value: 'robot', label: '小机器人' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, hero: a.hero }),
+  },
+  {
+    id: 'arcade-pong',
+    runtime: 'arcade-pong.js',
+    name: '乒乓球对打',
+    badge: '对拉内核',
+    kernel: 'kernel-pong',
+    summary: '拖动球拍与电脑对手来回对拉，先拿下目标分数的一方获胜。',
+    features: ['3 档电脑强度 × 7 / 11 分制', '球速随对拉加快，拍面偏移改变回球角度', '触控拖动 / 鼠标 / 方向键均可操作，冠军次数本地保存'],
+    defName: '乒乓球对打',
+    defTagline: '来回对拉 · 先到目标分',
+    defDescription: '拖动球拍与电脑对手来回对拉，先拿下目标分数的一方获胜。',
+    glyph: '乒',
+    toneA: '#d1fae5',
+    toneB: '#34d399',
+    options: [
+      {
+        key: 'ai',
+        label: '电脑强度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '悠闲', note: '反应较慢 · 失误多' },
+          { value: 'normal', label: '标准', note: '稳定跟球' },
+          { value: 'hard', label: '硬核', note: '快速跟球 · 失误少' },
+        ],
+      },
+      {
+        key: 'target',
+        label: '目标分',
+        default: '7',
+        choices: [
+          { value: '7', label: '7 分', note: '短局快打' },
+          { value: '11', label: '11 分', note: '标准赛制' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ ai: a.ai, target: Number(a.target) }),
+  },
+  {
+    id: 'physics-hoop',
+    runtime: 'physics-hoop.js',
+    name: '投篮',
+    badge: '抛射内核',
+    kernel: 'kernel-hoop',
+    summary: '拖拽蓄力把球投向篮筐，挑战定时得分或连续命中的手感。',
+    features: ['3 档投篮距离 × 限时 / 连中模式', '@games/physics 抛物线预览与篮筐、篮板碰撞', '空心命中额外 +1，最高分本地保存'],
+    defName: '投篮',
+    defTagline: '拖拽出手 · 空心入网',
+    defDescription: '拖拽蓄力把球投向篮筐，挑战定时得分或连续命中的手感。',
+    glyph: '投',
+    toneA: '#ffedd5',
+    toneB: '#fb923c',
+    options: [
+      {
+        key: 'distance',
+        label: '投篮距离',
+        default: 'mid',
+        choices: [
+          { value: 'near', label: '近距离', note: '2 分 · 篮筐更近' },
+          { value: 'mid', label: '标准距离', note: '2 分 · 平衡手感' },
+          { value: 'far', label: '三分远投', note: '3 分 · 更远更准' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'timed',
+        choices: [
+          { value: 'timed', label: '限时', note: '60 秒内尽量多得分' },
+          { value: 'streak', label: '连中', note: '投丢一次即结束' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ distance: a.distance, mode: a.mode }),
+  },
+  {
+    id: 'rhythm-simon',
+    runtime: 'rhythm-simon.js',
+    name: '节奏记忆',
+    badge: '音序内核',
+    kernel: 'kernel-simon',
+    summary: '记住四个色块依次亮起的音序并完整复现，长度会越来越长。',
+    features: ['3 种音色 × 舒缓 / 轻快两档节奏', '每过一轮音序自动加长一个音', '键盘 1–4 与触控点击均可输入，最高轮数本地保存'],
+    defName: '节奏记忆',
+    defTagline: '记住节拍 · 复现音序',
+    defDescription: '记住四个色块依次亮起的音序并完整复现，长度会越来越长。',
+    glyph: '律',
+    toneA: '#fce7f3',
+    toneB: '#f472b6',
+    options: [
+      {
+        key: 'timbre',
+        label: '音色',
+        default: 'wood',
+        choices: [
+          { value: 'wood', label: '木琴' },
+          { value: 'glass', label: '玻璃' },
+          { value: 'bubble', label: '泡泡' },
+        ],
+      },
+      {
+        key: 'pace',
+        label: '节奏',
+        default: 'calm',
+        choices: [
+          { value: 'calm', label: '舒缓', note: '间隔更长' },
+          { value: 'brisk', label: '轻快', note: '节奏更快' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ timbre: a.timbre, pace: a.pace }),
   },
 ];
 

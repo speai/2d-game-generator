@@ -105,6 +105,10 @@ const GAMES = [
   ['sim-farm', 'sim-farm', '#plots'],
   ['gadget-hidden', 'gadget-hidden', '#scene'],
   ['roguelike-grid', 'roguelike-grid', '#board'],
+  ['arcade-jump', 'arcade-jump', '#stage'],
+  ['arcade-pong', 'arcade-pong', '#stage'],
+  ['physics-hoop', 'physics-hoop', '#stage'],
+  ['rhythm-simon', 'rhythm-simon', '#pads'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
@@ -362,6 +366,8 @@ const VSTAGE_SPECS = new Map([
   ['runner', { w: 360, h: 600 }],
   ['physics-slingshot', { w: 360, h: 640 }],
   ['arcade-slice', { w: 360, h: 640 }],
+  ['arcade-pong', { w: 360, h: 520 }],
+  ['physics-hoop', { w: 360, h: 520 }],
 ]);
 const VSTAGE_GAMES = new Set(VSTAGE_SPECS.keys());
 

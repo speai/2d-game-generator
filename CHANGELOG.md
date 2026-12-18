@@ -5,8 +5,40 @@
 ## [Unreleased]
 
 - 真机听感/触感与屏幕人工验收待人工确认；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（体育竞速、节奏解压等）未开始；`@games/platform` 尚未替换旧 `mobile.ts`；合成大西瓜尚未回改 `@games/physics`。
+- 阶段 F 持续项：其余 P2 候选品类（寻物叙事变体、模拟经营扩展等）未开始；`@games/platform` 尚未替换旧 `mobile.ts`；合成大西瓜尚未回改 `@games/physics`。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
+
+## [0.11.0] - 2026-12-18
+
+阶段 F 第三批（体育竞速 / 节奏解压方向）：4 个新内核与 4 个 P2 模板（模板 35→39），并完成全量门禁、示例、截图与文档收口。
+
+### 新增
+
+- **4 个玩法内核（共 25 单测，均 private、零 DOM、纯 TS）**：
+  - `@games/kernel-jump`（依赖 `@games/core`，6 单测）：蓄力跳平台——确定性平台生成（宽度/间距/起跳基距/蓄力距离/蓄力时长按难度分级）、`press/release` 蓄力、落点居中判定（完美 +3 并累计连击，普通 +1 重置连击）、越界即结束；保留未来 4 块平台并裁剪旧平台，状态可回放。
+  - `@games/kernel-pong`（依赖 `@games/core`，7 单测）：乒乓球对打——360×520 逻辑坐标，发球/球拍反弹角/来回加速（上限 430）/电脑对手按难度（速度 145–270、误差 36–8）追踪，先到 7 或 11 分获胜，发球方向交替、RNG 决定发球角与 AI 偏置。
+  - `@games/kernel-hoop`（依赖 `@games/physics` 与 `@games/core`，6 单测）：投篮——复用 `createProjectile / stepProjectile / segmentCircleHit`；近/中/远三档篮筐（2/2/3 分）、拖拽向量 ×2.6（速度上限 940、低于 80 不出手）、下落穿过筐心计分（距筐心 ≤5 额外 +1 空心）、篮筐左唇与篮板碰撞反弹、落地判失误；定时 60 秒或连中模式（一次投丢即结束）。
+  - `@games/kernel-simon`（依赖 `@games/core`，6 单测）：节奏记忆（Simon）——4 个色块、初始 2 音序、复现成功追加 1 音并 +1 分、点错即结束；木琴/玻璃/泡泡三种音色与舒缓（640/380ms）/轻快（420/260ms）两档节奏。
+- **4 个新模板（端口 4205–4208，全部过阶段 C 清单）**：
+  - `apps/arcade-jump` 跳一跳（端口 4205，选项 `difficulty` 轻松/标准/困难 × `hero` 小狐狸/小企鹅/小机器人）：按住蓄力、松开起跳，完美落点连击；采用 DOM 舞台与自适应相机（不使用 `VirtualStage` 画布）。
+  - `apps/arcade-pong` 乒乓球对打（端口 4206，选项 `ai` 轻松/标准/困难 × `target` 7 分/11 分）：键盘/拖动/屏幕按钮移动球拍，先到目标分获胜；360×520 `VirtualStage` 横竖屏自适应。
+  - `apps/physics-hoop` 投篮（端口 4207，选项 `distance` 近距离/标准距离/三分远投 × `mode` 定时/连中）：指针拖拽瞄准蓄力，真实抛物线、篮筐/篮板反弹、空心加分；360×520 `VirtualStage`。
+  - `apps/rhythm-simon` 节奏记忆（端口 4208，选项 `timbre` 木琴/玻璃/泡泡 × `pace` 舒缓/轻快）：色块亮灯 + 音色提示，观察后复现，轮次递增；本地最佳分。
+  - 每个模板含独立版 + runtime、`game.config.json`、本地最佳槽（`games:<id>:best:<选项...>`），接入 `AudioDirector` / `DialogController` / `a11y`（结算经 live region 播报）。
+- **Studio 与脚本登记**：catalog 模板 35→39、分类计数 `merge 2 / arcade 12 / puzzle 13 / board 2 / quiz 3 / casual 7 / all 39`、通用 glyph 33→37（新增 `跳乒投律`）；i18n 增 4 条英文模板文案（`Jump Master / Paddle Duel / Hoop Shot / Beat Memory`，名称 ≤20 / 副标题 ≤32 / 描述 ≤90）与 `distance/timbre` 选项键及新选项值英译；`build-runtimes.mjs`、根 `build` 链、`adapt-smoke.mjs` GAMES 与 `VSTAGE_SPECS`（pong / hoop 360×520）、`e2e-studio.mjs`（39 卡 / 37 glyph / 4 段导出离线实玩 / Phase B 第 34–37 节）全部登记；`docs/data/games-catalog.mjs` 四行改 P0 并 `npm run catalog` 刷新。
+- **文档与资产**：新增 `docs/17-阶段F批次三与体育节奏模板指南.md`；同步 README / CHANGELOG / docs 01/02/03/05/07/10/11；`examples/` 新增 4 份（共 39 份，53.4–63.5KB）；`docs/screenshots/` 新增 4 张导出实玩图 + `studio-04-templates-39.png`（共 54 张）。
+
+### 修复
+
+- `apps/arcade-pong` / `apps/physics-hoop` 横屏舞台高度公式由 `calc((100dvh - 178px) * 0.6923)` 调为 `calc((100dvh - 104px) * 0.6923)`，`apps/rhythm-simon` 由 `calc(100dvh - 196px)` 调为 `calc(100dvh - 110px)`，修复横屏舞台过小（pong/hoop 98×142 → 150×216，simon 124×124 → 210×210），全部 23 视口 0 flagged。
+
+### 验证与变更
+
+- `npm run typecheck` 通过；`npm test` **63 文件 744 条**全过（0.10.0 为 59 文件 719 条，新增 4 内核 25 条：jump 6 / pong 7 / hoop 6 / simon 6）；`npm run build` 成功（39 runtime + 39 app + Studio）。
+- 4 个新模板单独 `ONLY_GAME=<id> node scripts/adapt-smoke.mjs` 均 **43 runs / 0 flagged**；全量 `npm run adapt:smoke` **1688 runs / 0 flagged**（matrix 897 + safe 117 + rotate 78 + dpr 78 + resize 78 + stress 117 + modal 117 + touch 4 + theme 39 + sound 39 + a11y 39 + zoom 78 + studio 7）。
+- `npm run e2e:studio` **787 passed / 0 failed**（0.10.0 为 713）；`npm run budget` **0 fail / 3 warn**（Studio JS+CSS gzip 47.8KB / raw 137.2KB；39 runtime 合计 2867.7KB，超 2560KB 建议线告警；39 个示例 0 fail）；`npm run build:pages` **43 文件 2.94MB**。
+- 根 `package.json` / `package-lock.json` 版本 `0.11.0`。
+- **如实边界**：均为无头 Chromium 结果，真机听感/触感与 23 视口人工回归、Android APK/iOS 工程仍待人工环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、合成大西瓜回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/17`。
 
 ## [0.10.0] - 2026-12-18
 

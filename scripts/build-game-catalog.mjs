@@ -112,9 +112,9 @@ function statsBlock() {
   lines.push('| --- | --- | --- |');
   lines.push(`| 玩法模板（不同规则） | **${total}** 个 | 16 个大类；每个模板是一个独立玩法内核落点，不是换皮 |`);
   lines.push(`| 已交付 | ${waves.now.tpl} 个 | ${slice(['P0']).map((r) => `\`${r[1]}\``).join('、')} |`);
-  lines.push(`| 首批 P1 | ${prioCounts.P1} 个 | Wave 1–2，配合底座能力补齐一起做 |`);
-  lines.push(`| 第二批 P2 | ${prioCounts.P2} 个 | Wave 3–5，按数据/需求挑着做 |`);
-  lines.push(`| 条件做 P3 | ${prioCounts.P3} 个 | 依赖专用能力或投入产出比待验证 |`);
+  lines.push(`| 首批 P1 | ${prioCounts.P1 ?? 0} 个 | Wave 1–2，配合底座能力补齐一起做 |`);
+  lines.push(`| 第二批 P2 | ${prioCounts.P2 ?? 0} 个 | Wave 3–5，按数据/需求挑着做 |`);
+  lines.push(`| 条件做 P3 | ${prioCounts.P3 ?? 0} 个 | 依赖专用能力或投入产出比待验证 |`);
   lines.push(`| 质量上限 S（旗舰） | **${gradeCounts.S}** 个（${pct(gradeCounts.S, total)}） | 目标：微信/抖音小游戏榜单中上质感 |`);
   lines.push(`| 质量上限 A（精品） | **${gradeCounts.A}** 个（${pct(gradeCounts.A, total)}） | 可独立上线、可买量的精品小游戏 |`);
   lines.push(`| 质量上限 B（合格） | **${gradeCounts.B}** 个（${pct(gradeCounts.B, total)}） | 工具/耐玩向，规则完整好用 |`);
