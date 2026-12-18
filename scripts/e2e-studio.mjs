@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
 // Phase A  Studio desktop 1440x900: 25 template cards, category filter, search, share-link encode/restore,
-//          then walk 23 templates through option tweaks → skin → rename → export single-file HTML.
+//          then walk 29 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -395,6 +395,58 @@ const FLOW = [
     theme: 'ember',
     name: '极速狂奔',
   },
+  {
+    id: 'grid-nonogram',
+    chip: '数织',
+    defCfg: '"game":{"size":5,"pack":"framed"}',
+    tweaks: [
+      ['size', '10'],
+      ['patternPack', 'space'],
+    ],
+    cfg: '"game":{"size":10,"pack":"space"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '星图数织',
+  },
+  {
+    id: 'grid-slide',
+    chip: '华容道',
+    defCfg: '"game":{"size":3,"limit":"relaxed"}',
+    tweaks: [
+      ['size', '4'],
+      ['moveLimit', 'strict'],
+    ],
+    cfg: '"game":{"size":4,"limit":"strict"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '逆境华容',
+  },
+  {
+    id: 'physics-slingshot',
+    chip: '弹弓抛射',
+    defCfg: '"game":{"layout":"tower","ammo":5}',
+    tweaks: [
+      ['layout', 'fort'],
+      ['ammo', '3'],
+    ],
+    cfg: '"game":{"layout":"fort","ammo":3}',
+    skin: 'noir',
+    theme: 'noir',
+    name: '弹无虚发',
+  },
+  {
+    id: 'arcade-slice',
+    chip: '切水果',
+    defCfg: '"game":{"speed":"normal","bombs":"normal"}',
+    tweaks: [
+      ['speed', 'fast'],
+      ['bombs', 'many'],
+    ],
+    cfg: '"game":{"speed":"fast","bombs":"many"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '极速刀客',
+  },
 ];
 
 async function main() {
@@ -543,12 +595,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'wordle', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'suika', 'runner'];
-  check('25 template cards online', init.tplCards === 25, String(init.tplCards));
-  check('template ids include all 25', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'wordle', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'suika', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice'];
+  check('29 template cards online', init.tplCards === 29, String(init.tplCards));
+  check('template ids include all 29', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('23 generic art tiles with glyphs', init.genericArt === 23 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑', JSON.stringify(init.glyphs));
+  check('27 generic art tiles with glyphs', init.genericArt === 27 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -566,7 +618,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 7, puzzle: 9, board: 2, quiz: 3, casual: 2, all: 25 };
+  const CAT_WANT = { merge: 2, arcade: 9, puzzle: 11, board: 2, quiz: 3, casual: 2, all: 29 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -577,7 +629,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/7/9/2/3/2/25)', catsOk);
+  check('picker: each category filters to the right templates (2/9/11/2/3/2/29)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -598,7 +650,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 25 cards', (await countCards()) === 25);
+  check('picker: clearing search restores 29 cards', (await countCards()) === 29);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -726,7 +778,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 25,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 29,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -2110,6 +2162,150 @@ async function main() {
     check('runner: modal restart starts a fresh run', again.modalOpen === false && Number(again.score) < Number(over.score), JSON.stringify(again));
   }
 
+  // ---------- 24. grid-nonogram ----------
+  {
+    const f = exp['grid-nonogram'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'nonogram');
+    const b = await evalJson(`({
+      size: document.querySelector('#board')?.dataset.size,
+      cells: document.querySelectorAll('#board .ncell').length,
+      colClues: document.querySelectorAll('#board .nclue--col').length,
+      rowClues: document.querySelectorAll('#board .nclue--row').length,
+      pattern: document.querySelector('#pattern')?.textContent,
+      moves: document.querySelector('#moves')?.textContent,
+      best: document.querySelector('#best')?.textContent,
+      mark: document.querySelector('#btn-mark')?.getAttribute('aria-pressed'),
+    })`);
+    console.log('  nonogram boot:', JSON.stringify(b));
+    check('nonogram: 10x10 board from config, 10+10 clues, 0 moves', b.size === '10' && b.cells === 100 && b.colClues === 10 && b.rowClues === 10 && (b.pattern ?? '').length > 0 && b.moves === '0' && b.best === '—' && b.mark === 'false', JSON.stringify(b));
+    await shoot('b2-nonogram-01.png');
+    await click('#board .ncell[data-i="0"]');
+    await sleep(220);
+    const a1 = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, filled: document.querySelectorAll('#board .ncell.is-filled').length, clearDisabled: document.querySelector('#btn-clear')?.disabled })`);
+    check('nonogram: tapping a cell fills it and counts a move', a1.moves === '1' && a1.filled === 1 && a1.clearDisabled === false, JSON.stringify(a1));
+    await click('#btn-mark');
+    await sleep(120);
+    const markOn = await evalJson(`({ pressed: document.querySelector('#btn-mark')?.getAttribute('aria-pressed'), text: document.querySelector('#btn-mark')?.textContent })`);
+    check('nonogram: mark mode toggles on', markOn.pressed === 'true' && (markOn.text ?? '').includes('划叉 开'), JSON.stringify(markOn));
+    await click('#board .ncell[data-i="1"]');
+    await sleep(180);
+    const a2 = await evalJson(`({ crossed: document.querySelectorAll('#board .ncell.is-crossed').length, moves: document.querySelector('#moves')?.textContent })`);
+    check('nonogram: mark mode places an X', a2.crossed === 1 && a2.moves === '2', JSON.stringify(a2));
+    await shoot('b2-nonogram-02-marked.png');
+    await click('#btn-clear');
+    await sleep(180);
+    const cleared = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, filled: document.querySelectorAll('#board .ncell.is-filled').length, crossed: document.querySelectorAll('#board .ncell.is-crossed').length })`);
+    check('nonogram: clear resets the board', cleared.moves === '0' && cleared.filled === 0 && cleared.crossed === 0, JSON.stringify(cleared));
+  }
+
+  // ---------- 25. grid-slide ----------
+  {
+    const f = exp['grid-slide'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'slide');
+    const b = await evalJson(`({
+      size: document.querySelector('#board')?.dataset.size,
+      blocks: document.querySelectorAll('#board .sblock').length,
+      selected: document.querySelectorAll('#board .sblock.is-selected').length,
+      moves: document.querySelector('#moves')?.textContent,
+      limit: document.querySelector('#limit')?.textContent,
+      par: document.querySelector('#par')?.textContent,
+      undoDisabled: document.querySelector('#btn-undo')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  slide boot:', JSON.stringify(b));
+    check('slide: 4x5 board with 9 blocks, strict 33-move limit', b.size === '4' && b.blocks === 9 && b.moves === '0' && b.limit === '33' && b.par === '33' && b.selected === 1 && b.undoDisabled === true && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b2-slide-01.png');
+    const ids = await evalJson(`[...document.querySelectorAll('#board .sblock')].map((el) => el.dataset.id)`);
+    const dirs = ['#move-down', '#move-right', '#move-up', '#move-left'];
+    let moved = false;
+    for (const id of ids) {
+      await click(`#board .sblock[data-id="${id}"]`);
+      for (const dir of dirs) {
+        await click(dir);
+        await sleep(110);
+        const m = await evaluate(`document.querySelector('#moves')?.textContent ?? ''`);
+        if (!m.startsWith('0')) { moved = true; break; }
+      }
+      if (moved) break;
+    }
+    const a1 = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled, resetDisabled: document.querySelector('#btn-reset')?.disabled })`);
+    console.log('  slide after legal move:', JSON.stringify({ moved, ...a1 }));
+    check('slide: a selected block moves and counts one step', moved && (a1.moves ?? '').startsWith('1') && a1.undoDisabled === false && a1.resetDisabled === false, JSON.stringify(a1));
+    await shoot('b2-slide-02-moved.png');
+    await click('#btn-undo');
+    await sleep(180);
+    const undone = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled })`);
+    check('slide: undo returns to the start state', undone.moves === '0' && undone.undoDisabled === true, JSON.stringify(undone));
+  }
+
+  // ---------- 26. physics-slingshot ----------
+  {
+    const f = exp['physics-slingshot'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'slingshot');
+    const c0 = await canvasInfo();
+    const b = await evalJson(`({ score: document.querySelector('#score')?.textContent, left: document.querySelector('#left')?.textContent, ammo: document.querySelector('#ammo')?.textContent, best: document.querySelector('#best')?.textContent, vstage: document.querySelector('#stage')?.dataset.vstageMode, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    console.log('  slingshot boot:', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    check('slingshot: fort layout has 6 targets, 3 ammo, canvas contain', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && b.left === '6' && b.ammo === '3' && b.score === '0' && b.best === '0' && b.vstage === 'contain' && b.modalOpen === false, JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    await shoot('b2-slingshot-01.png');
+    await pointerOn('#stage', 'pointerdown', 0.19, 0.82, 21);
+    await pointerOn('#stage', 'pointermove', 0.10, 0.88, 21);
+    await pointerOn('#stage', 'pointerup', 0.10, 0.88, 21);
+    await sleep(900);
+    const a = await evalJson(`({ score: document.querySelector('#score')?.textContent, left: document.querySelector('#left')?.textContent, ammo: document.querySelector('#ammo')?.textContent, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    const c1 = await canvasInfo();
+    console.log('  slingshot after launch:', JSON.stringify(a));
+    check('slingshot: pull and release launches a shot and spends ammo', a.ammo === '2' && c1.sig !== c0.sig, JSON.stringify(a));
+    check('slingshot: canvas keeps animating', c1.sig !== c0.sig, `${c0.sig} -> ${c1.sig}`);
+    await shoot('b2-slingshot-02-shot.png');
+    await click('#btn-restart');
+    await sleep(250);
+    const again = await evalJson(`({ ammo: document.querySelector('#ammo')?.textContent, left: document.querySelector('#left')?.textContent, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    check('slingshot: restart restores ammo and targets', again.ammo === '3' && again.left === '6' && again.modalOpen === false, JSON.stringify(again));
+  }
+
+  // ---------- 27. arcade-slice ----------
+  {
+    const f = exp['arcade-slice'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'slice');
+    const c0 = await canvasInfo();
+    const b = await evalJson(`({ score: document.querySelector('#score')?.textContent, combo: document.querySelector('#combo')?.textContent, lives: document.querySelector('#lives')?.textContent, time: document.querySelector('#time')?.textContent, daily: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), vstage: document.querySelector('#stage')?.dataset.vstageMode, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    console.log('  slice boot:', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    check('slice: canvas contain, 3 lives, 60s timer, combo x0', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && b.score === '0' && b.combo === 'x0' && b.lives === '♥♥♥' && b.time === '1:00' && b.daily === 'false' && b.vstage === 'contain' && b.modalOpen === false, JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    await shoot('b2-slice-01.png');
+    await click('#btn-daily');
+    await sleep(250);
+    const dl1 = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), active: document.querySelector('#btn-daily')?.classList.contains('is-active'), score: document.querySelector('#score')?.textContent, time: document.querySelector('#time')?.textContent })`);
+    check('slice: daily challenge toggles on and resets the run', dl1.pressed === 'true' && dl1.active === true && dl1.score === '0' && dl1.time === '1:00', JSON.stringify(dl1));
+    await pointerOn('#stage', 'pointerdown', 0.2, 0.75, 17);
+    for (let i = 1; i <= 5; i++) {
+      await pointerOn('#stage', 'pointermove', 0.2 + i * 0.12, 0.75 - i * 0.1, 17);
+    }
+    await pointerOn('#stage', 'pointerup', 0.8, 0.25, 17);
+    await sleep(850);
+    const a = await evalJson(`({ score: document.querySelector('#score')?.textContent, combo: document.querySelector('#combo')?.textContent, lives: document.querySelector('#lives')?.textContent, time: document.querySelector('#time')?.textContent, modalOpen: !!document.querySelector('#modal.is-open'), modalTitle: document.querySelector('#modal-title')?.textContent })`);
+    const c1 = await canvasInfo();
+    console.log('  slice after swipe:', JSON.stringify(a));
+    check('slice: timer counts down and swipe does not crash the run', a.time !== '1:00' || a.modalOpen === true, JSON.stringify(a));
+    check('slice: canvas keeps animating', c1.sig !== c0.sig, `${c0.sig} -> ${c1.sig}`);
+    await shoot('b2-slice-02-swiped.png');
+    if (a.modalOpen) {
+      await click('#modal-restart');
+      await sleep(250);
+    }
+    await click('#btn-daily');
+    await sleep(200);
+    const dl2 = await evalJson(`({ pressed: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'), time: document.querySelector('#time')?.textContent, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    check('slice: exiting daily returns to normal run', dl2.pressed === 'false' && dl2.modalOpen === false, JSON.stringify(dl2));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -2136,7 +2332,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 25 cards + phone preview fits', mob.cards === 25 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 29 cards + phone preview fits', mob.cards === 29 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

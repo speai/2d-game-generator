@@ -1,0 +1,20 @@
+{
+  "id": "grid-nonogram",
+  "name": "数织",
+  "tagline": "看数字 · 涂出画",
+  "description": "根据行列数字提示推理涂格，完成像素图案，三档尺寸与两套图案包。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 5,
+    "pack": "framed"
+  }
+}

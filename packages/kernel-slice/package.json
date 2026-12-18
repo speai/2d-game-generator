@@ -1,0 +1,14 @@
+{
+  "name": "@games/kernel-slice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/kit": "*",
+    "@games/physics": "*"
+  }
+}

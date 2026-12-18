@@ -40,6 +40,10 @@ const TEMPLATES = [
   { app: 'apps/grid-match3', out: 'apps/studio/public/runtimes/match3.js' },
   { app: 'apps/physics-suika', out: 'apps/studio/public/runtimes/suika.js' },
   { app: 'apps/arcade-runner', out: 'apps/studio/public/runtimes/runner.js' },
+  { app: 'apps/grid-nonogram', out: 'apps/studio/public/runtimes/grid-nonogram.js' },
+  { app: 'apps/grid-slide', out: 'apps/studio/public/runtimes/grid-slide.js' },
+  { app: 'apps/physics-slingshot', out: 'apps/studio/public/runtimes/physics-slingshot.js' },
+  { app: 'apps/arcade-slice', out: 'apps/studio/public/runtimes/arcade-slice.js' },
 ];
 
 const viteBin = [

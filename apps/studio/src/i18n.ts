@@ -44,12 +44,18 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   match3: { name: 'Match 3', tagline: 'Swap gems and match three', description: 'Swap adjacent gems to match three or more and hit the target score.' },
   suika: { name: 'Suika Merge', tagline: 'Drop fruits, merge to watermelon', description: 'Drop fruits and merge identical ones until you reach a watermelon.' },
   runner: { name: '2D Runner', tagline: 'Jump, double jump and slide', description: 'Run automatically, jump over obstacles, slide under birds and collect coins.' },
+  'grid-nonogram': { name: 'Nonogram', tagline: 'Read clues, paint the picture', description: 'Use row/column clues to fill cells and reveal pixel art in three sizes and two packs.' },
+  'grid-slide': { name: 'Klotski Slide', tagline: 'Slide blocks, free the hero', description: 'Slide blocks to guide the 2x2 hero to the exit across three boards and two move limits.' },
+  'physics-slingshot': { name: 'Slingshot', tagline: 'Pull, aim, smash the targets', description: 'Pull the slingshot, preview the arc and break every target with limited ammo.' },
+  'arcade-slice': { name: 'Fruit Slice', tagline: 'Swipe fast, chain combos', description: 'Slice tossed fruit, dodge bombs and chain combos in three speeds plus daily mode.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
 export const EN_OPTION_LABELS: Record<string, string> = {
   ai: 'Opponent AI',
+  ammo: 'Ammo',
   bank: 'Question bank',
+  bombs: 'Bomb density',
   cards: 'Cards',
   colors: 'Colors',
   count: 'Count',
@@ -71,8 +77,10 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   limit: 'Time limit',
   mode: 'Mode',
   moves: 'Moves',
+  moveLimit: 'Move limit',
   pace: 'Pace',
   pack: 'Card pack',
+  patternPack: 'Pattern pack',
   powerups: 'Power-ups',
   pushEvery: 'Push every',
   shapes: 'Shapes',
@@ -109,6 +117,18 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   大师: 'Master',
   高手: 'Expert',
   新手: 'Novice',
+  入门: 'Intro',
+  生活小品: 'Everyday',
+  太空探索: 'Space',
+  宽松: 'Relaxed',
+  严格: 'Strict',
+  高塔: 'Tower',
+  石桥: 'Bridge',
+  堡垒: 'Fort',
+  悠闲: 'Slow',
+  疾速: 'Fast',
+  低: 'Low',
+  高: 'High',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

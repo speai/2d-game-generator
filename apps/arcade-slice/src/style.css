@@ -1,0 +1,131 @@
+/* 切水果 — 9:16 canvas stage with fruit arcs, blade trail and daily button */
+
+.gslice .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gslice .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.stat__value--hearts {
+  color: #e0525f;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+}
+
+.stage-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 460px, calc((100dvh - 312px) * 0.5625));
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage.is-shake {
+  animation: gslice-shake 340ms ease;
+}
+
+@keyframes gslice-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-5px, 2px);
+  }
+  40% {
+    transform: translate(5px, -2px);
+  }
+  60% {
+    transform: translate(-4px, 1px);
+  }
+  80% {
+    transform: translate(3px, -1px);
+  }
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.start-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 84%, transparent);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-2);
+  transition: opacity 200ms ease;
+}
+
+.start-tip.is-hidden {
+  opacity: 0;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+}
+
+.btn--sm[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.gslice .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage.is-shake {
+    animation: none;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  #app.gslice .stage-wrap {
+    height: 100%;
+  }
+  #app.gslice .stage {
+    width: min(100%, 460px, calc((100dvh - 142px) * 0.5625));
+  }
+}

@@ -1,0 +1,158 @@
+import { describe, expect, it } from 'vitest';
+import {
+  addBody,
+  ballisticPoint,
+  closestPointOnSegment,
+  createProjectile,
+  createWorld,
+  normalizeBounds,
+  predictTrajectory,
+  segmentCircleHit,
+  segmentRectHit,
+  solveBallisticVelocity,
+  stepProjectile,
+  stepWorld,
+  type Bounds,
+} from '../src/index';
+
+const BOUNDS: Bounds = { left: 0, top: 0, right: 360, bottom: 640 };
+
+describe('@games/physics', () => {
+  it('normalizeBounds orders swapped corners', () => {
+    expect(normalizeBounds(100, 200, 0, 50)).toEqual({ left: 0, top: 50, right: 100, bottom: 200 });
+  });
+
+  it('free fall integrates semi-implicit Euler under gravity', () => {
+    const world = createWorld(BOUNDS, { gravity: 1000 });
+    const body = addBody(world, { x: 180, y: 100, r: 10 });
+    stepWorld(world, 0.05);
+    expect(body.vy).toBeCloseTo(50, 5);
+    expect(body.y).toBeCloseTo(102.5, 5);
+    expect(body.onGround).toBe(false);
+  });
+
+  it('a body resting on the floor stays onGround and does not sink', () => {
+    const world = createWorld(BOUNDS, { gravity: 1800, restitution: 0.1 });
+    const body = addBody(world, { x: 180, y: 630, r: 10 });
+    for (let i = 0; i < 120; i++) stepWorld(world, 1 / 60);
+    expect(body.y).toBeLessThanOrEqual(BOUNDS.bottom - body.r + 0.01);
+    expect(body.y).toBeCloseTo(BOUNDS.bottom - body.r, 0);
+    expect(body.onGround).toBe(true);
+    expect(Math.abs(body.vy)).toBeLessThan(1);
+  });
+
+  it('bounces off the floor with the configured restitution', () => {
+    const world = createWorld(BOUNDS, { gravity: 1000, restitution: 0.5, wallRestitution: 0.5 });
+    const body = addBody(world, { x: 180, y: 600, r: 10, vy: 900 });
+    const res = stepWorld(world, 0.05);
+    expect(res.wallHits.some((h) => h.side === 'bottom')).toBe(true);
+    expect(body.vy).toBeLessThan(0);
+    expect(body.vy).toBeGreaterThan(-950);
+  });
+
+  it('reflects and clamps a body at the left wall', () => {
+    const world = createWorld(BOUNDS, { gravity: 0, wallRestitution: 0.6 });
+    const body = addBody(world, { x: 12, y: 300, r: 10, vx: -200 });
+    const res = stepWorld(world, 0.05);
+    expect(body.x).toBeCloseTo(10, 5);
+    expect(body.vx).toBeCloseTo(120, 5);
+    expect(res.wallHits[0]?.side).toBe('left');
+  });
+
+  it('damping reduces velocity over time', () => {
+    const world = createWorld(BOUNDS, { gravity: 0, damping: 2 });
+    const body = addBody(world, { x: 100, y: 100, r: 10, vx: 300 });
+    stepWorld(world, 0.1);
+    expect(body.vx).toBeLessThan(300);
+    expect(body.vx).toBeGreaterThan(200);
+  });
+
+  it('two equal circles colliding head-on swap velocities (elastic)', () => {
+    const world = createWorld(BOUNDS, { gravity: 0, restitution: 0.99, wallRestitution: 0.99 });
+    const a = addBody(world, { x: 100, y: 100, r: 10, vx: 200, restitution: 0.99 });
+    const b = addBody(world, { x: 119, y: 100, r: 10, vx: 0, restitution: 0.99 });
+    const res = stepWorld(world, 0.01);
+    expect(res.collisions.length).toBeGreaterThan(0);
+    expect(a.vx).toBeLessThan(50);
+    expect(b.vx).toBeGreaterThan(150);
+  });
+
+  it('separates overlapping circles without exploding', () => {
+    const world = createWorld(BOUNDS, { gravity: 0 });
+    const a = addBody(world, { x: 100, y: 100, r: 10 });
+    const b = addBody(world, { x: 105, y: 100, r: 10 });
+    stepWorld(world, 1 / 60);
+    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+    expect(dist).toBeGreaterThanOrEqual(19.5);
+    expect(dist).toBeLessThan(21);
+  });
+
+  it('stacks three circles under gravity without tunneling', () => {
+    const world = createWorld(BOUNDS, { gravity: 1800, restitution: 0.05, iterations: 8 });
+    const bottom = addBody(world, { x: 180, y: 630, r: 15 });
+    const mid = addBody(world, { x: 180, y: 570, r: 15 });
+    const top = addBody(world, { x: 180, y: 510, r: 15 });
+    for (let i = 0; i < 240; i++) stepWorld(world, 1 / 60);
+    expect(bottom.y).toBeLessThanOrEqual(625.5);
+    expect(mid.y).toBeLessThanOrEqual(595.5);
+    expect(top.y).toBeLessThanOrEqual(565.5);
+    expect(top.y).toBeLessThan(mid.y);
+    expect(mid.y).toBeLessThan(bottom.y);
+  });
+
+  it('heavy body pushes light body more than the reverse', () => {
+    const world = createWorld(BOUNDS, { gravity: 0, restitution: 0.8 });
+    const heavy = addBody(world, { x: 100, y: 100, r: 12, vx: 200, mass: 4, restitution: 0.8 });
+    const light = addBody(world, { x: 123, y: 100, r: 12, mass: 1, restitution: 0.8 });
+    stepWorld(world, 0.005);
+    expect(Math.abs(heavy.vx - 200)).toBeLessThan(Math.abs(light.vx - 200));
+    expect(light.vx).toBeGreaterThan(200);
+  });
+
+  it('projectile follows the exact ballistic point', () => {
+    const p = createProjectile({ x: 40, y: 80, vx: 120, vy: -300, gravity: 900 });
+    stepProjectile(p, 0.05);
+    stepProjectile(p, 0.05);
+    const exact = ballisticPoint(40, 80, 120, -300, 900, 0.1);
+    expect(p.x).toBeCloseTo(exact.x, 3);
+    expect(p.y).toBeCloseTo(exact.y, 3);
+    expect(p.age).toBeCloseTo(0.1, 6);
+  });
+
+  it('predictTrajectory returns points and stops at bounds', () => {
+    const pts = predictTrajectory({ x: 50, y: 500, vx: 200, vy: -500, gravity: 1500 }, { steps: 40, dt: 0.05, bounds: BOUNDS });
+    expect(pts.length).toBeGreaterThan(5);
+    expect(pts[0]).toEqual({ x: 50, y: 500, t: 0 });
+    const last = pts[pts.length - 1]!;
+    expect(last.y).toBeLessThanOrEqual(BOUNDS.bottom + 6.01);
+    expect(pts.length).toBeLessThanOrEqual(41);
+  });
+
+  it('solveBallisticVelocity hits the requested target', () => {
+    const v = solveBallisticVelocity(50, 500, 300, 220, 1200, 1.1);
+    const hit = ballisticPoint(50, 500, v.vx, v.vy, 1200, 1.1);
+    expect(hit.x).toBeCloseTo(300, 5);
+    expect(hit.y).toBeCloseTo(220, 5);
+  });
+
+  it('closestPointOnSegment clamps endpoints', () => {
+    expect(closestPointOnSegment(-5, 0, 0, 0, 10, 0)).toMatchObject({ x: 0, y: 0, t: 0, distance: 5 });
+    expect(closestPointOnSegment(15, 0, 0, 0, 10, 0)).toMatchObject({ x: 10, y: 0, t: 1, distance: 5 });
+    expect(closestPointOnSegment(5, 3, 0, 0, 10, 0).distance).toBeCloseTo(3, 6);
+  });
+
+  it('segmentCircleHit detects crossing and misses', () => {
+    const hit = segmentCircleHit(0, 50, 100, 50, { x: 50, y: 50, r: 10 });
+    expect(hit.hit).toBe(true);
+    expect(hit.t).toBeCloseTo(0.5, 5);
+    const miss = segmentCircleHit(0, 0, 100, 0, { x: 50, y: 30, r: 10 });
+    expect(miss.hit).toBe(false);
+  });
+
+  it('segmentRectHit handles crossing, miss and inside', () => {
+    const rect = { x: 40, y: 40, w: 20, h: 20 };
+    expect(segmentRectHit(0, 50, 100, 50, rect).hit).toBe(true);
+    expect(segmentRectHit(0, 0, 100, 0, rect).hit).toBe(false);
+    expect(segmentRectHit(45, 45, 55, 55, rect)).toEqual({ hit: true, t: 0 });
+  });
+});

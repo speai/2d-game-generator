@@ -4,7 +4,28 @@
 
 ## [Unreleased]
 
-- 真机听感/触感与屏幕人工验收待人工确认；真机 Android APK 构建与 WebView 冒烟需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。下一步阶段 F（0.9.x）：`@games/physics` / `@games/roguelike` 等共用能力与 P2 品类模板批次。
+- 真机听感/触感与屏幕人工验收待人工确认；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
+- 阶段 F 持续项：`@games/roguelike`、卡牌/牌组数据引擎、放置数值框架与后续 P2 模板批次（塔防、卡牌肉鸽、放置经营、寻物叙事、体育竞速、节奏解压等）未开始。
+- 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
+
+## [0.9.0] - 2026-12-18
+
+阶段 F 第一批 + 阶段 G 可选云客户端内核交付：新增 `@games/physics`、4 个玩法内核与 4 个新模板（模板 25→29），并新增独立离线优先的 `@games/cloud`（未接入运行时/Studio）。
+
+### 新增
+
+- **`@games/physics`（`packages/physics`，依赖 `@games/kit`，16 单测）**：`normalizeBounds / createWorld / addBody / clearBodies / stepWorld`（semi-implicit Euler，dt≤0.05s，重力/墙反弹/圆-圆冲量与位置修正/堆叠静止阈值）；闭合弹道 `createProjectile / stepProjectile / ballisticPoint / predictTrajectory / solveBallisticVelocity / arcApex`；几何 `closestPointOnSegment / segmentCircleHit / segmentRectHit`。`stepProjectile` 原地修改传入 projectile。
+- **4 个玩法内核与单测**：`@games/kernel-nonogram`（13）、`@games/kernel-slide`（14；`layouts.ts` 为离线生成并验证可解的三档布局）、`@games/kernel-slingshot`（14；使用 `@games/physics`）、`@games/kernel-slice`（16；使用 `@games/physics`）。合计新增 5 个包 74 单测。
+- **4 个新模板（端口 4188–4191，全部过阶段 C 清单）**：`apps/grid-nonogram` 数织（尺寸 5/10/15 × 图案包 framed/space；行/列线索、划叉、清空、最少步数存档）；`apps/grid-slide` 华容道（3/4/5 盘面 × 宽松/严格步数上限；拖拽/方向键/屏幕方向键、撤销、重置）；`apps/physics-slingshot` 弹弓抛射（Canvas + `VirtualStage` 360×640；tower/bridge/fort × 3/5/7 弹药；拉弓轨迹预测、爆炸波及、最佳分）；`apps/arcade-slice` 切水果（Canvas + `VirtualStage` 360×640；slow/normal/fast × few/normal/many；连击、漏果扣命、切炸弹即死、每日挑战确定性种子）。Studio catalog / i18n / 关键词 / 分类、`build-runtimes.mjs`、根 `build`、`adapt-smoke.mjs`（两个 Canvas 模板加入 `VSTAGE_SPECS`）、`e2e-studio.mjs`（29 模板导出配置改动 + 4 段离线实玩）全部登记；修复 `arcade-slice` 主循环 tick 无事件时丢弃状态导致计时与出果停滞的严重 bug，及两处合成指针 `setPointerCapture` 异常。
+- **`@games/cloud`（`packages/cloud`，零依赖，12 单测）**：匿名身份（`createAnonymousIdentity / loadOrCreateIdentity / isValidIdentity / resetIdentity`）；本地优先存档与持久 outbox（`createCloudClient.saveLocal / pendingCount / sync`，离线返回 `{ok:false,pending}` 不抛错）；确定性冲突合并（`pickSave` 按 updatedAt→revision→checksum；`isValidCloudSave` 校验 checksum）；回放信封（`createReplayEnvelope / verifyReplayEnvelope`，FNV-1a，仅为客户端信封自洽，反作弊需服务端重放）；榜单队列与重试；远端配置白名单/缓存/版本比较（`sanitizeRemoteConfig / pickRemoteConfig / readCachedRemoteConfig / cacheRemoteConfig / isTemplateDisabled`）；`CloudTransport` 传输契约。**未接入任何模板/Studio，无托管后端**。
+- **文档与示例**：新增 `docs/14-阶段F批次一与云能力指南.md`、`docs/15-隐私政策模板.md`；同步 README / docs 01/02/03/05/07/10/11；`examples/` 新增 4 份离线示例（共 29 份），`docs/screenshots/` 新增 4 张实玩截图（共 41 张）；`docs/data/games-catalog.mjs` 四个交付模板改 P0 并刷新 CSV/Markdown。
+
+### 验证与变更
+
+- `npm run typecheck` 通过；`npm test` **50 文件 672 条**全过；`npm run e2e:studio` **597 项**全过；`ONLY_GAME=<新模板>` adapt 各 43 runs 0 flagged；全量 `npm run adapt:smoke` **1258 runs / 0 flagged**（29×43 + Studio 7 + 触摸 4）。
+- `npm run budget`：**0 fail / 2 warn**（Studio gzip 43 KB / raw 123.5 KB；29 模板 runtime 合计 2315.6 KB）；`npm run build:pages` 33 文件 2.38 MB。
+- 根 `package.json` / `package-lock.json` 版本 `0.9.0`；workspace 链接新增 5 个包（physics、4 个 kernel）与 `@games/cloud`。
+- **如实边界**：`@games/physics` 仅休闲级圆/矩形碰撞与闭合弹道，合成大西瓜未回改；阶段 F 其余共用能力与后续 P2 模板未开始；`@games/cloud` 未接入 UI/后端；真机验收、Android APK、iOS 工程仍待人工环境。
 
 ## [0.8.0] - 2026-12-18
 

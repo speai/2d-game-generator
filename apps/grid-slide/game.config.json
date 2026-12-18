@@ -1,0 +1,20 @@
+{
+  "id": "grid-slide",
+  "name": "华容道",
+  "tagline": "移形换位 · 让主块出关",
+  "description": "滑动方块为主块让出出口，三档尺寸与步数挑战，支持滑动、方向键与撤销。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 3,
+    "limit": "relaxed"
+  }
+}

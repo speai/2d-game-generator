@@ -1,0 +1,20 @@
+{
+  "id": "arcade-slice",
+  "name": "切水果",
+  "tagline": "刀光一闪 · 连斩成串",
+  "description": "滑动切开抛起的水果，躲避炸弹并打出连击，三档节奏与每日挑战。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "speed": "normal",
+    "bombs": "normal"
+  }
+}

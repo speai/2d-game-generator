@@ -58,7 +58,11 @@ export type TemplateId =
   | 'bubble'
   | 'match3'
   | 'suika'
-  | 'runner';
+  | 'runner'
+  | 'grid-nonogram'
+  | 'grid-slide'
+  | 'physics-slingshot'
+  | 'arcade-slice';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -98,6 +102,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   match3: 'puzzle',
   suika: 'casual',
   runner: 'arcade',
+  'grid-nonogram': 'puzzle',
+  'grid-slide': 'puzzle',
+  'physics-slingshot': 'arcade',
+  'arcade-slice': 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -127,6 +135,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   match3: ['三消', '消消乐', '消除', '宝石', 'match3', 'match-3', 'candy', 'puzzle'],
   suika: ['合成大西瓜', '合成', '西瓜', '水果', 'suika', 'merge', 'physics', '物理'],
   runner: ['跑酷', '2d 跑酷', '横版', '跳跃', 'runner', 'parkour', 'jump', 'endless'],
+  'grid-nonogram': ['数织', 'grid-nonogram', '模板', '自定义'],
+  'grid-slide': ['华容道', 'grid-slide', '模板', '自定义'],
+  'physics-slingshot': ['弹弓抛射', 'physics-slingshot', '模板', '自定义'],
+  'arcade-slice': ['切水果', 'arcade-slice', '模板', '自定义'],
 };
 
 export interface ChoiceSpec {
@@ -1196,6 +1208,156 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ speed: a.speed, density: a.density, doubleJump: a.doubleJump === '1' }),
+  },
+  {
+    id: 'grid-nonogram',
+    runtime: 'grid-nonogram.js',
+    name: '数织',
+    badge: '网格内核',
+    kernel: 'kernel-nonogram',
+    summary: '根据行列数字提示推理涂格，完成像素图案，三档尺寸与两套图案包。',
+    features: ['行列数字提示 · 逻辑涂色成画', '5×5 / 10×10 / 15×15 三档尺寸', '两套图案包 · 划叉辅助与最少步数'],
+    defName: '数织',
+    defTagline: '看数字 · 涂出画',
+    defDescription: '根据行列数字提示推理涂格，完成像素图案，三档尺寸与两套图案包。',
+    glyph: '织',
+    toneA: '#e0f2fe',
+    toneB: '#7dd3fc',
+    options: [
+      {
+        key: 'size',
+        label: '盘面尺寸',
+        default: '5',
+        choices: [
+          { value: '5', label: '5×5', note: '入门 · 21 秒内可完成' },
+          { value: '10', label: '10×10', note: '标准 · 提示更长' },
+          { value: '15', label: '15×15', note: '大师 · 耐心挑战' },
+        ],
+      },
+      {
+        key: 'patternPack',
+        label: '图案包',
+        default: 'framed',
+        choices: [
+          { value: 'framed', label: '生活小品', note: '爱心 / 小屋 / 小猫 / 音符 / 星星' },
+          { value: 'space', label: '太空探索', note: '火箭 / 月亮 / 飞碟 / 行星 / 卫星' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), pack: a.patternPack }),
+  },
+  {
+    id: 'grid-slide',
+    runtime: 'grid-slide.js',
+    name: '华容道',
+    badge: '网格内核',
+    kernel: 'kernel-slide',
+    summary: '滑动方块为主块让出出口，三档盘面与宽松/严格步数限制，支持滑动、方向键与撤销。',
+    features: ['2×2 主块移出下方出口', '入门 / 经典 / 大师三档盘面', '滑动、方向键与撤销 · 严格步数限制'],
+    defName: '华容道',
+    defTagline: '移形换位 · 让主块出关',
+    defDescription: '滑动方块为主块让出出口，三档盘面与步数挑战，支持滑动、方向键与撤销。',
+    glyph: '华',
+    toneA: '#ede9fe',
+    toneB: '#a78bfa',
+    options: [
+      {
+        key: 'size',
+        label: '盘面',
+        default: '3',
+        choices: [
+          { value: '3', label: '入门', note: '3×4 · 5 块 · 21 步参考' },
+          { value: '4', label: '经典', note: '4×5 · 9 块 · 33 步参考' },
+          { value: '5', label: '大师', note: '5×5 · 12 块 · 16 步参考' },
+        ],
+      },
+      {
+        key: 'moveLimit',
+        label: '步数限制',
+        default: 'relaxed',
+        choices: [
+          { value: 'relaxed', label: '宽松', note: '参考步数 ×2' },
+          { value: 'strict', label: '严格', note: '按参考步数封顶' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), limit: a.moveLimit }),
+  },
+  {
+    id: 'physics-slingshot',
+    runtime: 'physics-slingshot.js',
+    name: '弹弓抛射',
+    badge: '物理内核',
+    kernel: 'kernel-slingshot',
+    summary: '拉伸弹弓预测抛物线，击碎木箱与石台，三档布局与有限弹药。',
+    features: ['@games/physics 抛物线预测与命中', '高塔 / 石桥 / 堡垒三档布局', '爆炸波及相邻目标 · 3/5/7 发弹药'],
+    defName: '弹弓抛射',
+    defTagline: '拉弓瞄准 · 一击中的',
+    defDescription: '拉伸弹弓预测抛物线，击碎目标方块，三档布局与有限弹药。',
+    glyph: '弹',
+    toneA: '#ffedd5',
+    toneB: '#fdba74',
+    options: [
+      {
+        key: 'layout',
+        label: '目标布局',
+        default: 'tower',
+        choices: [
+          { value: 'tower', label: '高塔', note: '4 个目标 · 木箱与石顶' },
+          { value: 'bridge', label: '石桥', note: '5 个目标 · 双柱托桥' },
+          { value: 'fort', label: '堡垒', note: '6 个目标 · 石墙护核心' },
+        ],
+      },
+      {
+        key: 'ammo',
+        label: '弹药数',
+        default: '5',
+        choices: [
+          { value: '3', label: '3 发', note: '精准挑战' },
+          { value: '5', label: '5 发', note: '标准' },
+          { value: '7', label: '7 发', note: '宽裕' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ layout: a.layout, ammo: Number(a.ammo) }),
+  },
+  {
+    id: 'arcade-slice',
+    runtime: 'arcade-slice.js',
+    name: '切水果',
+    badge: '物理内核',
+    kernel: 'kernel-slice',
+    summary: '滑动切开抛起的水果，躲避炸弹并打出连击，三档节奏、炸弹密度与每日挑战。',
+    features: ['@games/physics 抛射与刀光判定', '连击倍率 · 一刀多斩', '每日挑战 · 漏果扣命 · 炸弹即死'],
+    defName: '切水果',
+    defTagline: '刀光一闪 · 连斩成串',
+    defDescription: '滑动切开抛起的水果，躲避炸弹并打出连击，三档节奏与每日挑战。',
+    glyph: '切',
+    toneA: '#fce7f3',
+    toneB: '#f9a8d4',
+    options: [
+      {
+        key: 'speed',
+        label: '节奏',
+        default: 'normal',
+        choices: [
+          { value: 'slow', label: '悠闲', note: '出果更慢' },
+          { value: 'normal', label: '标准', note: '经典节奏' },
+          { value: 'fast', label: '疾速', note: '双果更多' },
+        ],
+      },
+      {
+        key: 'bombs',
+        label: '炸弹密度',
+        default: 'normal',
+        choices: [
+          { value: 'few', label: '低', note: '偶尔出现' },
+          { value: 'normal', label: '中', note: '标准' },
+          { value: 'many', label: '高', note: '刀刀惊心' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ speed: a.speed, bombs: a.bombs }),
   },
 ];
 
