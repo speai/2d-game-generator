@@ -98,9 +98,13 @@ button {
 }
 
 .brand__sub {
+  max-width: 100%;
+  overflow: hidden;
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .actions {
@@ -108,6 +112,13 @@ button {
   flex: 0 0 auto;
   align-items: center;
   gap: 8px;
+}
+
+/* Long custom hints wrap inside the shell instead of forcing horizontal overflow. */
+#app.g-app > .hint {
+  max-height: 4.6em;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .icon-btn {
@@ -439,7 +450,7 @@ button {
  * grid rows: 1 topbar | 2 stats (right) + stage (left, spans 2..5)
  *            3 status / timer (right) | 4 controls (right, flexible) | 5 hint (right)
  */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.g-app {
     --app-max-width: 1040px;
     --stage-max: 620px;
@@ -542,7 +553,7 @@ button {
 }
 
 /* Very short landscape phones: trim the top bar so the stage keeps its height. */
-@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px) {
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 520px) {
   #app.g-app .brand__sub {
     display: none;
   }

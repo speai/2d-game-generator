@@ -103,7 +103,7 @@
 }
 
 /* Landscape: 3:5 stage sized from the available height instead of the phone reserve. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.gdodge .stage-wrap {
     height: 100%;
   }

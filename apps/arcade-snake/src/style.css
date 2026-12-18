@@ -221,7 +221,7 @@
 }
 
 /* Landscape: board on the left, D-pad centered in the side column. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.gsnake .snake-wrap {
     height: 100%;
   }

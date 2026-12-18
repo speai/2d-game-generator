@@ -51,7 +51,7 @@ body {
 }
 
 /* Landscape / tablets: stage fills the left grid column, capped so the board stays crisp. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app .board-wrap {
     width: 100%;
     max-width: 720px;

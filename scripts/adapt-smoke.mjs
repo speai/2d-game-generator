@@ -1,12 +1,16 @@
-// Multi-viewport + full-screen adaptation audit for all 14 game templates.
+// Multi-viewport + full-screen + robustness audit for all 14 game templates.
 // Boots every built app (apps/*/dist/index.html) in headless Edge/Chrome and checks:
-//  1) device matrix: 15 viewports (phones, landscape phones, foldables, iPad portrait/landscape)
+//  1) device matrix: 23 viewports (phones, short landscape phones, foldables, iPad portrait/landscape)
 //  2) full-screen shell contract: viewport-fit=cover, locked body, no scroll/selection, fullscreen button
 //  3) safe-area profiles: simulated notch / home-indicator insets (portrait + landscape + iPad)
 //  4) live rotation: 390x844 -> 844x390 -> 390x844 without reload (fold / rotate resilience)
-//
-// Flags: page overflow, controls outside viewport or safe content box, main/hint below the fold,
-//        boot failure, or shell contract failure, or layout overflow after live rotation.
+//  5) DPR 2x/3x: layout stability + canvas backing-store sharpness (Pixi cap 2x, Canvas2D cap 3x)
+//  6) dynamic viewport height: 390x844 -> 390x740 -> 390x844 (browser chrome show/hide) + canvas resize
+//  7) content stress: very long brand name / tagline / hint on phone + tiny landscape
+//  8) modal stress: shared modal with long copy inside notch-safe content box (fits or scrolls)
+//  9) touch: real CDP touch events for 2048 swipe, dodge tap, sudoku cell+pad, snake d-pad
+// 10) themes: all 6 skins cycle, theme-color == computed --bg, iOS status-bar style, persistence
+// 11) runtime errors: uncaught errors / unhandled rejections on every boot are flagged
 //
 // Usage: npm run build && npm run adapt:smoke
 // Optional env: ONLY_GAME=water,memory  ONLY_VP=phone-land-844x390  SHOT=1  DEBUG=1
@@ -89,8 +93,16 @@ const VIEWPORTS = [
   { name: 'fold-inner-673x841', w: 673, h: 841, mobile: true },
   { name: 'fold-inner-841x673-land', w: 841, h: 673, mobile: true },
   { name: 'phone-land-844x390', w: 844, h: 390, mobile: true },
+  { name: 'legacy-land-480x320', w: 480, h: 320, mobile: true },
+  { name: 'iphone-se-land-568x320', w: 568, h: 320, mobile: true },
+  { name: 'iphone-8-land-667x375', w: 667, h: 375, mobile: true },
+  { name: 'iphone-x-land-812x375', w: 812, h: 375, mobile: true },
+  { name: 'promax-land-932x430', w: 932, h: 430, mobile: true },
+  { name: 'fold-cover-land-882x344', w: 882, h: 344, mobile: true },
   { name: 'ipad-mini-744x1133', w: 744, h: 1133, mobile: true },
   { name: 'ipad-mini-land-1133x744', w: 1133, h: 744, mobile: true },
+  { name: 'ipad-768x1024', w: 768, h: 1024, mobile: true },
+  { name: 'ipad-1024x768-land', w: 1024, h: 768, mobile: true },
   { name: 'ipad-820x1180', w: 820, h: 1180, mobile: true },
   { name: 'ipad-1180x820-land', w: 1180, h: 820, mobile: true },
   { name: 'ipad-pro11-834x1194', w: 834, h: 1194, mobile: true },
@@ -104,6 +116,23 @@ const SAFE_PROFILES = [
   { name: 'safe-notch-844x390-land', w: 844, h: 390, mobile: true, top: 0, bottom: 21, left: 47, right: 47 },
   { name: 'safe-ipad-820x1180', w: 820, h: 1180, mobile: true, top: 24, bottom: 20, left: 0, right: 0 },
 ];
+
+// Content + modal stress: standard phone, smallest portrait phone, extreme short landscape with safe insets.
+const STRESS_PROFILES = [
+  { name: 'stress-390x844', w: 390, h: 844, mobile: true, top: 48, bottom: 34, left: 0, right: 0 },
+  { name: 'stress-320x568', w: 320, h: 568, mobile: true, top: 0, bottom: 0, left: 0, right: 0 },
+  { name: 'stress-480x320', w: 480, h: 320, mobile: true, top: 0, bottom: 12, left: 24, right: 24 },
+];
+
+const THEME_EXPECT = {
+  cream: '#faf8ef',
+  noir: '#0c0f15',
+  mint: '#f0faf7',
+  sakura: '#fff5f7',
+  midnight: '#070b18',
+  ember: '#140d0b',
+};
+const DARK_SET = new Set(['noir', 'midnight', 'ember']);
 
 const proc = spawn(browser, [
   '--headless=new', `--remote-debugging-port=${port}`, '--disable-gpu', '--no-first-run',
@@ -145,7 +174,7 @@ const evaluate = async (expression) => {
   return res.result?.result?.value;
 };
 const evalJson = async (expr) => JSON.parse(await evaluate(`JSON.stringify(${expr})`));
-const metrics = (w, h, mobile) => send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
+const metrics = (w, h, mobile, dpr = 1) => send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile });
 const shoot = async (name) => {
   const res = await send('Page.captureScreenshot', { format: 'png' });
   writeFileSync(join(outDir, name), Buffer.from(res.result.data, 'base64'));
@@ -153,23 +182,40 @@ const shoot = async (name) => {
 
 await send('Page.enable');
 await send('Runtime.enable');
+await send('Page.addScriptToEvaluateOnNewDocument', {
+  source: `
+    window.__adaptErrors = [];
+    window.addEventListener('error', (e) => {
+      if (e && e.message) window.__adaptErrors.push(String(e.message).slice(0, 200));
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const reason = e && e.reason;
+      window.__adaptErrors.push(String((reason && reason.message) || reason || 'unhandledrejection').slice(0, 200));
+    });
+  `,
+});
+
 const results = [];
 const only = process.env.ONLY_GAME ? process.env.ONLY_GAME.split(',') : null;
 const onlyVp = process.env.ONLY_VP ? process.env.ONLY_VP.split(',') : null;
 
-async function bootGame(game, vp) {
-  await metrics(vp.w, vp.h, vp.mobile);
-  await send('Page.navigate', { url: game.url });
-  for (let i = 0; i < 60; i++) {
+async function waitReady() {
+  for (let i = 0; i < 80; i++) {
     try {
       if (await evaluate(`document.readyState === 'complete' && !!document.querySelector('.topbar') && (document.querySelector('[data-brand="name"]')?.textContent ?? '').length > 0`)) {
-        await sleep(340);
+        await sleep(360);
         return true;
       }
     } catch {}
     await sleep(100);
   }
   return false;
+}
+
+async function bootGame(game, vp, dpr = 1) {
+  await metrics(vp.w, vp.h, vp.mobile, dpr);
+  await send('Page.navigate', { url: game.url });
+  return waitReady();
 }
 
 async function measure(game, safe = null) {
@@ -186,10 +232,26 @@ async function measure(game, safe = null) {
     const all = [...document.querySelectorAll('button, .btn, .icon-btn, [role="button"], .seg__item, [data-dir], .numpad__key, .qz-opt, .tray__slot, .card, .scell, .mcell')].filter((el) => vis(el) && !el.closest('.modal:not(.is-open)'));
     const small = all.filter((el) => { const r = el.getBoundingClientRect(); return r.width < 36 || r.height < 36; }).map((el) => { const r = el.getBoundingClientRect(); return { id: el.id || el.className.split(' ').slice(0,2).join('.'), w: Math.round(r.width), h: Math.round(r.height) }; });
     const outside = all.filter((el) => { const r = el.getBoundingClientRect(); return r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1; }).map((el) => el.id || el.className.split(' ').slice(0,2).join('.'));
+    const label = (el) => el.id || (typeof el.className === 'string' ? el.className.split(' ').slice(0, 2).join('.') : el.tagName.toLowerCase());
+    const overlaps = [];
+    for (let i = 0; i < all.length; i++) {
+      for (let j = i + 1; j < all.length; j++) {
+        const a = all[i], b = all[j];
+        if (a.contains(b) || b.contains(a)) continue;
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+        const oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+        if (ox > 2 && oy > 2) overlaps.push({ a: label(a), b: label(b), ox: Math.round(ox), oy: Math.round(oy) });
+      }
+    }
     const safeL = ${s.left}, safeT = ${s.top}, safeR = vw - ${s.right}, safeB = vh - ${s.bottom};
     const outsideSafe = ${safe ? 'true' : 'false'} ? all.filter((el) => { const r = el.getBoundingClientRect(); return r.left < safeL - 1 || r.right > safeR + 1 || r.top < safeT - 1 || r.bottom > safeB + 1; }).map((el) => el.id || el.className.split(' ').slice(0,2).join('.')) : [];
     const csHtml = getComputedStyle(doc), csBody = getComputedStyle(document.body);
     const metaV = document.querySelector('meta[name="viewport"]')?.getAttribute('content') ?? '';
+    const ctxEv = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+    document.body.dispatchEvent(ctxEv);
+    const gesEv = new Event('gesturestart', { cancelable: true });
+    document.dispatchEvent(gesEv);
     const shell = {
       viewportFit: metaV.includes('viewport-fit=cover') && metaV.includes('user-scalable=no'),
       themeColor: !!document.querySelector('meta[name="theme-color"]'),
@@ -200,8 +262,14 @@ async function measure(game, safe = null) {
       fullscreenBtn: !!document.querySelector('#btn-fullscreen'),
       fullscreenBtnShown: !!document.querySelector('#btn-fullscreen') && !document.querySelector('#btn-fullscreen').hidden,
       appFills: !!app && Math.abs(app.getBoundingClientRect().height - vh) <= 2,
+      contextMenuBlocked: ctxEv.defaultPrevented,
+      gestureBlocked: gesEv.defaultPrevented,
     };
-    shell.ok = ['viewportFit', 'themeColor', 'bodyFixed', 'htmlLocked', 'touchManip', 'noSelect', 'fullscreenBtn', 'appFills'].every((k) => shell[k]);
+    shell.ok = ['viewportFit', 'themeColor', 'bodyFixed', 'htmlLocked', 'touchManip', 'noSelect', 'fullscreenBtn', 'appFills', 'contextMenuBlocked', 'gestureBlocked'].every((k) => shell[k]);
+    const canvases = [...document.querySelectorAll('canvas')].filter((c) => vis(c)).map((c) => {
+      const r = c.getBoundingClientRect();
+      return { id: c.id || 'canvas', cw: c.width, ch: c.height, w: Math.round(r.width), h: Math.round(r.height) };
+    });
     return {
       vw, vh,
       overflowX: doc.scrollWidth > vw + 1, scrollW: doc.scrollWidth, scrollH: doc.scrollHeight,
@@ -210,16 +278,41 @@ async function measure(game, safe = null) {
       board: R(board), hint: R(hint), hintHidden: !vis(hint),
       smallCount: small.length, smallSample: small.slice(0, 4),
       outsideCount: outside.length, outsideSample: outside.slice(0, 4),
+      overlapCount: overlaps.length, overlapSample: overlaps.slice(0, 4),
       outsideSafeCount: outsideSafe.length, outsideSafeSample: outsideSafe.slice(0, 4),
+      topbar: R(document.querySelector('.topbar')), stats: R(document.querySelector('.stats')), foot: R(document.querySelector('.qz-foot')),
       safeOverflow: ${safe ? `true` : 'false'} ? (() => { const m = R(mainEl), h = R(hint); const hide = !hint || !vis(hint); return Boolean((m && (m.t < ${s.top} - 1 || m.b > vh - ${s.bottom} + 1)) || (h && !hide && (h.t < ${s.top} - 1 || h.b > vh - ${s.bottom} + 1))); })() : false,
+      errors: (window.__adaptErrors ?? []).slice(0, 4),
+      canvases,
       shell,
     };
   })()`);
 }
 
+/** Canvas backing store must cover its CSS box at the expected sharpness cap. */
+function canvasProblems(game, dpr, canvases) {
+  const needsCanvas = game.id === '2048' || game.id === 'dodge';
+  const list = canvases ?? [];
+  if (needsCanvas && list.length === 0) return ['canvas missing'];
+  const cap = game.id === 'dodge' ? 3 : 2;
+  const expected = Math.min(dpr, cap);
+  const problems = [];
+  for (const c of list) {
+    if (c.w < 4 || c.h < 4) continue;
+    if (Math.abs(c.cw - c.w * expected) > 3 || Math.abs(c.ch - c.h * expected) > 3) {
+      problems.push(`${c.id}: buffer ${c.cw}x${c.ch} vs css ${c.w}x${c.h} @x${expected}`);
+    }
+  }
+  return problems;
+}
+
 function isIssue(r) {
   if (r.booted === false) return true;
-  if (r.overflowX || r.overflowY || r.outsideCount > 0) return true;
+  if (r.phase === 'touch' || r.phase === 'theme') return r.ok === false;
+  if (r.phase === 'modal') return r.bad === true;
+  if (Array.isArray(r.errors) && r.errors.length > 0) return true;
+  if (Array.isArray(r.canvasIssues) && r.canvasIssues.length > 0) return true;
+  if (r.overflowX || r.overflowY || r.outsideCount > 0 || r.overlapCount > 0) return true;
   if (r.main && r.main.b > r.vh + 1) return true;
   if (r.hint && !r.hintHidden && r.hint.b > r.vh + 1) return true;
   if (r.outsideSafeCount > 0 || r.safeOverflow) return true;
@@ -237,7 +330,7 @@ for (const game of GAMES) {
     const m = await measure(game);
     results.push({ phase: 'matrix', game: game.id, vp: vp.name, ...m });
     if (process.env.DEBUG) console.log(`DEBUG ${game.id} @ ${vp.name}:`, JSON.stringify({ board: m.board, main: m.main, shell: m.shell }));
-    if (process.env.SHOT && isIssue({ ...m, vh: m.vh }) && (m.overflowX || m.overflowY || m.outsideCount > 0 || m.outsideSafeCount > 0)) await shoot(`${game.id}-${vp.name}.png`);
+    if (process.env.SHOT && isIssue({ ...m, phase: 'matrix' }) && (m.overflowX || m.overflowY || m.outsideCount > 0 || m.outsideSafeCount > 0)) await shoot(`${game.id}-${vp.name}.png`);
   }
   if (!onlyVp) console.log(`audited matrix ${game.id}`);
 }
@@ -277,15 +370,299 @@ if (!onlyVp) {
   }
 }
 
+// ---------- 4. DPR 2x / 3x (layout + canvas backing store) ----------
+if (!onlyVp) {
+  for (const game of GAMES) {
+    if (only && !only.includes(game.id)) continue;
+    for (const dpr of [2, 3]) {
+      const vpName = `dpr${dpr}-390x844`;
+      const booted = await bootGame(game, { w: 390, h: 844, mobile: true }, dpr);
+      if (!booted) { results.push({ phase: 'dpr', game: game.id, vp: vpName, dpr, booted: false }); continue; }
+      await sleep(160);
+      const m = await measure(game);
+      const canvasIssues = canvasProblems(game, dpr, m.canvases);
+      results.push({ phase: 'dpr', game: game.id, vp: vpName, dpr, ...m, canvasIssues });
+    }
+    console.log(`audited dpr ${game.id}`);
+  }
+}
+
+// ---------- 5. Dynamic viewport height + canvas resize (no reload) ----------
+if (!onlyVp) {
+  for (const game of GAMES) {
+    if (only && !only.includes(game.id)) continue;
+    if (!(await bootGame(game, { w: 390, h: 844, mobile: true }))) {
+      results.push({ phase: 'resize', game: game.id, vp: 'resize-boot', booted: false });
+      continue;
+    }
+    await metrics(390, 740, true);
+    await sleep(520);
+    const shrunk = await measure(game);
+    results.push({ phase: 'resize', game: game.id, vp: 'resize-390x740', ...shrunk, canvasIssues: canvasProblems(game, 1, shrunk.canvases) });
+    await metrics(390, 844, true);
+    await sleep(520);
+    const restored = await measure(game);
+    results.push({ phase: 'resize', game: game.id, vp: 'resize-back-390x844', ...restored, canvasIssues: canvasProblems(game, 1, restored.canvases) });
+    console.log(`audited resize ${game.id}`);
+  }
+}
+
+// ---------- 6 + 7. Content stress + modal stress (notch-safe, tiny landscape) ----------
+if (!onlyVp) {
+  const LONG_NAME = '超长品牌名称压力测试超级无敌长标题一二三四五六七八九十';
+  const LONG_SUB = '这是一条非常非常非常长的副标题用来测试省略号与顶栏高度是否稳定以及操作按钮是否会被挤出屏幕';
+  const LONG_HINT = '这是一条很长的玩法提示：滑动方块合并数字，达到目标分数即可过关；连续操作会触发连击加成，请合理规划每一步移动，避免棋盘被填满。'.repeat(2) + ' SUPERCALIFRAGILISTICEXPIALIDOCIOUSSUPERCALIFRAGILISTICEXPIALIDOCIOUS';
+  for (const game of GAMES) {
+    if (only && !only.includes(game.id)) continue;
+    for (const sv of STRESS_PROFILES) {
+      if (!(await bootGame(game, sv))) {
+        results.push({ phase: 'stress', game: game.id, vp: sv.name, booted: false });
+        continue;
+      }
+      await evaluate(`(() => {
+        const name = document.querySelector('[data-brand="name"]');
+        const sub = document.querySelector('[data-brand="tagline"]');
+        const hint = document.querySelector('.hint');
+        if (name) name.textContent = ${JSON.stringify(LONG_NAME)};
+        if (sub) sub.textContent = ${JSON.stringify(LONG_SUB)};
+        if (hint) hint.textContent = ${JSON.stringify(LONG_HINT)};
+      })()`);
+      await sleep(140);
+      const m = await measure(game);
+      results.push({ phase: 'stress', game: game.id, vp: sv.name, ...m });
+      if (process.env.SHOT && isIssue({ ...m, phase: 'stress' })) await shoot(`${game.id}-${sv.name}.png`);
+
+      // Modal stress: inject shared modal markup + simulated safe-area insets.
+      await evaluate(`(() => {
+        const s = document.createElement('style');
+        s.textContent = ':root{--safe-top:${sv.top}px !important;--safe-right:${sv.right}px !important;--safe-bottom:${sv.bottom}px !important;--safe-left:${sv.left}px !important;}';
+        document.head.appendChild(s);
+        const host = document.createElement('div');
+        host.id = '__adapt-modal';
+        host.className = 'modal is-open';
+        host.setAttribute('role', 'dialog');
+        host.setAttribute('aria-modal', 'true');
+        host.innerHTML = \`
+          <div class="modal__card">
+            <span class="modal__eyebrow">GAME OVER</span>
+            <h2 class="modal__title">超长弹窗标题测试：安全区与横屏下依然完整</h2>
+            <p class="modal__text">${'这是一段很长的说明文字，用来模拟真实结算弹窗在极小屏幕、字体放大和长文案下的排版压力。'.repeat(4)}</p>
+            <div class="modal__scores">
+              <div class="stat"><span class="stat__label">本局分数</span><span class="stat__value">12,345</span></div>
+              <div class="stat"><span class="stat__label">最高分</span><span class="stat__value">98,765</span></div>
+            </div>
+            <div class="modal__actions">
+              <button class="btn btn--primary btn--block" type="button">再来一局</button>
+              <button class="btn btn--ghost btn--block" type="button">返回首页</button>
+            </div>
+          </div>\`;
+        document.body.appendChild(host);
+      })()`);
+      await sleep(140);
+      const modal = await evalJson(`(() => {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const modal = document.querySelector('#__adapt-modal');
+        const card = modal?.querySelector('.modal__card');
+        if (!modal || !card) return { bad: true, reason: 'modal missing' };
+        const r = card.getBoundingClientRect();
+        const safeL = ${sv.left}, safeT = ${sv.top}, safeR = vw - ${sv.right}, safeB = vh - ${sv.bottom};
+        const within = r.left >= safeL - 1 && r.right <= safeR + 1 && r.top >= safeT - 1 && r.bottom <= safeB + 1;
+        const cardOverflowX = card.scrollWidth > card.clientWidth + 1;
+        const maxScroll = card.scrollHeight - card.clientHeight;
+        const cs = getComputedStyle(card);
+        card.scrollTop = 0;
+        card.scrollTop = 99999;
+        const scrolled = card.scrollTop;
+        card.scrollTop = 0;
+        const scrollOk = maxScroll <= 1 || ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && scrolled > 0);
+        const bad = !within || cardOverflowX || !scrollOk;
+        return { bad, within, cardOverflowX, scrollOk, maxScroll, scrolled, overflowY: cs.overflowY, card: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), r: Math.round(r.right), b: Math.round(r.bottom) }, safe: { left: safeL, top: safeT, right: safeR, bottom: safeB } };
+      })()`);
+      results.push({ phase: 'modal', game: game.id, vp: sv.name, ...modal });
+      if (process.env.SHOT && modal.bad) await shoot(`${game.id}-${sv.name}-modal.png`);
+    }
+    console.log(`audited stress+modal ${game.id}`);
+  }
+}
+
+// ---------- 8. Touch interactions (real CDP touch events) ----------
+if (!onlyVp) {
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  const dispatchTouch = (type, points) => send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  const tapAt = async (x, y) => {
+    await dispatchTouch('touchStart', [{ x: Math.round(x), y: Math.round(y), id: 1 }]);
+    await sleep(45);
+    await dispatchTouch('touchEnd', []);
+    await sleep(240);
+  };
+  const swipeAt = async (x1, y1, x2, y2) => {
+    await dispatchTouch('touchStart', [{ x: Math.round(x1), y: Math.round(y1), id: 1 }]);
+    for (let i = 1; i <= 5; i++) {
+      await dispatchTouch('touchMove', [{ x: Math.round(x1 + ((x2 - x1) * i) / 5), y: Math.round(y1 + ((y2 - y1) * i) / 5), id: 1 }]);
+      await sleep(24);
+    }
+    await dispatchTouch('touchEnd', []);
+    await sleep(280);
+  };
+  const touchVp = { w: 390, h: 844, mobile: true };
+
+  // 2048: swipe tile move, persisted state must change.
+  {
+    const game = GAMES.find((g) => g.id === '2048');
+    if (game && (!only || only.includes(game.id))) {
+      let ok = false, detail = {};
+      if (await bootGame(game, touchVp)) {
+        await evaluate('localStorage.clear()');
+        if (await bootGame(game, touchVp)) {
+          const stage = await evalJson(`(() => { const r = document.querySelector('#stage').getBoundingClientRect(); return { cx: r.x + r.width / 2, cy: r.y + r.height / 2, w: r.width, h: r.height }; })()`);
+          const readSave = () => evaluate(`(() => { const k = Object.keys(localStorage).find((key) => key.endsWith('-save')); return k ? localStorage.getItem(k) : ''; })()`);
+          const before = await readSave();
+          const dirs = [[-1, 0], [0, -1], [1, 0], [0, 1]];
+          for (const [dx, dy] of dirs) {
+            await swipeAt(stage.cx, stage.cy, stage.cx + dx * Math.min(140, stage.w * 0.4), stage.cy + dy * Math.min(140, stage.h * 0.4));
+            const after = await readSave();
+            if (after && after !== before) { ok = true; detail = { saveChanged: true, dir: [dx, dy] }; break; }
+          }
+          if (!ok) detail = { saveChanged: false };
+        }
+      }
+      results.push({ phase: 'touch', game: '2048', vp: 'touch-390x844', ok, detail });
+    }
+  }
+  // Dodge: tap to start (start tip hides).
+  {
+    const game = GAMES.find((g) => g.id === 'dodge');
+    if (game && (!only || only.includes(game.id))) {
+      let ok = false, detail = {};
+      if (await bootGame(game, touchVp)) {
+        const stage = await evalJson(`(() => { const r = document.querySelector('#stage').getBoundingClientRect(); return { cx: r.x + r.width / 2, cy: r.y + r.height / 2 }; })()`);
+        await tapAt(stage.cx, stage.cy);
+        detail = await evalJson(`(() => { const tip = document.querySelector('#start-tip'); return { tipHidden: !!tip && tip.classList.contains('is-hidden') }; })()`);
+        ok = detail.tipHidden === true;
+      }
+      results.push({ phase: 'touch', game: 'dodge', vp: 'touch-390x844', ok, detail });
+    }
+  }
+  // Sudoku: tap an empty cell then tap a safe digit on the numpad.
+  {
+    const game = GAMES.find((g) => g.id === 'sudoku');
+    if (game && (!only || only.includes(game.id))) {
+      let ok = false, detail = {};
+      if (await bootGame(game, touchVp)) {
+        const pick = await evalJson(`(() => {
+          const cells = [...document.querySelectorAll('.scell')];
+          const grid = cells.map((c) => c.textContent.trim());
+          for (let i = 0; i < 81; i++) {
+            if (cells[i].classList.contains('is-given') || grid[i]) continue;
+            const r = Math.floor(i / 9), c = i % 9, br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+            const used = new Set();
+            for (let k = 0; k < 9; k++) { used.add(grid[r * 9 + k]); used.add(grid[k * 9 + c]); }
+            for (let rr = br; rr < br + 3; rr++) for (let cc = bc; cc < bc + 3; cc++) used.add(grid[rr * 9 + cc]);
+            let d = 0;
+            for (let n = 1; n <= 9; n++) if (!used.has(String(n))) { d = n; break; }
+            if (!d) continue;
+            const rect = cells[i].getBoundingClientRect();
+            return { i, d, x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+          }
+          return null;
+        })()`);
+        if (pick) {
+          await tapAt(pick.x, pick.y);
+          const key = await evalJson(`(() => {
+            const btn = [...document.querySelectorAll('.numpad__key')].find((b) => (b.querySelector('.numpad__digit')?.textContent ?? b.textContent).trim() === ${JSON.stringify(String(pick.d))});
+            if (!btn) return null;
+            const r = btn.getBoundingClientRect();
+            return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+          })()`);
+          if (key) {
+            await tapAt(key.x, key.y);
+            detail = await evalJson(`(() => { const cell = document.querySelectorAll('.scell')[${pick.i}]; return { placed: (cell?.textContent ?? '').trim(), digit: ${JSON.stringify(String(pick.d))} }; })()`);
+            ok = detail.placed === detail.digit;
+          } else {
+            detail = { error: 'numpad key not found', pick };
+          }
+        } else {
+          detail = { error: 'no editable cell' };
+        }
+      }
+      results.push({ phase: 'touch', game: 'sudoku', vp: 'touch-390x844', ok, detail });
+    }
+  }
+  // Snake: tap d-pad to start and hide the start tip.
+  {
+    const game = GAMES.find((g) => g.id === 'snake');
+    if (game && (!only || only.includes(game.id))) {
+      let ok = false, detail = {};
+      if (await bootGame(game, touchVp)) {
+        const btn = await evalJson(`(() => { const b = document.querySelector('.dpad__btn[data-dir="up"]'); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+        await tapAt(btn.x, btn.y);
+        detail = await evalJson(`(() => { const tip = document.querySelector('#start-tip'); return { tipHidden: !!tip && tip.classList.contains('is-hidden') }; })()`);
+        ok = detail.tipHidden === true;
+      }
+      results.push({ phase: 'touch', game: 'snake', vp: 'touch-390x844', ok, detail });
+    }
+  }
+  await send('Emulation.setTouchEmulationEnabled', { enabled: false });
+}
+
+// ---------- 9. Theme cycle + system chrome + persistence ----------
+if (!onlyVp) {
+  const themeVp = { w: 390, h: 844, mobile: true };
+  const readChrome = () => evalJson(`(() => {
+    const root = document.documentElement;
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim().toLowerCase();
+    const meta = (document.querySelector('meta[name="theme-color"]')?.getAttribute('content') ?? '').trim().toLowerCase();
+    const apple = (document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.getAttribute('content') ?? '');
+    return { theme: root.dataset.theme ?? '', meta, bg, apple, scheme: root.style.colorScheme };
+  })()`);
+  for (const game of GAMES) {
+    if (only && !only.includes(game.id)) continue;
+    if (!(await bootGame(game, themeVp))) {
+      results.push({ phase: 'theme', game: game.id, vp: 'theme-390x844', booted: false, ok: false });
+      continue;
+    }
+    const states = [await readChrome()];
+    for (let i = 0; i < 5; i++) {
+      await evaluate(`document.querySelector('#btn-theme')?.click()`);
+      await sleep(130);
+      states.push(await readChrome());
+    }
+    const seen = states.map((s) => s.theme);
+    const unique = [...new Set(seen)].sort();
+    const expectedThemes = Object.keys(THEME_EXPECT).sort();
+    const allThemes = expectedThemes.length === unique.length && expectedThemes.every((t, i) => t === unique[i]);
+    const badStates = states.filter((s) => {
+      const exp = THEME_EXPECT[s.theme];
+      const dark = DARK_SET.has(s.theme);
+      return !exp || s.meta !== exp || s.bg !== exp || s.apple !== (dark ? 'black-translucent' : 'default') || s.scheme !== (dark ? 'dark' : 'light');
+    });
+    const lastTheme = seen[seen.length - 1];
+    await send('Page.navigate', { url: game.url });
+    const reloaded = await waitReady();
+    const persisted = reloaded ? (await readChrome()).theme : '';
+    const ok = allThemes && badStates.length === 0 && reloaded && persisted === lastTheme;
+    results.push({ phase: 'theme', game: game.id, vp: 'theme-390x844', ok, seen, badStates, lastTheme, persisted, reloaded });
+    await evaluate('localStorage.clear()');
+    console.log(`audited theme ${game.id}`);
+  }
+}
+
 writeFileSync(join(outDir, 'results.json'), JSON.stringify(results, null, 1));
 const issues = results.filter(isIssue);
 const byPhase = (phase) => results.filter((r) => r.phase === phase);
-console.log(`\nTOTAL ${results.length} runs: matrix=${byPhase('matrix').length}, safe=${byPhase('safe').length}, rotate=${byPhase('rotate').length}, ${issues.length} flagged`);
+const counts = ['matrix', 'safe', 'rotate', 'dpr', 'resize', 'stress', 'modal', 'touch', 'theme']
+  .map((phase) => `${phase}=${byPhase(phase).length}`)
+  .join(', ');
+console.log(`\nTOTAL ${results.length} runs: ${counts}, ${issues.length} flagged`);
 for (const r of issues) {
-  console.log(`- [${r.phase}] ${r.game} @ ${r.vp}: boot=${r.booted} ovX=${r.overflowX}(${r.scrollW}/${r.vw}) ovY=${r.overflowY}(${r.scrollH}/${r.vh}) app=${r.app?.w}x${r.app?.h} board=${r.board?.w}x${r.board?.h} mainB=${r.main?.b}/${r.vh} hintB=${r.hint?.b} outside=${r.outsideCount} safeOutside=${r.outsideSafeCount} ${JSON.stringify(r.outsideSafeSample ?? r.outsideSample ?? [])} shell=${JSON.stringify(r.shell ?? null)}`);
+  if (r.phase === 'touch' || r.phase === 'theme' || r.phase === 'modal') {
+    console.log(`- [${r.phase}] ${r.game} @ ${r.vp}: ${JSON.stringify(r.detail ?? { ok: r.ok, bad: r.bad, reason: r.reason, within: r.within, cardOverflowX: r.cardOverflowX, scrollOk: r.scrollOk, seen: r.seen, badStates: r.badStates, persisted: r.persisted, lastTheme: r.lastTheme })}`);
+    continue;
+  }
+  console.log(`- [${r.phase}] ${r.game} @ ${r.vp}: boot=${r.booted} ovX=${r.overflowX}(${r.scrollW}/${r.vw}) ovY=${r.overflowY}(${r.scrollH}/${r.vh}) app=${r.app?.w}x${r.app?.h} board=${r.board?.w}x${r.board?.h} mainB=${r.main?.b}/${r.vh} hintB=${r.hint?.b} outside=${r.outsideCount} overlap=${r.overlapCount} ${JSON.stringify(r.overlapSample ?? [])} safeOutside=${r.outsideSafeCount} errors=${JSON.stringify(r.errors ?? [])} canvas=${JSON.stringify(r.canvasIssues ?? [])} ${JSON.stringify(r.outsideSafeSample ?? r.outsideSample ?? [])} shell=${JSON.stringify(r.shell ?? null)}`);
 }
 console.log('\nBoard sizes by game for selected viewports:');
-for (const vpName of ['iphone-se-320x568', 'iphone-15-390x844', 'fold-inner-673x841', 'ipad-820x1180', 'ipad-pro129-land-1366x1024']) {
+for (const vpName of ['iphone-se-320x568', 'iphone-15-390x844', 'fold-inner-673x841', 'ipad-820x1180', 'iphone-se-land-568x320', 'legacy-land-480x320', 'ipad-pro129-land-1366x1024']) {
   const rows = results.filter((r) => r.phase === 'matrix' && r.vp === vpName && r.board);
   if (rows.length) console.log(vpName + ': ' + rows.map((r) => `${r.game}=${r.board.w}x${r.board.h}`).join(' '));
 }

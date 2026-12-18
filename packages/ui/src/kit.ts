@@ -9,6 +9,7 @@ import {
   applyTheme,
   isThemeName,
   nextTheme,
+  resolveThemeColor,
   type BrandConfig,
   type ThemeName,
 } from './index';
@@ -163,7 +164,7 @@ export class GameChrome {
   }
 
   applyThemeColor(): void {
-    const color = this.brand.themeColors[this.theme] ?? '#ffffff';
+    const color = resolveThemeColor(this.theme, this.brand.themeColors);
     syncSystemChrome(color, DARK_THEMES.includes(this.theme));
   }
 

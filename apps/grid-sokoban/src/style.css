@@ -224,7 +224,7 @@
 }
 
 /* Landscape: board left; toolbar + D-pad stacked in the side column. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.gsoko .sk-wrap {
     height: 100%;
     padding: 0;

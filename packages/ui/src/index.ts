@@ -6,6 +6,22 @@ export const THEMES: readonly ThemeName[] = ['cream', 'noir', 'mint', 'sakura', 
 /** Dark skins get `color-scheme: dark` so scrollbars and native controls match. */
 export const DARK_THEMES: readonly ThemeName[] = ['noir', 'midnight', 'ember'];
 
+/** Matches `--bg` in tokens.css. Used when a brand omits per-theme browser chrome colors. */
+export const THEME_BASE_COLORS: Readonly<Record<ThemeName, string>> = {
+  cream: '#faf8ef',
+  noir: '#0c0f15',
+  mint: '#f0faf7',
+  sakura: '#fff5f7',
+  midnight: '#070b18',
+  ember: '#140d0b',
+};
+
+/** Brand override wins; otherwise fall back to the skin's real page background (never a stale white). */
+export function resolveThemeColor(theme: ThemeName, overrides?: Partial<Record<string, string>>): string {
+  const value = overrides?.[theme];
+  return typeof value === 'string' && value.trim() ? value : THEME_BASE_COLORS[theme];
+}
+
 /**
  * White-label brand config (loaded from each app's game.config.json).
  * Everything user-visible that carries the game's name comes from here, so

@@ -296,7 +296,7 @@
 }
 
 /* Landscape: board in the left column; 3×3 keypad + 2×2 tools in the right column. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.gsudoku .sudoku-wrap {
     height: 100%;
   }

@@ -80,7 +80,7 @@
 
 .tray {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   align-items: center;
   min-height: 76px;
@@ -97,7 +97,9 @@
   display: grid;
   place-items: center;
   height: 62px;
+  min-width: 0;
   padding: 4px;
+  overflow: hidden;
   border: 1px dashed transparent;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -185,7 +187,7 @@
 }
 
 /* Landscape: board left, tray centered in the side column. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.gblock .blk-wrap {
     height: 100%;
   }

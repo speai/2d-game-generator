@@ -19,6 +19,7 @@ import {
   isThemeName,
   nextTheme,
   pulseClass,
+  resolveThemeColor,
   setText,
   syncSystemChrome,
   type BrandConfig,
@@ -223,7 +224,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
 
   // ---------- feedback helpers ----------
   function applyThemeColor(): void {
-    const color = brand.themeColors[theme] ?? '#ffffff';
+    const color = resolveThemeColor(theme, brand.themeColors);
     syncSystemChrome(color, DARK_THEMES.includes(theme));
   }
 

@@ -11,6 +11,7 @@ import {
   isThemeName,
   nextTheme,
   pulseClass,
+  resolveThemeColor,
   setText,
   syncSystemChrome,
   type BrandConfig,
@@ -189,7 +190,7 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
   }
 
   function applyThemeColor(): void {
-    const color = brand.themeColors[theme] ?? '#ffffff';
+    const color = resolveThemeColor(theme, brand.themeColors);
     syncSystemChrome(color, DARK_THEMES.includes(theme));
   }
 

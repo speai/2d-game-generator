@@ -154,7 +154,7 @@
 }
 
 /* Landscape: stage fills the left column height; toolbar lives in the side column. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.g2248 .board-wrap {
     height: 100%;
   }

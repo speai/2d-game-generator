@@ -183,7 +183,7 @@
   }
 }
 
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.gmines .mines-wrap {
     height: 100%;
   }

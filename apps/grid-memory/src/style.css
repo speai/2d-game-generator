@@ -117,7 +117,7 @@
 }
 
 /* Landscape: card grid is height-driven so all 3 rows stay visible. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.gmemory .memory-wrap {
     height: 100%;
   }

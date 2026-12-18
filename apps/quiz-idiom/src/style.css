@@ -203,40 +203,51 @@
   }
 }
 
-/* Landscape: definition on the left, 2×2 options on the right, feedback + next in the footer row. */
-@media (orientation: landscape) and (min-width: 640px) {
-  #app.gidiom .qz-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-    gap: 6px 14px;
-    align-content: stretch;
-    height: 100%;
-    padding: 12px 14px 10px;
+/* Landscape: full-width stats, definition card left / 2×2 options right, footer + hint full width. */
+@media (orientation: landscape) and (min-width: 480px) {
+  #app.gidiom {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    column-gap: clamp(12px, 2vw, 22px);
+    row-gap: 8px;
   }
-  #app.gidiom .qz-card__label {
-    grid-column: 1;
+  #app.gidiom > .topbar {
+    grid-column: 1 / -1;
     grid-row: 1;
   }
-  #app.gidiom .qz-card__meaning {
-    grid-column: 1;
+  #app.gidiom > .stats {
+    grid-column: 1 / -1;
     grid-row: 2;
-    align-self: start;
+    align-self: stretch;
+    justify-self: stretch;
+  }
+  #app.gidiom > .qz-card {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding: 12px 14px;
+  }
+  #app.gidiom .qz-card__meaning {
     min-height: 0;
     font-size: clamp(16px, 2.4vw, 22px);
     line-height: 1.45;
   }
-  #app.gidiom .qz-card__hint {
-    grid-column: 1;
-    grid-row: 3;
-    align-self: start;
-  }
-  #app.gidiom .qz-options {
+  #app.gidiom > .qz-options {
     grid-column: 2;
-    grid-row: 1 / 4;
+    grid-row: 3;
+    align-self: center;
+    justify-self: stretch;
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    align-content: center;
   }
   #app.gidiom .qz-opt {
     gap: 8px;
@@ -251,7 +262,7 @@
   #app.gidiom .qz-opt__t {
     font-size: 17px;
   }
-  #app.gidiom .qz-foot {
+  #app.gidiom > .qz-foot {
     grid-column: 1 / -1;
     grid-row: 4;
     flex-direction: row;
@@ -270,5 +281,63 @@
     min-height: 38px;
     padding: 0 16px;
     font-size: 14px;
+  }
+  #app.gidiom > .hint {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    align-self: end;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+/* Ultra-short landscape phones (320–430px tall): keep 2×2 options readable without overflow. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 480px) {
+  #app.gidiom .qz-card {
+    gap: 4px;
+    padding: 8px 10px;
+  }
+  #app.gidiom .qz-card__label {
+    font-size: 11px;
+  }
+  #app.gidiom .qz-card__meaning {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  #app.gidiom .qz-opt {
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 8px;
+  }
+  #app.gidiom .qz-opt__k {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+  #app.gidiom .qz-opt__t {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+  }
+  #app.gidiom > .stats .stat {
+    padding: 4px 4px;
+  }
+  #app.gidiom > .stats .stat__value {
+    font-size: 15px;
+  }
+  #app.gidiom > .qz-foot {
+    gap: 8px;
+  }
+  #app.gidiom .qz-feedback {
+    font-size: 12px;
+  }
+  #app.gidiom .qz-foot .btn {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  #app.gidiom > .hint {
+    font-size: 10px;
   }
 }

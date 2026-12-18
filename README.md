@@ -38,13 +38,13 @@ npm run dev:studio   # 网页游戏生成器（先自动构建模板运行时）
 npm run dev          # 2048 独立模板开发：http://localhost:5173
 npm run dev:whack    # 打地鼠独立模板开发
 npm run dev -w @games/grid-sudoku   # 其余薄模板独立开发（端口 4176–4187，见下表/ docs/05）
-npm test             # 单元测试：24 个文件 274 个（core 24 + 15 个内核包 + @games/level 34 + @games/kit 21 + @games/ui 2 + studio 9）
+npm test             # 单元测试：25 个文件 276 个（core 24 + 15 个内核包 + @games/level 34 + @games/kit 21 + @games/ui 4 + studio 9）
 npm run typecheck    # TypeScript 严格检查
 npm run build        # build:runtimes（14 个运行时）→ 14 个模板 app → studio，全部产物到各自 dist/
 npm run preview:studio  # 预览构建好的生成器：http://localhost:4174
 npm run preview      # 预览构建好的 2048 独立版：http://localhost:4173
 npm run smoke        # 另开终端运行：2048 的 390×844 手机视口冒烟测试（需 preview 正在运行）
-npm run adapt:smoke  # 全屏适配审计：14 模板 ×（15 视口 + 3 安全区档位 + 实时旋转）+ 壳层契约，共 280 次运行，0 失败（先 npm run build）
+npm run adapt:smoke  # 全屏与多屏适配审计：14 模板 × 23 视口 + 安全区/旋转/DPR/动态高度/长文案/弹窗/触摸/皮肤/报错，共 550 次运行，0 失败（先 npm run build）
 npm run e2e:studio   # 生成器端到端：自动起 preview + 无头浏览器跑 305 项检查（E2E_OUT=目录 可留截图/导出物）
 npm run build:runtimes  # 只重建 14 个模板运行时 -> apps/studio/public/runtimes/*.js
 npm run catalog      # 按 docs/data/games-catalog.mjs 刷新 docs/06 的统计表与 CSV
@@ -87,7 +87,7 @@ npm run rebrand -- --name "合成大西瓜" --id merge-watermelon --theme noir  
 - **五子棋**：三档 AI（有胜即胜 / 必挡 / 一步回击搜索）、13/15 路棋盘、先手/后手、悔棋（可撤到己方上一手）、最后一手与胜利五连高亮、按配置记胜场。
 - **猜成语**：看释义四选一，三档共 60 条成语题库、首字提示、即时对错反馈与连对计分、历史最佳、键盘 A–D/1–4 作答、Enter 下一题。
 - 以上 12 个薄模板/内核模板都基于 `@games/ui` 共享壳工具 `kit.ts`（统一顶栏、皮肤/静音偏好、toast、WebAudio 合成音效、触感）、共用 `@games/level` 进度/每日挑战/本地榜/打卡工具，零图片资源、零音频文件。
-- **多屏与全屏适配**：14 个模板全部支持 320×568 小屏手机、360–430px 主流直板、344×882 折叠屏外屏、673×841 展开内屏、844×390 手机横屏，以及 iPad mini / Air / Pro 竖屏与横屏。基座 `ui.css` 提供四层响应式（紧凑竖屏 / 平板竖屏 / 横屏双栏 / 超矮横屏），横屏时棋盘在左、状态与操作在右。**全屏原生体验**：`html/body` 锁滚动、防回弹、防双击/双指缩放、禁长按菜单与文本选中，刘海与 Home 指示条四向安全区（含模态框与弹窗滚动），系统状态栏颜色跟随皮肤，顶栏在支持的环境提供「进入全屏」按钮；导出 PWA 套件后安装到主屏幕即无地址栏独立全屏、横竖屏自适应、离线可玩。`npm run adapt:smoke` 覆盖 15 视口 + 3 安全区档位 + 免刷新实时旋转共 280 次运行，当前 0 失败。详见 [docs/05 多屏适配节](docs/05-游戏生成器使用与扩展指南.md)。
+- **多屏与全屏适配**：14 个模板支持 23 个代表视口：320×568 小屏、360–430px 主流直板、344×882 折叠屏外屏、673×841 展开内屏、480×320 / 568×320 / 667×375 / 812×375 / 932×430 / 882×344 各类手机横屏（含超矮横屏）、844×390 横屏，以及 iPad mini / Air / 11 寸 / 12.9 寸竖屏与横屏。基座 `ui.css` 提供四层响应式（紧凑竖屏 / 平板竖屏 / 横屏双栏 / 超矮横屏，横屏双栏断点 480px），横屏时棋盘在左、状态与操作在右。**全屏原生体验**：`html/body` 锁滚动、防回弹、防双击/双指缩放、禁长按菜单与文本选中，刘海与 Home 指示条四向安全区（含模态框与弹窗滚动），系统状态栏颜色跟随皮肤（缺省色回退到真实 `--bg`），顶栏在支持的环境提供「进入全屏」按钮；导出 PWA 套件后安装到主屏幕即无地址栏独立全屏、横竖屏自适应、离线可玩。`npm run adapt:smoke` 覆盖 23 视口 + 安全区 + 免刷新旋转 + DPR 2×/3× + 动态视口高度 + 长文案/弹窗压力 + 真实触摸 + 6 套皮肤 + 运行时报错/控件重叠，共 550 次运行，当前 0 失败。详见 [docs/05 多屏适配节](docs/05-游戏生成器使用与扩展指南.md)。
 - 路线图（生成器里显示为「在路上」虚线卡片，不假装可用）：三消、打砖块、合成大西瓜、知识问答。完整选型与全量清单（16 大类 173 个玩法模板、质量分级与产量评估，当前 14 个已交付 / 首批 P1 还剩 11 个）见 [全量可做游戏清单](docs/06-全量可做游戏清单与产量质量评估.md)（概览版：[游戏品类与适配总表](docs/04-游戏品类与适配总表.md)）。
 
 ### 皮肤（6 套，三浅三深）
@@ -153,12 +153,12 @@ apps/studio             L3 网页游戏生成器：catalog（模板/分类/关�
   └─ public/runtimes/   构建产物：14 个 <name>.js（由 npm run build:runtimes 生成，已 gitignore）
 scripts/build-runtimes.mjs  把各模板打成单文件 IIFE 运行时
 scripts/mobile-smoke.mjs    手机视口冒烟测试（CDP 驱动无头 Edge/Chrome，输出截图与 JSON 结果）
-scripts/adapt-smoke.mjs     全屏适配审计（设备矩阵 210 + 安全区 42 + 实时旋转 28 = 280 次运行；壳层契约；失败退出码 1）
+scripts/adapt-smoke.mjs     全屏与多屏适配审计（矩阵 322 + 安全区 42 + 旋转 28 + DPR 28 + 动态高度 28 + 长内容 42 + 弹窗 42 + 触摸 4 + 皮肤 14 = 550 次运行；10 项壳层契约/重叠/报错检查；失败退出码 1）
 scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，305 项检查：14 模板/分类搜索/分享链接/PWA 套件/数独每日一题/12 个导出成品离线实玩）
 scripts/rebrand.mjs         白标改名 CLI
 examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 14 个）
 docs/                       总体计划、架构与核心边界、AI 交接文档、品类总表、生成器指南、全量清单与数据、截图
-.github/workflows/ci.yml    CI：typecheck · test · build · adapt:smoke（14 模板 × 15 视口）· catalog 无漂移校验
+.github/workflows/ci.yml    CI：typecheck · test · build · adapt:smoke（14 模板 × 23 视口及多维度审计）· catalog 无漂移校验
 LICENSE / CONTRIBUTING.md   开源许可（MIT）与贡献指南
 ```
 

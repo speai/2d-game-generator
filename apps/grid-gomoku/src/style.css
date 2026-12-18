@@ -139,7 +139,7 @@
 }
 
 /* Landscape: board left; status + undo in the side column. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.ggomoku .go-wrap {
     height: 100%;
   }

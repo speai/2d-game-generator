@@ -6,7 +6,11 @@
   "defaultTheme": "cream",
   "themeColors": {
     "cream": "#faf8ef",
-    "noir": "#0c0f15"
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
   },
   "storagePrefix": "games:"
 }

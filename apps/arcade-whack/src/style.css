@@ -285,7 +285,7 @@ body {
 }
 
 /* Landscape: 3×3 board sized from the available height; timer lives in the side column. */
-@media (orientation: landscape) and (min-width: 640px) {
+@media (orientation: landscape) and (min-width: 480px) {
   #app.whack .whack-board-wrap {
     height: 100%;
   }
