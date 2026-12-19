@@ -84,7 +84,11 @@ export type TemplateId =
   | 'board-checkers'
   | 'grid-path'
   | 'grid-laser'
-  | 'board-dice';
+  | 'board-dice'
+  | 'grid-fall'
+  | 'grid-arrow'
+  | 'grid-pop'
+  | 'arcade-stack';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -150,6 +154,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'grid-path': 'puzzle',
   'grid-laser': 'puzzle',
   'board-dice': 'board',
+  'grid-fall': 'puzzle',
+  'grid-arrow': 'puzzle',
+  'grid-pop': 'puzzle',
+  'arcade-stack': 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -205,6 +213,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'grid-path': ['一笔画', '画线', '路径', '全盘', '拖动', '益智'],
   'grid-laser': ['激光反射', '激光', '反射', '镜子', '光路', '益智'],
   'board-dice': ['快艇骰子', '骰子', '快艇', '计分卡', '上区', '运气'],
+  'grid-fall': ['方块消行', '下落', '消行', '叠块', '方块', '旋转', '暂存', 'gravity'],
+  'grid-arrow': ['箭头消消', '箭头', '方向', '滑出', '清场', '益智'],
+  'grid-pop': ['同色点消', '点消', '同色', '消除', '连消', '下落', '益智'],
+  'arcade-stack': ['堆叠大师', '堆叠', '叠塔', '时机', '完美', '连击', '街机'],
 };
 
 export interface ChoiceSpec {
@@ -2203,6 +2215,174 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ assist: a.assistHint }),
+  },
+  {
+    id: 'grid-fall',
+    runtime: 'grid-fall.js',
+    name: '方块消行',
+    badge: '下落内核',
+    kernel: 'kernel-fall',
+    summary: '移动、旋转并落下七种方块，把一行填满就能消掉得分，撑得越久掉得越快。',
+    features: ['I / O / T / S / Z / J / L 七种方块 · 7-bag 公平发牌', '10×20 与 8×16 两种棋盘 · 三档初始速度 · 1 或 3 个预览', '暂存（Hold）· 落点虚影 · 旋转踢墙 · 软降 / 硬降 · 消行计分升级'],
+    defName: '方块消行',
+    defTagline: '叠块消行 · 越快越稳',
+    defDescription: '移动、旋转并落下七种方块，把一行填满就能消掉得分。支持 10×20 与 8×16 两种棋盘、三档初始速度、1 或 3 个预览、暂存方块与落点虚影，每消 10 行升一级、下落更快。',
+    glyph: '消',
+    toneA: '#dbeafe',
+    toneB: '#1d4ed8',
+    options: [
+      {
+        key: 'board',
+        label: '棋盘大小',
+        default: '10x20',
+        choices: [
+          { value: '10x20', label: '10 × 20', note: '标准棋盘' },
+          { value: '8x16', label: '8 × 16', note: '小棋盘 · 更快接触' },
+        ],
+      },
+      {
+        key: 'speed',
+        label: '初始速度',
+        default: 'normal',
+        choices: [
+          { value: 'slow', label: '慢速', note: '每格 1000ms 起步' },
+          { value: 'normal', label: '标准', note: '每格 780ms 起步' },
+          { value: 'fast', label: '快速', note: '每格 560ms 起步' },
+        ],
+      },
+      {
+        key: 'preview',
+        label: '预览数量',
+        default: '3',
+        choices: [
+          { value: '3', label: '三块预览', note: '提前规划三块' },
+          { value: '1', label: '单块预览', note: '只看下一块' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ board: a.board, speed: a.speed, preview: Number(a.preview) }),
+  },
+  {
+    id: 'grid-arrow',
+    runtime: 'grid-arrow.js',
+    name: '箭头消消',
+    badge: '箭头内核',
+    kernel: 'kernel-arrow',
+    summary: '点按棋盘上的箭头，让它沿箭头方向滑出棋盘；前方被挡住了就先清别的箭头。',
+    features: ['5×5 / 6×6 / 7×7 三档棋盘 · 三档难度 · 逆向生成保证有解', '点按飞出 · 受挡抖动提示 · 提示标出一个可飞箭头', '计时与步数 · 按步数、提示次数和用时计分 · 最佳分'],
+    defName: '箭头消消',
+    defTagline: '给箭头让出一条路',
+    defDescription: '点亮棋盘上的箭头，让它沿箭头方向滑出棋盘；前方有箭头挡路就滑不出去。支持 5×5、6×6、7×7 三档棋盘与轻松、标准、烧脑三档难度，每局都保证有解，带提示、计时与最佳分。',
+    glyph: '箭',
+    toneA: '#ccfbf1',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '6',
+        choices: [
+          { value: '5', label: '5 × 5', note: '轻松热身' },
+          { value: '6', label: '6 × 6', note: '标准体验' },
+          { value: '7', label: '7 × 7', note: '进阶挑战' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '箭头密度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '约一半格子是箭头' },
+          { value: 'normal', label: '标准', note: '约 64% 格子是箭头' },
+          { value: 'hard', label: '烧脑', note: '约 76% 格子是箭头' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), difficulty: a.difficulty }),
+  },
+  {
+    id: 'grid-pop',
+    runtime: 'grid-pop.js',
+    name: '同色点消',
+    badge: '点消内核',
+    kernel: 'kernel-pop',
+    summary: '点按两个以上相连的同色色块整组消掉，上方色块下落、空列左移，朝着目标分一路连消。',
+    features: ['8×8 / 9×9 / 10×10 三档棋盘 · 四色色块配形状符号', '目标分 600 / 1000 / 1600 过关 · 另有无尽高分模式', '整组计分 · 清盘额外奖励 · 最大连通组提示 · 最佳分'],
+    defName: '同色点消',
+    defTagline: '点中同色一串，整片一起消',
+    defDescription: '点按 2 个以上相连的同色色块整组消掉，上方色块下落、空列左移。支持 8×8 至 10×10 棋盘、600 / 1000 / 1600 目标分与无尽模式，带提示与最佳分。',
+    glyph: '色',
+    toneA: '#ffe4e6',
+    toneB: '#be123c',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '9',
+        choices: [
+          { value: '8', label: '8 × 8', note: '轻松热身' },
+          { value: '9', label: '9 × 9', note: '标准体验' },
+          { value: '10', label: '10 × 10', note: '进阶挑战' },
+        ],
+      },
+      {
+        key: 'goal',
+        label: '目标分数',
+        default: '1000',
+        choices: [
+          { value: '600', label: '600 分', note: '轻松过关' },
+          { value: '1000', label: '1000 分', note: '标准挑战' },
+          { value: '1600', label: '1600 分', note: '高手目标' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'goal',
+        choices: [
+          { value: 'goal', label: '目标模式', note: '达到目标分即过关' },
+          { value: 'endless', label: '无尽模式', note: '消到无路可走，冲最高分' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), goal: Number(a.goal), mode: a.mode }),
+  },
+  {
+    id: 'arcade-stack',
+    runtime: 'arcade-stack.js',
+    name: '堆叠大师',
+    badge: '堆叠内核',
+    kernel: 'kernel-stack',
+    summary: '方块左右滑动，看准时机落下：越靠中心保留越宽，正中靶心还能保持原宽连续加分。',
+    features: ['移动方块左右往返 · 点按舞台或按钮落下', '重叠切片保留 · 完美对齐保持宽度并累计连击', '轻松 / 标准 / 硬核三档难度 · 实心 / 棱镜两种方块样式 · 最高分'],
+    defName: '堆叠大师',
+    defTagline: '看准时机，一块叠一块',
+    defDescription: '方块左右来回滑动，看准时机点按落下。叠得越靠中心保留的宽度越多，正中靶心还能保持原宽并累计连击加分；切得太窄或错开就结束。支持三档难度与两种方块样式。',
+    glyph: '叠',
+    toneA: '#fed7aa',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '慢速 · 更宽容的完美判定' },
+          { value: 'normal', label: '标准', note: '中速 · 标准判定' },
+          { value: 'hard', label: '硬核', note: '快速 · 极窄完美判定' },
+        ],
+      },
+      {
+        key: 'blockStyle',
+        label: '方块样式',
+        default: 'solid',
+        choices: [
+          { value: 'solid', label: '实心', note: '渐变实心块' },
+          { value: 'prism', label: '棱镜', note: '横向三段折面' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, blockStyle: a.blockStyle }),
   },
 ];
 

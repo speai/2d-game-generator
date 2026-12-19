@@ -1,0 +1,20 @@
+{
+  "id": "arcade-stack",
+  "name": "堆叠大师",
+  "tagline": "看准时机，一块叠一块",
+  "description": "方块左右来回滑动，看准时机点按落下。叠得越靠中心保留的宽度越多，正中靶心还能保持原宽并累计连击加分；切得太窄或错开就结束。支持三档难度与两种方块样式。",
+  "defaultTheme": "ember",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "blockStyle": "solid"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "grid-fall",
+  "name": "方块消行",
+  "tagline": "叠块消行 · 越快越稳",
+  "description": "方块从顶部落下，左右移动、旋转、暂存，把整行填满即可消行升级。支持 10×20 与 8×16 两档棋盘、三档初速与 1/3 个预览，七袋随机保证出块均衡。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "board": "10x20",
+    "speed": "normal",
+    "preview": 3
+  }
+}

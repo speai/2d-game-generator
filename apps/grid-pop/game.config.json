@@ -1,0 +1,21 @@
+{
+  "id": "grid-pop",
+  "name": "同色点消",
+  "tagline": "点中同色一串，整片一起消",
+  "description": "点按两个及以上相连的同色色块，把它们整组消掉；上方色块下落、空列左移。支持 8×8、9×9、10×10 棋盘，目标分 600 / 1000 / 1600 与无尽模式，带提示和最佳成绩。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 9,
+    "goal": 1000,
+    "mode": "goal"
+  }
+}

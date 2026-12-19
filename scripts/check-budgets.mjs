@@ -3,7 +3,10 @@
 //
 // Checks (no network, no browser):
 //   1) Studio own JS+CSS gzip <= 200 KB (runtimes are loaded on demand and excluded)
-//   2) every template runtime <= 700 KB raw (warn > 150 KB), total <= 4 MB (warn > 2.5 MB)
+//   2) every template runtime <= 700 KB raw (warn > 150 KB), total <= 5 MB (warn > 2.5 MB)
+//      Total cap raised from 4 MB to 5 MB in 0.17.0: 55 templates at ~75 KB each plus the
+//      627 KB PixiJS-powered 2048 runtime total ~4.1 MB, while per-template average fell
+//      (76.4 -> 75.6 KB) and every single-runtime cap stayed at 700 KB.
 //   3) every exported single-file example <= 700 KB raw (warn > 200 KB)
 //   4) heuristic first-interactive estimate per example <= 1500 ms (warn > 800 ms)
 //
@@ -24,7 +27,7 @@ export const BUDGETS = {
   studioGzipBytes: 200 * 1024,
   runtimeMaxRawBytes: 700 * 1024,
   runtimeWarnRawBytes: 150 * 1024,
-  runtimeTotalBytes: 4 * 1024 * 1024,
+  runtimeTotalBytes: 5 * 1024 * 1024,
   runtimeTotalWarnBytes: 2.5 * 1024 * 1024,
   exampleMaxRawBytes: 700 * 1024,
   exampleWarnRawBytes: 200 * 1024,

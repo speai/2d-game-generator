@@ -121,6 +121,10 @@ const GAMES = [
   ['grid-path', 'grid-path', '#board'],
   ['grid-laser', 'grid-laser', '#board'],
   ['board-dice', 'board-dice', '#dice'],
+  ['grid-fall', 'grid-fall', '#board'],
+  ['grid-arrow', 'grid-arrow', '#board'],
+  ['grid-pop', 'grid-pop', '#board'],
+  ['arcade-stack', 'arcade-stack', '#stage'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));

@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 51 template cards, category filter, search, share-link encode/restore,
-//          then walk 51 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 55 template cards, category filter, search, share-link encode/restore,
+//          then walk 55 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -724,6 +724,60 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'noir',
     name: '暗夜快艇',
   },
+  {
+    id: 'grid-fall',
+    chip: '方块消行',
+    defCfg: '"game":{"board":"10x20","speed":"normal","preview":3}',
+    tweaks: [
+      ['board', '8x16'],
+      ['speed', 'fast'],
+      ['preview', '1'],
+    ],
+    cfg: '"game":{"board":"8x16","speed":"fast","preview":1}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜方块',
+  },
+  {
+    id: 'grid-arrow',
+    chip: '箭头消消',
+    defCfg: '"game":{"size":6,"difficulty":"normal"}',
+    tweaks: [
+      ['size', '5'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"size":5,"difficulty":"hard"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷箭头',
+  },
+  {
+    id: 'grid-pop',
+    chip: '同色点消',
+    defCfg: '"game":{"size":9,"goal":1000,"mode":"goal"}',
+    tweaks: [
+      ['size', '8'],
+      ['goal', '600'],
+      ['mode', 'endless'],
+    ],
+    cfg: '"game":{"size":8,"goal":600,"mode":"endless"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '奶油点消',
+  },
+  {
+    id: 'arcade-stack',
+    chip: '堆叠大师',
+    defCfg: '"game":{"difficulty":"normal","blockStyle":"solid"}',
+    tweaks: [
+      ['difficulty', 'easy'],
+      ['blockStyle', 'prism'],
+    ],
+    cfg: '"game":{"difficulty":"easy","blockStyle":"prism"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '余烬叠塔',
+  },
 ];
 
 async function main() {
@@ -872,12 +926,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice'];
-  check('51 template cards online', init.tplCards === 51, String(init.tplCards));
-  check('template ids include all 51', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack'];
+  check('55 template cards online', init.tplCards === 55, String(init.tplCards));
+  check('template ids include all 55', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('49 generic art tiles with glyphs', init.genericArt === 49 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰', JSON.stringify(init.glyphs));
+  check('53 generic art tiles with glyphs', init.genericArt === 53 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -944,7 +998,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 12, puzzle: 19, board: 6, quiz: 3, casual: 9, all: 51 };
+  const CAT_WANT = { merge: 2, arcade: 13, puzzle: 22, board: 6, quiz: 3, casual: 9, all: 55 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -955,7 +1009,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/12/19/6/3/9/51)', catsOk);
+  check('picker: each category filters to the right templates (2/13/22/6/3/9/55)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -976,7 +1030,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 51 cards', (await countCards()) === 51);
+  check('picker: clearing search restores 55 cards', (await countCards()) === 55);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1113,7 +1167,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 51,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 55,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -3848,6 +3902,384 @@ async function main() {
     check('board-dice: modal restart clears the scorecard and resets to round 1 while keeping best', again.modalOpen === false && again.total === '0' && again.upper === '0/63' && again.round === '0/13' && again.best === over.best && again.status === '第 1/13 回合 · 点「掷骰子」开始' && again.rollLeft === '还剩 3 次' && again.rollDisabled === false && again.filled === 0 && again.valuesDash === true && again.pipsOn === 15 && again.diceDisabled === 5, JSON.stringify(again));
   }
 
+  // ---------- 50. grid-fall ----------
+  {
+    const f = exp['grid-fall'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-fall');
+    const b = await evalJson(`({
+      cells: document.querySelectorAll('#board .gf-cell').length,
+      cols: document.querySelector('#board')?.dataset.cols,
+      rows: document.querySelector('#board')?.dataset.rows,
+      activeKind: document.querySelector('#board')?.dataset.active,
+      activeBlocks: [...document.querySelectorAll('#board .gf-active .gf-block')].filter((e) => e.style.display !== 'none').length,
+      nextPieces: document.querySelectorAll('#next .gf-mini__piece').length,
+      holdEmpty: document.querySelectorAll('#hold .gf-mini__empty').length,
+      score: document.querySelector('#st-score')?.textContent,
+      lines: document.querySelector('#st-lines')?.textContent,
+      level: document.querySelector('#st-level')?.textContent,
+      sideLevel: document.querySelector('#side-level')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      boardStatus: document.querySelector('#board')?.dataset.status,
+      holdDisabled: document.querySelector('#btn-hold')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  grid-fall boot:', JSON.stringify(b));
+    check('grid-fall: 8x16 midnight/fast boot with one preview and a live piece', b.cells === 128 && b.cols === '8' && b.rows === '16' && b.activeKind !== '' && b.activeBlocks === 4 && b.nextPieces === 1 && b.holdEmpty === 1 && b.score === '0' && b.lines === '0' && b.level === '1' && b.sideLevel === '1' && b.best === '0' && b.status === '第 1 级 · 每消 10 行提速 · 快速' && b.boardStatus === 'playing' && b.holdDisabled === false && b.modalOpen === false, JSON.stringify(b));
+    const gfGrid = await evalJson(`(() => { const cs = [...document.querySelectorAll('#board .gf-cell')]; const r = (e) => e.getBoundingClientRect(); const a = r(cs[0]), b = r(cs[1]), c = r(cs[8]), br = r(document.querySelector('#board')); return { dx: +(b.left - a.left).toFixed(1), dy: +(c.top - a.top).toFixed(1), rowDrift: +Math.abs(b.top - a.top).toFixed(1), colDrift: +Math.abs(c.left - a.left).toFixed(1), cellW: +a.width.toFixed(1), boardW: +br.width.toFixed(1), boardH: +br.height.toFixed(1) }; })()`);
+    check('grid-fall: 8x16 cells lay out in real rows and columns with a 1:2 board', gfGrid.dx > 20 && gfGrid.dy > 10 && gfGrid.rowDrift < 1.5 && gfGrid.colDrift < 1.5 && Math.abs(gfGrid.boardH - gfGrid.boardW * 2) < 4 && gfGrid.cellW < gfGrid.boardW / 3, JSON.stringify(gfGrid));
+    await shoot('b4-grid-fall-01.png');
+    const posBefore = await evalJson(`[...document.querySelectorAll('#board .gf-active .gf-block')].map((e) => e.style.left + '|' + e.style.top)`);
+    await click('#btn-left');
+    await sleep(80);
+    const afterLeft = await evalJson(`({ pos: [...document.querySelectorAll('#board .gf-active .gf-block')].map((e) => e.style.left + '|' + e.style.top), kind: document.querySelector('#board')?.dataset.active, status: document.querySelector('#board')?.dataset.status })`);
+    check('grid-fall: left button slides the active piece one column left', afterLeft.pos.join() !== posBefore.join() && afterLeft.status === 'playing', JSON.stringify({ before: posBefore, after: afterLeft }));
+    const rot0 = await evalJson(`[...document.querySelectorAll('#board .gf-active .gf-block')].map((e) => e.style.left + '|' + e.style.top)`);
+    await click('#btn-rotate');
+    await sleep(80);
+    const rot1 = await evalJson(`({ pos: [...document.querySelectorAll('#board .gf-active .gf-block')].map((e) => e.style.left + '|' + e.style.top), kind: document.querySelector('#board')?.dataset.active })`);
+    check('grid-fall: rotate button turns the active piece (O piece stays symmetric)', rot1.kind === '1' || rot1.pos.join() !== rot0.join(), JSON.stringify({ kind: rot1.kind, before: rot0, after: rot1.pos }));
+    const soft0 = await evalJson(`[...document.querySelectorAll('#board .gf-active .gf-block')].slice(0, 4).map((e) => parseFloat(e.style.top) || 0)`);
+    await click('#btn-soft');
+    await sleep(80);
+    const soft1 = await evalJson(`[...document.querySelectorAll('#board .gf-active .gf-block')].slice(0, 4).map((e) => parseFloat(e.style.top) || 0)`);
+    check('grid-fall: soft drop moves the active piece down one row', soft1.reduce((a, n) => a + n, 0) > soft0.reduce((a, n) => a + n, 0), JSON.stringify({ soft0, soft1 }));
+    await click('#btn-hard');
+    await sleep(120);
+    const hard = await evalJson(`({
+      settled: document.querySelectorAll('#board .gf-cell[class*="is-k"]').length,
+      score: document.querySelector('#st-score')?.textContent,
+      activeKind: document.querySelector('#board')?.dataset.active,
+      boardStatus: document.querySelector('#board')?.dataset.status,
+      holdDisabled: document.querySelector('#btn-hold')?.disabled,
+    })`);
+    check('grid-fall: hard drop locks four settled cells, scores and spawns the next piece', hard.settled === 4 && Number(hard.score) > 0 && hard.boardStatus === 'playing' && hard.activeKind !== '' && hard.holdDisabled === false, JSON.stringify(hard));
+    await click('#btn-hold');
+    await sleep(100);
+    const held = await evalJson(`({ holdPieces: document.querySelectorAll('#hold .gf-mini__piece').length, nextPieces: document.querySelectorAll('#next .gf-mini__piece').length, holdDisabled: document.querySelector('#btn-hold')?.disabled, activeBlocks: [...document.querySelectorAll('#board .gf-active .gf-block')].filter((e) => e.style.display !== 'none').length })`);
+    check('grid-fall: hold stores the active piece in the hold box until the next lock', held.holdPieces === 1 && held.nextPieces === 1 && held.holdDisabled === true && held.activeBlocks === 4, JSON.stringify(held));
+    await shoot('b4-grid-fall-02-held.png');
+    await click('#btn-pause');
+    await sleep(100);
+    const paused = await evalJson(`({ boardStatus: document.querySelector('#board')?.dataset.status, pausedClass: document.querySelector('#board')?.classList.contains('is-paused'), pausedVisible: getComputedStyle(document.querySelector('.gf-paused')).display, status: document.querySelector('#status')?.textContent, pauseLabel: document.querySelector('#btn-pause')?.getAttribute('aria-label') })`);
+    check('grid-fall: pause overlays the board and swaps the pause button label', paused.boardStatus === 'paused' && paused.pausedClass === true && paused.pausedVisible === 'flex' && paused.status === '已暂停 · 点按棋盘或暂停键继续' && paused.pauseLabel === '继续游戏', JSON.stringify(paused));
+    await click('#btn-pause');
+    await sleep(80);
+    const resumed = await evalJson(`({ boardStatus: document.querySelector('#board')?.dataset.status, status: document.querySelector('#status')?.textContent, pauseLabel: document.querySelector('#btn-pause')?.getAttribute('aria-label') })`);
+    check('grid-fall: pause button resumes play and restores the status line', resumed.boardStatus === 'playing' && resumed.status === '第 1 级 · 每消 10 行提速 · 快速' && resumed.pauseLabel === '暂停游戏', JSON.stringify(resumed));
+    await evaluate(`(() => { for (let i = 0; i < 90; i++) { if (document.querySelector('#modal.is-open')) break; document.querySelector('#btn-hard')?.click(); } return !!document.querySelector('#modal.is-open'); })()`);
+    await sleep(250);
+    const over = await evalJson(`({
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      score: document.querySelector('#st-score')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      boardStatus: document.querySelector('#board')?.dataset.status,
+      pauseDisabled: document.querySelector('#btn-pause')?.disabled,
+      saved: Object.keys(localStorage).some((k) => k.includes('fall:best:8x16:fast')),
+    })`);
+    console.log('  grid-fall over:', JSON.stringify(over));
+    check('grid-fall: stacking out ends the game, shows the 8x16/fast summary and saves best', over.modalOpen === true && over.eyebrow === 'GAME OVER' && over.title === '堆叠见顶！' && (over.text ?? '').includes('8×16 紧凑盘') && (over.text ?? '').includes('快速') && (over.text ?? '').includes('消行 0 行') && (over.text ?? '').includes('新纪录！') && Number(over.score) > 0 && over.modalScore === over.score && over.best === over.score && over.modalBest === over.score && over.status === '堆叠见顶 · 点「再来一局」继续挑战' && over.boardStatus === 'over' && over.pauseDisabled === true && over.saved === true, JSON.stringify(over));
+    await shoot('b4-grid-fall-03-over.png');
+    await click('#modal-restart');
+    await sleep(220);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), settled: document.querySelectorAll('#board .gf-cell[class*="is-k"]').length, score: document.querySelector('#st-score')?.textContent, lines: document.querySelector('#st-lines')?.textContent, level: document.querySelector('#st-level')?.textContent, best: document.querySelector('#st-best')?.textContent, status: document.querySelector('#status')?.textContent, boardStatus: document.querySelector('#board')?.dataset.status, activeBlocks: [...document.querySelectorAll('#board .gf-active .gf-block')].filter((e) => e.style.display !== 'none').length, holdEmpty: document.querySelectorAll('#hold .gf-mini__empty').length })`);
+    check('grid-fall: modal restart clears the board and keeps the best score', again.modalOpen === false && again.settled === 0 && again.score === '0' && again.lines === '0' && again.level === '1' && again.best === over.best && again.status === '第 1 级 · 每消 10 行提速 · 快速' && again.boardStatus === 'playing' && again.activeBlocks === 4 && again.holdEmpty === 1, JSON.stringify(again));
+  }
+
+  // ---------- 51. grid-arrow ----------
+  {
+    const f = exp['grid-arrow'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-arrow');
+    const b = await evalJson(`({
+      cells: document.querySelectorAll('#board .ga-cell').length,
+      arrows: document.querySelectorAll('#board .ga-cell.is-arrow').length,
+      dirs: [...new Set([...document.querySelectorAll('#board .ga-cell.is-arrow')].map((e) => e.dataset.dir))].sort(),
+      left: document.querySelector('#st-left')?.textContent,
+      moves: document.querySelector('#st-moves')?.textContent,
+      time: document.querySelector('#st-time')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      resetDisabled: document.querySelector('#btn-reset')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  grid-arrow boot:', JSON.stringify(b));
+    check('grid-arrow: 5x5 hard/mint boot lays 19 arrows with real directions and zero counters', b.cells === 25 && b.arrows === 19 && b.left === '19' && b.moves === '0' && b.time === '0:00' && b.best === '0' && b.status === '剩余 19 个箭头 · 点按箭头让它滑出棋盘' && b.hintDisabled === false && b.resetDisabled === false && b.modalOpen === false && b.dirs.length >= 2 && b.dirs.every((d) => ['up', 'right', 'down', 'left'].includes(d)), JSON.stringify(b));
+    const gaGrid = await evalJson(`(() => { const cs = [...document.querySelectorAll('#board .ga-cell')]; const r = (e) => e.getBoundingClientRect(); const a = r(cs[0]), b = r(cs[1]), c = r(cs[5]), br = r(document.querySelector('#board')); return { dx: +(b.left - a.left).toFixed(1), dy: +(c.top - a.top).toFixed(1), rowDrift: +Math.abs(b.top - a.top).toFixed(1), colDrift: +Math.abs(c.left - a.left).toFixed(1), cellW: +a.width.toFixed(1), boardW: +br.width.toFixed(1) }; })()`);
+    check('grid-arrow: 5x5 cells lay out in real rows and columns (not a single stacked column)', gaGrid.dx > 20 && gaGrid.dy > 20 && gaGrid.rowDrift < 1.5 && gaGrid.colDrift < 1.5 && Math.abs(gaGrid.dx - gaGrid.dy) < 1.5 && gaGrid.cellW < gaGrid.boardW / 3, JSON.stringify(gaGrid));
+    const dirGlyphsOk = await evaluate(`[...document.querySelectorAll('#board .ga-cell.is-arrow')].every((e) => ({ up: '↑', right: '→', down: '↓', left: '←' })[e.dataset.dir] === e.textContent)`);
+    check('grid-arrow: every arrow shows its direction glyph', dirGlyphsOk === true);
+    await shoot('b4-grid-arrow-01.png');
+    await click('#btn-hint');
+    await sleep(160);
+    const hint = await evalJson(`({ hintMarks: document.querySelectorAll('#board .ga-cell.is-hint').length, hintDisabled: document.querySelector('#btn-hint')?.disabled, left: document.querySelector('#st-left')?.textContent, moves: document.querySelector('#st-moves')?.textContent, status: document.querySelector('#status')?.textContent })`);
+    check('grid-arrow: hint marks one legal arrow and locks the hint button', hint.hintMarks === 1 && hint.hintDisabled === true && hint.left === '19' && hint.moves === '0' && (hint.status ?? '').startsWith('提示：第 ') && (hint.status ?? '').endsWith('列可以飞出'), JSON.stringify(hint));
+    await shoot('b4-grid-arrow-02-hint.png');
+    await click('#board .ga-cell.is-hint');
+    await sleep(120);
+    const cleared = await evalJson(`({ arrows: document.querySelectorAll('#board .ga-cell.is-arrow').length, hintMarks: document.querySelectorAll('#board .ga-cell.is-hint').length, left: document.querySelector('#st-left')?.textContent, moves: document.querySelector('#st-moves')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled, status: document.querySelector('#status')?.textContent })`);
+    check('grid-arrow: tapping the hinted arrow clears it and clears the hint mark', cleared.arrows === 18 && cleared.hintMarks === 0 && cleared.left === '18' && cleared.moves === '1' && cleared.hintDisabled === false && (cleared.status ?? '').startsWith('剩余 18 个箭头'), JSON.stringify(cleared));
+    const blocked = await evaluate(`(() => {
+      const size = 5;
+      const dirs = { up: [-1, 0], right: [0, 1], down: [1, 0], left: [0, -1] };
+      const el = (r, c) => document.querySelector('#board .ga-cell[data-r="' + r + '"][data-c="' + c + '"]');
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+        const cur = el(r, c);
+        if (!cur?.classList.contains('is-arrow')) continue;
+        const [dr, dc] = dirs[cur.dataset.dir];
+        let rr = r + dr, cc = c + dc, hit = false;
+        while (rr >= 0 && rr < size && cc >= 0 && cc < size) { if (el(rr, cc)?.classList.contains('is-arrow')) { hit = true; break; } rr += dr; cc += dc; }
+        if (hit) { cur.click(); return { r, c, nope: cur.classList.contains('is-nope'), moves: document.querySelector('#st-moves')?.textContent, left: document.querySelector('#st-left')?.textContent, status: document.querySelector('#status')?.textContent }; }
+      }
+      return null;
+    })()`);
+    console.log('  grid-arrow blocked tap:', JSON.stringify(blocked));
+    check('grid-arrow: tapping a blocked arrow shakes it, counts no move and explains the block', blocked !== null && blocked.nope === true && blocked.moves === '1' && blocked.left === '18' && blocked.status === `第 ${blocked.r + 1} 行第 ${blocked.c + 1} 列被挡住了`, JSON.stringify(blocked));
+    await click('#btn-reset');
+    await sleep(120);
+    const reset = await evalJson(`({ arrows: document.querySelectorAll('#board .ga-cell.is-arrow').length, left: document.querySelector('#st-left')?.textContent, moves: document.querySelector('#st-moves')?.textContent, time: document.querySelector('#st-time')?.textContent, status: document.querySelector('#status')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled, nope: document.querySelectorAll('#board .ga-cell.is-nope').length })`);
+    check('grid-arrow: reset restores the same 19-arrow puzzle and zeroes moves and time', reset.arrows === 19 && reset.left === '19' && reset.moves === '0' && (reset.time === '0:00' || reset.time === '0:01') && reset.status === '剩余 19 个箭头 · 点按箭头让它滑出棋盘' && reset.hintDisabled === false && reset.nope === 0, JSON.stringify(reset));
+    await click('#btn-hint');
+    await sleep(80);
+    const solved = await evaluate(`(() => {
+      const size = 5;
+      const dirs = { up: [-1, 0], right: [0, 1], down: [1, 0], left: [0, -1] };
+      const el = (r, c) => document.querySelector('#board .ga-cell[data-r="' + r + '"][data-c="' + c + '"]');
+      let guard = 0;
+      while (guard++ < 120 && !document.querySelector('#modal.is-open')) {
+        let clicked = false;
+        for (let r = 0; r < size && !clicked; r++) for (let c = 0; c < size && !clicked; c++) {
+          const cur = el(r, c);
+          if (!cur?.classList.contains('is-arrow')) continue;
+          const [dr, dc] = dirs[cur.dataset.dir];
+          let rr = r + dr, cc = c + dc, blocked = false;
+          while (rr >= 0 && rr < size && cc >= 0 && cc < size) { if (el(rr, cc)?.classList.contains('is-arrow')) { blocked = true; break; } rr += dr; cc += dc; }
+          if (!blocked) { cur.click(); clicked = true; }
+        }
+        if (!clicked) break;
+      }
+      return guard;
+    })()`);
+    await sleep(250);
+    const over = await evalJson(`({
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalMoves: document.querySelector('#modal-moves')?.textContent,
+      left: document.querySelector('#st-left')?.textContent,
+      moves: document.querySelector('#st-moves')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      arrows: document.querySelectorAll('#board .ga-cell.is-arrow').length,
+      status: document.querySelector('#status')?.textContent,
+      hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      saved: Object.keys(localStorage).some((k) => k.includes('arrow:best:5:hard')),
+    })`);
+    console.log('  grid-arrow win:', JSON.stringify({ ...over, solved }));
+    check('grid-arrow: clearing every arrow wins, scores with the hint penalty and saves best', over.modalOpen === true && over.eyebrow === 'ALL CLEAR' && over.title === '清场成功！' && (over.text ?? '').includes('5×5') && (over.text ?? '').includes('烧脑') && (over.text ?? '').includes('用时 ') && (over.text ?? '').includes('提示 1 次') && over.arrows === 0 && over.left === '0' && over.modalMoves === '19' && over.moves === '19' && Number(over.modalScore) >= 2000 && Number(over.modalScore) <= 2350 && over.best === over.modalScore && over.status === '全部箭头都飞出去啦！' && over.hintDisabled === true && over.saved === true, JSON.stringify({ ...over, solved }));
+    await shoot('b4-grid-arrow-03-win.png');
+    await click('#modal-restart');
+    await sleep(220);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), arrows: document.querySelectorAll('#board .ga-cell.is-arrow').length, left: document.querySelector('#st-left')?.textContent, moves: document.querySelector('#st-moves')?.textContent, best: document.querySelector('#st-best')?.textContent, status: document.querySelector('#status')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled })`);
+    check('grid-arrow: modal restart deals a fresh 19-arrow puzzle and keeps the best score', again.modalOpen === false && again.arrows === 19 && again.left === '19' && again.moves === '0' && again.best === over.best && again.status === '剩余 19 个箭头 · 点按箭头让它滑出棋盘' && again.hintDisabled === false, JSON.stringify(again));
+  }
+
+  // ---------- 52. grid-pop ----------
+  {
+    const f = exp['grid-pop'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-pop');
+    const b = await evalJson(`({
+      cells: document.querySelectorAll('#board .pop-cell').length,
+      tiles: document.querySelectorAll('#board .pop-cell:not(.is-empty)').length,
+      empty: document.querySelectorAll('#board .pop-cell.is-empty').length,
+      colors: [...new Set([...document.querySelectorAll('#board .pop-cell')].map((e) => e.dataset.color).filter(Boolean))].length,
+      score: document.querySelector('#st-score')?.textContent,
+      goal: document.querySelector('#st-goal')?.textContent,
+      moves: document.querySelector('#st-moves')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      boardStatus: document.querySelector('#board')?.dataset.status,
+      hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      resetDisabled: document.querySelector('#btn-reset')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  grid-pop boot:', JSON.stringify(b));
+    check('grid-pop: 8x8 endless/cream boot fills 64 tiles with 2-4 colors and an infinity goal', b.cells === 64 && b.tiles === 64 && b.empty === 0 && b.colors >= 2 && b.colors <= 4 && b.score === '0' && b.goal === '∞' && b.moves === '0' && b.best === '0' && b.status === '无尽模式 · 点按 2 个以上相连的同色块' && b.boardStatus === 'playing' && b.hintDisabled === false && b.resetDisabled === false && b.modalOpen === false, JSON.stringify(b));
+    const gpGrid = await evalJson(`(() => { const cs = [...document.querySelectorAll('#board .pop-cell')]; const r = (e) => e.getBoundingClientRect(); const a = r(cs[0]), b = r(cs[1]), c = r(cs[8]), br = r(document.querySelector('#board')); return { dx: +(b.left - a.left).toFixed(1), dy: +(c.top - a.top).toFixed(1), rowDrift: +Math.abs(b.top - a.top).toFixed(1), colDrift: +Math.abs(c.left - a.left).toFixed(1), cellW: +a.width.toFixed(1), boardW: +br.width.toFixed(1) }; })()`);
+    check('grid-pop: 8x8 cells lay out in real rows and columns (not a single stacked column)', gpGrid.dx > 15 && gpGrid.dy > 15 && gpGrid.rowDrift < 1.5 && gpGrid.colDrift < 1.5 && Math.abs(gpGrid.dx - gpGrid.dy) < 1.5 && gpGrid.cellW < gpGrid.boardW / 3, JSON.stringify(gpGrid));
+    await shoot('b4-grid-pop-01.png');
+    await click('#btn-hint');
+    await sleep(140);
+    const hint = await evalJson(`({ hintMarks: document.querySelectorAll('#board .pop-cell.is-hint').length, hintDisabled: document.querySelector('#btn-hint')?.disabled, moves: document.querySelector('#st-moves')?.textContent, status: document.querySelector('#status')?.textContent })`);
+    check('grid-pop: hint marks one cell of the largest group and locks the hint button', hint.hintMarks === 1 && hint.hintDisabled === true && hint.moves === '0' && (hint.status ?? '').startsWith('提示：第 ') && (hint.status ?? '').endsWith('列可以消除'), JSON.stringify(hint));
+    await shoot('b4-grid-pop-02-hint.png');
+    await click('#board .pop-cell.is-hint');
+    await sleep(160);
+    const popped = await evalJson(`({ tiles: document.querySelectorAll('#board .pop-cell:not(.is-empty)').length, empty: document.querySelectorAll('#board .pop-cell.is-empty').length, hintMarks: document.querySelectorAll('#board .pop-cell.is-hint').length, score: document.querySelector('#st-score')?.textContent, best: document.querySelector('#st-best')?.textContent, moves: document.querySelector('#st-moves')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled, status: document.querySelector('#status')?.textContent, boardStatus: document.querySelector('#board')?.dataset.status })`);
+    check('grid-pop: tapping the hinted group pops it, drops tiles and updates score and best', popped.hintMarks === 0 && popped.tiles < 64 && popped.tiles + popped.empty === 64 && popped.moves === '1' && Number(popped.score) > 0 && popped.best === popped.score && popped.hintDisabled === false && (popped.status ?? '').startsWith('+') && (popped.status ?? '').endsWith(' 分') && popped.boardStatus === 'playing', JSON.stringify(popped));
+    await shoot('b4-grid-pop-03-popped.png');
+    await click('#btn-reset');
+    await sleep(120);
+    const reset = await evalJson(`({ tiles: document.querySelectorAll('#board .pop-cell:not(.is-empty)').length, score: document.querySelector('#st-score')?.textContent, best: document.querySelector('#st-best')?.textContent, moves: document.querySelector('#st-moves')?.textContent, status: document.querySelector('#status')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled, boardStatus: document.querySelector('#board')?.dataset.status })`);
+    check('grid-pop: reset restores the initial board with zero score and moves', reset.tiles === 64 && reset.score === '0' && reset.moves === '0' && reset.best === '0' && reset.status === '无尽模式 · 点按 2 个以上相连的同色块' && reset.hintDisabled === false && reset.boardStatus === 'playing', JSON.stringify(reset));
+    const pops = await evaluate(`(() => {
+      const size = 8;
+      const el = (r, c) => document.querySelector('#board .pop-cell[data-r="' + r + '"][data-c="' + c + '"]');
+      const col = (r, c) => { const e = el(r, c); if (!e || e.classList.contains('is-empty')) return -1; const m = [...e.classList].find((k) => /^is-c[0-3]$/.test(k)); return m ? Number(m.slice(4)) : -1; };
+      let moves = 0, guard = 0;
+      while (guard++ < 200 && !document.querySelector('#modal.is-open')) {
+        let clicked = false;
+        for (let r = 0; r < size && !clicked; r++) for (let c = 0; c < size && !clicked; c++) {
+          const v = col(r, c);
+          if (v < 0) continue;
+          const same = (c + 1 < size && col(r, c + 1) === v) || (r + 1 < size && col(r + 1, c) === v);
+          if (same) { el(r, c).click(); moves++; clicked = true; }
+        }
+        if (!clicked) break;
+      }
+      return moves;
+    })()`);
+    await sleep(250);
+    const over = await evalJson(`({
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalMoves: document.querySelector('#modal-moves')?.textContent,
+      score: document.querySelector('#st-score')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      boardStatus: document.querySelector('#board')?.dataset.status,
+      hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      resetDisabled: document.querySelector('#btn-reset')?.disabled,
+      tiles: document.querySelectorAll('#board .pop-cell:not(.is-empty)').length,
+      saved: Object.keys(localStorage).some((k) => k.includes('pop:best:8:600:endless')),
+    })`);
+    console.log('  grid-pop over:', JSON.stringify({ ...over, pops }));
+    check('grid-pop: greedy pops run the endless board dry, ending with a scored NO MORE MOVES summary', over.modalOpen === true && over.eyebrow === 'NO MORE MOVES' && (over.title === '没有可消的色块了' || over.title === '清盘啦！') && (over.text ?? '').includes('8×8') && (over.text ?? '').includes('无尽模式') && (over.text ?? '').includes('单次最大 ') && (over.text ?? '').includes('新纪录！') && Number(over.score) > 0 && over.modalScore === over.score && over.modalMoves === String(pops) && over.best === over.score && over.status === over.title && over.boardStatus === 'over' && over.hintDisabled === true && over.resetDisabled === true && over.saved === true, JSON.stringify({ ...over, pops }));
+    await shoot('b4-grid-pop-04-over.png');
+    await click('#modal-restart');
+    await sleep(220);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), tiles: document.querySelectorAll('#board .pop-cell:not(.is-empty)').length, score: document.querySelector('#st-score')?.textContent, goal: document.querySelector('#st-goal')?.textContent, moves: document.querySelector('#st-moves')?.textContent, best: document.querySelector('#st-best')?.textContent, status: document.querySelector('#status')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled, boardStatus: document.querySelector('#board')?.dataset.status })`);
+    check('grid-pop: modal restart refills a fresh 8x8 board and keeps the best score', again.modalOpen === false && again.tiles === 64 && again.score === '0' && again.goal === '∞' && again.moves === '0' && again.best === over.best && again.status === '无尽模式 · 点按 2 个以上相连的同色块' && again.hintDisabled === false && again.boardStatus === 'playing', JSON.stringify(again));
+  }
+
+  // ---------- 53. arcade-stack ----------
+  {
+    const f = exp['arcade-stack'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'arcade-stack');
+    const b = await evalJson(`({
+      style: document.querySelector('#stage')?.dataset.style,
+      difficulty: document.querySelector('#stage')?.dataset.difficulty,
+      blocks: document.querySelectorAll('#blocks .stack-block').length,
+      base: document.querySelectorAll('#blocks .stack-block.is-base').length,
+      moving: document.querySelectorAll('#moving .stack-block').length,
+      drops: document.querySelector('#stage')?.dataset.drops,
+      stageStatus: document.querySelector('#stage')?.dataset.status,
+      score: document.querySelector('#score')?.textContent,
+      combo: document.querySelector('#combo')?.textContent,
+      best: document.querySelector('#best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      tipHidden: document.querySelector('#tip')?.classList.contains('is-hidden'),
+      dropLabel: document.querySelector('#btn-drop')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      stageW: Math.round(document.querySelector('#stage')?.getBoundingClientRect().width ?? 0),
+      stageH: Math.round(document.querySelector('#stage')?.getBoundingClientRect().height ?? 0),
+    })`);
+    console.log('  arcade-stack boot:', JSON.stringify(b));
+    check('arcade-stack: easy/prism/ember boot shows one base block, one moving block and zero stats', b.style === 'prism' && b.difficulty === 'easy' && b.blocks === 1 && b.base === 1 && b.moving === 1 && b.drops === '0' && b.stageStatus === 'playing' && b.score === '0' && b.combo === 'x0' && b.best === '0' && b.status === '移动方块对准下方 · 点按落下' && b.tipHidden === false && b.dropLabel === '落下方块' && b.modalOpen === false && b.stageW > 200 && b.stageH > 200, JSON.stringify(b));
+    await shoot('b4-arcade-stack-01.png');
+    const placed1 = await evaluate(`new Promise((resolve) => {
+      const t0 = performance.now();
+      const tick = () => {
+        const mv = document.querySelector('#moving .stack-block');
+        const mvx = mv ? parseFloat(mv.style.left) : NaN;
+        const modal = !!document.querySelector('#modal.is-open');
+        if (modal || (mvx >= 47.5 && mvx <= 51)) { document.querySelector('#btn-drop')?.click(); resolve({ fired: +mvx.toFixed(2), ms: Math.round(performance.now() - t0), modal }); return; }
+        if (performance.now() - t0 > 7000) { document.querySelector('#btn-drop')?.click(); resolve({ fired: +mvx.toFixed(2), ms: 7000, timeout: true }); return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+    await sleep(200);
+    const p1 = await evalJson(`({ blocks: document.querySelectorAll('#blocks .stack-block').length, perfect: document.querySelectorAll('#blocks .stack-block.is-perfect').length, moving: document.querySelectorAll('#moving .stack-block').length, drops: document.querySelector('#stage')?.dataset.drops, score: document.querySelector('#score')?.textContent, combo: document.querySelector('#combo')?.textContent, best: document.querySelector('#best')?.textContent, status: document.querySelector('#status')?.textContent, tipHidden: document.querySelector('#tip')?.classList.contains('is-hidden'), pop: document.querySelector('#pop')?.textContent })`);
+    console.log('  arcade-stack placed:', JSON.stringify({ ...placed1, ...p1 }));
+    const keptMatch = /保留宽度 (\d+)%/.exec(p1.status ?? '');
+    check('arcade-stack: an off-centre drop keeps the overlapping slice, scores 10 and hides the start tip', p1.blocks === 2 && p1.perfect === 0 && p1.moving === 1 && p1.drops === '1' && p1.score === '10' && p1.combo === 'x0' && p1.best === '10' && p1.tipHidden === true && p1.pop === '+10' && keptMatch !== null && Number(keptMatch[1]) >= 30 && Number(keptMatch[1]) < 100, JSON.stringify({ ...placed1, ...p1 }));
+    await shoot('b4-arcade-stack-02-placed.png');
+    const placed2 = await evaluate(`new Promise((resolve) => {
+      const t0 = performance.now();
+      const tick = () => {
+        const mv = document.querySelector('#moving .stack-block');
+        const bs = [...document.querySelectorAll('#blocks .stack-block')];
+        const last = bs[bs.length - 1];
+        if (!mv || !last) { resolve({ error: 'missing' }); return; }
+        const mvx = parseFloat(mv.style.left), lx = parseFloat(last.style.left);
+        if (Math.abs(mvx - lx) <= 1.5) { document.querySelector('#btn-drop')?.click(); resolve({ fired: +mvx.toFixed(2), target: +lx.toFixed(2), ms: Math.round(performance.now() - t0) }); return; }
+        if (performance.now() - t0 > 8000) { resolve({ timeout: true, mvx, lx }); return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+    await sleep(180);
+    const p2 = await evalJson(`({ blocks: document.querySelectorAll('#blocks .stack-block').length, perfect: document.querySelectorAll('#blocks .stack-block.is-perfect').length, drops: document.querySelector('#stage')?.dataset.drops, score: document.querySelector('#score')?.textContent, combo: document.querySelector('#combo')?.textContent, best: document.querySelector('#best')?.textContent, status: document.querySelector('#status')?.textContent, pop: document.querySelector('#pop')?.textContent })`);
+    console.log('  arcade-stack perfect:', JSON.stringify({ ...placed2, ...p2 }));
+    check('arcade-stack: a centred drop snaps perfect, keeps the width, adds 20 and starts the combo', p2.blocks === 3 && p2.perfect === 1 && p2.drops === '2' && p2.score === '30' && p2.combo === 'x1' && p2.best === '30' && p2.status === '完美正中 · +20 分' && (p2.pop ?? '').includes('完美 +20'), JSON.stringify({ ...placed2, ...p2 }));
+    await shoot('b4-arcade-stack-03-perfect.png');
+    const miss = await evaluate(`new Promise((resolve) => {
+      const t0 = performance.now();
+      const tick = () => {
+        const mv = document.querySelector('#moving .stack-block');
+        const mvx = mv ? parseFloat(mv.style.left) : NaN;
+        if (mvx >= 73.5) { document.querySelector('#btn-drop')?.click(); resolve({ fired: +mvx.toFixed(2), ms: Math.round(performance.now() - t0) }); return; }
+        if (performance.now() - t0 > 8000) { resolve({ timeout: true, mvx }); return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+    await sleep(620);
+    const over = await evalJson(`({
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      score: document.querySelector('#score')?.textContent,
+      combo: document.querySelector('#combo')?.textContent,
+      best: document.querySelector('#best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      stageStatus: document.querySelector('#stage')?.dataset.status,
+      overClass: document.querySelector('#stage')?.classList.contains('is-over'),
+      blocks: document.querySelectorAll('#blocks .stack-block').length,
+      moving: document.querySelectorAll('#moving .stack-block').length,
+      saved: Object.keys(localStorage).some((k) => k.includes('stack:best:easy:prism')),
+    })`);
+    console.log('  arcade-stack over:', JSON.stringify({ ...miss, ...over }));
+    check('arcade-stack: missing the stack ends the run, shows the GAME OVER summary and saves best', miss.fired !== undefined && over.modalOpen === true && over.eyebrow === 'GAME OVER' && over.title === '叠歪啦！' && (over.text ?? '').includes('叠了 2 块') && (over.text ?? '').includes('最高连击 x1') && (over.text ?? '').includes('轻松') && (over.text ?? '').includes('新纪录！') && over.modalScore === '30' && over.modalBest === '30' && over.score === '30' && over.combo === 'x1' && over.best === '30' && over.status === '完全错开啦！' && over.stageStatus === 'over' && over.overClass === true && over.blocks === 3 && over.moving === 0 && over.saved === true, JSON.stringify({ ...miss, ...over }));
+    await shoot('b4-arcade-stack-04-over.png');
+    await click('#modal-restart');
+    await sleep(240);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), blocks: document.querySelectorAll('#blocks .stack-block').length, base: document.querySelectorAll('#blocks .stack-block.is-base').length, moving: document.querySelectorAll('#moving .stack-block').length, drops: document.querySelector('#stage')?.dataset.drops, score: document.querySelector('#score')?.textContent, combo: document.querySelector('#combo')?.textContent, best: document.querySelector('#best')?.textContent, status: document.querySelector('#status')?.textContent, stageStatus: document.querySelector('#stage')?.dataset.status, overClass: document.querySelector('#stage')?.classList.contains('is-over'), tipHidden: document.querySelector('#tip')?.classList.contains('is-hidden') })`);
+    check('arcade-stack: modal restart resets the tower and keeps the best score', again.modalOpen === false && again.blocks === 1 && again.base === 1 && again.moving === 1 && again.drops === '0' && again.score === '0' && again.combo === 'x0' && again.best === '30' && again.status === '移动方块对准下方 · 点按落下' && again.stageStatus === 'playing' && again.overClass === false && again.tipHidden === false, JSON.stringify(again));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -3874,7 +4306,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 51 cards + phone preview fits', mob.cards === 51 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 55 cards + phone preview fits', mob.cards === 55 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

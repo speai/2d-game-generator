@@ -70,6 +70,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'grid-path': { name: 'One Stroke', tagline: 'One line through every cell', description: 'Trace one line through every cell from start to goal. 3 sizes, drag or tap, undo, hints.' },
   'grid-laser': { name: 'Laser Mirror', tagline: 'Rotate mirrors to steer the beam', description: 'Rotate mirrors to steer a laser into the target in three sizes, with hints and best score.' },
   'board-dice': { name: 'Yacht Dice', tagline: 'Roll, hold, score 13 categories', description: 'Roll five dice up to three times, hold picks and fill 13 categories for a 63 bonus.' },
+  'grid-fall': { name: 'Block Clear', tagline: 'Stack, drop and clear lines', description: 'Drop and rotate seven block shapes to clear lines; faster each level, with hold.' },
+  'grid-arrow': { name: 'Arrow Out', tagline: 'Clear a path for every arrow', description: 'Tap arrows to slide them off the board once unblocked; three sizes and difficulties.' },
+  'grid-pop': { name: 'Color Pop', tagline: 'Tap a group, pop the colors', description: 'Tap two or more connected same-color tiles to pop them; three sizes, goals or endless.' },
+  'arcade-stack': { name: 'Stack Master', tagline: 'Time the drop, stack higher', description: 'Drop sliding blocks near centre for perfect width and combos; three difficulties.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -131,6 +135,10 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   opening: 'Opening hole',
   assist: 'Move markers',
   assistHint: 'Score hints',
+  board: 'Board',
+  preview: 'Previews',
+  goal: 'Goal score',
+  blockStyle: 'Block style',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -221,6 +229,22 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   '限时 90 秒': '90s blitz',
   中心开局: 'Center opening',
   顶口开局: 'Top opening',
+  '5 × 5': '5 x 5',
+  '10 × 10': '10 x 10',
+  '10 × 20': '10 x 20',
+  '8 × 16': '8 x 16',
+  慢速: 'Slow',
+  快速: 'Fast',
+  烧脑: 'Brainy',
+  三块预览: 'Three previews',
+  单块预览: 'Single preview',
+  '600 分': '600 pts',
+  '1000 分': '1000 pts',
+  '1600 分': '1600 pts',
+  目标模式: 'Goal mode',
+  无尽模式: 'Endless mode',
+  实心: 'Solid',
+  棱镜: 'Prism',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

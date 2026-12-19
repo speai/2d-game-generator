@@ -5,9 +5,47 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（99 个）未开始；`@games/platform` 已通过平台桥接入全部 51 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（95 个）未开始；`@games/platform` 已通过平台桥接入全部 55 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.17.0] - 2026-12-19
+
+阶段 F 批次七（方块下落 / 箭头消除 / 同色点消 / 叠塔）：新增 4 个零运行时依赖内核 `@games/kernel-fall / kernel-arrow / kernel-pop / kernel-stack` 与 4 个原创移动端模板 `grid-fall`（方块消行）、`grid-arrow`（箭头消消）、`grid-pop`（同色点消）、`arcade-stack`（堆叠大师），模板 **51 → 55**；候选标识 `grid-tetris` 与易关联第三方商标的称谓在开工前改为中性标识 `grid-fall` /「方块消行」，全部方块、箭头、色块、舞台与图标为原创 CSS/DOM 图形或通用规则描述；修复同色点消默认描述超 Studio 90 字上限导致预览不加载的真实缺陷；全量重导出 55 份 `examples/`、补齐 4 张导出实玩截图与 `studio-04-templates-55.png`。批次指南见 `docs/24-阶段F批次七与方块箭头点消叠塔模板指南.md`。
+
+### 新增
+
+- **4 个内核（30 条单测）**：
+  - `@games/kernel-fall`（8）：7 种方块（`I/O/T/S/Z/J/L`，索引 0..6，1=O）+ 7-bag 公平发牌、`KICK_OFFSETS` 旋转踢墙、锁定延迟 450ms / 最大重置 8 次；速度 `slow/normal/fast` 基础 1000/780/560ms 且每级 ×0.85；棋盘 `10x20 / 8x16`、预览 1 / 3；消行分 `[0,100,300,500,800] × level`，每 10 行升级；命令 `shift / rotate / soft / hard / hold / pause / resume / tick`；事件 `shifted / rotated / soft / hard / held / locked / spawned / paused / resumed / over`。
+  - `@games/kernel-arrow`（7）：尺寸 5/6/7，密度 `easy/normal/hard` 目标数 `round(size² × 0.5/0.64/0.76)`，逆向生成保证有解；命令 `tap / hint / reset / tick`；被挡返回 `blocked` 并计失误、清空提示；`arrowScore = max(60, order.length×110 + size×80 − hintsUsed×140 − misses×10 − floor(elapsedMs/1000)×2)`。
+  - `@games/kernel-pop`（8）：尺寸 8/9/10，4 色，目标 600/1000/1600，模式 `goal / endless`；连通组 ≥2 得分 `n×(n−1)×10`、清盘 +500；重力塌落 + 空列左移；`reset` 恢复同一初始盘面且不改 rng；最大连通组提示。
+  - `@games/kernel-stack`（7）：世界宽 100、基础块宽 46 居中 `x=27`；难度 `easy/normal/hard`、样式 `solid/prism`；速度 26/38/52 × (1 + min(0.6, drops×0.02))；完美容差 2.4/1.8/1.3；完美保持宽度、连击 +1、加 `20 + min(combo−1, 5)×5`；非完美取重叠区间、连击清零、+10；重叠 <0.5 或完全错开判结束。
+- **4 个新模板（`apps/`，纯 DOM/CSS + 原创图形，无远程素材）**：
+  - `grid-fall`（端口 4223，runtime `grid-fall.js`，根 `gfall`）：棋盘格 + 活动块/虚影层各 4 个 `.gf-block`（`gf-k1..k7`）、Hold / Next 4×4 迷你预览、长按连发按钮（`bindRepeat`）、棋盘四向手势（点按旋转 / 左右平移 / 下滑软降 / 上滑硬降）、完整键盘映射；`GameLoop` 固定步长 1000/60 + 页面隐藏自动暂停；最佳分 `fall:best:<board>:<speed>`；弹窗 `GAME OVER` /「堆叠见顶！」。
+  - `grid-arrow`（4224，`grid-arrow.js`，根 `garrow`）：5/6/7 阶 `button.ga-cell`，箭头字符 `↑ → ↓ ←` + 四色 `data-dir`；点按飞出、被挡抖动并提示坐标、提示按钮标出可飞箭头（用后禁用）；rAF 计时（单帧封顶 250ms）；最佳分 `arrow:best:<size>:<difficulty>`；弹窗 `ALL CLEAR` /「清场成功！」。
+  - `grid-pop`（4225，`grid-pop.js`，根 `gpop`）：8/9/10 阶棋盘、四色渐变 + 形状符号 `● ◆ ■ ▲` 双区分；点按 ≥2 连通同色组消除并塌落左移；目标/无尽模式、最大连通组提示、重开同一盘面；最佳分 `pop:best:<size>:<goal>:<mode>`；弹窗 `GOAL CLEARED` / `NO MORE MOVES`。
+  - `arcade-stack`（4226，`arcade-stack.js`，根 `gstack`）：舞台滑块 + 落块、完美正中保持宽度并累计连击（飘字 + 光晕）、非完美保留重叠宽度并显示百分比、完全错开/过窄结束；舞台/按钮/空格/Enter 落块，R 新局；实心/棱镜两种样式；最高分 `stack:best:<difficulty>:<blockStyle>`；弹窗 `GAME OVER` /「叠歪啦！」。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `grid-fall / grid-arrow / grid-pop / arcade-stack`（分类 puzzle 19→22、arcade 12→13，总数 `merge 2 / arcade 13 / puzzle 22 / board 6 / quiz 3 / casual 9 / all 55`），通用 glyph 49→53（末四位 `消箭色叠`），新增选项键 `board / preview / goal / blockStyle` 与英文选项标签；英文模板名 `Block Clear / Arrow Out / Color Pop / Stack Master` 与关键词全部描述性通用词；根 `package.json` 版本升至 `0.17.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/adapt-smoke.mjs`（`#board / #board / #board / #stage`）、`scripts/e2e-studio.mjs`（Phase A 51→55、FLOW 末尾 4 项 + Phase B 4 段离线实玩）同步接入。
+- **合规与数据**：`docs/data/games-catalog.mjs` 四行（`C3-01` 改名 `grid-fall`「方块消行」、`C1-17 grid-arrow`、`C2-02 grid-pop`、`C3-06 arcade-stack`）P2→P0，`npm run catalog` 刷新（P0 55 / P2 95 / P3 23 / cfg 1,249 / looks 7,494 / variants 471）；`docs/04` A7 同步改名；`docs/19`、`docs/20` 补记批次七命名规避与原创素材准入；`npm run compliance` 通过（1111 文本 / 55 examples / 115 依赖，0 命中 / 0 警告，依赖分布不变）。
+- **示例与截图**：`examples/` 新增 4 份（`grid-fall-midnight-8x16-fast.html` 76.4KB、`grid-arrow-mint-5x5-hard.html` 64.1KB、`grid-pop-cream-8x8-endless.html` 64.6KB、`arcade-stack-ember-easy-prism.html` 65.4KB），`npm run examples` 用最新 Studio 合成器与运行时重导出 55/55；`docs/screenshots/` 新增 `exported-grid-fall.png`、`exported-grid-arrow.png`、`exported-grid-pop.png`、`exported-arcade-stack.png`（780×1688）与 `studio-04-templates-55.png`（1440×900，共 74 张）。
+
+### 修复
+
+- **同色点消默认描述超出 Studio 90 字上限导致预览停留在 loading（真实缺陷）**：`grid-pop` 的 `defDescription` 原为 100 字，选中后 `refreshValidation()` 返回 false，`refreshPreview()` 直接返回且无错误提示，e2e 在等待默认配置写入 `srcdoc` 时超时；已将默认描述压缩为 85 字并重建 Studio，同步修正新增英文文案长度以通过 i18n 长度测试。
+- **类型检查**：`grid-arrow/src/boot.ts` 闭包内赋值的 `lastBlocked` 被 TS 窄化为 `never`，改为直接从 `res.events` 取 `blocked` 坐标；`grid-fall/src/boot.ts` 的 `buildGrid` 结果断言为 `HTMLDivElement[][]`。
+- **堆叠大师舞台缺难度标记（e2e 第二轮暴露）**：`arcade-stack/src/boot.ts` 只设置 `dataset.style`，漏设 `dataset.difficulty`，e2e 启动断言读到 `undefined`；已补齐 `stageEl.dataset.difficulty = cfg.difficulty` 并重建 `build:runtimes`、`arcade-stack` app、Studio（dist 内 runtime 同步）与 55 份 examples。
+
+### 变更
+
+- `scripts/check-budgets.mjs` 的 runtime 总硬上限由 4MB 调整为 5MB（55 个 runtime 合计 4160.0KB，单包 700KB 上限与 Studio 200KB 上限不变，逐包平均 76.4→75.6KB），warn 阈值保持 2.5MB。
+- 根 `package.json` 版本升至 `0.17.0`，`build` 追加 4 个新 app；`package-lock.json` 因 8 个新 workspace（4 个内核 + 4 个 app）链接更新。
+- 同步 `README.md`、`docs/01`、`docs/03`、`docs/04`、`docs/05`、`docs/06`、`docs/07`、`docs/08`、`docs/09`、`docs/10`、`docs/11`、`docs/19`、`docs/20`，新增 `docs/24`。
+
+### 验证与边界
+
+- `npm run typecheck` 通过；`npm test` **83 文件 874/874 通过**（+4 文件 30 条）；`npm run build` 成功（55 runtime 合计 **4160.0KB**，新 4 个 61.9–74.2KB；55 app + Studio）；`ONLY_GAME=grid-fall,grid-arrow,grid-pop,arcade-stack node scripts/adapt-smoke.mjs` **172 runs / 0 flagged**；全量 `npm run adapt:smoke` **2376 runs / 0 flagged**（matrix 1265 + safe 165 + rotate 110 + dpr 110 + resize 110 + stress 165 + modal 165 + touch 4 + theme 55 + sound 55 + a11y 55 + zoom 110 + studio 7）
+- `npm run e2e:studio` **1118/1118 通过**；`npm run compliance` **PASS**（1111 文本 / 55 examples / 115 依赖，0 命中 0 警告）；`npm run budget` **0 fail / 3 warn**（Studio gzip 56.8KB / raw 164.9KB；55 runtime 合计 4160.0KB；55 示例全部 ≤ 700KB，新 4 个 64.1–76.4KB；warn 仍为 `2048.js` 627.2KB、runtimes 总量、`2048-midnight-4096.html` 629.1KB/TTI 1055ms）；`npm run build:pages` **59 文件 4.22MB**；`npm run catalog` 刷新成功；`examples/` 55 份 4.17MB（最大 629.1KB）；`docs/screenshots/` 74 张。
+- **如实边界**：① 无头 Chromium 自动化，真机观察不在验收范围；② APK（缺 JDK / Android SDK 36）与 iOS 工程（需 macOS）仍未编译；③ 4 个新模板为薄内核 + 通用规则小游戏（方块消行 7 种方块 × 两种棋盘 × 三档速度 × 预览 1/3，箭头消消 5/6/7 阶 × 三档密度，同色点消 8/9/10 阶 × 三档目标分 × 目标/无尽，堆叠大师 三档难度 × 两种样式），不含联网排行/服务端存档/每日挑战/真实美术素材包；④ 英文名 `Block Clear / Arrow Out / Color Pop / Stack Master` 仅用于 Studio 英文界面，全部图形/图标/文案为原创 CSS/DOM 或通用规则描述，`grid-fall` 刻意不使用在售方块下落游戏商标名；CNIPA 官方商标近似检索与商业上架前法务复核仍为 P2 项；⑤ 阶段 F 其余 P2 候选（95 个）与阶段 G 生态（`@games/cloud` 接入、文档站、贡献者演练、主题市场、迁移工具）未开始。
 
 ## [0.16.0] - 2026-12-19
 

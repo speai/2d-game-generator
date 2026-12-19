@@ -1,0 +1,20 @@
+{
+  "id": "grid-arrow",
+  "name": "箭头消消",
+  "tagline": "给箭头让出一条路",
+  "description": "点亮棋盘上的箭头，让它沿箭头方向滑出棋盘；前方被其他箭头挡住就走不了。支持 5×5、6×6、7×7 三档棋盘与三档难度，每局都保证有解，带提示与计时。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 6,
+    "difficulty": "normal"
+  }
+}

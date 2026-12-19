@@ -66,6 +66,10 @@ const TEMPLATES = [
   { app: 'apps/grid-path', out: 'apps/studio/public/runtimes/grid-path.js' },
   { app: 'apps/grid-laser', out: 'apps/studio/public/runtimes/grid-laser.js' },
   { app: 'apps/board-dice', out: 'apps/studio/public/runtimes/board-dice.js' },
+  { app: 'apps/grid-fall', out: 'apps/studio/public/runtimes/grid-fall.js' },
+  { app: 'apps/grid-arrow', out: 'apps/studio/public/runtimes/grid-arrow.js' },
+  { app: 'apps/grid-pop', out: 'apps/studio/public/runtimes/grid-pop.js' },
+  { app: 'apps/arcade-stack', out: 'apps/studio/public/runtimes/arcade-stack.js' },
 ];
 
 const viteBin = [
