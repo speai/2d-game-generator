@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -8,6 +8,7 @@ import {
   DialogController,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   createStateTower,
@@ -31,7 +32,7 @@ export interface BootTowerConfig {
 
 export function bootTower({ brand, game }: BootTowerConfig): void {
   const cfg = normalizeConfigTower(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'battle' });
   const bestSlot = `tower-defense:best:${cfg.difficulty}:${cfg.towers}`;
   let bestScore = store.load<number>(bestSlot, 0);

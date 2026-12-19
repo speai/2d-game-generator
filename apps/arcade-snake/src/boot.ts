@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   kernelSnake,
@@ -37,7 +38,7 @@ function dirFromSwipe(dx: number, dy: number): SnakeDir | null {
 
 export function bootSnake({ brand, game }: BootSnakeConfig): void {
   const cfg = normalizeConfigSnake(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `snake:best:${cfg.size}:${cfg.speed}:${cfg.wrap ? 1 : 0}`;
   let best = store.load<number>(bestSlot, 0);

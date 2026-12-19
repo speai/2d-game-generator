@@ -22,7 +22,7 @@ function makeFakeHost(overrides: any = {}) {
       for (const fn of events.get(name + ':' + type) ?? []) fn(ev);
     },
   });
-  const win = target('win');
+  const win: any = target('win');
   const doc: any = target('doc');
   doc.hidden = false;
   const metaTheme = { attrs: {} as Record<string, string>, setAttribute(k: string, v: string) { this.attrs[k] = v; } };
@@ -182,6 +182,19 @@ describe('@games/platform web driver', () => {
     const ms = createWebPlatform(broken.host).getStorage();
     ms.setItem('a', '1');
     expect(ms.getItem('a')).toBe('1');
+  });
+
+  it('uses window.localStorage in real browser hosts (navigator has no localStorage)', () => {
+    const f = makeFakeHost();
+    delete f.nav.localStorage;
+    f.win.localStorage = f.localStorage;
+    const s = createWebPlatform(f.host).getStorage();
+    s.setItem('prefs', '{"muted":true}');
+    expect(f.store.get('prefs')).toBe('{"muted":true}');
+    expect(s.getItem('prefs')).toBe('{"muted":true}');
+    s.removeItem('prefs');
+    expect(f.store.has('prefs')).toBe(false);
+    expect(s.getItem('prefs')).toBeNull();
   });
 });
 

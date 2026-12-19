@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import { kernelMemory, normalizeConfigMemory, type ConfigMemory, type StateMemory } from '@games/kernel-memory';
 
@@ -47,7 +48,7 @@ export function bootMemory({ brand, game }: BootMemoryConfig): void {
   const cfg = normalizeConfigMemory(game);
   const theme = normalizeTheme(game?.theme);
   const emojis = EMOJI_SETS[theme];
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `memory:best:${cfg.pairs}`;
   let bestMoves = store.load<number>(bestSlot, 0);

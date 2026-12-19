@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import {
   $,
@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
   watchReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   DEATH_Y,
@@ -74,7 +75,7 @@ const PACE_LABEL: Record<SuikaPace, string> = { relaxed: '舒缓', normal: '标�
 
 export function bootSuika({ brand, game }: BootSuikaConfig): void {
   const cfg = normalizeConfigSuika(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `suika:best:${cfg.pace}:${cfg.guide ? 'g' : 'n'}`;
   let best = store.load<number>(bestSlot, 0);

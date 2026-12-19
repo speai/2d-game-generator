@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import {
   $,
@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
   watchReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   WORLD_H,
@@ -101,7 +102,7 @@ export function dailySeedForDate(key: string): number {
 
 export function bootSlice({ brand, game }: BootSliceConfig): void {
   const cfg = normalizeConfigSlice(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `slice:best:${cfg.speed}:${cfg.bombs}`;
   let best = store.load<number>(bestSlot, 0);

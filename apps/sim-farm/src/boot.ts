@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -8,6 +8,7 @@ import {
   AudioDirector,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   CROPS,
@@ -43,7 +44,7 @@ interface FarmSave {
 export function bootFarm({ brand, game }: BootFarmConfig): void {
   ensureLiveRegion(document);
   const cfg = normalizeConfigFarm(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const saveSlot = `sim-farm:save:${cfg.size}:${cfg.season}`;
 

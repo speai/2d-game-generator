@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import {
   $,
   setText,
@@ -10,6 +10,7 @@ import {
   hapticCue,
   prefersReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   createStateJump,
@@ -42,7 +43,7 @@ function clamp(v: number, lo: number, hi: number): number {
 
 export function bootJump({ brand, game }: BootJumpConfig): void {
   const cfg: ConfigJump = normalizeConfigJump(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `arcade-jump:best:${cfg.difficulty}:${cfg.hero}`;
   let best = store.load<number>(bestSlot, 0);

@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   canPlace,
@@ -71,7 +72,7 @@ function miniHtml(piece: BlockPiece): string {
 export function bootBlock({ brand, game }: BootBlockConfig): void {
   const cfg = normalizeConfigBlock(game);
   const { size } = cfg;
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `block:best:${cfg.size}:${cfg.shapes}:${cfg.mode}`;
   let bestScore = store.load<number>(bestSlot, 0);

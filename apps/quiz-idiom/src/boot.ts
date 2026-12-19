@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   IDIOM_BANK_LABEL,
@@ -29,7 +30,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 export function bootIdiom({ brand, game }: BootIdiomConfig): void {
   const cfg = normalizeConfigIdiom(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `idiom:best:${cfg.bank}:${cfg.count}`;
   let bestCorrect = store.load<number>(bestSlot, 0);

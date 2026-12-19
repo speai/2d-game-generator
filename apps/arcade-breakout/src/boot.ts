@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import {
   $,
@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
   watchReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   WORLD_H,
@@ -51,7 +52,7 @@ interface Palette {
 
 export function bootBreakout({ brand, game }: BootBreakoutConfig): void {
   const cfg = normalizeConfigBreakout(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `breakout:best:${cfg.layout}:${cfg.speed}:${cfg.powerups ? 'on' : 'off'}`;
   let best = store.load<number>(bestSlot, 0);

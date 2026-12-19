@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage, classifySwipe } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause, classifySwipe } from '@games/core';
 import { kernel2048, type Direction, type Event2048, type State2048 } from '@games/kernel-2048';
 import { createStage } from '@games/render';
 import {
@@ -22,6 +22,7 @@ import {
   watchReducedMotion,
   type BrandConfig,
   type ThemeName,
+  platformStorage,
 } from '@games/ui';
 import { BoardView } from './board-view';
 import { paletteFor } from './palettes';
@@ -88,7 +89,7 @@ export async function boot2048(config: Game2048RuntimeConfig): Promise<void> {
   const SAVE_SLOT = `${brand.id}-save`;
   const PREFS_SLOT = `${brand.id}-prefs`;
 
-  const saveStore = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const saveStore = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
 
   // ---------- preferences ----------
   const savedPrefs = saveStore.load<Partial<Prefs>>(PREFS_SLOT, {});

@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   createStateRoguelikeGrid,
@@ -35,7 +36,7 @@ const DIRS: Record<string, { dx: number; dy: number }> = {
 
 export function bootDungeon({ brand, game }: BootDungeonConfig): void {
   const cfg = normalizeConfigRoguelikeGrid(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'mystery' });
   const bestSlot = `roguelike-grid:best:${cfg.dungeon}:${cfg.enemies}`;
   let bestScore = store.load<number>(bestSlot, 0);

@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import {
   $,
   pulseClass,
@@ -8,6 +8,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   IDLE_PACES,
@@ -82,7 +83,7 @@ export function bootIdle({ brand, game }: BootIdleConfig): void {
   const cfg = normalizeConfigIdle(game);
   const theme = IDLE_THEMES[cfg.theme];
   const pace = IDLE_PACES[cfg.pace];
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const saveSlot = `idle:save:${cfg.theme}:${cfg.pace}`;
 

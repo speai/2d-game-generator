@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   kernelGomoku,
@@ -29,7 +30,7 @@ const AI_LABEL: Record<GomokuAi, string> = { easy: '轻松', normal: '标准', h
 
 export function bootGomoku({ brand, game }: BootGomokuConfig): void {
   const cfg = normalizeConfigGomoku(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const winsSlot = `gomoku:wins:${cfg.size}:${cfg.ai}:${cfg.first}`;
   let wins = store.load<number>(winsSlot, 0);

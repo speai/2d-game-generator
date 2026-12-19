@@ -9,6 +9,7 @@
  *  - optional native Fullscreen API toggle (#btn-fullscreen) where supported,
  *  - keeping meta theme-color + iOS status-bar style in sync with the skin.
  */
+import { getPlatform, initPlatform } from './platform';
 
 export interface SystemChrome {
   themeColor: string;
@@ -42,6 +43,12 @@ export function syncSystemChrome(color: string, dark: boolean, doc: Document = d
   doc
     .querySelector<HTMLMetaElement>('meta[name="apple-mobile-web-app-status-bar-style"]')
     ?.setAttribute('content', chrome.statusBarStyle);
+  // Also notify the active platform driver so native shells update the OS status bar.
+  try {
+    getPlatform().setStatusBarTheme(chrome.themeColor, dark);
+  } catch {
+    // platform bridge is best-effort; the DOM updates above already succeeded
+  }
 }
 
 /**
@@ -53,6 +60,7 @@ export function syncSystemChrome(color: string, dark: boolean, doc: Document = d
 export function installMobileShell(doc: Document = document): void {
   const win = doc.defaultView;
   if (!win) return;
+  initPlatform();
   const root = doc.documentElement as HTMLElement & { __gamesMobileShell?: boolean };
   if (root.__gamesMobileShell) return;
   root.__gamesMobileShell = true;

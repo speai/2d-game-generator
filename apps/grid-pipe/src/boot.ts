@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   PIPE_E,
@@ -53,7 +54,7 @@ export function bootPipe({ brand, game }: BootPipeConfig): void {
   const limitSec = game?.limitSec === 60 || game?.limitSec === 120 ? game.limitSec : 0;
   const limitMs = limitSec * 1000;
 
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `pipe:best:${size}:${limitSec}`;
   let bestMoves = store.load<number>(bestSlot, 0);

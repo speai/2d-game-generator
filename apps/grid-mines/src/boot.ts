@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   CELL_FLAG,
@@ -43,7 +44,7 @@ function fmtTime(ms: number): string {
 
 export function bootMines({ brand, game }: BootMinesConfig): void {
   const difficulty = normalizeConfigMines(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `mines:best:${difficulty}`;
   let bestTime = store.load<number>(bestSlot, 0);

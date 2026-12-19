@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   kernel2248,
@@ -42,7 +43,7 @@ function dirFromSwipe(dx: number, dy: number, diagonals: boolean): Dir2248 | nul
 
 export function boot2248({ brand, game }: Boot2248Config): void {
   const cfg = normalizeConfig2248(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `2248:best:${cfg.size}:${cfg.target}:${cfg.diagonals ? 8 : 4}`;
   let best = store.load<number>(bestSlot, 0);

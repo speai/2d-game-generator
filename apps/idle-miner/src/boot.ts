@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -8,6 +8,7 @@ import {
   AudioDirector,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import { formatIdle, type IdleState } from '@games/idle';
 import {
@@ -39,7 +40,7 @@ const TOOL_NAMES = ['木柄镐', '铁镐', '钢镐', '合金钻', '激光钻', '
 export function bootMiner({ brand, game }: BootMinerConfig): void {
   ensureLiveRegion(document);
   const cfg = normalizeConfigMiner(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const saveSlot = `idle-miner:save:${cfg.richness}:${cfg.mode}`;
   const def = defineMiner(cfg);

@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   dailyScope,
@@ -41,7 +42,7 @@ const COLOR_NAMES = ['', '珊瑚圆', '琥珀方', '薄荷三角', '晴空六边
 
 export function bootMatch3({ brand, game }: BootMatch3Config): void {
   const cfg = normalizeConfigMatch3(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `match3:best:${cfg.size}:${cfg.colors}:${cfg.moves}:${cfg.target}`;
   let best = store.load<number>(bestSlot, 0);

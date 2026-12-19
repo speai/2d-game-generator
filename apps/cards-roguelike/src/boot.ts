@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import { cardDef } from '@games/deck';
 import {
@@ -29,7 +30,7 @@ export interface BootCardsConfig {
 
 export function bootCards({ brand, game }: BootCardsConfig): void {
   const cfg = normalizeConfigCards(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `cards-roguelike:best:${cfg.hero}:${cfg.difficulty}`;
   let bestScore = store.load<number>(bestSlot, 0);

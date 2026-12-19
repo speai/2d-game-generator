@@ -4,6 +4,7 @@
  * (theme / mute / restart / prefs persistence), toast and a tiny WebAudio synth.
  */
 import { AudioDirector, type AudioDirectorOptions, type ToneOptions as AudioToneOptions } from '@games/audio';
+import type { PlatformDriver } from '@games/platform';
 import {
   DARK_THEMES,
   applyBrandToDocument,
@@ -15,6 +16,7 @@ import {
   type ThemeName,
 } from './index';
 import { installMobileShell, syncSystemChrome } from './mobile';
+import { initPlatform, setActivePlatform } from './platform';
 
 export { haptic } from './a11y';
 
@@ -84,6 +86,12 @@ export interface ChromeBridge {
   onRestart?(): void;
   /** Called after mute toggled (apply to your Sfx instance). */
   onMute?(muted: boolean): void;
+  /** Hardware/browser back. Return true when consumed (e.g. closed a modal). */
+  onBack?(): boolean | void;
+  /** Host visibility changes (Capacitor app state or web visibilitychange). */
+  onVisibility?(visible: boolean): void;
+  /** App returned to foreground. */
+  onResume?(): void;
 }
 
 export interface ChromeInit {
@@ -92,6 +100,8 @@ export interface ChromeInit {
   bridge?: ChromeBridge;
   /** Optional AudioDirector; GameChrome keeps its mute state in sync with the persisted prefs. */
   audio?: AudioDirector;
+  /** Optional platform driver override (defaults to the shared web/Capacitor driver). */
+  platform?: PlatformDriver;
 }
 
 interface Prefs {
@@ -106,6 +116,8 @@ interface Prefs {
  */
 export class GameChrome {
   readonly brand: BrandConfig;
+  /** Active platform driver (web/PWA or Capacitor); templates can use it for share/back/storage. */
+  readonly platform: PlatformDriver;
   theme: ThemeName;
   muted: boolean;
 
@@ -114,6 +126,7 @@ export class GameChrome {
   private readonly prefsSlot: string;
   private readonly audio?: AudioDirector;
   private toastTimer: number | undefined;
+  private readonly cleanups: Array<() => void> = [];
 
   constructor(init: ChromeInit) {
     this.brand = init.brand;
@@ -128,6 +141,18 @@ export class GameChrome {
     this.muted = prefs.muted === true;
     this.audio?.setMuted(this.muted, { silent: true });
 
+    if (init.platform) setActivePlatform(init.platform);
+    this.platform = initPlatform();
+    if (this.bridge.onVisibility) {
+      this.cleanups.push(this.platform.onVisibility((visible) => this.bridge.onVisibility?.(visible)));
+    }
+    if (this.bridge.onResume) {
+      this.cleanups.push(this.platform.onResume(() => this.bridge.onResume?.()));
+    }
+    if (this.bridge.onBack) {
+      this.cleanups.push(this.platform.onBack(() => this.bridge.onBack?.() === true));
+    }
+
     installMobileShell(document);
     applyBrandToDocument(this.brand);
     applyTheme(this.theme);
@@ -137,6 +162,22 @@ export class GameChrome {
     document.querySelector('#btn-theme')?.addEventListener('click', () => this.cycleTheme());
     document.querySelector('#btn-sound')?.addEventListener('click', () => this.toggleMute());
     document.querySelector('#btn-restart')?.addEventListener('click', () => this.bridge.onRestart?.());
+  }
+
+  /** Detach platform listeners and release the driver. Games normally live for the page lifetime. */
+  dispose(): void {
+    for (const off of this.cleanups.splice(0)) {
+      try {
+        off();
+      } catch {
+        // ignore
+      }
+    }
+    try {
+      this.platform.dispose();
+    } catch {
+      // ignore
+    }
   }
 
   setTheme(next: ThemeName): void {

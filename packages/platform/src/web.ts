@@ -47,15 +47,21 @@ function createMemoryStorage(): PlatformStorage {
   };
 }
 
-function createSafeStorage(nav: any): PlatformStorage {
+function createSafeStorage(win: any, nav: any): PlatformStorage {
   let raw: any = null;
-  try {
-    raw = nav?.localStorage ?? null;
-    const probe = '__games_storage_probe__';
-    raw?.setItem(probe, '1');
-    raw?.removeItem(probe);
-  } catch {
-    raw = null;
+  const candidates: Array<() => any> = [() => win?.localStorage, () => nav?.localStorage];
+  for (const pick of candidates) {
+    try {
+      const candidate = pick();
+      if (!candidate) continue;
+      const probe = '__games_storage_probe__';
+      candidate.setItem(probe, '1');
+      candidate.removeItem(probe);
+      raw = candidate;
+      break;
+    } catch {
+      // try the next host location (browsers expose localStorage on window; some webviews on navigator)
+    }
   }
   if (!raw) return createMemoryStorage();
   const memory = createMemoryStorage();
@@ -250,7 +256,7 @@ export function createWebPlatform(host?: WebHost): PlatformDriver {
       return { ok: false, method: 'unavailable', reason: 'no-share-api' };
     },
     getStorage() {
-      if (!storage) storage = createSafeStorage(h.navigator);
+      if (!storage) storage = createSafeStorage(h.win, h.navigator);
       return storage;
     },
     dispose() {

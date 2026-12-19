@@ -5,8 +5,32 @@
 ## [Unreleased]
 
 - 真机听感/触感与屏幕人工验收待人工确认；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（寻物叙事变体、模拟经营扩展等）未开始；`@games/platform` 尚未替换旧 `mobile.ts`；合成大西瓜尚未回改 `@games/physics`。
+- 阶段 F 持续项：其余 P2 候选品类（寻物叙事变体、模拟经营扩展等）未开始；`@games/platform` 已通过平台桥接入全部 39 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）；合成大西瓜尚未回改 `@games/physics`。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
+
+## [0.12.0] - 2026-12-19
+
+平台适配层接入与底座加固：不改玩法、不加模板，把 0.8.0 已交付的 `@games/platform` 通过 `@games/ui` 平台桥真正接入全部 39 个模板（存档 / 触感 / 状态栏主题 / 生命周期钩子），并修复接入时暴露的 Web 存储驱动真实缺陷。
+
+### 新增
+
+- **`@games/ui` 平台桥（`packages/ui/src/platform.ts`）**：封装 `@games/platform` 单例，导出 `getPlatform()`（懒创建，优先 Capacitor 否则 Web）、`getActivePlatform()`（不触发创建）、`setActivePlatform(driver | null)`（替换时 `dispose()` 旧驱动并重置 init 标记）、`initPlatform()`（幂等，`init()` 抛错不阻断启动）、`platformStorage(prefix)`（前缀 + 底层存储，抛错/配额溢出回退内存；底层正常时不读内存，避免多标签页删除后旧值复活；`PlatformStorageAdapter` 与 core `SaveStore` 结构兼容）、`platformHaptic(driver, cue)`；`packages/ui` 新增依赖 `@games/platform: "*"`。
+- **`GameChrome` 扩展（`packages/ui/src/kit.ts`）**：新增 `readonly platform: PlatformDriver`、`ChromeInit.platform?`、`dispose()`；`ChromeBridge` 新增可选 `onBack()`（返回 `true` 表示已消费）、`onVisibility(visible)`、`onResume()`，仅当模板提供钩子时才向驱动注册监听（不额外增加 Web history 哨兵）；构造时接入平台单例并调用 `initPlatform()`。
+- **`Haptics` 平台化（`packages/ui/src/a11y.ts`）**：`HapticsEnv` 新增 `platform?: () => PlatformDriver | null`；`cue(kind)` 优先 `driver.haptic(kind)`、`raw(pattern)` 走原始数组；共享 `haptics` 单例已接入；reduced-motion、节流与异常降级保持。
+- **`syncSystemChrome()` / `installMobileShell()`（`packages/ui/src/mobile.ts`）**：更新 DOM meta 后调用 `getPlatform().setStatusBarTheme(themeColor, dark)`；`installMobileShell()` 调用 `initPlatform()`。
+- **39 个模板统一迁移**：所有 `apps/*/src/boot.ts` 由 `new SaveStore(browserStorage(...))` 改为 `new SaveStore(platformStorage(...))`，移除 `browserStorage` 导入；`packages/ui/src/index.ts` 导出平台桥 API 与 `PlatformStorageAdapter`。
+- **单测**：新增 `packages/ui/test/platform.test.ts` 5 条（init 幂等/抛错隔离、前缀存储、存储抛错回退内存、`syncSystemChrome` 转发、`Haptics` 经平台派发/reduced-motion/异常降级）；`packages/platform/test/platform.test.ts` 新增 1 条真实浏览器 `window.localStorage` 回归测试（12→13 条）；全仓 **64 文件 750 条**。
+
+### 修复
+
+- **Web 存储驱动读错对象（`packages/platform/src/web.ts`）**：0.8.0 的 `createSafeStorage(nav)` 只读 `navigator.localStorage`，而真实浏览器把 `localStorage` 暴露在 `window` 上，导致 `getStorage()` 静默退化为内存。修复为依次探测 `window.localStorage`、`navigator.localStorage`（探针读写通过才采用，否则回退内存），修复 e2e 中 `memory` / `idiom` / `runner` 三条持久化断言失败（首次 784/3 fail → 修复后 787/0 fail）。
+
+### 验证与变更
+
+- `npm run typecheck` 通过；`npm test` **64 文件 750 条全过**；`npm run build` 成功（39 runtime + 39 app + Studio）；`npm run e2e:studio` **787 passed / 0 failed**；全量 `npm run adapt:smoke` **1688 runs / 0 flagged**。
+- `npm run budget` **0 fail / 3 warn**（Studio gzip 47.8KB / raw 137.2KB；39 runtime 合计 3117.9KB；warn：`2048.js` 627.2KB、runtimes 总量超 2560KB 建议线、`2048-midnight-4096.html` 628.9KB/TTI 1055ms）；`npm run build:pages` 43 文件 **3.18MB**；`examples/` 39 份共 3.12MB（最大 628.9KB，其余 ≤82KB）。
+- 新增 `docs/18-平台适配层接入与底座加固指南.md`；同步 README / CHANGELOG / docs 01/02/03/05/07/10/11；根 `package.json` / `package-lock.json` 版本 `0.12.0`。
+- **如实边界**：无头 Chromium 自动化验证，Web/PWA 路径由 e2e、adapt、单测覆盖；Capacitor 的 `StatusBar/Haptics/App` 分支由注入式单测覆盖，**未在 Android/iOS 真机重新构建验收**；`mobile.ts` 中纯 DOM 全屏壳/手势防护仍保留；39 模板尚未加分享按钮或统一返回键语义；`@games/cloud` 未接入、合成大西瓜未回改 `@games/physics`。
 
 ## [0.11.0] - 2026-12-18
 

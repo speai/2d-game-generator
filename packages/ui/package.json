@@ -9,6 +9,7 @@
     "./ui.css": "./src/ui.css"
   },
   "dependencies": {
-    "@games/audio": "*"
+    "@games/audio": "*",
+    "@games/platform": "*"
   }
 }

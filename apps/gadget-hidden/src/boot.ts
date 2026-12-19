@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   createStateHidden,
@@ -38,7 +39,7 @@ function fmtTime(ms: number): string {
 
 export function bootHidden({ brand, game }: BootHiddenConfig): void {
   const cfg = normalizeConfigHidden(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `gadget-hidden:best:${cfg.scene}:${cfg.items}`;
   let bestScore = store.load<number>(bestSlot, 0);

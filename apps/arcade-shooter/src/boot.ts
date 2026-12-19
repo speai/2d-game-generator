@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import {
   $,
@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
   watchReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   WORLD_H,
@@ -64,7 +65,7 @@ interface Particle {
 
 export function bootShooter({ brand, game }: BootShooterConfig): void {
   const cfg = normalizeConfigShooter(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `shooter:best:${cfg.difficulty}:${cfg.density}:${cfg.powerups ? 'on' : 'off'}`;
   let best = store.load<number>(bestSlot, 0);

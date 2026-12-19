@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import {
   $,
@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
   watchReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   BIRD_R,
@@ -52,7 +53,7 @@ interface Palette {
 
 export function bootDodge({ brand, game }: BootDodgeConfig): void {
   const difficulty = normalizeConfigDodge(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `dodge:best:${difficulty}`;
   let best = store.load<number>(bestSlot, 0);

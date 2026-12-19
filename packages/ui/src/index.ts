@@ -131,3 +131,13 @@ export {
   systemChromeFor,
   type SystemChrome,
 } from './mobile';
+
+export {
+  getActivePlatform,
+  getPlatform,
+  initPlatform,
+  platformHaptic,
+  platformStorage,
+  setActivePlatform,
+  type PlatformStorageAdapter,
+} from './platform';

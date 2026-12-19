@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -8,6 +8,7 @@ import {
   DialogController,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   createProgress,
@@ -40,7 +41,7 @@ const SWIPE_MIN = 22;
 export function bootSokoban({ brand, game }: BootSokobanConfig): void {
   const { pack: packId, undo: undoAllowed } = normalizeConfigSokoban(game);
   const pack = SOKOBAN_PACKS[packId];
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const slot = progressSlot(`sokoban:${packId}`);
 

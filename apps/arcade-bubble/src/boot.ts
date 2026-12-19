@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import {
   $,
@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
   watchReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   BUBBLE_COLOR_HEX,
@@ -55,7 +56,7 @@ interface Palette {
 
 export function bootBubble({ brand, game }: BootBubbleConfig): void {
   const cfg = normalizeConfigBubble(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `bubble:best:${cfg.colors}:${cfg.pushEvery}:${cfg.guide ? 'g' : 'n'}`;
   let best = store.load<number>(bestSlot, 0);

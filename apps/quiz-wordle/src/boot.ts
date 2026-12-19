@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   dailyScope,
@@ -44,7 +45,7 @@ const MARK_RANK: Record<WordleMark, number> = { miss: 1, present: 2, hit: 3 };
 export function bootWordle({ brand, game }: BootWordleConfig): void {
   const cfg = normalizeConfigWordle(game);
   const kernelConfig = { lang: cfg.lang, length: cfg.length, tries: cfg.triesMax } as const;
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `wordle:best:${cfg.lang}:${cfg.length}:${cfg.triesMax}`;
   let bestTries = store.load<number>(bestSlot, 0);

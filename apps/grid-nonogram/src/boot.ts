@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   createInitialState,
@@ -28,7 +29,7 @@ export interface BootNonogramConfig {
 
 export function bootNonogram({ brand, game }: BootNonogramConfig): void {
   const cfg = normalizeConfigNonogram(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `nonogram:best:${cfg.size}:${cfg.pack}`;
   let bestMoves = store.load<number>(bestSlot, 0);

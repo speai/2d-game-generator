@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import {
   $,
@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
   watchReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   PONG_AI_W,
@@ -65,7 +66,7 @@ interface TrailDot {
 
 export function bootPong({ brand, game }: BootPongConfig): void {
   const cfg: ConfigPong = normalizeConfigPong(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `arcade-pong:best:${cfg.ai}:${cfg.target}`;
   let best = store.load<number>(bestSlot, 0);

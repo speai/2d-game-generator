@@ -1,4 +1,4 @@
-import { SaveStore, browserStorage } from '@games/core';
+import { SaveStore } from '@games/core';
 import {
   $,
   setText,
@@ -9,6 +9,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   kernelWater,
@@ -41,7 +42,7 @@ const HINT_MS = 1600;
 
 export function bootWater({ brand, game }: BootWaterConfig): void {
   const cfg = normalizeConfigWater(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
 
   let bestLevel = store.load<number>('water:bestLevel', 1);

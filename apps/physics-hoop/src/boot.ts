@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import { ballisticPoint } from '@games/physics';
 import {
@@ -11,6 +11,7 @@ import {
   newSeed,
   hapticCue,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   HOOP_FLOOR_Y,
@@ -86,7 +87,7 @@ function fmtClock(ms: number): string {
 
 export function bootHoop({ brand, game }: BootHoopConfig): void {
   const cfg: ConfigHoop = normalizeConfigHoop(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'calm' });
   const bestSlot = `physics-hoop:best:${cfg.distance}:${cfg.mode}`;
   let best = store.load<number>(bestSlot, 0);

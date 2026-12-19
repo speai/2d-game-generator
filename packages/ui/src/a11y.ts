@@ -4,6 +4,8 @@
  * - haptics with semantic cues, reduced-motion disablement, throttling and safe fallback.
  * - polite aria-live announcer used for score/modal summaries.
  */
+import type { PlatformDriver } from '@games/platform';
+import { getActivePlatform } from './platform';
 
 export interface MotionMediaQueryList {
   matches: boolean;
@@ -66,6 +68,8 @@ const CUE_PATTERNS: Readonly<Record<HapticCue, number | readonly number[]>> = {
 
 export interface HapticsEnv {
   vibrate?: (pattern: number | number[]) => boolean;
+  /** Optional platform driver (Capacitor haptics / web vibrate). Takes precedence over `vibrate`. */
+  platform?: () => PlatformDriver | null;
   reducedMotion?: () => boolean;
   now?: () => number;
 }
@@ -93,7 +97,7 @@ export class Haptics {
   private canPulse(): boolean {
     try {
       if (this.env.reducedMotion?.() === true) return false;
-      if (!this.env.vibrate) return false;
+      if (!this.env.vibrate && !this.resolvePlatform()) return false;
       const now = this.env.now?.() ?? Date.now();
       if (now - this.lastAt < this.minIntervalMs) return false;
       this.lastAt = now;
@@ -115,9 +119,25 @@ export class Haptics {
     return undefined;
   }
 
+  private resolvePlatform(): PlatformDriver | null {
+    try {
+      return this.env.platform?.() ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   /** Fire a semantic haptic cue. Returns true when the device accepted it. */
   cue(kind: HapticCue): boolean {
     if (!this.canPulse()) return false;
+    const platform = this.resolvePlatform();
+    if (platform) {
+      try {
+        return platform.haptic(kind) !== false;
+      } catch {
+        return false;
+      }
+    }
     const pattern = CUE_PATTERNS[kind];
     const vibrate = this.resolveVibrate();
     if (!vibrate) return false;
@@ -132,6 +152,14 @@ export class Haptics {
   /** Raw pattern escape hatch (legacy `haptic(pattern)`), still throttled and motion-aware. */
   raw(pattern: number | number[]): boolean {
     if (!this.canPulse()) return false;
+    const platform = this.resolvePlatform();
+    if (platform) {
+      try {
+        return platform.haptic(typeof pattern === 'number' ? [pattern] : [...pattern]) !== false;
+      } catch {
+        return false;
+      }
+    }
     const vibrate = this.resolveVibrate();
     if (!vibrate) return false;
     try {
@@ -143,9 +171,10 @@ export class Haptics {
   }
 }
 
-/** Shared default instance (browser navigator + live reduced-motion check). */
+/** Shared default instance (browser navigator + active platform driver + live reduced-motion check). */
 export const haptics = new Haptics({
   env: {
+    platform: () => getActivePlatform(),
     reducedMotion: () => prefersReducedMotion(),
     now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()),
   },

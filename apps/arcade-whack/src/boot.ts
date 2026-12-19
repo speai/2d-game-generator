@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import {
   WHACK_COLS,
   kernelWhack,
@@ -30,6 +30,7 @@ import {
   watchReducedMotion,
   type BrandConfig,
   type ThemeName,
+  platformStorage,
 } from '@games/ui';
 import { CRITTER_LABEL, CRITTER_SVG } from './art';
 
@@ -73,7 +74,7 @@ export function bootWhack(config: GameWhackRuntimeConfig): void {
   const SAVE_SLOT = `${brand.id}-save`;
   const PREFS_SLOT = `${brand.id}-prefs`;
 
-  const saveStore = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const saveStore = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
 
   // ---------- preferences ----------
   const savedPrefs = saveStore.load<Partial<Prefs>>(PREFS_SLOT, {});

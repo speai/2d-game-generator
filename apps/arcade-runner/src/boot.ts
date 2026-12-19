@@ -1,4 +1,4 @@
-import { GameLoop, SaveStore, bindVisibilityPause, browserStorage } from '@games/core';
+import { GameLoop, SaveStore, bindVisibilityPause } from '@games/core';
 import { VirtualStage } from '@games/render/virtual-stage';
 import {
   $,
@@ -12,6 +12,7 @@ import {
   prefersReducedMotion,
   watchReducedMotion,
   type BrandConfig,
+  platformStorage,
 } from '@games/ui';
 import {
   dailyScope,
@@ -89,7 +90,7 @@ const GOLD_DARK = '#b97a14';
 
 export function bootRunner({ brand, game }: BootRunnerConfig): void {
   const cfg = normalizeConfigRunner(game);
-  const store = new SaveStore(browserStorage(brand.storagePrefix ?? 'games:'));
+  const store = new SaveStore(platformStorage(brand.storagePrefix ?? 'games:'));
   const sfx = new AudioDirector({ music: 'pulse' });
   const bestSlot = `runner:best:${cfg.speed}:${cfg.density}:${cfg.doubleJump ? '2j' : '1j'}`;
   let best = store.load<number>(bestSlot, 0);
