@@ -25,6 +25,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Compliance gate (names, assets, licenses)
+        run: npm run compliance
+
       - name: Build runtimes, apps and studio
         run: npm run build
 

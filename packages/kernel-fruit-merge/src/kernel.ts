@@ -1,4 +1,5 @@
 import { Rng, fnv1a, type GameKernel, type StepResult } from '@games/core';
+import { addBody, createWorld, stepWorld } from '@games/physics';
 import type {
   CommandFruitMerge,
   ConfigFruitMerge,
@@ -63,13 +64,15 @@ const PACE_TABLE: Readonly<Record<FruitMergePace, { cooldownMs: number; dangerMs
 };
 
 const SUBSTEP_MS = 4;
-const REST_FLOOR = 0.12;
 const REST_WALL = 0.2;
 const REST_PAIR = 0.06;
-const GROUND_FRICTION = 0.86;
+const WORLD_DAMPING = 0.3;
 const MAX_SPEED = 1500;
-const MERGE_SLOP = 0.6;
+// Same-level fruits merge when they touch (a small contact tolerance covers the
+// physics solver's resting slop; unlike the old overlap threshold it never misses a touch).
+const MERGE_TOUCH = 0.5;
 const MAX_PASSES = 8;
+const WORLD_BOUNDS = { left: WALL_L, top: -10000, right: WALL_R, bottom: FLOOR_Y };
 
 export function normalizeConfigFruitMerge(config: ConfigFruitMerge = {}): NormalizedFruitMergeConfig {
   const pace: FruitMergePace = config.pace === 'relaxed' || config.pace === 'brisk' ? config.pace : 'normal';
@@ -115,44 +118,6 @@ function clampSpeed(f: FruitMergeFruit): void {
   else if (f.vy < -MAX_SPEED) f.vy = -MAX_SPEED;
 }
 
-function resolveCollisions(fruits: FruitMergeFruit[]): void {
-  const n = fruits.length;
-  for (let iter = 0; iter < 2; iter++) {
-    for (let i = 0; i < n; i++) {
-      const a = fruits[i] as FruitMergeFruit;
-      for (let j = i + 1; j < n; j++) {
-        const b = fruits[j] as FruitMergeFruit;
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const rs = a.r + b.r;
-        const d2 = dx * dx + dy * dy;
-        if (d2 >= rs * rs) continue;
-        const dist = Math.sqrt(d2) || 0.0001;
-        const nx = dx / dist;
-        const ny = dy / dist;
-        const overlap = rs - dist;
-        const ma = a.r * a.r;
-        const mb = b.r * b.r;
-        const total = ma + mb;
-        const shareA = mb / total;
-        const shareB = ma / total;
-        a.x -= nx * overlap * shareA;
-        a.y -= ny * overlap * shareA;
-        b.x += nx * overlap * shareB;
-        b.y += ny * overlap * shareB;
-        const rvn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-        if (rvn < 0) {
-          const jImp = (-(1 + REST_PAIR) * rvn) / (1 / ma + 1 / mb);
-          a.vx -= (nx * jImp) / ma;
-          a.vy -= (ny * jImp) / ma;
-          b.vx += (nx * jImp) / mb;
-          b.vy += (ny * jImp) / mb;
-        }
-      }
-    }
-  }
-}
-
 interface MergeOutcome {
   fruits: FruitMergeFruit[];
   nextId: number;
@@ -184,7 +149,7 @@ function mergePasses(
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const rs = a.r + b.r;
-        if (dx * dx + dy * dy >= (rs - MERGE_SLOP) * (rs - MERGE_SLOP)) continue;
+        if (dx * dx + dy * dy >= (rs + MERGE_TOUCH) * (rs + MERGE_TOUCH)) continue;
         const from = a.level;
         const mx = (a.x + b.x) / 2;
         const my = (a.y + b.y) / 2;
@@ -337,42 +302,43 @@ export const kernelFruitMerge: GameKernel<StateFruitMerge, CommandFruitMerge, Ev
     const h = dt / 1000 / steps;
 
     for (let s = 0; s < steps; s++) {
-      // Integrate.
-      for (const f of fruits) {
-        f.vy += GRAVITY * h;
-        clampSpeed(f);
-        f.x += f.vx * h;
-        f.y += f.vy * h;
-      }
-      // Walls and floor.
-      for (const f of fruits) {
-        if (f.x - f.r < WALL_L) {
-          f.x = WALL_L + f.r;
-          if (f.vx < 0) f.vx = -f.vx * REST_WALL;
-        } else if (f.x + f.r > WALL_R) {
-          f.x = WALL_R - f.r;
-          if (f.vx > 0) f.vx = -f.vx * REST_WALL;
-        }
-        if (f.y + f.r > FLOOR_Y) {
-          f.y = FLOOR_Y - f.r;
-          if (f.vy > 0) f.vy = -f.vy * REST_FLOOR;
-          f.vx *= GROUND_FRICTION;
-          if (f.vy > -12 && f.vy < 0) f.vy = 0;
-        }
-      }
-      // Merges.
-      const m = mergePasses(fruits, nextId, score, merges, bestLevel, events);
+      // 先结算上一步/上次合并留下的同色重叠，再由 @games/physics 统一做积分、边界与圆体碰撞。
+      let m = mergePasses(fruits, nextId, score, merges, bestLevel, events);
       fruits = m.fruits;
       nextId = m.nextId;
       score = m.score;
       merges = m.merges;
       bestLevel = m.bestLevel;
-      // Approximate damping & collision response (convincing weight, low jitter).
+
+      const world = createWorld(WORLD_BOUNDS, {
+        gravity: GRAVITY,
+        restitution: REST_PAIR,
+        wallRestitution: REST_WALL,
+        damping: WORLD_DAMPING,
+        iterations: 2,
+      });
       for (const f of fruits) {
-        f.vx *= 1 - 0.4 * h;
-        f.vy *= 1 - 0.15 * h;
+        addBody(world, { x: f.x, y: f.y, r: f.r, vx: f.vx, vy: f.vy, mass: f.r * f.r, tag: String(f.id) });
       }
-      resolveCollisions(fruits);
+      stepWorld(world, h);
+      for (let i = 0; i < fruits.length; i++) {
+        const f = fruits[i] as FruitMergeFruit;
+        const b = world.bodies[i];
+        if (!b) continue;
+        f.x = b.x;
+        f.y = b.y;
+        f.vx = b.vx;
+        f.vy = b.vy;
+        clampSpeed(f);
+      }
+
+      // 物理步中新产生的接触若仍未分开，则在同一步内完成合并与连锁合并。
+      m = mergePasses(fruits, nextId, score, merges, bestLevel, events);
+      fruits = m.fruits;
+      nextId = m.nextId;
+      score = m.score;
+      merges = m.merges;
+      bestLevel = m.bestLevel;
     }
 
     let anyOver = false;

@@ -1,6 +1,6 @@
 {
   "name": "games",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -21,6 +21,8 @@
     "adapt:smoke": "node scripts/adapt-smoke.mjs",
     "rebrand": "node scripts/rebrand.mjs",
     "catalog": "node scripts/build-game-catalog.mjs",
+    "compliance": "node scripts/check-compliance.mjs",
+    "examples": "vite-node scripts/export-examples.ts",
     "e2e:studio": "node scripts/e2e-studio.mjs",
     "budget": "node scripts/check-budgets.mjs",
     "build:pages": "node scripts/build-pages.mjs",

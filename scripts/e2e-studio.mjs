@@ -787,6 +787,55 @@ async function main() {
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
 
+  // ---------- compliance: acknowledgement gate + terms dialog ----------
+  console.log('\n-- studio: compliance acknowledgement + terms --');
+  const ackInit = await evalJson(`({
+    ack: Boolean(document.querySelector('#compliance-ack')),
+    termsBtn: Boolean(document.querySelector('#btn-terms')),
+    termsDialog: Boolean(document.querySelector('#terms-dialog')),
+    genDisabled: document.querySelector('#btn-generate')?.disabled,
+    cfgDisabled: document.querySelector('#btn-config')?.disabled,
+    pwaDisabled: document.querySelector('#btn-pwa')?.disabled,
+    shareDisabled: document.querySelector('#btn-share')?.disabled,
+    meta: document.querySelector('#export-meta')?.textContent ?? '',
+    note: document.querySelector('#compliance-note')?.textContent ?? '',
+  })`);
+  check(
+    'compliance: export buttons start gated until acknowledgement (share link stays free)',
+    ackInit.ack && ackInit.termsBtn && ackInit.termsDialog && ackInit.genDisabled === true && ackInit.cfgDisabled === true && ackInit.pwaDisabled === true && ackInit.shareDisabled === false && ackInit.meta.includes('勾选合规确认'),
+    JSON.stringify(ackInit),
+  );
+  await click('#btn-terms');
+  await waitFor(`document.querySelector('#terms-dialog')?.open === true`, 3000, 'terms dialog open');
+  const termsInfo = await evalJson(`({
+    open: document.querySelector('#terms-dialog')?.open === true,
+    title: document.querySelector('#terms-title')?.textContent ?? '',
+    body: document.querySelector('.terms-dialog__body')?.textContent ?? '',
+  })`);
+  check(
+    'compliance: terms dialog explains local-only tool, publisher responsibility, logo rights, license and pre-release checks',
+    termsInfo.open && termsInfo.title.includes('使用条款与合规声明') && termsInfo.body.includes('不上传') && termsInfo.body.includes('本地图标') && termsInfo.body.includes('THIRD_PARTY_NOTICES.md') && termsInfo.body.includes('国家知识产权局'),
+    JSON.stringify({ ...termsInfo, body: termsInfo.body.slice(0, 120) }),
+  );
+  await shoot('e2e-studio-compliance-terms.png');
+  await click('#terms-close');
+  await waitFor(`document.querySelector('#terms-dialog')?.open === false`, 3000, 'terms dialog closed');
+  check('compliance: closing terms dialog works without changing acknowledgement', (await evalJson(`({ open: document.querySelector('#terms-dialog')?.open === true, ack: document.querySelector('#compliance-ack')?.checked === true })`)).open === false);
+  await click('#compliance-ack');
+  await sleep(80);
+  const ackState = await evalJson(`({
+    ack: document.querySelector('#compliance-ack')?.checked === true,
+    genDisabled: document.querySelector('#btn-generate')?.disabled,
+    cfgDisabled: document.querySelector('#btn-config')?.disabled,
+    pwaDisabled: document.querySelector('#btn-pwa')?.disabled,
+    meta: document.querySelector('#export-meta')?.textContent ?? '',
+  })`);
+  check(
+    'compliance: checking acknowledgement enables exports and restores export meta',
+    ackState.ack && ackState.genDisabled === false && ackState.cfgDisabled === false && ackState.pwaDisabled === false && ackState.meta.startsWith('导出：'),
+    JSON.stringify(ackState),
+  );
+
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); window.scrollBy(0, -20); true`);
   await sleep(300);
   await shoot('b2-studio-01-templates.png');
@@ -843,6 +892,14 @@ async function main() {
   await sleep(200);
   await evaluate(`window.scrollTo(0, 0); true`);
 
+  const ensureComplianceAck = async () => {
+    const checked = await evaluate(`Boolean(document.querySelector('#compliance-ack')?.checked)`);
+    if (!checked) {
+      await click('#compliance-ack');
+      await sleep(80);
+    }
+  };
+
   // blob capture hook
   await evaluate(`(() => {
     const orig = URL.createObjectURL.bind(URL);
@@ -884,6 +941,7 @@ async function main() {
     }
 
     await evaluate(`window.__prevBlob = window.__lastBlob`);
+    await ensureComplianceAck();
     const genOk = await click('#btn-generate');
     check(`${f.id}: generate button clicked`, genOk === true);
     await waitFor(
@@ -1046,6 +1104,7 @@ async function main() {
     window.__cfgBlob = null;
     return true;
   })()`);
+  await ensureComplianceAck();
   await click('#btn-config');
   await waitFor(`!!window.__cfgBlob`, 4000, 'config blob');
   const configText = await evaluate(`window.__cfgBlob.text()`);
@@ -1119,6 +1178,7 @@ async function main() {
     window.__prevBlob = null;
   })()`);
   const pwaId = await evaluate(`document.querySelector('#in-id')?.value ?? ''`);
+  await ensureComplianceAck();
   const pwaBtnInfo = await evalJson(`(() => { const b = document.querySelector('#btn-pwa'); return b ? { text: b.textContent, disabled: b.disabled } : null; })()`);
   check('PWA: export button present and enabled', Boolean(pwaBtnInfo) && pwaBtnInfo.disabled === false && pwaBtnInfo.text.includes('PWA'), JSON.stringify(pwaBtnInfo));
   const pwaClick = await click('#btn-pwa');

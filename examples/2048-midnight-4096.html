@@ -2,12 +2,14 @@
 <html lang="zh-CN" data-theme="midnight">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#070b18" />
     <meta name="description" content="滑动合并相同数字，看看你能不能合出 2048。" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Nebula 4096" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no, date=no" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2360a5fa%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22system-ui%2C-apple-system%2C&#39;PingFang%20SC&#39;%2C&#39;Microsoft%20YaHei&#39;%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22800%22%20fill%3D%22%23051226%22%3EN%3C%2Ftext%3E%3C%2Fsvg%3E" />
     <title>Nebula 4096 · 五乘五 · 冲 4096</title>
   </head>
@@ -1050,7 +1052,7 @@ fn mainFragment(
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-`;function m0(){const e=window.__GAME_CONFIG__,t=e?.brand??{};return{brand:{id:typeof t.id=="string"&&/^[a-z0-9][a-z0-9-]*$/.test(t.id)?t.id:"my-2048",name:typeof t.name=="string"&&t.name.trim()?t.name.trim().slice(0,40):"2048",tagline:typeof t.tagline=="string"?t.tagline.slice(0,80):"",description:typeof t.description=="string"?t.description.slice(0,200):"",defaultTheme:typeof t.defaultTheme=="string"?t.defaultTheme:"cream",themeColors:t.themeColors&&typeof t.themeColors=="object"?t.themeColors:{},storagePrefix:typeof t.storagePrefix=="string"?t.storagePrefix:"games:"},game:sd(e?.game)}}function g0(){const r=document.createElement("style");r.dataset.gameStyles="",r.textContent=[Sd,wd,Ed].join(`
+`;function m0(){const e=window.__GAME_CONFIG__,t=e?.brand??{};return{brand:{id:typeof t.id=="string"&&/^[a-z0-9][a-z0-9-]*$/.test(t.id)?t.id:"my-2048",name:typeof t.name=="string"&&t.name.trim()?t.name.trim().slice(0,40):"数字合并",tagline:typeof t.tagline=="string"?t.tagline.slice(0,80):"",description:typeof t.description=="string"?t.description.slice(0,200):"",defaultTheme:typeof t.defaultTheme=="string"?t.defaultTheme:"cream",themeColors:t.themeColors&&typeof t.themeColors=="object"?t.themeColors:{},storagePrefix:typeof t.storagePrefix=="string"?t.storagePrefix:"games:"},game:sd(e?.game)}}function g0(){const r=document.createElement("style");r.dataset.gameStyles="",r.textContent=[Sd,wd,Ed].join(`
 `),document.head.appendChild(r)}function _0(r){const e=r instanceof Error?r.message:String(r),t=document.getElementById("game-root")??document.body;t.innerHTML="";const s=document.createElement("pre");s.style.cssText="margin:24px;white-space:pre-wrap;font:14px/1.6 system-ui,sans-serif;color:#b91c1c",s.textContent=`游戏启动失败：${e}`,t.appendChild(s)}async function x0(){try{const r=m0();g0();const e=document.getElementById("game-root")??document.body;e.innerHTML=p0,await f0(r)}catch(r){console.error("[game] failed to boot",r),_0(r)}}x0(),z.add(cp),z.mixin(fe,up),z.add(oh),z.add(ch),z.mixin(fe,Zg),z.add(vh,xh),z.add(bh);const y0=Object.freeze(Object.defineProperty({__proto__:null},Symbol.toStringTag,{value:"Module"})),b0=Object.freeze(Object.defineProperty({__proto__:null},Symbol.toStringTag,{value:"Module"}))})();
 </script>
   </body>

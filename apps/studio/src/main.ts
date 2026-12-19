@@ -196,6 +196,13 @@ root.innerHTML = /* html */ `
       <p class="preview-foot">预览跑在沙盒里，不读写你的浏览器存档；导出后存档正常工作。</p>
     </div>
     <div class="export-card">
+      <div class="compliance-ack">
+        <label class="compliance-ack__label" for="compliance-ack">
+          <input id="compliance-ack" type="checkbox" />
+          <span>我已阅读并同意使用条款，确认名称、图标与素材均为原创或已获授权</span>
+        </label>
+        <button id="btn-terms" class="link-btn" type="button">查看《使用条款与合规声明》</button>
+      </div>
       <button id="btn-generate" class="btn btn--primary btn--block" type="button">生成并下载 HTML</button>
       <div class="export-row">
         <button id="btn-config" class="btn btn--ghost" type="button">下载配置 JSON</button>
@@ -218,6 +225,21 @@ root.innerHTML = /* html */ `
   </aside>
 </main>
 <footer class="foot">开源白标底座：改 <code>game.config.json</code> 就能换皮；想上新品，往模板库里加一个模板即可。</footer>
+<dialog id="terms-dialog" class="terms-dialog" aria-labelledby="terms-title">
+  <div class="terms-dialog__inner">
+    <h2 id="terms-title">使用条款与合规声明</h2>
+    <div class="terms-dialog__body">
+      <p><b>1. 工具性质：</b>本生成器在你的浏览器本地合成单文件 HTML / 配置 JSON / PWA 安装套件，不上传游戏内容，也不提供托管、分发或应用商店上架服务。</p>
+      <p><b>2. 发布者责任：</b>游戏名称、副标题、描述、题库、图标及导入素材均由你提供并对外发布。请确保其为原创或已取得合法授权，不得使用他人商标、角色形象、字体、图片、音频或受著作权保护的内容，不得冒充官方或误导用户。</p>
+      <p><b>3. 本地图标：</b>应用图标仅在浏览器内读取并用于 favicon / PWA 图标，不会上传服务器；选择图标即表示你确认拥有其著作权或合法授权，请自行留存授权证明。</p>
+      <p><b>4. 开源许可：</b>模板运行时遵循仓库根目录 LICENSE 与 THIRD_PARTY_NOTICES.md；你另行加入的第三方字体、音频、图片或题库请先登记来源与许可。</p>
+      <p><b>5. 发布前自查：</b>商业上架前请对最终名称完成商标近似检索（如国家知识产权局官方检索）并复核全部素材授权；因自定义名称、图标与内容引发的争议，由发布者依法承担责任。</p>
+    </div>
+    <form method="dialog" class="terms-dialog__actions">
+      <button id="terms-close" class="btn btn--ghost" type="submit">我已了解</button>
+    </form>
+  </div>
+</dialog>
 `;
 
 // ---------- elements ----------
@@ -253,6 +275,9 @@ const previewError = qs<HTMLDivElement>('#preview-error');
 const previewTplChip = qs<HTMLSpanElement>('#preview-tpl');
 const exportMeta = qs<HTMLSpanElement>('#export-meta');
 const resultEl = qs<HTMLDivElement>('#result');
+const complianceAck = qs<HTMLInputElement>('#compliance-ack');
+const termsDialog = qs<HTMLDialogElement>('#terms-dialog');
+const termsBtn = qs<HTMLButtonElement>('#btn-terms');
 const generateBtn = qs<HTMLButtonElement>('#btn-generate');
 const configBtn = qs<HTMLButtonElement>('#btn-config');
 const shareBtn = qs<HTMLButtonElement>('#btn-share');
@@ -504,13 +529,20 @@ function validationError(): string | null {
 
 function refreshValidation(): boolean {
   const error = validationError();
+  const acked = complianceAck.checked;
   formError.hidden = !error;
   formError.textContent = error ?? '';
-  generateBtn.disabled = Boolean(error);
-  configBtn.disabled = Boolean(error);
-  pwaBtn.disabled = Boolean(error);
-  exportMeta.textContent = `导出：${studio.id || '—'}.html`;
+  generateBtn.disabled = Boolean(error) || !acked;
+  configBtn.disabled = Boolean(error) || !acked;
+  pwaBtn.disabled = Boolean(error) || !acked;
+  exportMeta.textContent = acked ? `导出：${studio.id || '—'}.html` : '导出前请勾选合规确认';
   return !error;
+}
+
+function exportAllowed(): boolean {
+  if (complianceAck.checked) return true;
+  complianceAck.focus();
+  return false;
 }
 
 function buildRuntimeConfig(): RuntimeConfig {
@@ -849,7 +881,7 @@ function showPwaResult(cfg: RuntimeConfig, zipBytes: number): void {
 let pwaing = false;
 
 async function handleDownloadPwa(): Promise<void> {
-  if (pwaing || !refreshValidation()) return;
+  if (pwaing || !refreshValidation() || !exportAllowed()) return;
   pwaing = true;
   const label = pwaBtn.textContent;
   pwaBtn.disabled = true;
@@ -881,7 +913,7 @@ async function handleDownloadPwa(): Promise<void> {
 let generating = false;
 
 async function handleGenerate(): Promise<void> {
-  if (generating || !refreshValidation()) return;
+  if (generating || !refreshValidation() || !exportAllowed()) return;
   generating = true;
   const label = generateBtn.textContent;
   generateBtn.disabled = true;
@@ -910,7 +942,7 @@ async function handleGenerate(): Promise<void> {
 }
 
 function handleDownloadConfig(): void {
-  if (!refreshValidation()) return;
+  if (!refreshValidation() || !exportAllowed()) return;
   const cfg = buildRuntimeConfig();
   const exported = {
     schema: 2,
@@ -1273,6 +1305,13 @@ generateBtn.addEventListener('click', () => void handleGenerate());
 configBtn.addEventListener('click', handleDownloadConfig);
 shareBtn.addEventListener('click', () => void copyShareLink());
 pwaBtn.addEventListener('click', () => void handleDownloadPwa());
+complianceAck.addEventListener('change', refreshValidation);
+termsBtn.addEventListener('click', () => {
+  if (!termsDialog.open) termsDialog.showModal();
+});
+termsDialog.addEventListener('click', (event) => {
+  if (event.target === termsDialog) termsDialog.close();
+});
 window.addEventListener('hashchange', () => {
   if (location.hash === lastHash) return;
   const payload = readShareFromLocation();

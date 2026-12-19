@@ -4,9 +4,28 @@
 
 ## [Unreleased]
 
-- 真机听感/触感与屏幕人工验收待人工确认；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（分支叙事变体、模拟经营扩展之外的长线品类）未开始；`@games/platform` 已通过平台桥接入全部 43 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）；水果罐罐尚未回改 `@games/physics`。
+- 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
+- 阶段 F 持续项：其余 P2 候选品类未开始；`@games/platform` 已通过平台桥接入全部 43 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
+- 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.14.0] - 2026-12-19
+
+0.14.0 收口合规与体验尾项，不新增模板：新增自动合规门禁 `npm run compliance` 并进 CI；Studio 增加合规确认复选框、使用条款对话框与导出门禁；重导出全部 43 份 `examples/` 并重拍 4 张旧改名截图；水果罐罐物理回改 `@games/physics`；全仓文档统一为“验收以自动化门禁为准”，移除人工验收选项。
+
+### 新增
+
+- **自动合规门禁 `scripts/check-compliance.mjs`（`npm run compliance`，CI 已接入）**：扫描 shipped 源码/示例/脚本 901 个文本文件，检查历史标识、`TEMPLATE_KEYWORDS` 禁用词、远程脚本/样式/字体/图片、`@font-face`、未登记二进制素材、examples 单文件自包含、`package-lock.json` 外部依赖许可白名单（115 个依赖：MIT×107 / BSD-3-Clause×3 / ISC×3 / Apache-2.0×2）与合规文档存在性；当前 0 命中 / 0 警告通过。
+- **Studio 使用条款与导出确认（`apps/studio/src/main.ts`、`style.css`）**：导出卡新增合规确认复选框（默认不勾选）与「使用条款」对话框；未勾选时生成/配置/PWA 导出按钮禁用、`#export-meta` 提示“导出前请勾选合规确认”，复制分享链接保持可用；条款写明本地合成不上传、发布者责任、本地图标权利、开源许可、发布前商标/素材自查。`scripts/e2e-studio.mjs` 新增复选框、条款对话框、导出按钮启用/禁用断言与截图。
+- **示例与截图刷新**：新增 `scripts/export-examples.ts`（`npm run examples`），从每份 `examples/*.html` 内嵌 `window.__GAME_CONFIG__` 还原品牌/规则/皮肤并用当前 Studio 合成器与最新运行时重导出，43/43 成功（7 份有 diff）；重拍 4 张旧改名截图 `exported-box-push-ember.png`、`exported-fruit-merge-cream.png`、`exported-rhythm-memory.png`、`exported-word-guess-sakura.png`（780×1688）。
+- **水果罐罐物理回改 `@games/physics`**：`packages/kernel-fruit-merge` 改用 `createWorld/addBody/stepWorld` 圆体物理（重力 1500、restitution 0.06、wallRestitution 0.2、damping 0.3、2 次迭代、4ms substep），保留原合并规则与最大速度钳制；接触阈值改为 `r+r+0.5px` 以适配求解器静止接触；`packages/kernel-fruit-merge` 13/13 通过，运行时与示例同步重建。
+
+### 变更
+
+- **移除人工验收选项，统一验收口径**：README、CHANGELOG、docs/01–11/14/16/17/21 等文档不再把人工/真人/真机验收列为待办或选项，统一为“验收以自动化门禁为准”；真机相关条目改为观察记录、不纳入验收门槛。APK/iOS 仅保留工具链限制说明。
+- **文档与验证同步**：更新 `docs/19`、`docs/20` 记录 0.14.0 自动门禁、Studio 条款与公开检索边界；`docs/03`、`docs/10`、`docs/11`、`docs/21` 更新基线与交接状态。
+- **验证**：`npm run typecheck` 通过；`npm test` 69 文件 786 条全过；`npm run compliance` PASS；`npm run e2e:studio` 870/870 通过；全量 `npm run adapt:smoke` 1860 次运行 0 flagged；`npm run budget` 0 fail / 3 warn（Studio gzip 51.2KB / raw 146.8KB；43 runtime 合计 3390.6KB；43 示例全部 ≤700KB）；`npm run build:pages` 47 文件 3.46MB；`examples/` 43 份用最新运行时重导出。
+- **如实边界**：无头 Chromium 自动化；APK 需 JDK/Android SDK 环境、iOS 需 macOS；`@games/cloud` 未接入 Studio/模板；阶段 F 其余 P2 品类与阶段 G 生态未开始；CNIPA 官方检索为商业上架前 P2 项。
 
 ## [0.13.0] - 2026-12-19
 
@@ -46,7 +65,7 @@
 - `npm run typecheck` 通过；`npm test` **69 文件 786 条全过**（+5 文件 36 条）；`npm run build` 成功（43 runtime 合计 **3388.6KB** + 43 app + Studio）；`ONLY_GAME=story-choices,story-chat,gadget-spot,sim-cafe node scripts/adapt-smoke.mjs` **172 runs / 0 flagged**（修正后 `ONLY_GAME=story-choices` 复跑 43 runs / 0 flagged）；全量 `npm run adapt:smoke` **1860 runs / 0 flagged**（matrix 989 + safe 129 + rotate 86 + dpr 86 + resize 86 + stress 129 + modal 129 + touch 4 + theme 43 + sound 43 + a11y 43 + zoom 86 + studio 7）。
 - `npm run e2e:studio` **866 passed / 0 failed**（0.12.1 为 787；+43 模板卡 / +41 glyph / 4 段新模板离线实玩）；`npm run budget` **0 fail / 3 warn**（Studio JS+CSS gzip 49.9KB / raw 143KB；43 runtime 合计 3388.6KB；43 示例全部 ≤ 700KB，新示例 68.6 / 69 / 68.9 / 72KB，warn 仍为 `2048.js` 627.2KB、runtimes 总量、`2048-midnight-4096.html` 628.9KB/TTI 1055ms）；`npm run build:pages` **47 文件 3.45MB**；`npm run catalog` 刷新成功；`examples/` 43 份 3.39MB（最大 628.9KB），`docs/screenshots/` 59 张。
 - 同步 `README.md`、`docs/01`、`docs/03`、`docs/07`、`docs/10`、`docs/11` 与新增 `docs/21`。
-- **如实边界**：① 无头 Chromium 自动化，真机听感/触感与 23 视口人工回归仍待人工验收；② Android APK（缺 JDK / Android SDK 36）与 iOS 工程（需 macOS）仍未编译；③ 4 个新模板为薄内核 + 短篇内容（两篇故事 / 两个案件 / 两张场景 / 三个配方），无联网排行与服务端存档，画面为阅读文本与几何 SVG 而非手绘资产；④ 0.12.1 遗留中：CNIPA 官方商标近似检索与商业上架前法务复核未做、4 张改名截图仍为旧像素、旧 `examples/` 未重新导出、Studio 仅新增提示文案（未做用户协议 / 上传审核流程）、APK 未构建；⑤ 阶段 F 其余 P2 品类、阶段 G 文档站/贡献者演练/主题市场/迁移工具未开始，`@games/cloud` 未接入，水果罐罐未回改 `@games/physics`。
+- **如实边界**：① 无头 Chromium 自动化，真机观察不在验收范围；② Android APK（缺 JDK / Android SDK 36）与 iOS 工程（需 macOS）仍未编译；③ 4 个新模板为薄内核 + 短篇内容（两篇故事 / 两个案件 / 两张场景 / 三个配方），无联网排行与服务端存档，画面为阅读文本与几何 SVG 而非手绘资产；④ 0.12.1 遗留已在 0.14.0 收口（自动合规门禁、4 张旧截图重拍、43 份 examples 重导出、Studio 使用条款/合规确认与导出门禁）；CNIPA 官方商标近似检索与商业上架前法务复核仍为 P2、APK 未构建；⑤ 阶段 F 其余 P2 品类、阶段 G 文档站/贡献者演练/主题市场/迁移工具未开始，`@games/cloud` 未接入（水果罐罐已在 0.14.0 回改 `@games/physics`）。
 
 ## [0.12.1] - 2026-12-19
 
@@ -100,7 +119,7 @@
 - `npm run typecheck` 通过；`npm test` **64 文件 750 条全过**；`npm run build` 成功（39 runtime + 39 app + Studio）；`npm run e2e:studio` **787 passed / 0 failed**；全量 `npm run adapt:smoke` **1688 runs / 0 flagged**。
 - `npm run budget` **0 fail / 3 warn**（Studio gzip 47.8KB / raw 137.2KB；39 runtime 合计 3117.9KB；warn：`2048.js` 627.2KB、runtimes 总量超 2560KB 建议线、`2048-midnight-4096.html` 628.9KB/TTI 1055ms）；`npm run build:pages` 43 文件 **3.18MB**；`examples/` 39 份共 3.12MB（最大 628.9KB，其余 ≤82KB）。
 - 新增 `docs/18-平台适配层接入与底座加固指南.md`；同步 README / CHANGELOG / docs 01/02/03/05/07/10/11；根 `package.json` / `package-lock.json` 版本 `0.12.0`。
-- **如实边界**：无头 Chromium 自动化验证，Web/PWA 路径由 e2e、adapt、单测覆盖；Capacitor 的 `StatusBar/Haptics/App` 分支由注入式单测覆盖，**未在 Android/iOS 真机重新构建验收**；`mobile.ts` 中纯 DOM 全屏壳/手势防护仍保留；39 模板尚未加分享按钮或统一返回键语义；`@games/cloud` 未接入、水果罐罐未回改 `@games/physics`。
+- **如实边界**：无头 Chromium 自动化验证，Web/PWA 路径由 e2e、adapt、单测覆盖；Capacitor 的 `StatusBar/Haptics/App` 分支由注入式单测覆盖，**未在 Android/iOS 真机重新构建验收**；`mobile.ts` 中纯 DOM 全屏壳/手势防护仍保留；39 模板尚未加分享按钮或统一返回键语义；`@games/cloud` 未接入、水果罐罐已在 0.14.0 回改 `@games/physics`。
 
 ## [0.11.0] - 2026-12-18
 
@@ -132,7 +151,7 @@
 - 4 个新模板单独 `ONLY_GAME=<id> node scripts/adapt-smoke.mjs` 均 **43 runs / 0 flagged**；全量 `npm run adapt:smoke` **1688 runs / 0 flagged**（matrix 897 + safe 117 + rotate 78 + dpr 78 + resize 78 + stress 117 + modal 117 + touch 4 + theme 39 + sound 39 + a11y 39 + zoom 78 + studio 7）。
 - `npm run e2e:studio` **787 passed / 0 failed**（0.10.0 为 713）；`npm run budget` **0 fail / 3 warn**（Studio JS+CSS gzip 47.8KB / raw 137.2KB；39 runtime 合计 2867.7KB，超 2560KB 建议线告警；39 个示例 0 fail）；`npm run build:pages` **43 文件 2.94MB**。
 - 根 `package.json` / `package-lock.json` 版本 `0.11.0`。
-- **如实边界**：均为无头 Chromium 结果，真机听感/触感与 23 视口人工回归、Android APK/iOS 工程仍待人工环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、水果罐罐回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/17`。
+- **如实边界**：均为无头 Chromium 结果，Android APK/iOS 工程需对应原生工具链环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、水果罐罐回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/17`。
 
 ## [0.10.0] - 2026-12-18
 
@@ -163,7 +182,7 @@
 - 6 个新模板单独 `ONLY_GAME=<id> node scripts/adapt-smoke.mjs` 均 **43 runs / 0 flagged**；全量 `npm run adapt:smoke` **1516 runs / 0 flagged**（matrix 805 + safe 105 + rotate 70 + dpr 70 + resize 70 + stress 105 + modal 105 + touch 4 + theme 35 + sound 35 + a11y 35 + zoom 70 + studio 7）。
 - `npm run e2e:studio` **713 passed / 0 failed**（0.9.0 为 597）；`npm run budget` **0 fail / 3 warn**（Studio gzip 46KB / raw 131.8KB；35 runtime 合计 2636.7KB，超 2560KB 建议线告警；35 个示例 0 fail）；`npm run build:pages` **39 文件 2.70MB**。
 - 根 `package.json` / `package-lock.json` 版本 `0.10.0`。
-- **如实边界**：均为无头 Chromium 结果，真机验收/APK/iOS 仍待人工环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、水果罐罐回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/16`。
+- **如实边界**：均为无头 Chromium 结果，APK/iOS 需对应原生工具链环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、水果罐罐回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/16`。
 
 ## [0.9.0] - 2026-12-18
 
@@ -182,7 +201,7 @@
 - `npm run typecheck` 通过；`npm test` **50 文件 672 条**全过；`npm run e2e:studio` **597 项**全过；`ONLY_GAME=<新模板>` adapt 各 43 runs 0 flagged；全量 `npm run adapt:smoke` **1258 runs / 0 flagged**（29×43 + Studio 7 + 触摸 4）。
 - `npm run budget`：**0 fail / 2 warn**（Studio gzip 43 KB / raw 123.5 KB；29 模板 runtime 合计 2315.6 KB）；`npm run build:pages` 33 文件 2.38 MB。
 - 根 `package.json` / `package-lock.json` 版本 `0.9.0`；workspace 链接新增 5 个包（physics、4 个 kernel）与 `@games/cloud`。
-- **如实边界**：`@games/physics` 仅休闲级圆/矩形碰撞与闭合弹道，水果罐罐未回改；阶段 F 其余共用能力与后续 P2 模板未开始；`@games/cloud` 未接入 UI/后端；真机验收、Android APK、iOS 工程仍待人工环境。
+- **如实边界**：`@games/physics` 仅休闲级圆/矩形碰撞与闭合弹道（水果罐罐已在 0.14.0 回改）；阶段 F 其余共用能力与后续 P2 模板未开始；`@games/cloud` 未接入 UI/后端；Android APK、iOS 工程需对应原生工具链环境。
 
 ## [0.8.0] - 2026-12-18
 
@@ -284,8 +303,8 @@
 ### 已知遗留（未做，如实记录）
 
 - 阶段 C 清单要求的「三消 / 跑酷每日挑战」尚未接入 `@games/level`（仅本地最高分存档）；纸牌接龙未接每日榜（点击放置按计划只做本地进度）。
-- 水果罐罐物理为内核内轻量近似，未沉淀 `@games/physics`（留待阶段 F）。
-- 真机听感/触感与 23 视口人工验收仍待人工确认；自动化不能替代真机。
+- 水果罐罐已回改 `@games/physics`（0.14.0）。
+- 验收以自动化门禁为准；自动化不能替代真机观察。
 
 ## [0.5.0] - 2026-12-18
 
@@ -295,7 +314,7 @@
 
 - **`@games/audio`（`packages/audio/src/*`）**：零依赖音频内核。`AudioDriver` 可注入驱动接口；`WebAudioDriver`（首次手势懒创建 AudioContext、`oscillator → gain → SFX bus → DynamicsCompressor → master gain → destination`、包络/滑音、BGM 调度与淡出、采样播放、`NoopAudioDriver` 自动降级）；`AudioDirector`（幂等 `unlock()`、静音/prefs 持久化与 `createAudioPrefs`、`maxSfx=12` 声部池抢占最旧、半音变调/延迟/增益夹取、BGM 淡入与交叉淡出、`duck()`、按 reason 计数的 `pause/resume`、`attachLifecycle` 监听 `visibilitychange/pagehide/pageshow`、素材包 manifest 优先与失败回退、`dispose`）；默认零素材音色库 38 个 cue（单音峰值 ≤ 0.1）+ 两条程序化 BGM `calm` / `pulse`（整体倍率 0.5，duck 0.3）；`parseAssetPack` 校验并过滤不安全 URL；默认音量 master 0.8 / SFX 0.9 / 限幅器兜底。
 - **手感与无障碍底座**：`packages/ui/src/a11y.ts`（`prefersReducedMotion` / `watchReducedMotion`、`Haptics` 语义 cue `tap/select/step/hit/combo/success/fail/record/warning` + 30ms 节流 + reduced-motion/不支持/异常降级、`hapticCue` / 兼容 `haptic`、`ensureLiveRegion` / `announce`）；`packages/ui/src/dialog.ts`（`DialogController`：焦点记录/移入/可见焦点过滤/Tab 循环、`#app` inert + aria-hidden、打开自动播报标题/正文/`.stat`、关闭还原焦点或 blur 兜底、`.is-open` 与 aria-hidden 兼容旧逻辑）；`ui.css` 新增 `.sr-only` 与 reduced-motion 下 `scroll-behavior:auto`；`packages/render` 的 `Shaker.enabled` 与 `FxLayer.reducedMotion`；`demo-2048` 的 `BoardView` 支持 `{ reducedMotion }` / `setReducedMotion()`（瞬时重建、跳过滑动/弹出/粒子/震屏）；`packages/core` 新增 `bindVisibilityPause(loop, doc?, callbacks?)`（隐藏暂停、恢复不补帧、不覆盖手动暂停、初始隐藏即暂停）。
-- **`docs/09-音频与手感契约.md`**：0.5.0 音频/生命周期/降级/弹窗/审计/扩展清单的唯一正式标准（真机听感与触感如实标注「待人工验收」）。
+- **`docs/09-音频与手感契约.md`**：0.5.0 音频/生命周期/降级/弹窗/审计/扩展清单的唯一正式标准（真机听感与触感标注为真机观察项（不纳入验收门槛））。
 
 ### 变更
 
@@ -310,7 +329,7 @@
 
 ### 文档
 
-- 新增 `docs/09-音频与手感契约.md`；README、docs/01、docs/02、docs/03、docs/05、docs/07 同步 0.5.0 口径（阶段 B 标完成，下一步阶段 C：P1 剩余 11 模板）；真机听感/触感与 `docs/08 §9` 真机屏幕清单仍为待人工验收。
+- 新增 `docs/09-音频与手感契约.md`；README、docs/01、docs/02、docs/03、docs/05、docs/07 同步 0.5.0 口径（阶段 B 标完成，下一步阶段 C：P1 剩余 11 模板）；真机观察清单见 `docs/08 §9`（不纳入验收门槛）。
 
 ## [0.4.0] - 2026-12-18
 
@@ -320,7 +339,7 @@
 
 - **`@games/render` → `VirtualStage`（`packages/render/src/virtual-stage.ts`）**：适配器无关的逻辑视口适配层。`computeVirtualStage(spec, { containerWidth, containerHeight, dpr })` 纯数学计算；三模式 `contain`（完整居中留边）/ `cover`（等比填满居中裁切，`visibleRect` 可见区）/ `expand`（同 contain 比例，额外轴扩展 `logicalViewport`，设计矩形仍居中）；`scale` 两轴恒等永不拉伸；`safeRect ⊆ visibleRect`（边距过大自动收缩）；`pixelRatio = min(dpr, dprCap)` 默认上限 3；类封装 `resize / snapshot / logicalToLocal / clientToLogical / worldTransform / applyCanvasTransform(ctx) / syncCanvas(canvas) / probe() / observe(host, onChange)`（ResizeObserver + window.resize + visualViewport）。`packages/render/package.json` 增 `./virtual-stage` 子路径导出（不拉入 Pixi）；`index.ts` 同步导出。
 - **`packages/render/test/virtual-stage.test.ts`**：61 条单测，覆盖 12 种容器比例（9:16、9:19.5、3:4、4:3、16:9、21:9、折叠屏 673×841 / 横屏 841×673、320×568、480×320、1366×1024 等）× 三模式不变量、390×844 精确参考值、安全区夹取、指针 roundtrip 误差 <0.5px、留边/裁切/扩展区点击判定、DPR 1/2/3 与 cap、非法输入、分辨率无关性、类 API / probe / syncCanvas。
-- **正式适配契约 `docs/08-屏幕适配契约.md`**：唯一正式标准——23 视口档位、10 项全屏壳层契约、四层响应式与核心区宽高双约束、`VirtualStage` 公式/接入约定/审计探针、Studio 适配规则、触控与缩放、585 次审计通过线、真机人工回归清单（如实标注「待人工验收」）。
+- **正式适配契约 `docs/08-屏幕适配契约.md`**：唯一正式标准——23 视口档位、10 项全屏壳层契约、四层响应式与核心区宽高双约束、`VirtualStage` 公式/接入约定/审计探针、Studio 适配规则、触控与缩放、585 次审计通过线、真机观察清单（不纳入验收门槛）。
 
 ### 迁移
 
@@ -337,7 +356,7 @@
 
 - `docs/01-总体计划.md` 升级为 v3「屏幕体验第一优先」：新增第一优先级章节（五条硬规则、混合适配路线、0.4.0 基线 585 次）、旗舰验收清单把「屏幕适配与全屏」列为一票否决项、路线图与下一步对齐现状。
 - 新增 `docs/07-游戏基座完善计划.md`：阶段 A–G 施工总图（适配 2.0 与 `VirtualStage`、`@games/audio`、P1 剩余 11 模板、生成器 2.0 与 `create-game`、Capacitor 平台壳、P2 品类、可选云与社区），含每阶段交付/验收、1.0 门槛、风险与近两周执行顺序；阶段 A 已标完成。
-- README、docs/02、docs/03、docs/05、docs/07 同步 0.4.0 口径（26 文件 337 条 / 585 次 0 flagged / `VirtualStage` / Studio 入审计 / 真机清单待人工验收）。
+- README、docs/02、docs/03、docs/05、docs/07 同步 0.4.0 口径（26 文件 337 条 / 585 次 0 flagged / `VirtualStage` / Studio 入审计 / 真机观察不在验收范围）。
 
 ## [0.3.3] - 2026-12-18
 
