@@ -148,7 +148,7 @@ function categorySummary() {
 }
 
 function gradeBlock() {
-  const typical = { S: 'grid-match3、physics-suika、arcade-breakout、arcade-survivor、rhythm-tiles', A: 'grid-link、physics-pin、cards-solitaire、sim-restaurant、board-chess', B: 'grid-sudoku、grid-mines、quiz-math、kids-math', C: 'auto-chess（简化自走棋）' };
+  const typical = { S: 'grid-match3、physics-fruit-merge、arcade-breakout、arcade-survivor、rhythm-tiles', A: 'grid-link、physics-pin、cards-solitaire、sim-restaurant、board-chess', B: 'grid-sudoku、grid-mines、quiz-math、kids-math', C: 'auto-chess（简化自走棋）' };
   const lines = ['| 等级 | 定义 | 模板数 | 占比 | 典型模板 |', '| --- | --- | --- | --- | --- |'];
   for (const k of ['S', 'A', 'B', 'C']) {
     lines.push(`| **${GRADES[k].label}** | ${GRADES[k].desc} | ${gradeCounts[k] ?? 0} | ${pct(gradeCounts[k] ?? 0, total)} | ${typical[k]} |`);

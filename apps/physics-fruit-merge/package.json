@@ -1,0 +1,20 @@
+{
+  "name": "@games/physics-fruit-merge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4197 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/kernel-fruit-merge": "*",
+    "@games/render": "*",
+    "@games/ui": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

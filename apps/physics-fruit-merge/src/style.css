@@ -1,0 +1,54 @@
+/* 水果罐罐 — canvas stage framed like a mobile game viewport (9:16 logical 360×640) */
+
+.gsui .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gsui .stage-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.gsui .stage {
+  position: relative;
+  width: min(100%, 460px, calc((100dvh - 268px) * 0.5625));
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gsui .stage:active {
+  cursor: grabbing;
+}
+
+.gsui .stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gsui .hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  #app.gsui .stage-wrap {
+    height: 100%;
+  }
+  #app.gsui .stage {
+    width: min(100%, 460px, calc((100dvh - 100px) * 0.5625));
+  }
+}

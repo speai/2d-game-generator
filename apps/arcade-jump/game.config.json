@@ -1,6 +1,6 @@
 {
   "id": "arcade-jump",
-  "name": "跳一跳",
+  "name": "屋檐连跳",
   "tagline": "蓄力起跳 · 正中靶心",
   "description": "按住蓄力、松开起跳，在平台间连续跳跃，落点越准连击越高。",
   "defaultTheme": "cream",

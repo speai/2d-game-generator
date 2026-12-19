@@ -1,4 +1,4 @@
-/* 2248 连并 — DOM tile board with sliding + merge feedback */
+/* 数字连并 — DOM tile board with sliding + merge feedback */
 
 .g2248 .stats {
   grid-template-columns: repeat(3, 1fr);

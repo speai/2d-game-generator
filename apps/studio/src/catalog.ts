@@ -16,7 +16,7 @@ export interface SkinSpec {
 }
 
 export const SKINS: readonly SkinSpec[] = [
-  { id: 'cream', name: '奶油', mood: '暖白 · 原版手感', dark: false, bg: '#faf8ef', accent: '#f5a623', ink: '#1b1405', board: '#b9aa99' },
+  { id: 'cream', name: '奶油', mood: '暖白 · 柔和护眼', dark: false, bg: '#faf8ef', accent: '#f5a623', ink: '#1b1405', board: '#b9aa99' },
   { id: 'noir', name: '暗夜', mood: '深黑 · 霓虹高亮', dark: true, bg: '#0c0f15', accent: '#fbbf24', ink: '#1b1405', board: '#1a202b' },
   { id: 'mint', name: '薄荷', mood: '清爽 · 薄荷绿', dark: false, bg: '#f0faf7', accent: '#14b8a6', ink: '#03201c', board: '#7fb3a6' },
   { id: 'sakura', name: '樱花', mood: '甜系 · 樱花粉', dark: false, bg: '#fff5f7', accent: '#ec4899', ink: '#2a0616', board: '#e3afc0' },
@@ -43,13 +43,13 @@ export type TemplateId =
   | 'memory'
   | 'snake'
   | 'dodge'
-  | 'sokoban'
+  | 'box-push'
   | 'pipe'
   | 'block'
   | 'gomoku'
   | 'idiom'
   | 'link'
-  | 'wordle'
+  | 'word-guess'
   | 'trivia'
   | 'solitaire'
   | 'idle'
@@ -57,7 +57,7 @@ export type TemplateId =
   | 'shooter'
   | 'bubble'
   | 'match3'
-  | 'suika'
+  | 'fruit-merge'
   | 'runner'
   | 'grid-nonogram'
   | 'grid-slide'
@@ -72,7 +72,7 @@ export type TemplateId =
   | 'arcade-jump'
   | 'arcade-pong'
   | 'physics-hoop'
-  | 'rhythm-simon';
+  | 'rhythm-memory';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -96,13 +96,13 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   sudoku: 'puzzle',
   mines: 'puzzle',
   memory: 'puzzle',
-  sokoban: 'puzzle',
+  'box-push': 'puzzle',
   pipe: 'puzzle',
   block: 'puzzle',
   gomoku: 'board',
   idiom: 'quiz',
   link: 'puzzle',
-  wordle: 'quiz',
+  'word-guess': 'quiz',
   trivia: 'quiz',
   solitaire: 'board',
   idle: 'casual',
@@ -110,7 +110,7 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   shooter: 'arcade',
   bubble: 'arcade',
   match3: 'puzzle',
-  suika: 'casual',
+  'fruit-merge': 'casual',
   runner: 'arcade',
   'grid-nonogram': 'puzzle',
   'grid-slide': 'puzzle',
@@ -125,13 +125,13 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'arcade-jump': 'arcade',
   'arcade-pong': 'arcade',
   'physics-hoop': 'arcade',
-  'rhythm-simon': 'casual',
+  'rhythm-memory': 'casual',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
 export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
-  '2048': ['2048', '数字', '合并', '滑动', '益智'],
-  '2248': ['2248', '连并', '2048', '数字', '滑动', '合并'],
+  '2048': ['数字', '合并', '滑动', '益智', '方格'],
+  '2248': ['连并', '数字', '滑动', '合并', '斜滑'],
   whack: ['打地鼠', '地鼠', '反应', '手速', '街机', 'whack'],
   snake: ['贪吃蛇', '蛇', 'snake', '街机', '方向键'],
   dodge: ['穿越缝隙', '飞翔', '小鸟', '管道', 'dodge', '街机'],
@@ -139,21 +139,21 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   sudoku: ['数独', 'sudoku', '九宫格', '逻辑'],
   mines: ['扫雷', 'minesweeper', '雷', '标旗'],
   memory: ['记忆', '翻牌', '配对', 'memory', '翻翻乐'],
-  sokoban: ['推箱子', '箱子', '仓库', 'sokoban', '关卡'],
+  'box-push': ['推箱入位', '箱子', '入位', '关卡', '滑动'],
   pipe: ['接水管', '水管', '管道', '旋转', 'pipe', '连通'],
-  block: ['方块', '拼盘', '俄罗斯方块', 'block', '拼图', '消除'],
+  block: ['方块', '拼盘', 'block', '拼图', '摆块', '消除'],
   gomoku: ['五子棋', '五子', '连珠', '棋', 'gomoku', '人机', 'AI'],
   idiom: ['猜成语', '成语', '问答', 'quiz', '知识', '答题'],
   link: ['连连看', '连一连', '消除', '配对', 'link', 'onnet', '水果'],
-  wordle: ['猜词', '猜单词', 'wordle', '中英', '字母', '每日', '打卡'],
+  'word-guess': ['猜词', '猜单词', '中英', '字母', '每日', '打卡'],
   trivia: ['知识答题', '问答', '百科', '常识', 'trivia', 'quiz', '答题'],
   solitaire: ['纸牌接龙', '接龙', '纸牌', '克朗代克', 'solitaire', 'klondike', '扑克'],
   idle: ['点击放置', '放置', '挂机', '增量', 'idle', 'clicker', '转生', '经营'],
-  breakout: ['打砖块', '砖块', '弹球', '街机', 'breakout', 'arkanoid', '挡板'],
+  breakout: ['打砖块', '砖块', '弹球', '街机', '挡板', '清砖'],
   shooter: ['飞机射击', '飞机', '射击', '打飞机', '弹幕', 'shooter', 'shmup', '街机'],
-  bubble: ['泡泡龙', '泡泡', '消除', '弹珠', 'bubble', 'bust', 'puzzle', 'shot'],
-  match3: ['三消', '消消乐', '消除', '宝石', 'match3', 'match-3', 'candy', 'puzzle'],
-  suika: ['合成大西瓜', '合成', '西瓜', '水果', 'suika', 'merge', 'physics', '物理'],
+  bubble: ['彩球', '泡泡', '消除', '弹珠', 'bubble', '连消'],
+  match3: ['三消', '消除', '宝石', 'match3', 'match-3', '连锁'],
+  'fruit-merge': ['水果罐罐', '水果合成', '合成', '水果', 'merge', 'physics', '物理', '西瓜'],
   runner: ['跑酷', '2d 跑酷', '横版', '跳跃', 'runner', 'parkour', 'jump', 'endless'],
   'grid-nonogram': ['数织', 'grid-nonogram', '模板', '自定义'],
   'grid-slide': ['华容道', 'grid-slide', '模板', '自定义'],
@@ -165,10 +165,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'sim-farm': ['农场', '种植', 'sim-farm', '播种', '收获', '经营'],
   'gadget-hidden': ['寻物', '隐藏物品', 'gadget-hidden', '眼力', '找东西'],
   'roguelike-grid': ['回合地牢', '地牢', 'roguelike-grid', '迷宫', '回合制', 'roguelike'],
-  'arcade-jump': ['跳一跳', '跳跃', '蓄力', 'arcade-jump', '平台', '节奏'],
+  'arcade-jump': ['屋檐连跳', '跳跃', '蓄力', '平台', '落点', '节奏'],
   'arcade-pong': ['乒乓球', '对打', '球拍', 'arcade-pong', '人机', '街机'],
   'physics-hoop': ['投篮', '篮球', '抛射', 'physics-hoop', '抛物线', '空心'],
-  'rhythm-simon': ['节奏', '记忆', '音序', 'rhythm-simon', '西蒙', '复现'],
+  'rhythm-memory': ['节奏', '记忆', '音序', '音块', '复现'],
 };
 
 export interface ChoiceSpec {
@@ -214,9 +214,9 @@ export const TEMPLATES: readonly TemplateSpec[] = [
     kernel: 'kernel-grid',
     summary: '滑动合并相同数字，一路合到目标值。三秒上手，停不下来。',
     features: ['滑动 + 方向键操作', '合并粒子 / 震屏 / 音效', '10 步撤销 · 断点续玩 · 最高分'],
-    defName: '2048',
-    defTagline: '滑动合并，冲击 2048',
-    defDescription: '滑动合并相同数字，看看你能不能合出 2048。',
+    defName: '数字合并',
+    defTagline: '滑动合并，向更高数字进阶',
+    defDescription: '滑动合并相同数字，看看你能合到多大。',
     glyph: '2',
     toneA: '#eee4da',
     toneB: '#f2b179',
@@ -296,13 +296,13 @@ export const TEMPLATES: readonly TemplateSpec[] = [
   {
     id: '2248',
     runtime: '2248.js',
-    name: '2248 连并',
+    name: '数字连并',
     badge: '网格内核',
     kernel: 'kernel-2248',
-    summary: '2048 的加强版：3×3 到 5×5 棋盘，目标最高 8192，还能开启八向斜滑。',
+    summary: '数字合并的进阶玩法：3×3 到 5×5 棋盘，目标最高 8192，还能开启八向斜滑。',
     features: ['四向 / 八向滑动 + 方向键', '10 步撤销 · 新块弹跳 / 合并动效', '本地最高分 · 六套皮肤'],
-    defName: '2248 连并',
-    defTagline: '滑动合并，冲击 2048',
+    defName: '数字连并',
+    defTagline: '滑动合并，向上冲关',
     defDescription: '滑动合并相同数字：4×4 到 5×5、目标 2048 到 8192，还能开启八向滑动。',
     glyph: '合',
     toneA: '#ffe8c2',
@@ -333,7 +333,7 @@ export const TEMPLATES: readonly TemplateSpec[] = [
         label: '滑动方向',
         default: '0',
         choices: [
-          { value: '0', label: '四向', note: '经典 2048 手感' },
+          { value: '0', label: '四向', note: '经典四向手感' },
           { value: '1', label: '八向', note: '斜着滑也能合并' },
         ],
       },
@@ -560,16 +560,16 @@ export const TEMPLATES: readonly TemplateSpec[] = [
     toGameConfig: (a) => ({ difficulty: a.difficulty }),
   },
   {
-    id: 'sokoban',
-    runtime: 'sokoban.js',
-    name: '推箱子',
+    id: 'box-push',
+    runtime: 'box-push.js',
+    name: '推箱入位',
     badge: '网格内核',
-    kernel: 'kernel-sokoban',
-    summary: '经典仓库番：把所有箱子推到目标点。三档关卡包共 20 关，每一关都经求解器验证可解。',
+    kernel: 'kernel-box-push',
+    summary: '把所有箱子推到目标点：三档关卡包共 20 关，每一关都经求解器验证可解。',
     features: ['20 关 · 全部可解校验', '撤销 / 重开 / 滑动操作', '逐关解锁 · 进度存档'],
-    defName: '推箱子',
+    defName: '推箱入位',
     defTagline: '把箱子推到目标点',
-    defDescription: '三档关卡包共 20 关推箱子，支持撤销与滑动操作，逐关解锁自动存档。',
+    defDescription: '三档关卡包共 20 关，支持撤销与滑动操作，逐关解锁自动存档。',
     glyph: '推',
     toneA: '#fef3c7',
     toneB: '#f59e0b',
@@ -923,16 +923,16 @@ export const TEMPLATES: readonly TemplateSpec[] = [
     toGameConfig: (a) => ({ theme: a.theme, pace: a.pace }),
   },
   {
-    id: 'wordle',
-    runtime: 'wordle.js',
+    id: 'word-guess',
+    runtime: 'word-guess.js',
     name: '猜词',
     badge: '问答内核',
-    kernel: 'kernel-wordle',
+    kernel: 'kernel-word-guess',
     summary: '中英双语猜词：4/5 字长度、6 或 8 次机会，绿黄灰逐字反馈，支持每日同词与打卡日历。',
     features: ['中英双语 · 4/5 字长度', '绿黄灰逐字反馈 · 6/8 次机会', '每日同词 · 最佳步数 · 打卡日历'],
     defName: '猜词',
     defTagline: '六次机会，猜出今天的词',
-    defDescription: 'Wordle 式猜词：中英双语、4/5 字长度、6 或 8 次机会，支持每日同词与打卡。',
+    defDescription: '多语言猜词：中英双语、4/5 字长度、6 或 8 次机会，支持每日同词与打卡。',
     glyph: '词',
     toneA: '#dcfce7',
     toneB: '#22c55e',
@@ -1064,14 +1064,14 @@ export const TEMPLATES: readonly TemplateSpec[] = [
   {
     id: 'bubble',
     runtime: 'bubble.js',
-    name: '泡泡龙',
+    name: '彩球连消',
     badge: '街机内核',
     kernel: 'kernel-bubble',
-    summary: '六边形网格泡泡龙：拖动瞄准、点击发射，同色三连消除并震落悬空泡泡，天花板定期下压，可选瞄准辅助线。',
+    summary: '六边形网格彩球连消：拖动瞄准、点击发射，同色三连消除并震落悬空泡泡，天花板定期下压，可选瞄准辅助线。',
     features: ['六边形 12 列错位网格', '4/5/6 色 · 三档下压节奏', '三连消除 · 悬空震落 · 瞄准辅助线'],
-    defName: '泡泡龙',
+    defName: '彩球连消',
     defTagline: '三个同色，一起消掉',
-    defDescription: '经典泡泡龙：拖动瞄准发射，三个同色泡泡消除，震落悬空泡泡，小心天花板下压。',
+    defDescription: '拖动瞄准发射，三个同色泡泡消除，震落悬空泡泡，小心天花板下压。',
     glyph: '泡',
     toneA: '#fce7f3',
     toneB: '#ec4899',
@@ -1156,16 +1156,16 @@ export const TEMPLATES: readonly TemplateSpec[] = [
     toGameConfig: (a) => ({ size: Number(a.size), colors: Number(a.colors), moves: Number(a.moves) }),
   },
   {
-    id: 'suika',
-    runtime: 'suika.js',
-    name: '合成大西瓜',
+    id: 'fruit-merge',
+    runtime: 'fruit-merge.js',
+    name: '水果罐罐',
     badge: '物理内核',
-    kernel: 'kernel-suika',
-    summary: '物理合成大西瓜：拖动落点、松手投放水果，两个相同水果碰撞合成下一级，樱桃一路合成到西瓜，水果堆过警戒线即结束。',
+    kernel: 'kernel-fruit-merge',
+    summary: '水果罐罐：拖动落点、松手投放水果，两个相同水果碰撞合成下一级，樱桃一路合成到西瓜，水果堆过警戒线即结束。',
     features: ['真实圆形物理堆叠', '11 级水果进化 · 连锁合并', '三档节奏 · 落点辅助线'],
-    defName: '合成大西瓜',
-    defTagline: '同种水果碰一碰，合出大西瓜',
-    defDescription: '物理合成大西瓜：投放水果，两个相同水果碰撞合成下一级，从樱桃一路合到西瓜，别让水果堆过警戒线。',
+    defName: '水果罐罐',
+    defTagline: '同种水果碰一碰，合出巨型水果',
+    defDescription: '投放水果，两个相同水果碰撞合成下一级，从樱桃一路合到西瓜，别让水果堆过警戒线。',
     glyph: '合',
     toneA: '#fef3c7',
     toneB: '#f59e0b',
@@ -1611,12 +1611,12 @@ export const TEMPLATES: readonly TemplateSpec[] = [
   {
     id: 'arcade-jump',
     runtime: 'arcade-jump.js',
-    name: '跳一跳',
+    name: '屋檐连跳',
     badge: '蓄力内核',
     kernel: 'kernel-jump',
     summary: '按住蓄力、松开起跳，在随机平台间连续跳跃，落点越准连击越高。',
     features: ['3 档难度 × 3 个角色，平台间距随难度变化', '落在平台中心触发完美 +3 并累积连击', '触控长按 / 空格蓄力，最高分本地保存'],
-    defName: '跳一跳',
+    defName: '屋檐连跳',
     defTagline: '蓄力起跳 · 正中靶心',
     defDescription: '按住蓄力、松开起跳，在平台间连续跳跃，落点越准连击越高。',
     glyph: '跳',
@@ -1721,11 +1721,11 @@ export const TEMPLATES: readonly TemplateSpec[] = [
     toGameConfig: (a) => ({ distance: a.distance, mode: a.mode }),
   },
   {
-    id: 'rhythm-simon',
-    runtime: 'rhythm-simon.js',
+    id: 'rhythm-memory',
+    runtime: 'rhythm-memory.js',
     name: '节奏记忆',
     badge: '音序内核',
-    kernel: 'kernel-simon',
+    kernel: 'kernel-rhythm-memory',
     summary: '记住四个色块依次亮起的音序并完整复现，长度会越来越长。',
     features: ['3 种音色 × 舒缓 / 轻快两档节奏', '每过一轮音序自动加长一个音', '键盘 1–4 与触控点击均可输入，最高轮数本地保存'],
     defName: '节奏记忆',

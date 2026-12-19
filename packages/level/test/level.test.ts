@@ -181,6 +181,6 @@ describe('@games/level packs & progress', () => {
   });
 
   it('exposes a stable progress slot name', () => {
-    expect(progressSlot('sokoban')).toBe('sokoban:levels');
+    expect(progressSlot('box-push')).toBe('box-push:levels');
   });
 });

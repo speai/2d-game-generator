@@ -53,7 +53,7 @@
   </section>
 
   <main class="jump-wrap">
-    <div id="stage" class="jump-stage" role="application" aria-label="跳一跳画面，按住蓄力松开起跳">
+    <div id="stage" class="jump-stage" role="application" aria-label="屋檐连跳画面，按住蓄力松开起跳">
       <div id="world" class="jump-world">
         <div id="platforms" class="jump-platforms"></div>
         <div id="hero" class="jump-hero" aria-hidden="true">🦊</div>
@@ -89,7 +89,7 @@
       <button id="modal-restart" class="btn btn--primary btn--block" type="button">再来一局</button>
     </div>
   </div>
-</div>`;function Ve(){const t=window.__GAME_CONFIG__,e=t?.brand??{},s={id:typeof e.id=="string"&&/^[a-z0-9][a-z0-9-]*$/.test(e.id)?e.id:"my-arcade-jump",name:typeof e.name=="string"&&e.name.trim()?e.name.trim().slice(0,40):"跳一跳",tagline:typeof e.tagline=="string"?e.tagline.slice(0,80):"",description:typeof e.description=="string"?e.description.slice(0,200):"",defaultTheme:typeof e.defaultTheme=="string"?e.defaultTheme:"cream",themeColors:e.themeColors&&typeof e.themeColors=="object"?e.themeColors:{},storagePrefix:typeof e.storagePrefix=="string"?e.storagePrefix:"games:"},r=t?.game??{},o=r.difficulty==="easy"||r.difficulty==="normal"||r.difficulty==="hard"?r.difficulty:void 0,c=r.hero==="fox"||r.hero==="penguin"||r.hero==="robot"?r.hero:void 0;return{brand:s,game:{difficulty:o,hero:c}}}function $e(){const a=document.createElement("style");a.dataset.gameStyles="",a.textContent=[Rt,Bt,Vt].join(`
+</div>`;function Ve(){const t=window.__GAME_CONFIG__,e=t?.brand??{},s={id:typeof e.id=="string"&&/^[a-z0-9][a-z0-9-]*$/.test(e.id)?e.id:"my-arcade-jump",name:typeof e.name=="string"&&e.name.trim()?e.name.trim().slice(0,40):"屋檐连跳",tagline:typeof e.tagline=="string"?e.tagline.slice(0,80):"",description:typeof e.description=="string"?e.description.slice(0,200):"",defaultTheme:typeof e.defaultTheme=="string"?e.defaultTheme:"cream",themeColors:e.themeColors&&typeof e.themeColors=="object"?e.themeColors:{},storagePrefix:typeof e.storagePrefix=="string"?e.storagePrefix:"games:"},r=t?.game??{},o=r.difficulty==="easy"||r.difficulty==="normal"||r.difficulty==="hard"?r.difficulty:void 0,c=r.hero==="fox"||r.hero==="penguin"||r.hero==="robot"?r.hero:void 0;return{brand:s,game:{difficulty:o,hero:c}}}function $e(){const a=document.createElement("style");a.dataset.gameStyles="",a.textContent=[Rt,Bt,Vt].join(`
 `),document.head.appendChild(a)}function ze(a){const t=a instanceof Error?a.message:String(a),e=document.getElementById("game-root")??document.body;e.innerHTML="";const n=document.createElement("pre");n.style.cssText="margin:24px;white-space:pre-wrap;font:14px/1.6 system-ui,sans-serif;color:#b91c1c",n.textContent=`游戏启动失败：${t}`,e.appendChild(n)}function Oe(){try{const a=Ve();$e();const t=document.getElementById("game-root")??document.body;t.innerHTML=Be,Re(a)}catch(a){console.error("[game] failed to boot",a),ze(a)}}Oe()})();
 </script>
   </body>

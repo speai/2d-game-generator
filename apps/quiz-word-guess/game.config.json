@@ -1,0 +1,21 @@
+{
+  "id": "quiz-word-guess",
+  "name": "猜词",
+  "tagline": "中英双词库，逐字绿黄灰反馈",
+  "description": "多语言猜词：中英双语词库、4/5 字长度、6 或 8 次机会，猜中每个字的位置，支持每日同词挑战。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "lang": "en",
+    "length": 5,
+    "tries": 6
+  }
+}

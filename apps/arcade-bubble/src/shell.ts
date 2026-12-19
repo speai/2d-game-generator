@@ -19,7 +19,7 @@ export const SHELL_BUBBLE = gameFrameHtml(
   </section>
 
   <main class="stage-wrap">
-    <div id="stage" class="stage" role="application" aria-label="泡泡龙游戏画面，拖动瞄准，点击或按空格发射泡泡">
+    <div id="stage" class="stage" role="application" aria-label="彩球连消游戏画面，拖动瞄准，点击或按空格发射泡泡">
       <canvas id="canvas"></canvas>
     </div>
   </main>`,

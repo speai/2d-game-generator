@@ -18,7 +18,7 @@ function readConfig(): { brand: BrandConfig; game: GameJumpOptions } {
   const id = typeof b.id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(b.id) ? b.id : 'my-arcade-jump';
   const brand: BrandConfig = {
     id,
-    name: typeof b.name === 'string' && b.name.trim() ? b.name.trim().slice(0, 40) : '跳一跳',
+    name: typeof b.name === 'string' && b.name.trim() ? b.name.trim().slice(0, 40) : '屋檐连跳',
     tagline: typeof b.tagline === 'string' ? b.tagline.slice(0, 80) : '',
     description: typeof b.description === 'string' ? b.description.slice(0, 200) : '',
     defaultTheme: typeof b.defaultTheme === 'string' ? b.defaultTheme : 'cream',

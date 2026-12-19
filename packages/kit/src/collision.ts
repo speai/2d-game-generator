@@ -1,4 +1,4 @@
-/** 2D collision & vector helpers shared by arcade templates (breakout / shooter / runner / suika). */
+/** 2D collision & vector helpers shared by arcade templates (breakout / shooter / runner / fruit-merge). */
 
 export interface Vec2 {
   x: number;

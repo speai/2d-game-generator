@@ -18,7 +18,7 @@ function readConfig(): { brand: BrandConfig; game: Game2048Options } {
   const id = typeof b.id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(b.id) ? b.id : 'my-2048';
   const brand: BrandConfig = {
     id,
-    name: typeof b.name === 'string' && b.name.trim() ? b.name.trim().slice(0, 40) : '2048',
+    name: typeof b.name === 'string' && b.name.trim() ? b.name.trim().slice(0, 40) : '数字合并',
     tagline: typeof b.tagline === 'string' ? b.tagline.slice(0, 80) : '',
     description: typeof b.description === 'string' ? b.description.slice(0, 200) : '',
     defaultTheme: typeof b.defaultTheme === 'string' ? b.defaultTheme : 'cream',

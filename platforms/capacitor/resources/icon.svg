@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="游戏底座四格标志">
+  <rect width="512" height="512" rx="112" fill="#251c13"/>
+  <rect x="102" y="102" width="134" height="134" rx="32" fill="#f2b179"/>
+  <rect x="276" y="102" width="134" height="134" rx="32" fill="#f67c5f"/>
+  <rect x="102" y="276" width="134" height="134" rx="32" fill="#edc850"/>
+  <rect x="276" y="276" width="134" height="134" rx="32" fill="#f59e0b"/>
+</svg>

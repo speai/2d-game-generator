@@ -103,7 +103,7 @@ async function cleanup() {
 const FLOW = [
   {
     id: '2248',
-    chip: '2248 连并',
+    chip: '数字连并',
     defCfg: '"game":{"size":4,"target":2048,"diagonals":false}',
     tweaks: [
       ['size', '5'],
@@ -186,8 +186,8 @@ const FLOW = [
     name: '云端穿缝',
   },
   {
-    id: 'sokoban',
-    chip: '推箱子',
+    id: 'box-push',
+    chip: '推箱入位',
     defCfg: '"game":{"pack":"starter","undo":true}',
     tweaks: [
       ['pack', 'classic'],
@@ -197,7 +197,7 @@ const FLOW = [
     cfg: '"game":{"pack":"classic","undo":true}',
     skin: 'ember',
     theme: 'ember',
-    name: '仓库番',
+    name: '推箱入位',
   },
   {
     id: 'pipe',
@@ -262,7 +262,7 @@ const FLOW = [
     name: '连连看大师',
   },
   {
-    id: 'wordle',
+    id: 'word-guess',
     chip: '猜词',
     defCfg: '"game":{"lang":"en","length":5,"tries":6}',
     tweaks: [
@@ -342,7 +342,7 @@ const FLOW = [
   },
   {
     id: 'bubble',
-    chip: '泡泡龙',
+    chip: '彩球连消',
     defCfg: '"game":{"colors":5,"pushEvery":7,"guide":true}',
     tweaks: [
       ['colors', '4'],
@@ -369,8 +369,8 @@ const FLOW = [
     name: '宝石风暴',
   },
   {
-    id: 'suika',
-    chip: '合成大西瓜',
+    id: 'fruit-merge',
+    chip: '水果罐罐',
     defCfg: '"game":{"pace":"normal","guide":true}',
     tweaks: [
       ['pace', 'brisk'],
@@ -527,7 +527,7 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
   },
   {
     id: 'arcade-jump',
-    chip: '跳一跳',
+    chip: '屋檐连跳',
     defCfg: '"game":{"difficulty":"normal","hero":"fox"}',
     tweaks: [
       ['difficulty', 'hard'],
@@ -565,7 +565,7 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     name: '三分连中',
   },
   {
-    id: 'rhythm-simon',
+    id: 'rhythm-memory',
     chip: '节奏记忆',
     defCfg: '"game":{"timbre":"wood","pace":"calm"}',
     tweaks: [
@@ -725,7 +725,7 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'sokoban', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'wordle', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'suika', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-simon'];
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory'];
   check('39 template cards online', init.tplCards === 39, String(init.tplCards));
   check('template ids include all 39', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
@@ -769,10 +769,10 @@ async function main() {
   await sleep(120);
   let searchInfo = await evalJson(`({ n: document.querySelectorAll('.tpl[data-tpl]').length, ids: [...document.querySelectorAll('.tpl[data-tpl]')].map((e) => e.dataset.tpl), emptyHidden: document.querySelector('#tpl-empty').hidden })`);
   check('picker: search 成语 → only idiom', searchInfo.n === 1 && searchInfo.ids[0] === 'idiom' && searchInfo.emptyHidden === true, JSON.stringify(searchInfo));
-  await setInput('#tpl-search', '推箱子');
+  await setInput('#tpl-search', '推箱入位');
   await sleep(120);
   searchInfo = await evalJson(`({ n: document.querySelectorAll('.tpl[data-tpl]').length, ids: [...document.querySelectorAll('.tpl[data-tpl]')].map((e) => e.dataset.tpl) })`);
-  check('picker: search 推箱子 → only sokoban', searchInfo.n === 1 && searchInfo.ids[0] === 'sokoban', JSON.stringify(searchInfo));
+  check('picker: search 推箱入位 → only box-push', searchInfo.n === 1 && searchInfo.ids[0] === 'box-push', JSON.stringify(searchInfo));
   await setInput('#tpl-search', 'zzz-not-found');
   await sleep(120);
   const emptyInfo = await evalJson(`({ n: document.querySelectorAll('.tpl[data-tpl]').length, emptyHidden: document.querySelector('#tpl-empty').hidden, soon: document.querySelectorAll('.tpl--soon').length })`);
@@ -1657,12 +1657,12 @@ async function main() {
     check('dodge: Space key starts flight', d4 === true, String(d4));
   }
 
-  // ---------- 8. grid-sokoban ----------
+  // ---------- 8. grid-box-push ----------
   {
-    const f = exp['sokoban'];
+    const f = exp['box-push'];
     await openGame(f);
     const boot = await commonBoot();
-    commonCheck(f, boot, 'sokoban');
+    commonCheck(f, boot, 'box-push');
     const b = await evalJson(`({
       cells: document.querySelectorAll('#board .skcell').length,
       player: document.querySelectorAll('#board .skcell.is-player').length,
@@ -1677,11 +1677,11 @@ async function main() {
       boardW: Math.round(document.querySelector('#board')?.getBoundingClientRect().width ?? 0),
       boardH: Math.round(document.querySelector('#board')?.getBoundingClientRect().height ?? 0),
     })`);
-    console.log('  sokoban boot:', JSON.stringify(b));
-    check('sokoban: board rendered with 1 player, boxes and matching goals', b.player === 1 && b.boxes >= 1 && b.goals === b.boxes && b.cells >= 30, JSON.stringify(b));
-    check('sokoban: classic pack level 1/8, 0 moves, no best, undo+prev disabled', b.level === '1 / 8' && b.moves === '0' && b.best === '—' && b.undoDisabled === true && b.prevDisabled === true, JSON.stringify(b));
-    check('sokoban: board fits (240-380px) with 4 dpad buttons', b.boardW >= 240 && b.boardW <= 380 && b.dpad === 4 && b.boardH > 100, JSON.stringify({ w: b.boardW, h: b.boardH, dpad: b.dpad }));
-    await shoot('e2e-sokoban-01.png');
+    console.log('  box-push boot:', JSON.stringify(b));
+    check('box-push: board rendered with 1 player, boxes and matching goals', b.player === 1 && b.boxes >= 1 && b.goals === b.boxes && b.cells >= 30, JSON.stringify(b));
+    check('box-push: classic pack level 1/8, 0 moves, no best, undo+prev disabled', b.level === '1 / 8' && b.moves === '0' && b.best === '—' && b.undoDisabled === true && b.prevDisabled === true, JSON.stringify(b));
+    check('box-push: board fits (240-380px) with 4 dpad buttons', b.boardW >= 240 && b.boardW <= 380 && b.dpad === 4 && b.boardH > 100, JSON.stringify({ w: b.boardW, h: b.boardH, dpad: b.dpad }));
+    await shoot('e2e-box-push-01.png');
 
     let moved = false;
     for (const dir of ['right', 'down', 'left', 'up']) {
@@ -1694,12 +1694,12 @@ async function main() {
       }
     }
     const m1 = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled, playerIdx: [...document.querySelectorAll('#board .skcell')].findIndex((c) => c.classList.contains('is-player')) })`);
-    check('sokoban: a dpad direction moves the player and enables undo', moved && m1.undoDisabled === false, JSON.stringify(m1));
-    await shoot('e2e-sokoban-02-moved.png');
+    check('box-push: a dpad direction moves the player and enables undo', moved && m1.undoDisabled === false, JSON.stringify(m1));
+    await shoot('e2e-box-push-02-moved.png');
     await click('#btn-undo');
     await sleep(220);
     const m2 = await evalJson(`({ moves: document.querySelector('#moves')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled })`);
-    check('sokoban: undo rolls back the move', m2.moves === '0' && m2.undoDisabled === true, JSON.stringify(m2));
+    check('box-push: undo rolls back the move', m2.moves === '0' && m2.undoDisabled === true, JSON.stringify(m2));
     let kbMoved = false;
     for (const k of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
       await key(k);
@@ -1709,7 +1709,7 @@ async function main() {
         break;
       }
     }
-    check('sokoban: keyboard arrow keys move the player', kbMoved === true);
+    check('box-push: keyboard arrow keys move the player', kbMoved === true);
   }
 
   // ---------- 9. grid-pipe ----------
@@ -1964,12 +1964,12 @@ async function main() {
     check('link daily: daily board loaded', d.pressed === 'true' && d.filled > 0 && d.left !== '23', JSON.stringify(d));
   }
 
-  // ---------- 14. quiz-wordle ----------
+  // ---------- 14. quiz-word-guess ----------
   {
-    const f = exp['wordle'];
+    const f = exp['word-guess'];
     await openGame(f);
     const boot = await commonBoot();
-    commonCheck(f, boot, 'wordle');
+    commonCheck(f, boot, 'word-guess');
     const b = await evalJson(`({
       tiles: document.querySelectorAll('#board .wtile').length,
       lang: document.querySelector('#board')?.dataset.lang,
@@ -1980,18 +1980,18 @@ async function main() {
       best: document.querySelector('#best')?.textContent,
       daily: document.querySelector('#btn-daily')?.getAttribute('aria-pressed'),
     })`);
-    console.log('  wordle boot:', JSON.stringify(b));
-    check('wordle: zh 4x8 = 32 tiles + candidate pool', b.lang === 'zh' && b.tiles === 32 && b.pool >= 4 && b.poolHidden === false, JSON.stringify(b));
-    check('wordle: 8 tries, 0/8 guessed, daily idle', b.tries === '8' && b.guesses === '0/8' && b.best === '--' && b.daily === 'false', JSON.stringify(b));
-    await shoot('b2-wordle-01.png');
+    console.log('  word-guess boot:', JSON.stringify(b));
+    check('word-guess: zh 4x8 = 32 tiles + candidate pool', b.lang === 'zh' && b.tiles === 32 && b.pool >= 4 && b.poolHidden === false, JSON.stringify(b));
+    check('word-guess: 8 tries, 0/8 guessed, daily idle', b.tries === '8' && b.guesses === '0/8' && b.best === '--' && b.daily === 'false', JSON.stringify(b));
+    await shoot('b2-word-guess-01.png');
     await evaluate(`(() => { [...document.querySelectorAll('#pool .wkey--char')].slice(0, 4).forEach((el) => el.click()); return true; })()`);
     await sleep(150);
     let filled = await evaluate(`document.querySelectorAll('#board .wtile.is-filled').length`);
-    check('wordle: tapping 4 candidate chars fills the row', filled === 4, String(filled));
+    check('word-guess: tapping 4 candidate chars fills the row', filled === 4, String(filled));
     await click('#btn-back');
     await sleep(120);
     filled = await evaluate(`document.querySelectorAll('#board .wtile.is-filled').length`);
-    check('wordle: backspace removes one char', filled === 3, String(filled));
+    check('word-guess: backspace removes one char', filled === 3, String(filled));
     await evaluate(`document.querySelector('#pool .wkey--char')?.click(); true`);
     await sleep(120);
     await click('#btn-enter');
@@ -2003,9 +2003,9 @@ async function main() {
       toast: document.querySelector('#toast')?.textContent ?? '',
       modalOpen: !!document.querySelector('#modal.is-open'),
     })`);
-    console.log('  wordle after submit:', JSON.stringify(q));
-    check('wordle: submitting a full guess marks 4 tiles (or rejects off-dict with toast)', (q.guesses === '1/8' && q.tries === '7' && q.marks === 4) || (q.guesses === '0/8' && q.toast.length > 0), JSON.stringify(q));
-    await shoot('b2-wordle-02-guessed.png');
+    console.log('  word-guess after submit:', JSON.stringify(q));
+    check('word-guess: submitting a full guess marks 4 tiles (or rejects off-dict with toast)', (q.guesses === '1/8' && q.tries === '7' && q.marks === 4) || (q.guesses === '0/8' && q.toast.length > 0), JSON.stringify(q));
+    await shoot('b2-word-guess-02-guessed.png');
   }
 
   // ---------- 15. quiz-trivia ----------
@@ -2225,17 +2225,17 @@ async function main() {
     check('match3: exiting daily returns to random board', dl2.pressed === 'false' && dl2.moves === '30', JSON.stringify(dl2));
   }
 
-  // ---------- 22. physics-suika ----------
+  // ---------- 22. physics-fruit-merge ----------
   {
-    const f = exp['suika'];
+    const f = exp['fruit-merge'];
     await openGame(f);
     const boot = await commonBoot();
-    commonCheck(f, boot, 'suika');
+    commonCheck(f, boot, 'fruit-merge');
     const c0 = await canvasInfo();
     const b = await evalJson(`({ score: document.querySelector('#score')?.textContent, best: document.querySelector('#best')?.textContent, max: document.querySelector('#max')?.textContent, vstage: document.querySelector('#stage')?.dataset.vstageMode })`);
-    console.log('  suika boot:', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
-    check('suika: canvas drawing, zero score, max empty, brisk config', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && b.score === '0' && b.best === '0' && b.max === '—' && b.vstage === 'contain', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
-    await shoot('b2-suika-01.png');
+    console.log('  fruit-merge boot:', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    check('fruit-merge: canvas drawing, zero score, max empty, brisk config', c0.w > 0 && c0.h > 0 && c0.nonBlank !== false && b.score === '0' && b.best === '0' && b.max === '—' && b.vstage === 'contain', JSON.stringify({ ...b, w: c0.w, h: c0.h }));
+    await shoot('b2-fruit-merge-01.png');
     for (let i = 0; i < 12; i++) {
       await pointerOn('#stage', 'pointerdown', 0.5, 0.55, 5);
       await pointerOn('#stage', 'pointerup', 0.5, 0.55, 5);
@@ -2244,10 +2244,10 @@ async function main() {
     await sleep(2200);
     const a = await evalJson(`({ score: document.querySelector('#score')?.textContent, max: document.querySelector('#max')?.textContent, modalOpen: !!document.querySelector('#modal.is-open') })`);
     const c1 = await canvasInfo();
-    console.log('  suika after 12 drops:', JSON.stringify(a));
-    check('suika: dropping fruits leads to a merge (score > 0 or max set)', Number(a.score) > 0 || (a.max ?? '—') !== '—', JSON.stringify(a));
-    check('suika: canvas keeps animating', c1.sig !== c0.sig, `${c0.sig} -> ${c1.sig}`);
-    await shoot('b2-suika-02-merged.png');
+    console.log('  fruit-merge after 12 drops:', JSON.stringify(a));
+    check('fruit-merge: dropping fruits leads to a merge (score > 0 or max set)', Number(a.score) > 0 || (a.max ?? '—') !== '—', JSON.stringify(a));
+    check('fruit-merge: canvas keeps animating', c1.sig !== c0.sig, `${c0.sig} -> ${c1.sig}`);
+    await shoot('b2-fruit-merge-02-merged.png');
   }
 
   // ---------- 23. arcade-runner ----------
@@ -2841,28 +2841,28 @@ async function main() {
     check('hoop: modal restart restores 0/0 and the aim tip while keeping best', again.modalOpen === false && again.score === '0' && again.made === '0/0' && again.streak === 'x0' && again.time === '∞' && again.tipHidden === false && Number(again.best) === made.score, JSON.stringify(again));
   }
 
-  // ---------- 37. rhythm-simon ----------
+  // ---------- 37. rhythm-memory ----------
   {
-    const f = exp['rhythm-simon'];
+    const f = exp['rhythm-memory'];
     await openGame(f);
     const boot = await commonBoot();
-    commonCheck(f, boot, 'simon');
+    commonCheck(f, boot, 'memory');
     const b = await evalJson(`({
-      pads: document.querySelectorAll('#pads .simon-pad').length,
-      disabled: document.querySelectorAll('#pads .simon-pad:disabled').length,
+      pads: document.querySelectorAll('#pads .memory-pad').length,
+      disabled: document.querySelectorAll('#pads .memory-pad:disabled').length,
       score: document.querySelector('#score')?.textContent,
       round: document.querySelector('#round')?.textContent,
       best: document.querySelector('#best')?.textContent,
-      status: document.querySelector('#simon-status')?.textContent,
+      status: document.querySelector('#memory-status')?.textContent,
       modalOpen: !!document.querySelector('#modal.is-open'),
     })`);
-    console.log('  simon boot:', JSON.stringify(b));
-    check('simon: glass/brisk boot shows 4 locked pads with a 2-note sequence', b.pads === 4 && b.disabled === 4 && b.score === '0' && b.round === '2' && b.best === '0' && b.modalOpen === false, JSON.stringify(b));
+    console.log('  memory boot:', JSON.stringify(b));
+    check('memory: glass/brisk boot shows 4 locked pads with a 2-note sequence', b.pads === 4 && b.disabled === 4 && b.score === '0' && b.round === '2' && b.best === '0' && b.modalOpen === false, JSON.stringify(b));
     // Observe pad highlights, then restart to capture a fresh sequence from the start.
     await evaluate(`(() => {
       window.__seq = [];
       window.__padObs = [];
-      for (const el of document.querySelectorAll('#pads .simon-pad')) {
+      for (const el of document.querySelectorAll('#pads .memory-pad')) {
         const obs = new MutationObserver(() => {
           const lit = el.classList.contains('is-lit');
           if (lit && el.dataset.wasLit !== '1') { el.dataset.wasLit = '1'; window.__seq.push(Number(el.dataset.pad)); }
@@ -2875,33 +2875,33 @@ async function main() {
     })()`);
     await click('#btn-restart');
     await sleep(150);
-    await waitFor(`document.querySelector('#pads .simon-pad:not([disabled])') !== null`, 7000, 'simon input ready');
-    const s1 = await evalJson(`({ seq: [...window.__seq], status: document.querySelector('#simon-status')?.textContent, score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, enabled: document.querySelectorAll('#pads .simon-pad:not([disabled])').length })`);
-    console.log('  simon first show:', JSON.stringify(s1));
-    check('simon: brisk show lights 2 pads then unlocks input', s1.seq.length === 2 && s1.enabled === 4 && (s1.status ?? '').includes('0/2'), JSON.stringify(s1));
-    await shoot('b3-simon-01.png');
-    await evaluate(`(() => { for (const pad of window.__seq.slice(0, 2)) document.querySelector('.simon-pad[data-pad="' + pad + '"]').click(); return true; })()`);
+    await waitFor(`document.querySelector('#pads .memory-pad:not([disabled])') !== null`, 7000, 'memory input ready');
+    const s1 = await evalJson(`({ seq: [...window.__seq], status: document.querySelector('#memory-status')?.textContent, score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, enabled: document.querySelectorAll('#pads .memory-pad:not([disabled])').length })`);
+    console.log('  memory first show:', JSON.stringify(s1));
+    check('memory: brisk show lights 2 pads then unlocks input', s1.seq.length === 2 && s1.enabled === 4 && (s1.status ?? '').includes('0/2'), JSON.stringify(s1));
+    await shoot('b3-memory-01.png');
+    await evaluate(`(() => { for (const pad of window.__seq.slice(0, 2)) document.querySelector('.memory-pad[data-pad="' + pad + '"]').click(); return true; })()`);
     await sleep(200);
-    const cleared = await evalJson(`({ score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, best: document.querySelector('#best')?.textContent, disabled: document.querySelectorAll('#pads .simon-pad:disabled').length })`);
-    check('simon: replaying the sequence raises score to 1 and round to 3', cleared.score === '1' && cleared.round === '3' && cleared.best === '1' && cleared.disabled === 4, JSON.stringify(cleared));
+    const cleared = await evalJson(`({ score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, best: document.querySelector('#best')?.textContent, disabled: document.querySelectorAll('#pads .memory-pad:disabled').length })`);
+    check('memory: replaying the sequence raises score to 1 and round to 3', cleared.score === '1' && cleared.round === '3' && cleared.best === '1' && cleared.disabled === 4, JSON.stringify(cleared));
     await sleep(1800);
-    await waitFor(`document.querySelector('#pads .simon-pad:not([disabled])') !== null`, 7000, 'simon round 2 input ready');
-    const s2 = await evalJson(`({ seq: [...window.__seq], round: document.querySelector('#round')?.textContent, status: document.querySelector('#simon-status')?.textContent })`);
-    console.log('  simon round 2:', JSON.stringify(s2));
-    check('simon: round 2 plays a 3-note sequence', s2.round === '3' && s2.seq.length === 5 && (s2.status ?? '').includes('0/3'), JSON.stringify(s2));
-    await shoot('b3-simon-02-round2.png');
+    await waitFor(`document.querySelector('#pads .memory-pad:not([disabled])') !== null`, 7000, 'memory round 2 input ready');
+    const s2 = await evalJson(`({ seq: [...window.__seq], round: document.querySelector('#round')?.textContent, status: document.querySelector('#memory-status')?.textContent })`);
+    console.log('  memory round 2:', JSON.stringify(s2));
+    check('memory: round 2 plays a 3-note sequence', s2.round === '3' && s2.seq.length === 5 && (s2.status ?? '').includes('0/3'), JSON.stringify(s2));
+    await shoot('b3-memory-02-round2.png');
     // Wrong first pad on round 2 ends the run with hints on both pads.
     const wrongPad = (s2.seq[2] + 1) % 4;
-    await evaluate(`document.querySelector('.simon-pad[data-pad="' + ${JSON.stringify(wrongPad)} + '"]')?.click(); true`);
-    await waitFor(`!!document.querySelector('#modal.is-open')`, 3000, 'simon result modal');
-    const over = await evalJson(`({ title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent, score: document.querySelector('#modal-score')?.textContent, best: document.querySelector('#modal-best')?.textContent, wrong: document.querySelectorAll('.simon-pad.is-wrong').length, hint: document.querySelectorAll('.simon-pad.is-hint').length })`);
-    console.log('  simon over:', JSON.stringify(over));
-    check('simon: wrong pad ends the run with modal and pad feedback', over.title === '踩错节拍啦' && (over.text ?? '').includes('完整复现 1 轮') && (over.text ?? '').includes('音序长度 3') && over.score === '1' && over.best === '1' && over.wrong === 1 && over.hint === 1, JSON.stringify(over));
-    await shoot('b3-simon-03-over.png');
+    await evaluate(`document.querySelector('.memory-pad[data-pad="' + ${JSON.stringify(wrongPad)} + '"]')?.click(); true`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 3000, 'memory result modal');
+    const over = await evalJson(`({ title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent, score: document.querySelector('#modal-score')?.textContent, best: document.querySelector('#modal-best')?.textContent, wrong: document.querySelectorAll('.memory-pad.is-wrong').length, hint: document.querySelectorAll('.memory-pad.is-hint').length })`);
+    console.log('  memory over:', JSON.stringify(over));
+    check('memory: wrong pad ends the run with modal and pad feedback', over.title === '踩错节拍啦' && (over.text ?? '').includes('完整复现 1 轮') && (over.text ?? '').includes('音序长度 3') && over.score === '1' && over.best === '1' && over.wrong === 1 && over.hint === 1, JSON.stringify(over));
+    await shoot('b3-memory-03-over.png');
     await click('#modal-restart');
     await sleep(300);
-    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, best: document.querySelector('#best')?.textContent, disabled: document.querySelectorAll('#pads .simon-pad:disabled').length, status: document.querySelector('#simon-status')?.textContent, wrong: document.querySelectorAll('.simon-pad.is-wrong').length, hint: document.querySelectorAll('.simon-pad.is-hint').length })`);
-    check('simon: modal restart starts a fresh 2-note round and keeps best', again.modalOpen === false && again.score === '0' && again.round === '2' && again.best === '1' && again.disabled === 4 && (again.status ?? '').startsWith('先看一遍') && again.wrong === 0 && again.hint === 0, JSON.stringify(again));
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, best: document.querySelector('#best')?.textContent, disabled: document.querySelectorAll('#pads .memory-pad:disabled').length, status: document.querySelector('#memory-status')?.textContent, wrong: document.querySelectorAll('.memory-pad.is-wrong').length, hint: document.querySelectorAll('.memory-pad.is-hint').length })`);
+    check('memory: modal restart starts a fresh 2-note round and keeps best', again.modalOpen === false && again.score === '0' && again.round === '2' && again.best === '1' && again.disabled === 4 && (again.status ?? '').startsWith('先看一遍') && again.wrong === 0 && again.hint === 0, JSON.stringify(again));
   }  const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 

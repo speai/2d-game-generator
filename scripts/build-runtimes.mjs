@@ -8,7 +8,7 @@
 // Usage: node scripts/build-runtimes.mjs   (or `npm run build:runtimes`)
 
 import { spawn } from 'node:child_process';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,13 +24,13 @@ const TEMPLATES = [
   { app: 'apps/grid-memory', out: 'apps/studio/public/runtimes/memory.js' },
   { app: 'apps/arcade-snake', out: 'apps/studio/public/runtimes/snake.js' },
   { app: 'apps/arcade-dodge', out: 'apps/studio/public/runtimes/dodge.js' },
-  { app: 'apps/grid-sokoban', out: 'apps/studio/public/runtimes/sokoban.js' },
+  { app: 'apps/grid-box-push', out: 'apps/studio/public/runtimes/box-push.js' },
   { app: 'apps/grid-pipe', out: 'apps/studio/public/runtimes/pipe.js' },
   { app: 'apps/grid-block', out: 'apps/studio/public/runtimes/block.js' },
   { app: 'apps/grid-gomoku', out: 'apps/studio/public/runtimes/gomoku.js' },
   { app: 'apps/quiz-idiom', out: 'apps/studio/public/runtimes/idiom.js' },
   { app: 'apps/grid-link', out: 'apps/studio/public/runtimes/link.js' },
-  { app: 'apps/quiz-wordle', out: 'apps/studio/public/runtimes/wordle.js' },
+  { app: 'apps/quiz-word-guess', out: 'apps/studio/public/runtimes/word-guess.js' },
   { app: 'apps/quiz-trivia', out: 'apps/studio/public/runtimes/trivia.js' },
   { app: 'apps/cards-solitaire', out: 'apps/studio/public/runtimes/solitaire.js' },
   { app: 'apps/idle-clicker', out: 'apps/studio/public/runtimes/idle.js' },
@@ -38,7 +38,7 @@ const TEMPLATES = [
   { app: 'apps/arcade-shooter', out: 'apps/studio/public/runtimes/shooter.js' },
   { app: 'apps/arcade-bubble', out: 'apps/studio/public/runtimes/bubble.js' },
   { app: 'apps/grid-match3', out: 'apps/studio/public/runtimes/match3.js' },
-  { app: 'apps/physics-suika', out: 'apps/studio/public/runtimes/suika.js' },
+  { app: 'apps/physics-fruit-merge', out: 'apps/studio/public/runtimes/fruit-merge.js' },
   { app: 'apps/arcade-runner', out: 'apps/studio/public/runtimes/runner.js' },
   { app: 'apps/grid-nonogram', out: 'apps/studio/public/runtimes/grid-nonogram.js' },
   { app: 'apps/grid-slide', out: 'apps/studio/public/runtimes/grid-slide.js' },
@@ -53,7 +53,7 @@ const TEMPLATES = [
   { app: 'apps/arcade-jump', out: 'apps/studio/public/runtimes/arcade-jump.js' },
   { app: 'apps/arcade-pong', out: 'apps/studio/public/runtimes/arcade-pong.js' },
   { app: 'apps/physics-hoop', out: 'apps/studio/public/runtimes/physics-hoop.js' },
-  { app: 'apps/rhythm-simon', out: 'apps/studio/public/runtimes/rhythm-simon.js' },
+  { app: 'apps/rhythm-memory', out: 'apps/studio/public/runtimes/rhythm-memory.js' },
 ];
 
 const viteBin = [
@@ -75,6 +75,19 @@ function run(cwd, args) {
 }
 
 const failures = [];
+
+// Prune stale runtimes (e.g. files left behind after a template/runtime rename)
+// so the Studio and exported pages never ship orphans from an earlier version.
+const runtimeDir = join(root, 'apps', 'studio', 'public', 'runtimes');
+const expected = new Set(TEMPLATES.map((t) => t.out.replace(/^.*\//, '')));
+if (existsSync(runtimeDir)) {
+  for (const name of readdirSync(runtimeDir)) {
+    if (name.endsWith('.js') && !expected.has(name)) {
+      rmSync(join(runtimeDir, name));
+      console.log(`  - pruned stale runtime: ${name}`);
+    }
+  }
+}
 
 for (const template of TEMPLATES) {
   const cwd = join(root, template.app);

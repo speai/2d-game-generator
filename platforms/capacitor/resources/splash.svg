@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1920" role="img" aria-label="游戏底座启动图">
+  <rect width="1280" height="1920" fill="#faf8ef"/>
+  <g transform="translate(640 960) scale(1.9) translate(-256 -256)">
+    <rect x="102" y="102" width="134" height="134" rx="32" fill="#f2b179"/>
+    <rect x="276" y="102" width="134" height="134" rx="32" fill="#f67c5f"/>
+    <rect x="102" y="276" width="134" height="134" rx="32" fill="#edc850"/>
+    <rect x="276" y="276" width="134" height="134" rx="32" fill="#f59e0b"/>
+  </g>
+</svg>

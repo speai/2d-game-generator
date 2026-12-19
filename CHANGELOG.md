@@ -5,8 +5,38 @@
 ## [Unreleased]
 
 - 真机听感/触感与屏幕人工验收待人工确认；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（寻物叙事变体、模拟经营扩展等）未开始；`@games/platform` 已通过平台桥接入全部 39 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）；合成大西瓜尚未回改 `@games/physics`。
+- 阶段 F 持续项：其余 P2 候选品类（寻物叙事变体、模拟经营扩展等）未开始；`@games/platform` 已通过平台桥接入全部 39 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）；水果罐罐尚未回改 `@games/physics`。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
+
+## [0.12.1] - 2026-12-19
+
+版权与知识产权合规清理：不改玩法规则，对全仓名称、图片素材与依赖许可做一次可追溯的合规审查与整改，并把合规准入固化为后续内容生产的前置门禁。审查结论、法律依据与残余风险见 `docs/19-版权与知识产权合规审查报告.md`，长期规范见 `docs/20-内容合规与素材准入规范.md`。
+
+### 新增
+
+- **合规文档与声明**：新增 `docs/19-版权与知识产权合规审查报告.md`（评估基准、角色识别、R1–R9 风险表与整改、已下线名称审计清单、现行法与将施行法核验、上线决策与残余风险）、`docs/20-内容合规与素材准入规范.md`（名称三查、素材来源台账、开源许可门禁、Capacitor 图标流程、发版合规清单）与根 `THIRD_PARTY_NOTICES.md`（运行时依赖 PixiJS/qrcode-generator/Capacitor、构建依赖许可分布、2048 MIT 参考声明、系统 emoji 说明与 MIT 全文）。
+- **原创 Android 品牌资产**：新增 `scripts/generate-native-icons.ps1`（`npm run native:icons`），生成原创“深色圆角底 + 四枚暖色圆角方块”四格图标与启动图：26 张 PNG（mipmap 5 密度 × 3 图标 + splash 11 尺寸）与 3 个 XML（自适应图标背景/前景），输出到 `platforms/capacitor/resources/android/`；同步新增 SVG 母版 `platforms/capacitor/resources/icon.svg`、`icon-foreground.svg`、`splash.svg`。
+- **`native:prepare` 自动套用品牌资产**：`scripts/native-prepare.mjs` 在本机已存在 `android/app/src/main/res` 时用 `resources/android/` 覆盖层同步覆盖脚手架占位素材，结果新增 `brandAssetsApplied`，提示文案引导 `npm run native:icons`；示例 app-id/app-name 改为 `com.example.mymerge` / `我的数字合并`。
+- **仓库许可声明**：根 `package.json` 增加 `"license": "MIT"`，版本升至 `0.12.1`；`package-lock.json` 同步版本、许可与改名映射。
+
+### 合规整改
+
+- **对外展示名与搜索关键词下线重名**：中文默认品牌/展示名改为中性名称——跳一跳→屋檐连跳、合成大西瓜→水果罐罐、泡泡龙→彩球连消、仓库番/推箱子→推箱入位、2248 连并→数字连并、2048 品牌位→数字合并、示例品牌管道工→接水大师；英文 `i18n.ts` 改为 Wordle→Word Guess、Suika Merge→Fruit Merge、Whack-a-Mole→Mole Tap、Breakout→Brick Buster、Bubble Shooter→Bubble Match、Klotski Slide→Block Escape、Idle Miner→Mine Clicker、Sokoban→Box Push、2048→Number Merge、2248→Number Chain；移除/替换第三方标识类搜索关键词（俄罗斯方块、消消乐、candy、arkanoid、bust、西蒙、仓库等）；39 份示例中的内嵌品牌、标题、aria-label 同步替换。
+- **内部标识全量中性化**：`quiz-wordle→quiz-word-guess`、`kernel-wordle→kernel-word-guess`、`physics-suika→physics-fruit-merge`、`kernel-suika→kernel-fruit-merge`、`rhythm-simon→rhythm-memory`、`kernel-simon→kernel-rhythm-memory`、`grid-sokoban→grid-box-push`、`kernel-sokoban→kernel-box-push`；同步目录、npm 包名、runtime ID 与文件名（`word-guess.js`、`fruit-merge.js`、`rhythm-memory.js`、`box-push.js`）、catalog、i18n、e2e、adapt、lockfile；4 个测试文件、4 个示例 HTML、4 张截图文件名随 `git mv` 改名；保留 `demo-2048`、`grid-2248` 等数字机制内部技术 ID。
+- **Android 脚手架占位素材替换**：Capacitor/Android 默认前景与 Capacitor 图形占位图标、启动图、矢量（本机 `android/.../res` 26 PNG + 3 XML）全部替换为原创四格资产；修正 `platforms/capacitor/.gitignore` 中未锚定的 `android/` 规则为 `/android/`、`/ios/`，使 `resources/android/` 覆盖层可进入版本库，同时原生工程仍不提交。
+- **2048 参考关系声明**：Studio 文案“原版手感”改为“暖白 · 柔和护眼”；`THIRD_PARTY_NOTICES.md` 附 Gabriele Cirulli 2048 的 MIT 版权声明与不关联声明。
+
+### 修复
+
+- **构建残留旧运行时**：`scripts/build-runtimes.mjs` 构建前清理 `apps/studio/public/runtimes/` 中不在当前 39 模板清单内的旧 `.js`（改名后实测清掉 `wordle.js`、`suika.js`、`sokoban.js`、`rhythm-simon.js` 4 个孤儿文件），`dist-pages/runtimes` 同步回到 39 个；否则旧名称会随 Studio 与部署产物继续分发。
+- **i18n 英文 tagline 超长**：`2048` 英文 tagline 缩短为 `Slide and merge, climb higher`，满足 ≤32 字符断言。
+
+### 验证与变更
+
+- `npm run typecheck` 通过；`npm test` **64 文件 750 条全过**；`npm run build` 成功（`build:runtimes` 39 个 + 39 个模板 app + Studio）；`npm run e2e:studio` **787 passed / 0 failed**；全量 `npm run adapt:smoke` **1688 runs / 0 flagged**。
+- `npm run budget` **0 fail / 3 warn**（Studio gzip 47.8KB / raw 137.2KB；39 runtime 合计 3118.1KB；warn：`2048.js` 627.2KB、runtimes 总量超 2560KB 建议线、`2048-midnight-4096.html` 628.9KB/TTI 1055ms）；`npm run build:pages` 43 文件 **3.18MB**；`npm run catalog` 刷新成功；`examples/` 39 份共 3.12MB（最大 628.9KB），`docs/screenshots/` 54 张。
+- 同步 `README.md`、`platforms/capacitor/README.md`、`docs/12-平台适配与原生发布指南.md`、`docs/03-AI交接文档.md`、`docs/10-项目总结报告.md`、`docs/11-新AI交接手册.md` 与 `docs/19`/`docs/20`。
+- **如实边界**：① 尚未做 CNIPA 官方商标近似检索与商业上架前法务复核（P2，报告中已列待办）；② 4 张改名截图仅改文件名、像素未重拍，部分旧截图画面中可能仍显示旧品牌或旧配色；③ `examples/` 仅做文本同步替换，未按新文案重新导出；④ Studio 用户自命名/上传素材的 UI 提示与用户协议条款尚未落入产品界面（规范已写）；⑤ Android APK 仍未构建（本机无 JDK/Android SDK），`native:icons` 脚本未新增自动化单测；⑥ 规划/品类研究文档中保留的第三方作品名仅作指名性对标，未建候选上线前须改名。
 
 ## [0.12.0] - 2026-12-19
 
@@ -30,7 +60,7 @@
 - `npm run typecheck` 通过；`npm test` **64 文件 750 条全过**；`npm run build` 成功（39 runtime + 39 app + Studio）；`npm run e2e:studio` **787 passed / 0 failed**；全量 `npm run adapt:smoke` **1688 runs / 0 flagged**。
 - `npm run budget` **0 fail / 3 warn**（Studio gzip 47.8KB / raw 137.2KB；39 runtime 合计 3117.9KB；warn：`2048.js` 627.2KB、runtimes 总量超 2560KB 建议线、`2048-midnight-4096.html` 628.9KB/TTI 1055ms）；`npm run build:pages` 43 文件 **3.18MB**；`examples/` 39 份共 3.12MB（最大 628.9KB，其余 ≤82KB）。
 - 新增 `docs/18-平台适配层接入与底座加固指南.md`；同步 README / CHANGELOG / docs 01/02/03/05/07/10/11；根 `package.json` / `package-lock.json` 版本 `0.12.0`。
-- **如实边界**：无头 Chromium 自动化验证，Web/PWA 路径由 e2e、adapt、单测覆盖；Capacitor 的 `StatusBar/Haptics/App` 分支由注入式单测覆盖，**未在 Android/iOS 真机重新构建验收**；`mobile.ts` 中纯 DOM 全屏壳/手势防护仍保留；39 模板尚未加分享按钮或统一返回键语义；`@games/cloud` 未接入、合成大西瓜未回改 `@games/physics`。
+- **如实边界**：无头 Chromium 自动化验证，Web/PWA 路径由 e2e、adapt、单测覆盖；Capacitor 的 `StatusBar/Haptics/App` 分支由注入式单测覆盖，**未在 Android/iOS 真机重新构建验收**；`mobile.ts` 中纯 DOM 全屏壳/手势防护仍保留；39 模板尚未加分享按钮或统一返回键语义；`@games/cloud` 未接入、水果罐罐未回改 `@games/physics`。
 
 ## [0.11.0] - 2026-12-18
 
@@ -42,27 +72,27 @@
   - `@games/kernel-jump`（依赖 `@games/core`，6 单测）：蓄力跳平台——确定性平台生成（宽度/间距/起跳基距/蓄力距离/蓄力时长按难度分级）、`press/release` 蓄力、落点居中判定（完美 +3 并累计连击，普通 +1 重置连击）、越界即结束；保留未来 4 块平台并裁剪旧平台，状态可回放。
   - `@games/kernel-pong`（依赖 `@games/core`，7 单测）：乒乓球对打——360×520 逻辑坐标，发球/球拍反弹角/来回加速（上限 430）/电脑对手按难度（速度 145–270、误差 36–8）追踪，先到 7 或 11 分获胜，发球方向交替、RNG 决定发球角与 AI 偏置。
   - `@games/kernel-hoop`（依赖 `@games/physics` 与 `@games/core`，6 单测）：投篮——复用 `createProjectile / stepProjectile / segmentCircleHit`；近/中/远三档篮筐（2/2/3 分）、拖拽向量 ×2.6（速度上限 940、低于 80 不出手）、下落穿过筐心计分（距筐心 ≤5 额外 +1 空心）、篮筐左唇与篮板碰撞反弹、落地判失误；定时 60 秒或连中模式（一次投丢即结束）。
-  - `@games/kernel-simon`（依赖 `@games/core`，6 单测）：节奏记忆（Simon）——4 个色块、初始 2 音序、复现成功追加 1 音并 +1 分、点错即结束；木琴/玻璃/泡泡三种音色与舒缓（640/380ms）/轻快（420/260ms）两档节奏。
+  - `@games/kernel-rhythm-memory`（依赖 `@games/core`，6 单测）：节奏记忆（Memory）——4 个色块、初始 2 音序、复现成功追加 1 音并 +1 分、点错即结束；木琴/玻璃/泡泡三种音色与舒缓（640/380ms）/轻快（420/260ms）两档节奏。
 - **4 个新模板（端口 4205–4208，全部过阶段 C 清单）**：
-  - `apps/arcade-jump` 跳一跳（端口 4205，选项 `difficulty` 轻松/标准/困难 × `hero` 小狐狸/小企鹅/小机器人）：按住蓄力、松开起跳，完美落点连击；采用 DOM 舞台与自适应相机（不使用 `VirtualStage` 画布）。
+  - `apps/arcade-jump` 屋檐连跳（端口 4205，选项 `difficulty` 轻松/标准/困难 × `hero` 小狐狸/小企鹅/小机器人）：按住蓄力、松开起跳，完美落点连击；采用 DOM 舞台与自适应相机（不使用 `VirtualStage` 画布）。
   - `apps/arcade-pong` 乒乓球对打（端口 4206，选项 `ai` 轻松/标准/困难 × `target` 7 分/11 分）：键盘/拖动/屏幕按钮移动球拍，先到目标分获胜；360×520 `VirtualStage` 横竖屏自适应。
   - `apps/physics-hoop` 投篮（端口 4207，选项 `distance` 近距离/标准距离/三分远投 × `mode` 定时/连中）：指针拖拽瞄准蓄力，真实抛物线、篮筐/篮板反弹、空心加分；360×520 `VirtualStage`。
-  - `apps/rhythm-simon` 节奏记忆（端口 4208，选项 `timbre` 木琴/玻璃/泡泡 × `pace` 舒缓/轻快）：色块亮灯 + 音色提示，观察后复现，轮次递增；本地最佳分。
+  - `apps/rhythm-memory` 节奏记忆（端口 4208，选项 `timbre` 木琴/玻璃/泡泡 × `pace` 舒缓/轻快）：色块亮灯 + 音色提示，观察后复现，轮次递增；本地最佳分。
   - 每个模板含独立版 + runtime、`game.config.json`、本地最佳槽（`games:<id>:best:<选项...>`），接入 `AudioDirector` / `DialogController` / `a11y`（结算经 live region 播报）。
 - **Studio 与脚本登记**：catalog 模板 35→39、分类计数 `merge 2 / arcade 12 / puzzle 13 / board 2 / quiz 3 / casual 7 / all 39`、通用 glyph 33→37（新增 `跳乒投律`）；i18n 增 4 条英文模板文案（`Jump Master / Paddle Duel / Hoop Shot / Beat Memory`，名称 ≤20 / 副标题 ≤32 / 描述 ≤90）与 `distance/timbre` 选项键及新选项值英译；`build-runtimes.mjs`、根 `build` 链、`adapt-smoke.mjs` GAMES 与 `VSTAGE_SPECS`（pong / hoop 360×520）、`e2e-studio.mjs`（39 卡 / 37 glyph / 4 段导出离线实玩 / Phase B 第 34–37 节）全部登记；`docs/data/games-catalog.mjs` 四行改 P0 并 `npm run catalog` 刷新。
 - **文档与资产**：新增 `docs/17-阶段F批次三与体育节奏模板指南.md`；同步 README / CHANGELOG / docs 01/02/03/05/07/10/11；`examples/` 新增 4 份（共 39 份，53.4–63.5KB）；`docs/screenshots/` 新增 4 张导出实玩图 + `studio-04-templates-39.png`（共 54 张）。
 
 ### 修复
 
-- `apps/arcade-pong` / `apps/physics-hoop` 横屏舞台高度公式由 `calc((100dvh - 178px) * 0.6923)` 调为 `calc((100dvh - 104px) * 0.6923)`，`apps/rhythm-simon` 由 `calc(100dvh - 196px)` 调为 `calc(100dvh - 110px)`，修复横屏舞台过小（pong/hoop 98×142 → 150×216，simon 124×124 → 210×210），全部 23 视口 0 flagged。
+- `apps/arcade-pong` / `apps/physics-hoop` 横屏舞台高度公式由 `calc((100dvh - 178px) * 0.6923)` 调为 `calc((100dvh - 104px) * 0.6923)`，`apps/rhythm-memory` 由 `calc(100dvh - 196px)` 调为 `calc(100dvh - 110px)`，修复横屏舞台过小（pong/hoop 98×142 → 150×216，memory 124×124 → 210×210），全部 23 视口 0 flagged。
 
 ### 验证与变更
 
-- `npm run typecheck` 通过；`npm test` **63 文件 744 条**全过（0.10.0 为 59 文件 719 条，新增 4 内核 25 条：jump 6 / pong 7 / hoop 6 / simon 6）；`npm run build` 成功（39 runtime + 39 app + Studio）。
+- `npm run typecheck` 通过；`npm test` **63 文件 744 条**全过（0.10.0 为 59 文件 719 条，新增 4 内核 25 条：jump 6 / pong 7 / hoop 6 / memory 6）；`npm run build` 成功（39 runtime + 39 app + Studio）。
 - 4 个新模板单独 `ONLY_GAME=<id> node scripts/adapt-smoke.mjs` 均 **43 runs / 0 flagged**；全量 `npm run adapt:smoke` **1688 runs / 0 flagged**（matrix 897 + safe 117 + rotate 78 + dpr 78 + resize 78 + stress 117 + modal 117 + touch 4 + theme 39 + sound 39 + a11y 39 + zoom 78 + studio 7）。
 - `npm run e2e:studio` **787 passed / 0 failed**（0.10.0 为 713）；`npm run budget` **0 fail / 3 warn**（Studio JS+CSS gzip 47.8KB / raw 137.2KB；39 runtime 合计 2867.7KB，超 2560KB 建议线告警；39 个示例 0 fail）；`npm run build:pages` **43 文件 2.94MB**。
 - 根 `package.json` / `package-lock.json` 版本 `0.11.0`。
-- **如实边界**：均为无头 Chromium 结果，真机听感/触感与 23 视口人工回归、Android APK/iOS 工程仍待人工环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、合成大西瓜回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/17`。
+- **如实边界**：均为无头 Chromium 结果，真机听感/触感与 23 视口人工回归、Android APK/iOS 工程仍待人工环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、水果罐罐回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/17`。
 
 ## [0.10.0] - 2026-12-18
 
@@ -93,7 +123,7 @@
 - 6 个新模板单独 `ONLY_GAME=<id> node scripts/adapt-smoke.mjs` 均 **43 runs / 0 flagged**；全量 `npm run adapt:smoke` **1516 runs / 0 flagged**（matrix 805 + safe 105 + rotate 70 + dpr 70 + resize 70 + stress 105 + modal 105 + touch 4 + theme 35 + sound 35 + a11y 35 + zoom 70 + studio 7）。
 - `npm run e2e:studio` **713 passed / 0 failed**（0.9.0 为 597）；`npm run budget` **0 fail / 3 warn**（Studio gzip 46KB / raw 131.8KB；35 runtime 合计 2636.7KB，超 2560KB 建议线告警；35 个示例 0 fail）；`npm run build:pages` **39 文件 2.70MB**。
 - 根 `package.json` / `package-lock.json` 版本 `0.10.0`。
-- **如实边界**：均为无头 Chromium 结果，真机验收/APK/iOS 仍待人工环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、合成大西瓜回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/16`。
+- **如实边界**：均为无头 Chromium 结果，真机验收/APK/iOS 仍待人工环境；阶段 F 其余 P2 品类、`@games/cloud` 接入、`@games/platform` 替换 `mobile.ts`、水果罐罐回改 `@games/physics`、阶段 G 生态均未完成，见 `docs/16`。
 
 ## [0.9.0] - 2026-12-18
 
@@ -112,7 +142,7 @@
 - `npm run typecheck` 通过；`npm test` **50 文件 672 条**全过；`npm run e2e:studio` **597 项**全过；`ONLY_GAME=<新模板>` adapt 各 43 runs 0 flagged；全量 `npm run adapt:smoke` **1258 runs / 0 flagged**（29×43 + Studio 7 + 触摸 4）。
 - `npm run budget`：**0 fail / 2 warn**（Studio gzip 43 KB / raw 123.5 KB；29 模板 runtime 合计 2315.6 KB）；`npm run build:pages` 33 文件 2.38 MB。
 - 根 `package.json` / `package-lock.json` 版本 `0.9.0`；workspace 链接新增 5 个包（physics、4 个 kernel）与 `@games/cloud`。
-- **如实边界**：`@games/physics` 仅休闲级圆/矩形碰撞与闭合弹道，合成大西瓜未回改；阶段 F 其余共用能力与后续 P2 模板未开始；`@games/cloud` 未接入 UI/后端；真机验收、Android APK、iOS 工程仍待人工环境。
+- **如实边界**：`@games/physics` 仅休闲级圆/矩形碰撞与闭合弹道，水果罐罐未回改；阶段 F 其余共用能力与后续 P2 模板未开始；`@games/cloud` 未接入 UI/后端；真机验收、Android APK、iOS 工程仍待人工环境。
 
 ## [0.8.0] - 2026-12-18
 
@@ -178,7 +208,7 @@
 
 - **C1 薄模板（5 个）**：
   - `packages/kernel-link`（19 单测）+ `apps/grid-link`（4188）：6×8 / 8×10 / 8×12 棋盘、≤2 拐点路径查找、提示/洗牌/死局重排、限时 120s、每日挑战 + 本地榜（`@games/level`）。
-  - `packages/kernel-wordle`（11 单测）+ `apps/quiz-wordle`（4189）：中文 4 字 / 英文 5 字母、6/8 次机会、字典校验、逐格着色、每日猜词 + 本地榜。
+  - `packages/kernel-word-guess`（11 单测）+ `apps/quiz-word-guess`（4189）：中文 4 字 / 英文 5 字母、6/8 次机会、字典校验、逐格着色、每日猜词 + 本地榜。
   - `packages/kernel-trivia`（13 单测）+ `apps/quiz-trivia`（4190）：入门/进阶/经典题库、10/15 题、经典/连对加成模式、即时解析、每日答题 + 本地榜。
   - `packages/kernel-solitaire`（22 单测）+ `apps/cards-solitaire`（4191）：Klondike 7 列、发 1/3 张、点选/拖拽、撤销、自动收牌、计时/步数最佳存档。
   - `packages/kernel-idle`（16 单测）+ `apps/idle-clicker`（4192）：面包店/矿洞双主题、点击 + 4 类升级、转生星级、三档节奏（悠闲/标准/快节奏 ×1/×1.25/×1.6，离线最多结算 12/8/4 小时，规则明示）。
@@ -188,23 +218,23 @@
   - `packages/kernel-bubble`（14 单测）+ `apps/arcade-bubble`（4195）：六边形网格吸附、三连消、4–6 色、每 N 发下压、辅助线开关。
 - **C3 动画休闲（3 个）**：
   - `packages/kernel-match3`（14 单测）+ `apps/grid-match3`（4196）：8×8 起网格、5/6 色、30 步、合法交换检测、连消/掉落缓动、目标分数。
-  - `packages/kernel-suika`（13 单测）+ `apps/physics-suika`（4197）：内核内轻量圆形碰撞/合并近似（精度边界见 `docs/07`/README）、11 级合成、落点线开关、快/普通节奏。
+  - `packages/kernel-fruit-merge`（13 单测）+ `apps/physics-fruit-merge`（4197）：内核内轻量圆形碰撞/合并近似（精度边界见 `docs/07`/README）、11 级合成、落点线开关、快/普通节奏。
   - `packages/kernel-runner`（15 单测）+ `apps/arcade-runner`（4198）：固定步长、程序化障碍、三档速度/密度、二段跳开关、最高分存档。
 - 11 个模板 app 均含独立版 + 运行时 + `game.config.json`，统一接入 `AudioDirector` / `DialogController` / a11y（reduced-motion、`#live-region`、haptic），场景类使用 `VirtualStage` + `data-vstage` 探针；全部在 Studio 登记选项（每模板 ≥3 项可调）。
 
 ### 变更
 
-- **Studio 扩到 25 模板 / 7 分类**：新增第 7 类「休闲创意」（`casual`：三消、合成大西瓜）；`UPCOMING` 占位清空（0 张「在路上」）；分类 chip 计数 `merge 2 / arcade 7 / puzzle 9 / board 2 / quiz 3 / casual 2 / all 25`；通用美术 glyph 23 个。
+- **Studio 扩到 25 模板 / 7 分类**：新增第 7 类「休闲创意」（`casual`：三消、水果罐罐）；`UPCOMING` 占位清空（0 张「在路上」）；分类 chip 计数 `merge 2 / arcade 7 / puzzle 9 / board 2 / quiz 3 / casual 2 / all 25`；通用美术 glyph 23 个。
 - **测试与门禁**：单测 **39 文件 548 条**（新增 11 个内核 174 条）；`npm run build` 产出 25 运行时（新 11 个约 56–74KB）+ 25 独立 app + studio；`docs/data/games-catalog.mjs` 11 行改 P0/— 并执行 `npm run catalog` 刷新 `docs/06` 与 CSV；根 `package.json` / `package-lock.json` 版本 `0.6.0`。
 - **收口资产**：`examples/` 新增 11 份（共 25 份，58–76KB）；`docs/screenshots/` 新增 11 张导出截图 + `studio-04-templates-25.png`（共 36 张）；README 同步 25 模板口径、模板表、命令与目录。
 
 ### 修复
 
-- **`quiz-wordle` 导出配置机会数被重置**：`apps/quiz-wordle/src/boot.ts` 把归一化结果 `{lang,length,triesMax}` 直接传入内核，内核二次 `normalizeConfigWordle` 读 `tries` 得 undefined → `triesMax` 回落 6，导致配置 `"tries":8` 实际只有 6 次机会；改为显式构造 `kernelConfig = { lang, length, tries }` 后重新生成运行时，e2e 导出实玩断言按 8 次通过。
+- **`quiz-word-guess` 导出配置机会数被重置**：`apps/quiz-word-guess/src/boot.ts` 把归一化结果 `{lang,length,triesMax}` 直接传入内核，内核二次 `normalizeConfigWord Guess` 读 `tries` 得 undefined → `triesMax` 回落 6，导致配置 `"tries":8` 实际只有 6 次机会；改为显式构造 `kernelConfig = { lang, length, tries }` 后重新生成运行时，e2e 导出实玩断言按 8 次通过。
 
 ### 审计升级（`scripts/adapt-smoke.mjs` 与 `scripts/e2e-studio.mjs`）
 
-- **`adapt:smoke` 全量 1086 runs 0 flagged**：`matrix=575, safe=75, rotate=50, dpr=50, resize=50, stress=75, modal=75, touch=4, theme=25, sound=25, a11y=25, zoom=50, studio=7`（25 模板 + Studio；`VirtualStage` 探针覆盖 dodge/breakout/shooter/bubble/suika/runner）。
+- **`adapt:smoke` 全量 1086 runs 0 flagged**：`matrix=575, safe=75, rotate=50, dpr=50, resize=50, stress=75, modal=75, touch=4, theme=25, sound=25, a11y=25, zoom=50, studio=7`（25 模板 + Studio；`VirtualStage` 探针覆盖 dodge/breakout/shooter/bubble/fruit-merge/runner）。
 - **`e2e:studio` 508 项全过**：25 卡 / 7 分类 / 0 占位 / 分享链接 / PWA 套件 / 23 个导出成品离线 `file://` 实玩；新增 11 段新模板实玩断言（canvas 像素采样、合成 PointerEvent、键盘输入、tile/步数/分数变化、弹窗重开等）。
 
 ### 文档
@@ -214,7 +244,7 @@
 ### 已知遗留（未做，如实记录）
 
 - 阶段 C 清单要求的「三消 / 跑酷每日挑战」尚未接入 `@games/level`（仅本地最高分存档）；纸牌接龙未接每日榜（点击放置按计划只做本地进度）。
-- 合成大西瓜物理为内核内轻量近似，未沉淀 `@games/physics`（留待阶段 F）。
+- 水果罐罐物理为内核内轻量近似，未沉淀 `@games/physics`（留待阶段 F）。
 - 真机听感/触感与 23 视口人工验收仍待人工确认；自动化不能替代真机。
 
 ## [0.5.0] - 2026-12-18
@@ -357,7 +387,7 @@
 
 - **关卡与进度包** `@games/level`：关卡包校验（`validateLevelPack`）、逐关解锁（`isLevelUnlocked`）、星级/最少步数进度存档（`createProgress` / `recordClear` / `starsForMoves` / `starsForTime` / `parseProgress`）、日期→seed 每日挑战（`dailySeed`）与日期工具（`dateKey` / `shiftDateKey` / `daysBetween`）；进度槽 `progressSlot()` 统一走白标前缀；单测覆盖。
 - **5 个新模板**（全部纯 DOM/CSS，走 `kit.ts` 共享壳，生成器在线可选）：
-  - 推箱子 `grid-sokoban`（`@games/kernel-sokoban`）：3 组关卡包（入门/经典/专家，关卡均经 BFS 求解器校验可解）、撤销、每关最少步数与进度存档；
+  - 推箱入位 `grid-box-push`（`@games/kernel-box-push`）：3 组关卡包（入门/经典/专家，关卡均经 BFS 求解器校验可解）、撤销、每关最少步数与进度存档；
   - 接水管 `grid-pipe`（`@games/kernel-pipe`）：4×4 / 5×5 / 6×6、限时三档（不限时/60s/120s）、旋转连通与流量判定、最佳步数；
   - 方块拼盘 `grid-block`（`@games/kernel-block`）：8×8 / 9×9、经典/扩充形状包、经典/连消模式、三槽补块、拖拽 ghost 与落点预览；
   - 五子棋 `grid-gomoku`（`@games/kernel-gomoku`）：三档 AI（胜点/必挡/一步搜索）、13/15 棋盘、先手/后手、悔棋、胜场记录；
@@ -380,7 +410,7 @@
 
 - **L0 平台底座** `@games/core`：确定性随机 `Rng`、固定步长 `GameLoop`、存档迁移 `SaveStore`、补间/缓动、事件、手势、回放、哈希。
 - **渲染与 UI**：`@games/render`（PixiJS 8 适配）、`@games/ui`（6 套皮肤 `cream/noir/mint/sakura/midnight/ember`、应用壳、白标工具、薄模板共享壳 `kit.ts`）。
-- **9 个玩法模板**：2048、打地鼠、2248 连并、倒水排序、数独、扫雷、记忆翻牌、贪吃蛇、穿越缝隙；每个模板都有独立内核包与单测（共 122 个用例）。
+- **9 个玩法模板**：2048、打地鼠、数字连并、倒水排序、数独、扫雷、记忆翻牌、贪吃蛇、穿越缝隙；每个模板都有独立内核包与单测（共 122 个用例）。
 - **网页游戏生成器** `apps/studio`：选模板 → 调规则 → 选皮肤 → 起名 → 实时预览 → 导出单文件 HTML（27–610 KB，零外部依赖）。
 - **白标 CLI** `scripts/rebrand.mjs`、独立版构建、`scripts/build-runtimes.mjs`、`scripts/mobile-smoke.mjs`。
 - **文档**：`docs/01`–`06`、`examples/` 9 个可双击成品、全量 173 模板清单与产量评估。

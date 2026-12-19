@@ -4,5 +4,7 @@ www/
 capacitor.config.json
 # Native projects created via `npx cap add android|ios` are intentionally not
 # committed in this scaffold; see README.md for generation commands.
-android/
-ios/
+# Anchor to this directory so the tracked `resources/android/` brand-asset
+# overlay (0.12.1 original icons/splash) is not accidentally ignored.
+/android/
+/ios/

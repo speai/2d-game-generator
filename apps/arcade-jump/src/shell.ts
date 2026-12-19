@@ -19,7 +19,7 @@ export const SHELL_JUMP = gameFrameHtml(
   </section>
 
   <main class="jump-wrap">
-    <div id="stage" class="jump-stage" role="application" aria-label="跳一跳画面，按住蓄力松开起跳">
+    <div id="stage" class="jump-stage" role="application" aria-label="屋檐连跳画面，按住蓄力松开起跳">
       <div id="world" class="jump-world">
         <div id="platforms" class="jump-platforms"></div>
         <div id="hero" class="jump-hero" aria-hidden="true">🦊</div>

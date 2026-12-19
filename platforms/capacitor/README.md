@@ -13,7 +13,7 @@
 ```powershell
 # 1) 选一个已构建的 app（或 --html 指向 examples/ 里的单文件）
 npm run build -w @games/demo-2048
-npm run native:prepare -- --app demo-2048 --app-id com.example.games2048 --app-name "我的 2048" --version 1.0.0 --orientation portrait
+npm run native:prepare -- --app demo-2048 --app-id com.example.mymerge --app-name "我的数字合并" --version 1.0.0 --orientation portrait
 
 # 2) 首次安装壳依赖（独立目录，不污染根 node_modules）
 cd platforms/capacitor
@@ -21,7 +21,8 @@ npm install
 
 # 3) 首次生成原生工程（android/ 与 ios/ 已 gitignore，不预提交）
 npx cap add android
-npx cap add ios        # 仅 macOS，需要 Xcode
+cd ../.. && npm run native:icons && cd platforms/capacitor   # 用原创四格图标/启动图替换 Capacitor 脚手架占位素材
+npx cap add ios          # 仅 macOS，需要 Xcode
 
 # 4) 构建 / 打开
 npx cap sync android
@@ -36,7 +37,10 @@ cd android
 2. 往 `www/index.html` 的 `</body>` 前注入 `<script src="./native-bridge.js"></script>`（幂等）；
 3. 复制 `bridge/native-bridge.js` 到 `www/native-bridge.js`；
 4. 写 `capacitor.config.json` 并把最终配置回写 `native.config.json`（`appId / appName / version / orientation / themeColor` 可校验：appId 形如 `com.example.mygame`，appName 1–40 字，version semver，orientation 只能是 `unspecified / portrait / landscape`，themeColor `#rrggbb`）；
-5. 若 `android/` 已存在，自动把 `AndroidManifest.xml` 的 `android:screenOrientation` 改成所选方向。
+5. 若 `android/` 已存在，自动把 `AndroidManifest.xml` 的 `android:screenOrientation` 改成所选方向；
+6. 若 `android/` 已存在，自动把 `resources/android/` 下的原创四格图标、启动图与自适应图标覆盖到 `android/app/src/main/res/`（26 个 PNG + 3 个 XML），替换 Capacitor 脚手架自带的占位素材。
+
+> 原创品牌资产：母版 SVG 在 `resources/icon.svg`、`resources/icon-foreground.svg`、`resources/splash.svg`；可复用覆盖层在 `resources/android/`；需要重新生成时执行 `npm run native:icons`（Windows PowerShell 7+，依赖 `System.Drawing`）。
 
 改了 `native.config.json` 或换了游戏后，重新执行第 1 步与 `npx cap sync android` 即可。
 
@@ -68,7 +72,7 @@ cd android
 
 1. **Capacitor 9 需要 Node 24**：留在 8.7.1，别随手 `npm i @capacitor/cli@latest`，否则 CLI 启动即退出。
 2. **直接打开 `android/` 里旧的 `www` 副本**：资源是 `cap copy/sync` 复制过去的；每次 `native:prepare` 之后要重新 `npx cap sync android`。
-3. **Android 12+ `exported` / 权限**：生成的模板已带默认配置；上架前改 `appId`（不要用 `com.example.*`）、应用名、图标与签名。
+3. **Android 12+ `exported` / 权限**：生成的模板已带默认配置；上架前改 `appId`（不要用 `com.example.*`）、应用名、签名，并执行 `npm run native:icons` 确认启动图标/启动图已替换为本项目原创四格资产（Capacitor 脚手架默认图标不得用于对外包）。
 4. **横竖屏**：`--orientation portrait|landscape` 会改写 manifest；同时 `capacitor.config.json` 的 `xGamesShell.orientation` 留作记录（iOS 需在 Xcode 的 Device Orientation 中勾选）。
 5. **安全区 / 状态栏**：`StatusBar.overlaysWebView: false` 由原生占位；游戏 CSS 已有 `viewport-fit=cover` 与 `env(safe-area-inset-*)`，不要重复叠加顶部 padding。
 6. **返回键**：运行时若需要"返回主页/暂停确认"，监听 `game:back` 并 `event.preventDefault()`；否则默认退出应用。

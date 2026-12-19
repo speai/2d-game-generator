@@ -104,7 +104,7 @@ root.innerHTML = /* html */ `
       <div class="tpl-tools">
         <label class="search" for="tpl-search">
           <span class="search__icon" aria-hidden="true">⌕</span>
-          <input id="tpl-search" class="input search__input" type="search" placeholder="搜玩法：推箱子 / 成语 / 五子棋 / AI …" autocomplete="off" spellcheck="false" />
+          <input id="tpl-search" class="input search__input" type="search" placeholder="搜玩法：推箱入位 / 成语 / 五子棋 / AI …" autocomplete="off" spellcheck="false" />
         </label>
         <div id="tpl-cats" class="cats" role="group" aria-label="玩法分类"></div>
       </div>

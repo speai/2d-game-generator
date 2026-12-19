@@ -2,7 +2,7 @@
 // White-label helper: edit an app's game.config.json without touching code.
 //
 // Examples:
-//   npm run rebrand -- --name "合成大西瓜" --tagline "网格内核 · 合并玩法" --id merge-watermelon
+//   npm run rebrand -- --name "水果罐罐" --tagline "网格内核 · 合并玩法" --id merge-watermelon
 //   npm run rebrand -- --theme noir --color-noir "#0b1020"
 //   npm run rebrand -- --config apps/other-game/game.config.json --name "新游戏"
 //

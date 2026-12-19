@@ -1,7 +1,7 @@
 {
   "id": "grid-2248",
-  "name": "2248 连并",
-  "tagline": "滑动合并 · 冲击 2048",
+  "name": "数字连并",
+  "tagline": "滑动合并 · 冲向更高数字",
   "description": "四向或八向滑动合并相同数字：4×4 到 5×5，目标 2048 / 4096 / 8192，支持撤销一步。",
   "defaultTheme": "cream",
   "themeColors": {

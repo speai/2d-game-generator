@@ -1,8 +1,8 @@
 {
   "id": "demo-2048",
-  "name": "2048",
+  "name": "数字合并",
   "tagline": "网格内核 · 底座演示",
-  "description": "同核不同皮演示：网格内核驱动的 2048",
+  "description": "同核不同皮演示：网格内核驱动的数字合并玩法",
   "defaultTheme": "cream",
   "themeColors": {
     "cream": "#faf8ef",

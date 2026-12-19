@@ -165,8 +165,18 @@ export function prepareNative({ root, app, html, sourceDir, appId, appName, vers
     manifestPatched = true;
   }
 
+  // Replace the Capacitor scaffold's placeholder icons/splash/vectors with the
+  // project's original four-tile brand assets (tracked overlay under resources/android).
+  const overlay = join(shellDir, 'resources', 'android');
+  const androidRes = join(shellDir, 'android', 'app', 'src', 'main', 'res');
+  let brandAssetsApplied = false;
+  if (existsSync(overlay) && existsSync(androidRes)) {
+    cpSync(overlay, androidRes, { recursive: true, force: true });
+    brandAssetsApplied = true;
+  }
+
   const files = readdirSync(www, { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).length;
-  return { shellDir, www, config: cfg, capacitorConfig: capCfg, source, manifestPatched, files };
+  return { shellDir, www, config: cfg, capacitorConfig: capCfg, source, manifestPatched, brandAssetsApplied, files };
 }
 
 function main() {
@@ -175,7 +185,7 @@ function main() {
   if (args.help || (!args.app && !args.html && !args.source && !args.list)) {
     console.log(`用法：
   npm run native:prepare -- --list
-  npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name "我的 2048" --version 1.0.0 --orientation portrait
+  npm run native:prepare -- --app demo-2048 --app-id com.example.mymerge --app-name "我的数字合并" --version 1.0.0 --orientation portrait
   npm run native:prepare -- --html examples/2048-midnight-4096.html --app-id com.example.d2048
   npm run native:prepare -- --source apps/demo-2048/dist ...
 选项：--theme-color #0c0f15 · --no-bridge（不注入 native-bridge.js）`);
@@ -200,12 +210,13 @@ function main() {
       bridge: !args['no-bridge'],
     });
     console.log(`✓ native shell ready: platforms/capacitor/www ← ${result.source}（${result.files} 个文件）`);
-    console.log(`  appId=${result.config.appId} · appName=${result.config.appName} · version=${result.config.version} · orientation=${result.config.orientation}`);
+    console.log(`  appId=${result.config.appId} · appName=${result.config.appName} · version=${result.config.version} · orientation=${result.config.orientation}${result.brandAssetsApplied ? ' · 已套用原创品牌图标' : ''}`);
     console.log('下一步：');
     console.log('  cd platforms/capacitor && npm install   # Capacitor 8 需要 Node >= 22');
     console.log('  npx cap add android   # 首次生成 android/ 工程（需 Android Studio + JDK 17+、Android SDK 36）');
+    console.log('  npm run native:icons  # 首次生成 android/ 后套用原创四格图标与启动图（替换 Capacitor 占位素材）');
     console.log('  npx cap sync android && cd android && ./gradlew assembleDebug');
-    console.log('  已有 android/ 时本脚本会自动同步屏幕方向；详见 platforms/capacitor/README.md');
+    console.log('  已有 android/ 时本脚本会自动同步屏幕方向与原创品牌图标；详见 platforms/capacitor/README.md');
   } catch (error) {
     console.error(`native:prepare: ${error instanceof Error ? error.message : String(error)}`);
     process.exit(1);
