@@ -1,0 +1,433 @@
+/* 快艇骰子 — five-dice scorecard with holds and an upper bonus */
+
+.gdice .stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.dc-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+}
+
+.dc-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: var(--stage-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2.4vw, 12px);
+  padding: 2px 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.dc-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.dc-dice-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 2vw, 10px);
+}
+
+.dc-dice {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(5px, 1.8vw, 10px);
+  width: min(100%, 380px);
+  margin: 0 auto;
+}
+
+.dc-die {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: clamp(4px, 1.4vw, 7px);
+  border: 0;
+  border-radius: clamp(10px, 2.8vw, 15px);
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(160deg, #fffdf5, #e9dcc2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(120, 80, 30, 0.18);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.dc-die:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.dc-die:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dc-pip {
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  place-self: center;
+  background: transparent;
+}
+
+.dc-pip.is-on {
+  background: radial-gradient(circle at 35% 30%, #5b3a2a 0%, #2a1710 55%, #120906 100%);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.4), inset 0 -1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.dc-die.is-held {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 3px var(--accent), 0 8px 14px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 18%, #fffdf5), #eadfc8);
+}
+
+.dc-die.is-held::after {
+  content: '锁定';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent-strong, var(--accent));
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.dc-dice.is-rolling .dc-die {
+  animation: dc-shake 300ms ease;
+}
+
+.dc-dice.is-rolling .dc-die:nth-child(2n) {
+  animation-delay: 40ms;
+}
+
+@keyframes dc-shake {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+  65% {
+    transform: translateY(1px) rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.dc-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.dc-roll {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 156px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 1.15;
+}
+
+.dc-roll__label {
+  font-size: clamp(15px, 4vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.dc-roll__count {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  opacity: 0.88;
+}
+
+.dc-roll:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dc-card {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.dc-scorecard {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(4px, 1.2vw, 7px);
+  width: 100%;
+}
+
+.dc-row,
+.dc-bonus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  min-height: clamp(30px, 7.4vw, 38px);
+  padding: 0 clamp(6px, 2vw, 10px);
+  border: 1px solid transparent;
+  border-radius: clamp(8px, 2vw, 11px);
+  appearance: none;
+  -webkit-appearance: none;
+  background: color-mix(in srgb, var(--surface-3) 82%, var(--surface));
+  color: var(--text-strong, var(--text));
+  font: inherit;
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, box-shadow 120ms ease, transform 100ms ease;
+}
+
+.dc-row {
+  cursor: default;
+}
+
+.dc-row:disabled {
+  opacity: 1;
+}
+
+.dc-row:not(:disabled) {
+  cursor: pointer;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-3));
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.dc-row:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.dc-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dc-row__name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dc-row__val {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--text-muted, var(--text));
+}
+
+.dc-row.is-preview .dc-row__val {
+  color: var(--accent-strong);
+}
+
+.dc-row.is-filled {
+  background: color-mix(in srgb, var(--surface-3) 66%, transparent);
+  color: var(--text-muted, var(--text));
+}
+
+.dc-row.is-filled .dc-row__val {
+  color: var(--text-strong, var(--text));
+}
+
+.dc-row.is-hint {
+  background: color-mix(in srgb, #f59e0b 20%, var(--surface));
+  border-color: #d97706;
+  box-shadow: inset 0 0 0 1px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.32);
+}
+
+.dc-row.is-hint .dc-row__val {
+  color: var(--accent-strong);
+}
+
+.dc-bonus {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: transparent;
+  color: var(--text-muted, var(--text));
+  font-size: clamp(10px, 2.8vw, 12px);
+}
+
+.dc-bonus__val {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+
+.dc-bonus.is-done {
+  border-style: solid;
+  border-color: #16a34a;
+  background: color-mix(in srgb, #22c55e 16%, var(--surface));
+  color: var(--text-strong, var(--text));
+}
+
+.dc-bonus.is-done .dc-bonus__val {
+  color: color-mix(in srgb, #16a34a 72%, var(--text-strong, var(--text)));
+}
+
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 430px) {
+  .gdice .hint {
+    display: none;
+  }
+
+  .dc-stage {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2.4vw, 18px);
+  }
+
+  .dc-dice-area {
+    flex: 0 1 42%;
+    max-width: 300px;
+  }
+
+  .dc-card {
+    flex: 0 1 54%;
+    max-width: 460px;
+  }
+
+  .dc-row,
+  .dc-bonus {
+    min-height: clamp(26px, 7.4dvh, 34px);
+  }
+}
+
+/* Ultra-short landscape (480x320, 568x320): the stage is only ~250px tall.
+   Stack dice 3+2 in a narrow left column and let the scorecard fill the rest. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 380px) {
+  .gdice .hint {
+    display: none;
+  }
+
+  .dc-stage {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 6px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .dc-dice-area {
+    flex: 0 0 44%;
+    max-width: 150px;
+    min-width: 0;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .dc-dice {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+  }
+
+  .dc-die {
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .dc-die.is-held {
+    transform: none;
+    box-shadow: 0 0 0 2px var(--accent), 0 4px 8px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .dc-die.is-held::after {
+    display: none;
+  }
+
+  .dc-actions {
+    width: 100%;
+  }
+
+  .dc-roll {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 4px;
+  }
+
+  .dc-roll__label {
+    font-size: 13px;
+  }
+
+  .dc-roll__count {
+    font-size: 9px;
+  }
+
+  .dc-card {
+    flex: 1 1 auto;
+    display: flex;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .dc-scorecard {
+    flex: 1;
+    gap: 3px;
+  }
+
+  .dc-row,
+  .dc-bonus {
+    min-height: 0;
+    padding: 0 4px;
+    gap: 2px;
+    border-radius: 6px;
+    font-size: 10px;
+  }
+
+  .dc-bonus {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-die,
+  .dc-row {
+    transition: none;
+  }
+
+  .dc-die.is-held {
+    transform: none;
+  }
+
+  .dc-dice.is-rolling .dc-die {
+    animation: none;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "board-dice",
+  "name": "快艇骰子",
+  "tagline": "五颗骰子，十三栏挑战",
+  "description": "五颗骰子的快艇骰子：每回合最多掷三次，可锁定骰子重掷，在 13 个栏目中挑一个记分，上区合计满 63 分再奖 35 分。",
+  "defaultTheme": "ember",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "assist": "on"
+  }
+}

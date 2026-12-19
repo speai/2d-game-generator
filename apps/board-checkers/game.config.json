@@ -1,0 +1,19 @@
+{
+  "id": "board-checkers",
+  "name": "方格跳棋",
+  "tagline": "斜走一步，跳过对手",
+  "description": "8×8 方格跳棋：兵斜前一步，王四向行走，跳过敌子即可吃掉，有吃必吃。三档人机难度，支持悔棋与胜场统计。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "level": "normal"
+  }
+}

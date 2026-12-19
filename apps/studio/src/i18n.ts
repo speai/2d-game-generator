@@ -66,6 +66,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'board-battleship': { name: 'Fleet Grid', tagline: 'Deploy, aim, sink the fleet', description: 'Arrange your 8x8 fleet, then trade shots with hunt-and-target AI in light or full mode.' },
   'grid-maze': { name: 'Maze Path', tagline: 'Find the exit in a perfect maze', description: 'Escape a random maze from start to exit in 3 sizes, relaxed or 90-second blitz.' },
   'grid-peg': { name: 'Peg Solitaire', tagline: 'Jump pegs until one remains', description: 'Jump pegs on a 33-hole cross board with center or top opening, undo and solver hints.' },
+  'board-checkers': { name: 'Grid Draughts', tagline: 'Step diagonally, jump to capture', description: 'Play 8x8 draughts: step, jump captures, crown kings, three AI levels, undo and win streak.' },
+  'grid-path': { name: 'One Stroke', tagline: 'One line through every cell', description: 'Trace one line through every cell from start to goal. 3 sizes, drag or tap, undo, hints.' },
+  'grid-laser': { name: 'Laser Mirror', tagline: 'Rotate mirrors to steer the beam', description: 'Rotate mirrors to steer a laser into the target in three sizes, with hints and best score.' },
+  'board-dice': { name: 'Yacht Dice', tagline: 'Roll, hold, score 13 categories', description: 'Roll five dice up to three times, hold picks and fill 13 categories for a 63 bonus.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -126,6 +130,7 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   fleet: 'Fleet size',
   opening: 'Opening hole',
   assist: 'Move markers',
+  assistHint: 'Score hints',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */

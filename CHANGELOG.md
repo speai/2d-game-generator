@@ -5,9 +5,50 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（103 个）未开始；`@games/platform` 已通过平台桥接入全部 47 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（99 个）未开始；`@games/platform` 已通过平台桥接入全部 51 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.16.0] - 2026-12-19
+
+阶段 F 批次六（网格交互 / 桌游）：抽出棋盘/网格交互共用层 `@games/grid-ui`（零运行时依赖）并把上一批 4 个模板回迁；新增 4 个内核与 4 个原创移动端模板——`board-checkers`（方格跳棋）、`grid-path`（一笔画）、`grid-laser`（激光反射）、`board-dice`（快艇骰子），模板 **47 → 51**；修复三个网格模板棋盘缺少行列模板导致棋子纵向堆叠的真实缺陷与快艇骰子 480×320 超矮横屏控件溢出；全量重导出 51 份 `examples/`、补齐 4 张导出实玩截图与 `studio-04-templates-51.png`。所有棋盘、棋子、骰子点阵、镜子与图标均为原创 CSS/DOM 或通用规则描述，命名规避第三方注册品牌。批次指南见 `docs/23-阶段F批次六与网格桌游模板指南.md`。
+
+### 新增
+
+- **共用网格交互层 `@games/grid-ui`**（零运行时依赖，3 单测）：`GridDir / DIR_VECTORS`、`directionFromKey`（方向键 + WASD）、`directionFromSwipe(dx, dy, threshold = 18)`（非有限数返回 `null`）、`cellKey / parseCellKey`、`setClasses`、`setGridVars`、`buildGrid`、`buildButtonGrid(host, rows, cols, { className, dataset: 'rc' | 'index', label? })`、`cellHitFromEvent`、`bindGridClicks`、`cellFromPoint`（`elementFromPoint` 坐标反查，用于拖拽画线与落点）、`bindDirectionalInput`（滑动 + 键盘 + D-pad，返回 `dispose`）。`grid-maze / grid-peg / board-reversi / board-battleship` 4 个既有模板回迁，类名、DOM 数据属性与行为不变。
+- **4 个内核（22 条单测）**：
+  - `@games/kernel-path`（7）：`normalizeConfigPath`（`size: 5/6/7` 默认 6，`mode: classic/relaxed` 默认 classic）、`pathGoalFor`、`solvePathFrom`（随机化 Warnsdorff 回溯，预算 120000）、`createStatePath(seed, raw?)` 生成确定性参考解、`pathScore = max(60, size²×140 − hintsUsed×260 − floor(elapsedMs/1000)×2)`；命令 `step / undo / reset / hint / tick`；提示若当前路线仍是参考解前缀直接给下一格，否则带预算重算。
+  - `@games/kernel-laser`（5）：`normalizeConfigLaser`（easy 7×7·2 镜 / normal 8×8·3 镜 / hard 9×9·4 镜）、`flipOrient`、`reflectDir`（归一化 `-0`）、`traceLaser`（命中目标即停，出界/撞墙/成环终止）、`createStateLaser(seed, raw?)` 自避开光路 + 转折点生成保证有解，镜子初态取参考解反向；`laserScore = max(100, 900/1200/1600 − moves×25 − hintsUsed×110)`；命令 `rotate / hint / reset`。
+  - `@games/kernel-checkers`（5）：8×8 深色格 `(r+c)%2===1`；`EMPTY/BLACK_MAN/BLACK_KING/WHITE_MAN/WHITE_KING`；简化休闲英式跳棋（单跳吃、无连跳链、有吃必吃、到底线升王、连续 80 个无吃子回合判和）；`checkersLegalMoves`、`checkersApplyMove`、`dispatchCheckers`（`move`）、`checkersCounts`、`evaluateCheckers`（归一化 `-0`）、`bestCheckersMove`（easy 确定性伪随机；normal depth 2 / 4000 节点；hard depth 4 / 20000 节点）。
+  - `@games/kernel-dice`（5）：`DICE_COUNT = 5`、`DICE_ROLLS = 3`、`DICE_UPPER_TARGET = 63`、`DICE_UPPER_BONUS = 35`、13 栏 `DICE_CATEGORIES`、`createStateDice(seed)`、`scoreDice`（三条/四条含五同取五骰总和，葫芦严格 3+2 记 25，小顺 30，大顺 40，快艇 50，机会取总和）、`diceUpperSubtotal / diceTotal / diceOpenCategories / diceHintCategory`、`dispatchDice`（`roll / hold / score`）；上区六栏满 63 时 `upperBonus = 35`，13 栏填满 `status = 'done'`。
+- **4 个新模板（`apps/`，纯 DOM/CSS + 原创图形，无远程素材）**：
+  - `board-checkers`（端口 4219，runtime `board-checkers.js`，根 `gcheckers`）：8×8 `button.ck-cell`（浅色格 `disabled`，深色格 `.is-playable`；棋子 `.is-black / .is-white / .is-king` 以 CSS 径向渐变圆盘 + 升王 `♛` 表现，另有 `.is-selected / .is-target / .is-capture / .is-last / .is-captured`）；人类执黑先行，选子→点高亮落点；AI 延迟 280/360/460ms + `aiToken` 防竞态；最多 50 步悔棋（完整回合快照）；胜场 `checkers:wins:<level>`；终局弹窗 `YOU WIN / DRAW / AI WINS`。
+  - `grid-path`（4220，`grid-path.js`，根 `gpath`）：5×5/6×6/7×7 `button.gp-cell`（`--n` + `repeat(var(--n), minmax(0,1fr))`），`.is-visited / .is-start / .is-goal / .is-tip / .is-hint`，起终点 CSS `::before` 显示「起 / 终」；`pointerdown + pointermove` 拖拽画线（`cellFromPoint`，`touch-action: none`）与逐格点按，点上一格自动撤销一步，拖拽后 120ms 抑制误触；撤销 / 提示（禁用直到落子）/ 重来；`classic` rAF 计时（单帧封顶 250ms、弹窗与页面隐藏暂停），`relaxed` 显示 `—`；最佳分 `path:best:<size>:<mode>`；终局弹窗 `PATH COMPLETE` /「一笔画成！」。
+  - `grid-laser`（4221，`grid-laser.js`，根 `glaser`）：7×7/8×8/9×9 `button.gl-cell`（`.is-wall / .is-source / .is-target / .is-mirror / .is-beam / .is-hit`，镜子朝向 `.orient-a`（`/`）/`.orient-b`（`\`）），仅镜子格可聚焦点按并实时重算光束；提示摆正第一面错误镜子（扣分）、重置、换一题；最佳分 `laser:best:<level>`；弹窗 `BEAM LOCKED` /「光束命中目标！」；深色光学面板在浅色皮肤下保持高对比。
+  - `board-dice`（4222，`board-dice.js`，根 `gdice`）：5 颗 3×3 CSS 点阵骰子（`.dc-die[data-index]` + 9 × `.dc-pip`）、锁定/取消（`.is-held` + `aria-pressed`）、掷骰（`#btn-roll` + `#roll-left`）；13 个 `button.dc-row[data-cat]` + 奖励格 `.dc-bonus` 按 7 行 × 2 列排布（左列上区六栏 + 奖励，右列下区七栏），掷骰后实时显示即时分，`assist=on` 高亮当前最高分栏目；上区奖励 `X/63`，满 63 显示 `+35`；最佳分 `dice:best`；弹窗 `GAME COMPLETE` /「13 回合完成！」；480×320 超矮横屏切换三列骰子 + 弹性计分卡 + 隐藏底栏提示，全部控件留在视口内。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `board-checkers / grid-path / grid-laser / board-dice`（分类 board 4→6、puzzle 17→19，总数 `merge 2 / arcade 12 / puzzle 19 / board 6 / quiz 3 / casual 9 / all 51`），通用 glyph 45→49（末四位 `跳笔光骰`），新增选项键 `assistHint`（快艇骰子记分提示）；英文模板名 `Grid Draughts / One Stroke / Laser Mirror / Yacht Dice` 与关键词全部通用/原创；根 `package.json` 版本升至 `0.16.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/adapt-smoke.mjs`（`#board / #board / #board / #dice`）、`scripts/e2e-studio.mjs`（FLOW 末尾 4 项 + Phase B 4 段离线实玩 + 3 条棋盘行列矩形断言）同步接入。
+- **合规与数据**：`docs/data/games-catalog.mjs` 四行（`C1-10 grid-path`、`C1-15 grid-laser`、`C11-04 board-checkers`、`C11-10 board-dice`）P2→P0，`npm run catalog` 刷新（P0 51 / P2 99 / P3 23 / cfg 1,249 / looks 7,494 / variants 471）；`docs/19`、`docs/20` 补记批次六命名规避与原创素材准入；`npm run compliance` 通过（1043 文本 / 51 examples / 115 依赖，0 命中 / 0 警告，依赖分布不变）。
+- **示例与截图**：`examples/` 新增 4 份（`board-checkers-mint-hard.html` 66.4KB、`grid-path-midnight-5x5-relaxed.html` 66.3KB、`grid-laser-cream-hard.html` 65.1KB、`board-dice-noir-assist-off.html` 67.7KB），`npm run examples` 用最新 Studio 合成器与运行时重导出 51/51；`docs/screenshots/` 新增 `exported-board-checkers.png`、`exported-grid-path.png`、`exported-grid-laser.png`、`exported-board-dice.png`（780×1688）与 `studio-04-templates-51.png`（1440×900，共 69 张）。
+
+### 修复
+
+- **三个网格模板棋盘纵向堆叠（真实缺陷）**：`board-checkers`、`grid-path`、`grid-laser` 的棋盘容器声明了 `display: grid` 但缺少 `grid-template-columns / rows`（`grid-path`、`grid-laser` 也未设置 `--n`），导致全部格子按单列纵向铺满棋盘、棋子叠在中轴线上；补 `grid-template-columns: repeat(var(--n, …), minmax(0, 1fr))` 与 `grid-template-rows`（`grid-path` / `grid-laser` 在 `buildBoard` 写入 `--n`），并在 `e2e-studio.mjs` 为 8×8 / 5×5 / 9×9 棋盘各增加一行「同排两格 dx>…、同列两格 dy>…、行列漂移 <1.5px、格宽 < 棋盘宽/3」的矩形断言防回归。
+- **快艇骰子 480×320 超矮横屏溢出（真实缺陷）**：定向 `adapt:smoke` 在 `legacy-land-480x320` / `stress-480x320` 报 `outside=8`（骰子 + 掷骰按钮 + 计分卡纵向排布超出 320px 视口）；新增 `(orientation: landscape) and (min-width: 480px) and (max-height: 380px)` 档：隐藏底栏提示、5 颗骰子 3+2 三列排在窄左栏（最大 150px）、掷骰按钮占满左栏、计分卡 flex 填满右栏（7 行等高、10px 字号、紧凑圆角），480×320 与 568×320 复测 0 flagged，并压缩底栏提示文案避免竖屏 3 行裁切。
+- **方格跳棋棋子可读性**：`●` 文本字形直径仅约 0.5em，在 40px 格内偏小；改为 CSS 径向渐变圆盘（`background-size: 68%` 叠加在深色格背景上）+ 升王 `♛` 伪元素，不改变 DOM 文本与无障碍语义。
+- **`@games/grid-ui` `directionFromSwipe`**：`NaN / Infinity` 输入曾返回 `'up'`，增加有限数判断返回 `null` 并补单测。
+- **`@games/kernel-checkers` / `@games/kernel-laser` 负零**：`evaluateCheckers` 在等势时可能得到 `-0`、`reflectDir` 部分方向得到 `-0`，统一归一化为 `+0`。
+- **类型检查**：`normalizeConfigCheckers` 显式返回类型、移除 `kernel-laser` 生成器未使用的随机参数与 `kernel-path` 未使用的 `key` 辅助函数；`e2e-studio.mjs` 顶部注释 47→51。
+
+### 变更
+
+- 根 `package.json` 版本升至 `0.16.0`，`build` 追加 4 个新 app；`package-lock.json` 因 5 个新 workspace（`@games/grid-ui` + 4 内核）与 4 个新 app 链接更新。
+- 同步 `README.md`、`docs/01`、`docs/03`、`docs/05`、`docs/06`、`docs/07`、`docs/08`、`docs/09`、`docs/10`、`docs/11`、`docs/19`、`docs/20`，新增 `docs/23`。
+
+### 验证与边界
+
+- `npm run typecheck` 通过；`npm test` **79 文件 844/844 通过**（+5 文件 25 条）；`npm run build` 成功（51 runtime 合计 **3898.4KB**，新 4 个 63.0–65.5KB；51 app + Studio）；`ONLY_GAME=board-checkers,grid-path,grid-laser,board-dice node scripts/adapt-smoke.mjs` **172 runs / 0 flagged**；全量 `npm run adapt:smoke` **2204 runs / 0 flagged**（matrix 1173 + safe 153 + rotate 102 + dpr 102 + resize 102 + stress 153 + modal 153 + touch 4 + theme 51 + sound 51 + a11y 51 + zoom 102 + studio 7）。
+- `npm run e2e:studio` **1028 passed / 0 failed**（0.15.0 为 948；+51 模板卡 / +49 glyph / 计数更新 / +4 段新模板离线实玩 / +3 条棋盘行列断言）；`npm run compliance` **PASS**（1043 文本 / 51 examples / 115 依赖，0 命中 0 警告）；`npm run budget` **0 fail / 3 warn**（Studio gzip 54.7KB / raw 157.9KB；51 runtime 合计 3898.4KB；51 示例全部 ≤ 700KB，新 4 个 65.1–67.7KB；warn 仍为 `2048.js` 627.2KB、runtimes 总量、`2048-midnight-4096.html` 629.1KB/TTI 1055ms）；`npm run build:pages` **55 文件 3.96MB**；`npm run catalog` 刷新成功；`examples/` 51 份 3.91MB（最大 629.1KB）；`docs/screenshots/` 69 张。
+- **如实边界**：① 无头 Chromium 自动化，真机观察不在验收范围；② APK（缺 JDK / Android SDK 36）与 iOS 工程（需 macOS）仍未编译；③ 4 个新模板为薄内核 + 通用规则小游戏（方格跳棋 8×8 简化跳棋三档 AI、一笔画 5/6/7 阶 × 计时/悠闲、激光反射 7/8/9 阶与 2/3/4 镜、快艇骰子 13 栏 × 提示开关），不含联网排行/服务端存档/每日挑战/真实美术素材包；④ 英文名 `Yacht Dice`（公有领域 yacht 骰子戏泛称）、`One Stroke`、`Laser Mirror`、`Grid Draughts` 仅用于 Studio 英文界面，全部棋盘/棋子/骰子/镜子/图标/文案为原创 CSS/DOM 或通用规则描述；CNIPA 官方商标近似检索与商业上架前法务复核仍为 P2 项；⑤ 阶段 F 其余 P2 候选（99 个）与阶段 G 生态（`@games/cloud` 接入、文档站、贡献者演练、主题市场、迁移工具）未开始。
 
 ## [0.15.0] - 2026-12-19
 

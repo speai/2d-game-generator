@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@games/core": "*",
+    "@games/grid-ui": "*",
     "@games/kernel-maze": "*",
     "@games/ui": "*"
   },

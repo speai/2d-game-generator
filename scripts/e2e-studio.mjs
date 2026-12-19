@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 47 template cards, category filter, search, share-link encode/restore,
-//          then walk 47 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 51 template cards, category filter, search, share-link encode/restore,
+//          then walk 51 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -681,6 +681,49 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'ember',
     name: '余烬孔明棋',
   },
+  {
+    id: 'board-checkers',
+    chip: '方格跳棋',
+    defCfg: '"game":{"level":"normal"}',
+    tweaks: [['level', 'hard']],
+    cfg: '"game":{"level":"hard"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷跳棋',
+  },
+  {
+    id: 'grid-path',
+    chip: '一笔画',
+    defCfg: '"game":{"size":6,"mode":"classic"}',
+    tweaks: [
+      ['size', '5'],
+      ['mode', 'relaxed'],
+    ],
+    cfg: '"game":{"size":5,"mode":"relaxed"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '星空一笔画',
+  },
+  {
+    id: 'grid-laser',
+    chip: '激光反射',
+    defCfg: '"game":{"level":"normal"}',
+    tweaks: [['level', 'hard']],
+    cfg: '"game":{"level":"hard"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '奶油激光',
+  },
+  {
+    id: 'board-dice',
+    chip: '快艇骰子',
+    defCfg: '"game":{"assist":"on"}',
+    tweaks: [['assistHint', 'off']],
+    cfg: '"game":{"assist":"off"}',
+    skin: 'noir',
+    theme: 'noir',
+    name: '暗夜快艇',
+  },
 ];
 
 async function main() {
@@ -829,12 +872,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg'];
-  check('47 template cards online', init.tplCards === 47, String(init.tplCards));
-  check('template ids include all 47', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice'];
+  check('51 template cards online', init.tplCards === 51, String(init.tplCards));
+  check('template ids include all 51', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('45 generic art tiles with glyphs', init.genericArt === 45 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔', JSON.stringify(init.glyphs));
+  check('49 generic art tiles with glyphs', init.genericArt === 49 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -901,7 +944,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 12, puzzle: 17, board: 4, quiz: 3, casual: 9, all: 47 };
+  const CAT_WANT = { merge: 2, arcade: 12, puzzle: 19, board: 6, quiz: 3, casual: 9, all: 51 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -912,7 +955,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/12/17/4/3/9/47)', catsOk);
+  check('picker: each category filters to the right templates (2/12/19/6/3/9/51)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -933,7 +976,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 47 cards', (await countCards()) === 47);
+  check('picker: clearing search restores 51 cards', (await countCards()) === 51);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1070,7 +1113,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 47,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 51,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -3540,6 +3583,271 @@ async function main() {
     const moved = await evalJson(`({ pegs: document.querySelector('#st-pegs')?.textContent, moves: document.querySelector('#st-moves')?.textContent, selected: document.querySelectorAll('#board .pg-hole.is-selected').length, targets: document.querySelectorAll('#board .pg-hole.is-target').length, best: document.querySelector('#st-best')?.textContent, modalOpen: !!document.querySelector('#modal.is-open'), status: document.querySelector('#status')?.textContent })`);
     check('grid-peg: manual peg jump lands in the top opening and advances stats', moved.pegs === '31' && moved.moves === '1' && moved.selected === 0 && moved.targets === 0 && moved.best === '—' && moved.modalOpen === false && moved.status === '点击棋子，再点落点跳过它', JSON.stringify(moved));
   }
+  // ---------- 46. board-checkers ----------
+  {
+    const f = exp['board-checkers'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'board-checkers');
+    const b = await evalJson(`({
+      cells: document.querySelectorAll('#board .ck-cell').length,
+      playable: document.querySelectorAll('#board .ck-cell.is-playable').length,
+      light: document.querySelectorAll('#board .ck-cell.is-light').length,
+      black: document.querySelectorAll('#board .ck-cell.is-black').length,
+      white: document.querySelectorAll('#board .ck-cell.is-white').length,
+      statBlack: document.querySelector('#st-black')?.textContent,
+      statWhite: document.querySelector('#st-white')?.textContent,
+      moves: document.querySelector('#st-moves')?.textContent,
+      wins: document.querySelector('#st-wins')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      undoDisabled: document.querySelector('#btn-undo')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  board-checkers boot:', JSON.stringify(b));
+    check('board-checkers: hard/mint boot shows 64 cells with 12 black and 12 white pieces', b.cells === 64 && b.playable === 32 && b.light === 32 && b.black === 12 && b.white === 12 && b.statBlack === '12' && b.statWhite === '12' && b.moves === '0' && b.wins === '0' && b.status === '你执黑先行 · 点选棋子再点落点（有吃必吃）' && b.undoDisabled === true && b.modalOpen === false, JSON.stringify(b));
+    const ckGrid = await evalJson(`(() => { const cs = [...document.querySelectorAll('#board .ck-cell')]; const r = (e) => e.getBoundingClientRect(); const a = r(cs[0]), b = r(cs[1]), c = r(cs[8]), br = r(document.querySelector('#board')); return { dx: +(b.left - a.left).toFixed(1), dy: +(c.top - a.top).toFixed(1), rowDrift: +Math.abs(b.top - a.top).toFixed(1), colDrift: +Math.abs(c.left - a.left).toFixed(1), cellW: +a.width.toFixed(1), boardW: +br.width.toFixed(1) }; })()`);
+    check('board-checkers: 8x8 cells lay out in real rows and columns (not a single stacked column)', ckGrid.dx > 20 && ckGrid.dy > 20 && ckGrid.rowDrift < 1.5 && ckGrid.colDrift < 1.5 && Math.abs(ckGrid.dx - ckGrid.dy) < 1.5 && ckGrid.cellW < ckGrid.boardW / 4, JSON.stringify(ckGrid));
+    await shoot('b4-board-checkers-01.png');
+    await click('#board .ck-cell[data-r="5"][data-c="2"]');
+    await sleep(120);
+    const picked = await evalJson(`({ selected: document.querySelectorAll('#board .ck-cell.is-selected').length, targets: document.querySelectorAll('#board .ck-cell.is-target').length, status: document.querySelector('#status')?.textContent })`);
+    check('board-checkers: selecting a black man marks both diagonal landing squares', picked.selected === 1 && picked.targets === 2 && picked.status === '已选中棋子 · 点选高亮落点完成这一步', JSON.stringify(picked));
+    await click('#board .ck-cell[data-r="4"][data-c="3"]');
+    await sleep(60);
+    const thinking = await evalJson(`({ moves: document.querySelector('#st-moves')?.textContent, status: document.querySelector('#status')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled, selected: document.querySelectorAll('#board .ck-cell.is-selected').length, targets: document.querySelectorAll('#board .ck-cell.is-target').length, fromEmpty: !document.querySelector('#board .ck-cell[data-r="5"][data-c="2"]')?.classList.contains('is-black'), toBlack: !!document.querySelector('#board .ck-cell[data-r="4"][data-c="3"]')?.classList.contains('is-black') })`);
+    check('board-checkers: human move lands on target and AI starts thinking', thinking.moves === '1' && thinking.status === '白棋思考中…' && thinking.undoDisabled === true && thinking.selected === 0 && thinking.targets === 0 && thinking.fromEmpty === true && thinking.toBlack === true, JSON.stringify(thinking));
+    await waitFor(`document.querySelector('#status')?.textContent === '你执黑先行 · 点选棋子再点落点（有吃必吃）' || !!document.querySelector('#modal.is-open')`, 30000, 'board-checkers AI reply');
+    await sleep(120);
+    const reply = await evalJson(`({ moves: document.querySelector('#st-moves')?.textContent, black: document.querySelectorAll('#board .ck-cell.is-black').length, white: document.querySelectorAll('#board .ck-cell.is-white').length, statBlack: document.querySelector('#st-black')?.textContent, statWhite: document.querySelector('#st-white')?.textContent, last: document.querySelectorAll('#board .ck-cell.is-last').length, undoDisabled: document.querySelector('#btn-undo')?.disabled, status: document.querySelector('#status')?.textContent, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    console.log('  board-checkers AI reply:', JSON.stringify(reply));
+    check('board-checkers: hard AI replies with a legal move and returns the turn', reply.moves === '2' && reply.black === 12 && reply.white === 12 && reply.statBlack === '12' && reply.statWhite === '12' && reply.last === 2 && reply.undoDisabled === false && reply.status === '你执黑先行 · 点选棋子再点落点（有吃必吃）' && reply.modalOpen === false, JSON.stringify(reply));
+    await shoot('b4-board-checkers-02-ai-reply.png');
+    await click('#btn-undo');
+    await sleep(180);
+    const undone = await evalJson(`({ moves: document.querySelector('#st-moves')?.textContent, black: document.querySelectorAll('#board .ck-cell.is-black').length, white: document.querySelectorAll('#board .ck-cell.is-white').length, last: document.querySelectorAll('#board .ck-cell.is-last').length, undoDisabled: document.querySelector('#btn-undo')?.disabled, status: document.querySelector('#status')?.textContent, restored: !!document.querySelector('#board .ck-cell[data-r="5"][data-c="2"]')?.classList.contains('is-black'), toEmpty: !document.querySelector('#board .ck-cell[data-r="4"][data-c="3"]')?.classList.contains('is-black') })`);
+    check('board-checkers: undo reverts the full round and restores the opening board', undone.moves === '0' && undone.black === 12 && undone.white === 12 && undone.last === 0 && undone.undoDisabled === true && undone.status === '你执黑先行 · 点选棋子再点落点（有吃必吃）' && undone.restored === true && undone.toEmpty === true, JSON.stringify(undone));
+  }
+
+  // ---------- 47. grid-path ----------
+  {
+    const f = exp['grid-path'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-path');
+    const b = await evalJson(`({
+      cells: document.querySelectorAll('#board .gp-cell').length,
+      visited: document.querySelectorAll('#board .gp-cell.is-visited').length,
+      tips: document.querySelectorAll('#board .gp-cell.is-tip').length,
+      starts: document.querySelectorAll('#board .gp-cell.is-start').length,
+      goals: document.querySelectorAll('#board .gp-cell.is-goal').length,
+      goalAt: !!document.querySelector('#board .gp-cell[data-r="4"][data-c="4"]')?.classList.contains('is-goal'),
+      moves: document.querySelector('#st-moves')?.textContent,
+      time: document.querySelector('#st-time')?.textContent,
+      hints: document.querySelector('#st-hints')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      undoDisabled: document.querySelector('#btn-undo')?.disabled,
+      hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  grid-path boot:', JSON.stringify(b));
+    check('grid-path: 5x5 relaxed boot shows start tip at (0,0) and goal at (4,4)', b.cells === 25 && b.visited === 1 && b.tips === 1 && b.starts === 1 && b.goals === 1 && b.goalAt === true && b.moves === '0' && b.time === '—' && b.hints === '0' && b.best === '—' && b.status === '从「起」出发，一笔经过全部格子到达「终」' && b.undoDisabled === true && b.hintDisabled === false && b.modalOpen === false, JSON.stringify(b));
+    const gpGrid = await evalJson(`(() => { const cs = [...document.querySelectorAll('#board .gp-cell')]; const r = (e) => e.getBoundingClientRect(); const a = r(cs[0]), b = r(cs[1]), c = r(cs[5]), br = r(document.querySelector('#board')); return { dx: +(b.left - a.left).toFixed(1), dy: +(c.top - a.top).toFixed(1), rowDrift: +Math.abs(b.top - a.top).toFixed(1), colDrift: +Math.abs(c.left - a.left).toFixed(1), cellW: +a.width.toFixed(1), boardW: +br.width.toFixed(1) }; })()`);
+    check('grid-path: 5x5 cells lay out in real rows and columns (not a single stacked column)', gpGrid.dx > 20 && gpGrid.dy > 20 && gpGrid.rowDrift < 1.5 && gpGrid.colDrift < 1.5 && Math.abs(gpGrid.dx - gpGrid.dy) < 1.5 && gpGrid.cellW < gpGrid.boardW / 3, JSON.stringify(gpGrid));
+    await shoot('b4-grid-path-01.png');
+    await click('#board .gp-cell[data-r="0"][data-c="1"]');
+    await sleep(100);
+    const step1 = await evalJson(`({ visited: document.querySelectorAll('#board .gp-cell.is-visited').length, tips: document.querySelectorAll('#board .gp-cell.is-tip').length, tipAt: !!document.querySelector('#board .gp-cell[data-r="0"][data-c="1"]')?.classList.contains('is-tip'), moves: document.querySelector('#st-moves')?.textContent, status: document.querySelector('#status')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled })`);
+    check('grid-path: tapping an adjacent cell extends the path and unlocks undo', step1.visited === 2 && step1.tips === 1 && step1.tipAt === true && step1.moves === '1' && step1.status === '已连接 2/25 格 · 继续走向「终」' && step1.undoDisabled === false, JSON.stringify(step1));
+    await click('#btn-hint');
+    await sleep(140);
+    const hint = await evalJson(`({ hints: document.querySelectorAll('#board .gp-cell.is-hint').length, statHints: document.querySelector('#st-hints')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled, status: document.querySelector('#status')?.textContent })`);
+    check('grid-path: hint marks one next cell, counts it and locks the hint button', hint.hints === 1 && hint.statHints === '1' && hint.hintDisabled === true && (hint.status ?? '').startsWith('提示：下一步第 '), JSON.stringify(hint));
+    await shoot('b4-grid-path-02-hint.png');
+    await click('#board .gp-cell.is-hint');
+    await sleep(120);
+    const followed = await evalJson(`({ visited: document.querySelectorAll('#board .gp-cell.is-visited').length, hintMarks: document.querySelectorAll('#board .gp-cell.is-hint').length, moves: document.querySelector('#st-moves')?.textContent, hints: document.querySelector('#st-hints')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled, status: document.querySelector('#status')?.textContent })`);
+    check('grid-path: following the hinted cell extends the path and clears the hint mark', followed.visited === 3 && followed.hintMarks === 0 && followed.moves === '2' && followed.hints === '1' && followed.hintDisabled === false && followed.status === '已连接 3/25 格 · 继续走向「终」', JSON.stringify(followed));
+    await click('#btn-undo');
+    await sleep(80);
+    await click('#btn-undo');
+    await sleep(100);
+    const undone = await evalJson(`({ visited: document.querySelectorAll('#board .gp-cell.is-visited').length, moves: document.querySelector('#st-moves')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled, status: document.querySelector('#status')?.textContent })`);
+    check('grid-path: two undos return to the single start cell', undone.visited === 1 && undone.moves === '0' && undone.undoDisabled === true && undone.status === '从「起」出发，一笔经过全部格子到达「终」', JSON.stringify(undone));
+    await evaluate(`(() => { const seq = [[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0],[2,0],[2,1],[2,2],[2,3],[2,4],[3,4],[3,3],[3,2],[3,1],[3,0],[4,0],[4,1],[4,2],[4,3],[4,4]]; for (const [r, c] of seq) document.querySelector('#board .gp-cell[data-r="' + r + '"][data-c="' + c + '"]')?.click(); return true; })()`);
+    await sleep(300);
+    const over = await evalJson(`({
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      moves: document.querySelector('#modal-moves')?.textContent,
+      time: document.querySelector('#modal-time')?.textContent,
+      score: document.querySelector('#modal-score')?.textContent,
+      statMoves: document.querySelector('#st-moves')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('path:best:5:relaxed')),
+      visited: document.querySelectorAll('#board .gp-cell.is-visited').length,
+    })`);
+    console.log('  grid-path win:', JSON.stringify(over));
+    check('grid-path: serpentine 5x5 route wins, saves best score and shows the relaxed-mode summary', over.modalOpen === true && over.eyebrow === 'PATH COMPLETE' && over.title === '一笔画成！' && (over.text ?? '').includes('5×5') && (over.text ?? '').includes('悠闲模式') && (over.text ?? '').includes('使用提示 1 次') && (over.text ?? '').includes('最佳') && over.moves === '24' && over.time === '—' && Number(over.score) >= 60 && over.best === over.score && over.statMoves === '24' && over.status === '一笔画成！' && over.visited === 25 && over.saved === true, JSON.stringify(over));
+    await shoot('b4-grid-path-03-win.png');
+    await click('#modal-restart');
+    await sleep(200);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), visited: document.querySelectorAll('#board .gp-cell.is-visited').length, moves: document.querySelector('#st-moves')?.textContent, hints: document.querySelector('#st-hints')?.textContent, best: document.querySelector('#st-best')?.textContent, time: document.querySelector('#st-time')?.textContent, status: document.querySelector('#status')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled, hintDisabled: document.querySelector('#btn-hint')?.disabled })`);
+    check('grid-path: modal restart starts a fresh 5x5 puzzle and keeps the best score', again.modalOpen === false && again.visited === 1 && again.moves === '0' && again.hints === '0' && again.best === over.best && again.time === '—' && again.status === '从「起」出发，一笔经过全部格子到达「终」' && again.undoDisabled === true && again.hintDisabled === false, JSON.stringify(again));
+  }
+
+  // ---------- 48. grid-laser ----------
+  {
+    const f = exp['grid-laser'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-laser');
+    const b = await evalJson(`({
+      cells: document.querySelectorAll('#board .gl-cell').length,
+      mirrors: document.querySelectorAll('#board .gl-cell.is-mirror').length,
+      orientA: document.querySelectorAll('#board .gl-cell.orient-a').length,
+      orientB: document.querySelectorAll('#board .gl-cell.orient-b').length,
+      walls: document.querySelectorAll('#board .gl-cell.is-wall').length,
+      source: document.querySelectorAll('#board .gl-cell.is-source').length,
+      target: document.querySelectorAll('#board .gl-cell.is-target').length,
+      beam: document.querySelectorAll('#board .gl-cell.is-beam').length,
+      statMoves: document.querySelector('#st-moves')?.textContent,
+      statHints: document.querySelector('#st-hints')?.textContent,
+      statMirrors: document.querySelector('#st-mirrors')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  grid-laser boot:', JSON.stringify(b));
+    check('grid-laser: hard/cream boot renders a 9x9 board with 4 mirrors, walls, source, target and beam', b.cells === 81 && b.mirrors === 4 && b.orientA + b.orientB === 4 && b.walls >= 3 && b.source === 1 && b.target === 1 && b.beam >= 1 && b.statMoves === '0' && b.statHints === '0' && b.statMirrors === '4' && b.best === '—' && b.status === '转动镜子，让光束从光源射中目标' && b.hintDisabled === false && b.modalOpen === false, JSON.stringify(b));
+    const glGrid = await evalJson(`(() => { const cs = [...document.querySelectorAll('#board .gl-cell')]; const r = (e) => e.getBoundingClientRect(); const a = r(cs[0]), b = r(cs[1]), c = r(cs[9]), br = r(document.querySelector('#board')); return { dx: +(b.left - a.left).toFixed(1), dy: +(c.top - a.top).toFixed(1), rowDrift: +Math.abs(b.top - a.top).toFixed(1), colDrift: +Math.abs(c.left - a.left).toFixed(1), cellW: +a.width.toFixed(1), boardW: +br.width.toFixed(1) }; })()`);
+    check('grid-laser: 9x9 cells lay out in real rows and columns (not a single stacked column)', glGrid.dx > 15 && glGrid.dy > 15 && glGrid.rowDrift < 1.5 && glGrid.colDrift < 1.5 && Math.abs(glGrid.dx - glGrid.dy) < 1.5 && glGrid.cellW < glGrid.boardW / 3, JSON.stringify(glGrid));
+    await shoot('b4-grid-laser-01.png');
+    const wasA = await evalJson(`document.querySelector('#board .gl-cell.is-mirror')?.classList.contains('orient-a')`);
+    await click('#board .gl-cell.is-mirror');
+    await sleep(140);
+    const rotated = await evalJson(`({ wasA: ${JSON.stringify(wasA)}, nowA: document.querySelector('#board .gl-cell.is-mirror')?.classList.contains('orient-a'), moves: document.querySelector('#st-moves')?.textContent, status: document.querySelector('#status')?.textContent, beam: document.querySelectorAll('#board .gl-cell.is-beam').length })`);
+    check('grid-laser: tapping a mirror flips its orientation, counts the move and redraws the beam', rotated.nowA === !rotated.wasA && rotated.moves === '1' && rotated.status === '已转动 1 次 · 让光束射中金色目标' && rotated.beam >= 1, JSON.stringify(rotated));
+    await shoot('b4-grid-laser-02-rotate.png');
+    await click('#btn-hint');
+    await sleep(140);
+    for (let i = 0; i < 5; i++) {
+      const st = await evalJson(`({ open: !!document.querySelector('#modal.is-open'), disabled: document.querySelector('#btn-hint')?.disabled === true })`);
+      if (st.open || st.disabled) break;
+      await click('#btn-hint');
+      await sleep(140);
+    }
+    await sleep(200);
+    const over = await evalJson(`({
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      moves: document.querySelector('#modal-moves')?.textContent,
+      hints: document.querySelector('#modal-hints')?.textContent,
+      score: document.querySelector('#modal-score')?.textContent,
+      statHints: document.querySelector('#st-hints')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('laser:best:hard')),
+    })`);
+    console.log('  grid-laser win:', JSON.stringify(over));
+    const hintsN = Number(over.hints);
+    const expectedScore = Math.max(100, 1600 - 25 * Number(over.moves) - 110 * hintsN);
+    check('grid-laser: hints fix the remaining mirrors, lock the beam, score the run and save best', over.modalOpen === true && over.eyebrow === 'BEAM LOCKED' && over.title === '光束命中目标！' && (over.text ?? '').includes('9×9') && (over.text ?? '').includes('挑战') && (over.text ?? '').includes('使用提示') && over.moves === '1' && hintsN >= 1 && hintsN <= 4 && over.statHints === String(hintsN) && Number(over.score) === expectedScore && over.best === over.score && over.status === '光束命中目标！' && over.saved === true, JSON.stringify({ ...over, expectedScore }));
+    await shoot('b4-grid-laser-03-win.png');
+    await click('#modal-restart');
+    await sleep(220);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), cells: document.querySelectorAll('#board .gl-cell').length, mirrors: document.querySelectorAll('#board .gl-cell.is-mirror').length, moves: document.querySelector('#st-moves')?.textContent, hints: document.querySelector('#st-hints')?.textContent, best: document.querySelector('#st-best')?.textContent, status: document.querySelector('#status')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled })`);
+    check('grid-laser: modal restart builds a fresh 9x9 puzzle and keeps the best score', again.modalOpen === false && again.cells === 81 && again.mirrors === 4 && again.moves === '0' && again.hints === '0' && again.best === over.best && again.status === '转动镜子，让光束从光源射中目标' && again.hintDisabled === false, JSON.stringify(again));
+  }
+
+  // ---------- 49. board-dice ----------
+  {
+    const f = exp['board-dice'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'board-dice');
+    const b = await evalJson(`({
+      dice: document.querySelectorAll('#dice .dc-die').length,
+      pipsOn: document.querySelectorAll('#dice .dc-pip.is-on').length,
+      rows: document.querySelectorAll('#scorecard .dc-row').length,
+      bonus: document.querySelector('#scorecard .dc-bonus')?.textContent,
+      filled: document.querySelectorAll('#scorecard .dc-row.is-filled').length,
+      rowsDisabled: document.querySelectorAll('#scorecard .dc-row:disabled').length,
+      diceDisabled: document.querySelectorAll('#dice .dc-die:disabled').length,
+      total: document.querySelector('#st-total')?.textContent,
+      upper: document.querySelector('#st-upper')?.textContent,
+      round: document.querySelector('#st-round')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      rollLeft: document.querySelector('#roll-left')?.textContent,
+      rollDisabled: document.querySelector('#btn-roll')?.disabled,
+      hintRows: document.querySelectorAll('#scorecard .dc-row.is-hint').length,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  board-dice boot:', JSON.stringify(b));
+    check('board-dice: assist-off/noir boot shows 5 dice 1-5, 13 empty rows, bonus 0/63 and 3 rolls', b.dice === 5 && b.pipsOn === 15 && b.rows === 13 && (b.bonus ?? '').includes('0/63') && b.filled === 0 && b.rowsDisabled === 13 && b.diceDisabled === 5 && b.total === '0' && b.upper === '0/63' && b.round === '0/13' && b.best === '—' && b.status === '第 1/13 回合 · 点「掷骰子」开始' && b.rollLeft === '还剩 3 次' && b.rollDisabled === false && b.hintRows === 0 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-board-dice-01.png');
+    await click('#btn-roll');
+    await sleep(420);
+    const rolled = await evalJson(`({ rollLeft: document.querySelector('#roll-left')?.textContent, rollDisabled: document.querySelector('#btn-roll')?.disabled, rowsEnabled: document.querySelectorAll('#scorecard .dc-row:not(:disabled)').length, diceEnabled: document.querySelectorAll('#dice .dc-die:not(:disabled)').length, previews: [...document.querySelectorAll('#scorecard .dc-row__val')].every((e) => e.textContent !== '—'), status: document.querySelector('#status')?.textContent, hintRows: document.querySelectorAll('#scorecard .dc-row.is-hint').length, total: document.querySelector('#st-total')?.textContent })`);
+    check('board-dice: first roll enables dice holds and all 13 category previews without assist highlights', rolled.rollLeft === '还剩 2 次' && rolled.rollDisabled === false && rolled.rowsEnabled === 13 && rolled.diceEnabled === 5 && rolled.previews === true && rolled.status === '点骰子可锁定 · 还剩 2 次可掷' && rolled.hintRows === 0 && rolled.total === '0', JSON.stringify(rolled));
+    const face0 = await evalJson(`document.querySelectorAll('#dice .dc-die[data-index="0"] .dc-pip.is-on').length`);
+    await click('#dice .dc-die[data-index="0"]');
+    await sleep(140);
+    const held = await evalJson(`({ held: document.querySelectorAll('#dice .dc-die.is-held').length, pressed: document.querySelector('#dice .dc-die[data-index="0"]')?.getAttribute('aria-pressed'), status: document.querySelector('#status')?.textContent })`);
+    check('board-dice: tapping a die locks it and updates the status line', held.held === 1 && held.pressed === 'true' && held.status === '已锁定 1 颗 · 还剩 2 次可掷', JSON.stringify(held));
+    await shoot('b4-board-dice-02-held.png');
+    await click('#btn-roll');
+    await sleep(420);
+    const second = await evalJson(`({ face0: document.querySelectorAll('#dice .dc-die[data-index="0"] .dc-pip.is-on').length, held: document.querySelectorAll('#dice .dc-die.is-held').length, rollLeft: document.querySelector('#roll-left')?.textContent, status: document.querySelector('#status')?.textContent, hintRows: document.querySelectorAll('#scorecard .dc-row.is-hint').length })`);
+    check('board-dice: a held die keeps its face on the next roll and one opportunity is consumed', second.face0 === face0 && second.face0 >= 1 && second.held === 1 && second.rollLeft === '还剩 1 次' && second.status === '已锁定 1 颗 · 还剩 1 次可掷' && second.hintRows === 0, JSON.stringify({ face0, ...second }));
+    await click('#btn-roll');
+    await sleep(420);
+    const third = await evalJson(`({ rollLeft: document.querySelector('#roll-left')?.textContent, rollDisabled: document.querySelector('#btn-roll')?.disabled, diceDisabled: document.querySelectorAll('#dice .dc-die:disabled').length, held: document.querySelectorAll('#dice .dc-die.is-held').length, rowsEnabled: document.querySelectorAll('#scorecard .dc-row:not(:disabled)').length, status: document.querySelector('#status')?.textContent, sum: [...document.querySelectorAll('#dice .dc-die')].reduce((n, el) => n + el.querySelectorAll('.dc-pip.is-on').length, 0), chance: document.querySelector('#scorecard .dc-row[data-cat="chance"] .dc-row__val')?.textContent, hintRows: document.querySelectorAll('#scorecard .dc-row.is-hint').length })`);
+    check('board-dice: after the third roll dice lock, all categories stay open and chance previews the sum', third.rollLeft === '本次已掷完' && third.rollDisabled === true && third.diceDisabled === 5 && third.held === 0 && third.rowsEnabled === 13 && third.status === '本次掷骰结束 · 在计分卡上选一个栏目记分' && third.chance === String(third.sum) && third.hintRows === 0, JSON.stringify(third));
+    await click('#scorecard .dc-row[data-cat="chance"]');
+    await sleep(180);
+    const scored = await evalJson(`({ round: document.querySelector('#st-round')?.textContent, total: document.querySelector('#st-total')?.textContent, upper: document.querySelector('#st-upper')?.textContent, best: document.querySelector('#st-best')?.textContent, status: document.querySelector('#status')?.textContent, rollLeft: document.querySelector('#roll-left')?.textContent, rollDisabled: document.querySelector('#btn-roll')?.disabled, chanceVal: document.querySelector('#scorecard .dc-row[data-cat="chance"] .dc-row__val')?.textContent, chanceFilled: !!document.querySelector('#scorecard .dc-row[data-cat="chance"]')?.classList.contains('is-filled'), filled: document.querySelectorAll('#scorecard .dc-row.is-filled').length, rowsEnabled: document.querySelectorAll('#scorecard .dc-row:not(:disabled)').length, diceDisabled: document.querySelectorAll('#dice .dc-die:disabled').length })`);
+    check('board-dice: scoring chance banks the sum, resets rolls and advances to round 2', scored.round === '1/13' && scored.total === String(third.sum) && scored.upper === '0/63' && scored.best === '—' && scored.status === '第 2/13 回合 · 点「掷骰子」开始' && scored.rollLeft === '还剩 3 次' && scored.rollDisabled === false && scored.chanceVal === String(third.sum) && scored.chanceFilled === true && scored.filled === 1 && scored.rowsEnabled === 0 && scored.diceDisabled === 5, JSON.stringify(scored));
+    await shoot('b4-board-dice-03-scored.png');
+    await evaluate(`(() => { for (let k = 0; k < 12; k++) { document.querySelector('#btn-roll')?.click(); const row = document.querySelector('#scorecard .dc-row:not(.is-filled)'); row?.click(); } return true; })()`);
+    await sleep(350);
+    const over = await evalJson(`({
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalUpper: document.querySelector('#modal-upper')?.textContent,
+      modalBonus: document.querySelector('#modal-bonus')?.textContent,
+      modalTotal: document.querySelector('#modal-total')?.textContent,
+      round: document.querySelector('#st-round')?.textContent,
+      total: document.querySelector('#st-total')?.textContent,
+      upper: document.querySelector('#st-upper')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      rollLeft: document.querySelector('#roll-left')?.textContent,
+      rollDisabled: document.querySelector('#btn-roll')?.disabled,
+      filled: document.querySelectorAll('#scorecard .dc-row.is-filled').length,
+      saved: Object.keys(localStorage).some((k) => k.includes('dice:best')),
+    })`);
+    console.log('  board-dice final:', JSON.stringify(over));
+    const upperN = Number(over.modalUpper);
+    const expectedBonus = upperN >= 63 ? '35' : '0';
+    const totalN = Number(over.modalTotal);
+    check('board-dice: filling all 13 categories ends the game, applies the upper bonus and saves best', over.modalOpen === true && over.eyebrow === 'GAME COMPLETE' && over.title === '13 回合完成！' && (over.text ?? '').includes('上区') && (over.text ?? '').includes('最佳') && over.round === '13/13' && over.total === over.modalTotal && over.upper === over.modalUpper + '/63' && over.modalBonus === expectedBonus && totalN > 0 && (over.best === over.modalTotal || over.best === '—') && (totalN === 0 || over.best === over.modalTotal) && over.status === '13 回合结束！' && over.rollLeft === '本局已结束' && over.rollDisabled === true && over.filled === 13 && over.saved === true, JSON.stringify({ ...over, expectedBonus }));
+    await shoot('b4-board-dice-04-final.png');
+    await click('#modal-restart');
+    await sleep(200);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), total: document.querySelector('#st-total')?.textContent, upper: document.querySelector('#st-upper')?.textContent, round: document.querySelector('#st-round')?.textContent, best: document.querySelector('#st-best')?.textContent, status: document.querySelector('#status')?.textContent, rollLeft: document.querySelector('#roll-left')?.textContent, rollDisabled: document.querySelector('#btn-roll')?.disabled, filled: document.querySelectorAll('#scorecard .dc-row.is-filled').length, valuesDash: [...document.querySelectorAll('#scorecard .dc-row__val')].every((e) => e.textContent === '—'), pipsOn: document.querySelectorAll('#dice .dc-pip.is-on').length, diceDisabled: document.querySelectorAll('#dice .dc-die:disabled').length })`);
+    check('board-dice: modal restart clears the scorecard and resets to round 1 while keeping best', again.modalOpen === false && again.total === '0' && again.upper === '0/63' && again.round === '0/13' && again.best === over.best && again.status === '第 1/13 回合 · 点「掷骰子」开始' && again.rollLeft === '还剩 3 次' && again.rollDisabled === false && again.filled === 0 && again.valuesDash === true && again.pipsOn === 15 && again.diceDisabled === 5, JSON.stringify(again));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -3566,7 +3874,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 47 cards + phone preview fits', mob.cards === 47 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 51 cards + phone preview fits', mob.cards === 51 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

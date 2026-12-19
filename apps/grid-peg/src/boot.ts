@@ -23,6 +23,7 @@ import {
   type PegAssist,
   type StatePeg,
 } from '@games/kernel-peg';
+import { bindGridClicks, buildGrid } from '@games/grid-ui';
 
 export interface GamePegOptions {
   opening?: PegOpening;
@@ -80,28 +81,20 @@ export function bootPeg({ brand, game }: BootPegConfig): void {
 
   function buildBoard(): void {
     holeEls.clear();
-    boardEl.replaceChildren();
-    const frag = document.createDocumentFragment();
-    for (let r = 0; r < PEG_GRID; r++) {
-      for (let c = 0; c < PEG_GRID; c++) {
-        const valid = r >= 2 && r <= 4 || c >= 2 && c <= 4;
-        if (!valid) {
-          const v = document.createElement('div');
-          v.className = 'pg-void';
-          v.setAttribute('aria-hidden', 'true');
-          frag.append(v);
-          continue;
-        }
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pg-hole';
-        b.dataset.r = String(r);
-        b.dataset.c = String(c);
-        holeEls.set(keyOf(r, c), b);
-        frag.append(b);
+    buildGrid(boardEl, PEG_GRID, PEG_GRID, (r, c) => {
+      const valid = (r >= 2 && r <= 4) || (c >= 2 && c <= 4);
+      if (!valid) {
+        const v = document.createElement('div');
+        v.className = 'pg-void';
+        v.setAttribute('aria-hidden', 'true');
+        return v;
       }
-    }
-    boardEl.append(frag);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pg-hole';
+      holeEls.set(keyOf(r, c), b);
+      return b;
+    });
   }
 
   function selectedTargets(): PegMove[] {
@@ -294,11 +287,7 @@ export function bootPeg({ brand, game }: BootPegConfig): void {
     chrome.toast(`${OPENING_LABEL[cfg.opening]} · ${cfg.assist === 'on' ? '可跳标记开' : '可跳标记关'}`, 1500);
   }
 
-  boardEl.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.pg-hole');
-    if (!target || !boardEl.contains(target)) return;
-    onHoleClick(Number(target.dataset.r), Number(target.dataset.c));
-  });
+  bindGridClicks(boardEl, '.pg-hole', (hit) => onHoleClick(hit.r, hit.c));
   undoBtn.addEventListener('click', undo);
   hintBtn.addEventListener('click', useHint);
   modalRestart.addEventListener('click', () => {

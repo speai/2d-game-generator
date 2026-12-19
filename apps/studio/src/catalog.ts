@@ -80,7 +80,11 @@ export type TemplateId =
   | 'board-reversi'
   | 'board-battleship'
   | 'grid-maze'
-  | 'grid-peg';
+  | 'grid-peg'
+  | 'board-checkers'
+  | 'grid-path'
+  | 'grid-laser'
+  | 'board-dice';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -142,6 +146,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'board-battleship': 'board',
   'grid-maze': 'puzzle',
   'grid-peg': 'puzzle',
+  'board-checkers': 'board',
+  'grid-path': 'puzzle',
+  'grid-laser': 'puzzle',
+  'board-dice': 'board',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -193,6 +201,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'board-battleship': ['海战棋', '舰队', '排阵', '开火', '猜位', '棋盘', '人机'],
   'grid-maze': ['迷宫', '寻路', '穿行', '完美迷宫', '限时', '方向键', '滑动'],
   'grid-peg': ['孔明棋', '跳棋', '隔子跳跃', '十字棋盘', '求解器', '必胜提示'],
+  'board-checkers': ['方格跳棋', '跳棋', '斜走', '跳吃', '升王', '人机', '棋盘'],
+  'grid-path': ['一笔画', '画线', '路径', '全盘', '拖动', '益智'],
+  'grid-laser': ['激光反射', '激光', '反射', '镜子', '光路', '益智'],
+  'board-dice': ['快艇骰子', '骰子', '快艇', '计分卡', '上区', '运气'],
 };
 
 export interface ChoiceSpec {
@@ -2071,6 +2083,126 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ opening: a.opening, assist: a.assist }),
+  },
+  {
+    id: 'board-checkers',
+    runtime: 'board-checkers.js',
+    name: '方格跳棋',
+    badge: '棋类内核',
+    kernel: 'kernel-checkers',
+    summary: '在 8×8 方格上斜走、跳吃、升王，三档电脑对手陪你下完一盘休闲跳棋。',
+    features: ['8×8 方格 · 兵斜前一步，王四向行走', '单跳吃子 · 有吃必吃 · 底线升王', '三档 AI：随机 / 两层 / 四层搜索 · 悔棋 · 胜场记录'],
+    defName: '方格跳棋',
+    defTagline: '斜走一步 · 跳过对手',
+    defDescription: '在 8×8 方格棋盘上对弈：兵斜前一步，王四向行走，跳过相邻敌子即可吃掉它，有吃必吃；走到对方底线升王。三档电脑对手、悔棋与胜场记录。',
+    glyph: '跳',
+    toneA: '#f5ead2',
+    toneB: '#8b5e34',
+    options: [
+      {
+        key: 'level',
+        label: '电脑水平',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '入门', note: '会走但不设防' },
+          { value: 'normal', label: '稳健', note: '会算两步交换' },
+          { value: 'hard', label: '深算', note: '四层搜索 · 预判吃子' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ level: a.level }),
+  },
+  {
+    id: 'grid-path',
+    runtime: 'grid-path.js',
+    name: '一笔画',
+    badge: '画线内核',
+    kernel: 'kernel-path',
+    summary: '从左上角起笔，一笔经过棋盘上的全部格子并停在终点。',
+    features: ['5×5 / 6×6 / 7×7 三档棋盘 · 确定性生成棋盘与参考解', '按住拖动或逐格点按画线 · 撤销 · 下一步提示', '计时 / 悠闲双模式 · 根据步数、提示与用时计分'],
+    defName: '一笔画',
+    defTagline: '一口气走遍全盘',
+    defDescription: '从左上角出发，一笔经过棋盘上的全部格子并停在终点。支持 5×5、6×6、7×7 三档棋盘，可拖动或逐格点按画线，带撤销、下一步提示与两种模式。',
+    glyph: '笔',
+    toneA: '#fce7f3',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '6',
+        choices: [
+          { value: '5', label: '5 × 5', note: '轻松热身' },
+          { value: '6', label: '6 × 6', note: '标准体验' },
+          { value: '7', label: '7 × 7', note: '进阶挑战' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '计时模式', note: '记录用时并参与计分' },
+          { value: 'relaxed', label: '悠闲模式', note: '不计时，慢慢想' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), mode: a.mode }),
+  },
+  {
+    id: 'grid-laser',
+    runtime: 'grid-laser.js',
+    name: '激光反射',
+    badge: '光路内核',
+    kernel: 'kernel-laser',
+    summary: '转动镜子改变光束方向，让光线从光源一路折射命中目标。',
+    features: ['7×7 / 8×8 / 9×9 三档关卡 · 2–4 面可转镜子', '随机生成保证有解 · 实时追踪光束路径', '提示摆正一面镜子（扣分）· 重置 · 最佳分'],
+    defName: '激光反射',
+    defTagline: '转一转镜子，点亮光束',
+    defDescription: '转动棋盘上的镜子，让光束从光源出发、经镜子反射后命中目标。轻松、标准、挑战三档关卡，支持提示、重置与最佳分记录。',
+    glyph: '光',
+    toneA: '#cffafe',
+    toneB: '#0e7490',
+    options: [
+      {
+        key: 'level',
+        label: '关卡难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '7 × 7 · 2 面镜子' },
+          { value: 'normal', label: '标准', note: '8 × 8 · 3 面镜子' },
+          { value: 'hard', label: '挑战', note: '9 × 9 · 4 面镜子' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ level: a.level }),
+  },
+  {
+    id: 'board-dice',
+    runtime: 'board-dice.js',
+    name: '快艇骰子',
+    badge: '骰子内核',
+    kernel: 'kernel-dice',
+    summary: '五颗骰子、每回合三次机会、十三个计分栏目，冲刺快艇与上区奖励。',
+    features: ['五颗骰子 · 每回合最多掷三次并锁定重掷', '13 个栏目：上区点数、三条 / 四条、葫芦、大小顺、快艇、机会', '上区满 63 分奖 35 分 · 可选最高分栏目高亮 · 最佳分记录'],
+    defName: '快艇骰子',
+    defTagline: '五颗骰子，十三栏挑战',
+    defDescription: '掷五颗骰子，每回合最多三次机会，可锁定想保留的骰子继续重掷，再在 13 个栏目里挑一个记分。上区合计满 63 分额外奖励 35 分，十三回合后结算总分。',
+    glyph: '骰',
+    toneA: '#ffedd5',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'assistHint',
+        label: '记分提示',
+        default: 'on',
+        choices: [
+          { value: 'on', label: '开启', note: '高亮当前得分最高的栏目' },
+          { value: 'off', label: '关闭', note: '自己判断记分栏目' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ assist: a.assistHint }),
   },
 ];
 

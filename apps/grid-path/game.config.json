@@ -1,0 +1,20 @@
+{
+  "id": "grid-path",
+  "name": "一笔画",
+  "tagline": "一口气走遍全盘",
+  "description": "从左上角出发，一笔经过棋盘上的全部格子并停在终点。5×5、6×6、7×7 三档棋盘，支持拖动或逐格点按、撤销与下一步提示。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 6,
+    "mode": "classic"
+  }
+}

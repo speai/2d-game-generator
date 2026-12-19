@@ -62,6 +62,10 @@ const TEMPLATES = [
   { app: 'apps/board-battleship', out: 'apps/studio/public/runtimes/board-battleship.js' },
   { app: 'apps/grid-maze', out: 'apps/studio/public/runtimes/grid-maze.js' },
   { app: 'apps/grid-peg', out: 'apps/studio/public/runtimes/grid-peg.js' },
+  { app: 'apps/board-checkers', out: 'apps/studio/public/runtimes/board-checkers.js' },
+  { app: 'apps/grid-path', out: 'apps/studio/public/runtimes/grid-path.js' },
+  { app: 'apps/grid-laser', out: 'apps/studio/public/runtimes/grid-laser.js' },
+  { app: 'apps/board-dice', out: 'apps/studio/public/runtimes/board-dice.js' },
 ];
 
 const viteBin = [

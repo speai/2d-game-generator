@@ -24,6 +24,7 @@ import {
   type BattleshipLevel,
   type StateBattleship,
 } from '@games/kernel-battleship';
+import { bindGridClicks, buildButtonGrid } from '@games/grid-ui';
 
 export interface GameBattleshipOptions {
   level?: BattleshipLevel;
@@ -37,7 +38,6 @@ export interface BootBattleshipConfig {
 
 const LEVEL_LABEL: Record<BattleshipLevel, string> = { easy: '简单', normal: '普通', hard: '困难' };
 const FLEET_LABEL: Record<BattleshipFleet, string> = { light: '轻型舰队', full: '完整舰队' };
-const CELL_COUNT = BATTLESHIP_SIZE * BATTLESHIP_SIZE;
 
 export function bootBattleship({ brand, game }: BootBattleshipConfig): void {
   const cfg = normalizeConfigBattleship(game);
@@ -78,6 +78,8 @@ export function bootBattleship({ brand, game }: BootBattleshipConfig): void {
   let enemyTimer: number | undefined;
   let enemyToken = 0;
   let busy = false;
+  let enemyCells: HTMLButtonElement[] = [];
+  let playerCells: HTMLButtonElement[] = [];
 
   const chrome = new GameChrome({
     brand,
@@ -86,21 +88,17 @@ export function bootBattleship({ brand, game }: BootBattleshipConfig): void {
     bridge: { onRestart: () => newGame() },
   });
 
-  function buildGrid(grid: HTMLElement, side: 'enemy' | 'player'): void {
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < CELL_COUNT; i++) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'bs-cell';
-      b.dataset.i = String(i);
-      b.dataset.side = side;
-      frag.append(b);
-    }
-    grid.replaceChildren(frag);
+  function buildGrid(grid: HTMLElement, side: 'enemy' | 'player'): HTMLButtonElement[] {
+    const all = buildButtonGrid(grid, BATTLESHIP_SIZE, BATTLESHIP_SIZE, {
+      className: 'bs-cell',
+      dataset: 'index',
+    }).flat();
+    for (const el of all) el.dataset.side = side;
+    return all;
   }
 
-  buildGrid(enemyGrid, 'enemy');
-  buildGrid(playerGrid, 'player');
+  enemyCells = buildGrid(enemyGrid, 'enemy');
+  playerCells = buildGrid(playerGrid, 'player');
 
   function coordLabel(i: number): string {
     const r = Math.floor(i / BATTLESHIP_SIZE);
@@ -118,7 +116,7 @@ export function bootBattleship({ brand, game }: BootBattleshipConfig): void {
     tabPlayer.setAttribute('aria-pressed', showEnemy ? 'false' : 'true');
 
     const canFire = state.phase === 'playing' && state.turn === 'player' && !busy && !dialog.isOpen;
-    for (const el of enemyGrid.querySelectorAll<HTMLButtonElement>('.bs-cell')) {
+    for (const el of enemyCells) {
       const i = Number(el.dataset.i);
       const mark = state.shotsOnEnemy[i] ?? 0;
       const cls = ['bs-cell'];
@@ -134,7 +132,7 @@ export function bootBattleship({ brand, game }: BootBattleshipConfig): void {
       el.setAttribute('aria-disabled', blocked ? 'true' : 'false');
     }
 
-    for (const el of playerGrid.querySelectorAll<HTMLButtonElement>('.bs-cell')) {
+    for (const el of playerCells) {
       const i = Number(el.dataset.i);
       const r = Math.floor(i / BATTLESHIP_SIZE);
       const c = i % BATTLESHIP_SIZE;
@@ -353,11 +351,7 @@ export function bootBattleship({ brand, game }: BootBattleshipConfig): void {
   tabEnemy.addEventListener('click', () => setView('enemy'));
   shuffleBtn.addEventListener('click', shuffleFleet);
   startBtn.addEventListener('click', startBattle);
-  enemyGrid.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.bs-cell');
-    if (!target || !enemyGrid.contains(target)) return;
-    fireAt(Number(target.dataset.i));
-  });
+  bindGridClicks(enemyGrid, '.bs-cell', (hit) => fireAt(hit.i));
   modalRestart.addEventListener('click', () => {
     sfx.play('click');
     newGame();

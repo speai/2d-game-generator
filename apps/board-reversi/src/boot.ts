@@ -21,6 +21,7 @@ import {
   type ReversiLevel,
   type StateReversi,
 } from '@games/kernel-reversi';
+import { bindGridClicks, buildButtonGrid } from '@games/grid-ui';
 
 export interface GameReversiOptions {
   size?: number;
@@ -70,6 +71,7 @@ export function bootReversi({ brand, game }: BootReversiConfig): void {
   let aiToken = 0;
   let thinking = false;
   let builtSize = 0;
+  let cells: HTMLButtonElement[][] = [];
 
   const chrome = new GameChrome({
     brand,
@@ -82,19 +84,7 @@ export function bootReversi({ brand, game }: BootReversiConfig): void {
     if (builtSize === state.size) return;
     builtSize = state.size;
     boardEl.style.setProperty('--n', String(state.size));
-    boardEl.replaceChildren();
-    const frag = document.createDocumentFragment();
-    for (let r = 0; r < state.size; r++) {
-      for (let c = 0; c < state.size; c++) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'rv-cell';
-        b.dataset.r = String(r);
-        b.dataset.c = String(c);
-        frag.append(b);
-      }
-    }
-    boardEl.append(frag);
+    cells = buildButtonGrid(boardEl, state.size, state.size, { className: 'rv-cell' });
   }
 
   function render(): void {
@@ -103,21 +93,23 @@ export function bootReversi({ brand, game }: BootReversiConfig): void {
     const legalKeys = new Set(legal.map((m) => `${m.r},${m.c}`));
     const flipKeys = new Set(state.lastFlips.map((f) => `${f.r},${f.c}`));
     const lastKey = state.lastMove ? `${state.lastMove.r},${state.lastMove.c}` : '';
-    for (const el of boardEl.querySelectorAll<HTMLButtonElement>('.rv-cell')) {
-      const r = Number(el.dataset.r);
-      const c = Number(el.dataset.c);
-      const v = state.board[r]![c];
-      const key = `${r},${c}`;
-      const cls = ['rv-cell'];
-      if (v === 1) cls.push('is-black');
-      else if (v === 2) cls.push('is-white');
-      if (legalKeys.has(key)) cls.push('is-legal');
-      if (key === lastKey) cls.push('is-last');
-      if (flipKeys.has(key)) cls.push('is-flipped');
-      el.className = cls.join(' ');
-      const disc = v === 1 ? '黑子' : v === 2 ? '白子' : '空位';
-      el.setAttribute('aria-label', `第 ${r + 1} 行第 ${c + 1} 列，${disc}${legalKeys.has(key) ? '，可落子' : ''}`);
-      el.setAttribute('aria-disabled', legalKeys.has(key) ? 'false' : 'true');
+    for (const row of cells) {
+      for (const el of row) {
+        const r = Number(el.dataset.r);
+        const c = Number(el.dataset.c);
+        const v = state.board[r]![c];
+        const key = `${r},${c}`;
+        const cls = ['rv-cell'];
+        if (v === 1) cls.push('is-black');
+        else if (v === 2) cls.push('is-white');
+        if (legalKeys.has(key)) cls.push('is-legal');
+        if (key === lastKey) cls.push('is-last');
+        if (flipKeys.has(key)) cls.push('is-flipped');
+        el.className = cls.join(' ');
+        const disc = v === 1 ? '黑子' : v === 2 ? '白子' : '空位';
+        el.setAttribute('aria-label', `第 ${r + 1} 行第 ${c + 1} 列，${disc}${legalKeys.has(key) ? '，可落子' : ''}`);
+        el.setAttribute('aria-disabled', legalKeys.has(key) ? 'false' : 'true');
+      }
     }
     undoBtn.disabled = history.length === 0 || thinking;
     undoBtn.setAttribute('aria-disabled', undoBtn.disabled ? 'true' : 'false');
@@ -286,11 +278,7 @@ export function bootReversi({ brand, game }: BootReversiConfig): void {
     chrome.toast(`${cfg.size}×${cfg.size} · ${levelName}`, 1500);
   }
 
-  boardEl.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.rv-cell');
-    if (!target || !boardEl.contains(target)) return;
-    humanPlace(Number(target.dataset.r), Number(target.dataset.c));
-  });
+  bindGridClicks(boardEl, '.rv-cell', (hit) => humanPlace(hit.r, hit.c));
   undoBtn.addEventListener('click', undo);
   modalRestart.addEventListener('click', () => {
     sfx.play('click');

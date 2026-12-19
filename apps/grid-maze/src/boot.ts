@@ -22,6 +22,7 @@ import {
   type MazeSize,
   type StateMaze,
 } from '@games/kernel-maze';
+import { DIR_VECTORS, bindDirectionalInput, buildGrid, setGridVars } from '@games/grid-ui';
 
 export interface GameMazeOptions {
   size?: number;
@@ -76,11 +77,10 @@ export function bootMaze({ brand, game }: BootMazeConfig): void {
   });
 
   let state: StateMaze = createStateMaze(newSeed(), cfg);
-  let cells: HTMLDivElement[][] = [];
+  let cells: (HTMLDivElement | null)[][] = [];
   let tokenEl: HTMLSpanElement | null = null;
   let rafId: number | null = null;
   let lastTs = 0;
-  let swipe: { id: number; x: number; y: number } | null = null;
 
   const chrome = new GameChrome({
     brand,
@@ -90,30 +90,20 @@ export function bootMaze({ brand, game }: BootMazeConfig): void {
   });
 
   function buildBoard(): void {
+    const rows = state.walls.length;
     const cols = state.walls[0]?.length ?? 0;
-    boardEl.style.setProperty('--cols', String(cols));
-    boardEl.replaceChildren();
-    cells = [];
-    const frag = document.createDocumentFragment();
-    for (let r = 0; r < state.walls.length; r++) {
-      const row: HTMLDivElement[] = [];
-      for (let c = 0; c < cols; c++) {
-        const d = document.createElement('div');
-        d.className = 'mz-cell';
-        d.dataset.r = String(r);
-        d.dataset.c = String(c);
-        row.push(d);
-        frag.append(d);
-      }
-      cells.push(row);
-    }
+    setGridVars(boardEl, rows, cols);
+    cells = buildGrid<HTMLDivElement>(boardEl, rows, cols, () => {
+      const d = document.createElement('div');
+      d.className = 'mz-cell';
+      return d;
+    });
     const token = document.createElement('span');
     token.id = 'mz-player';
     token.className = 'mz-token';
     token.setAttribute('aria-hidden', 'true');
     tokenEl = token;
-    frag.append(token);
-    boardEl.append(frag);
+    boardEl.append(token);
   }
 
   function updateTimeText(): void {
@@ -131,7 +121,8 @@ export function bootMaze({ brand, game }: BootMazeConfig): void {
     const hintKeys = new Set(state.hintPath.map((p) => `${p.r},${p.c}`));
     for (let r = 0; r < cells.length; r++) {
       for (let c = 0; c < cells[r]!.length; c++) {
-        const el = cells[r]![c]!;
+        const el = cells[r]![c];
+        if (!el) continue;
         const cls = ['mz-cell'];
         const wall = state.walls[r]![c] === 1;
         cls.push(wall ? 'is-wall' : 'is-open');
@@ -313,65 +304,20 @@ export function bootMaze({ brand, game }: BootMazeConfig): void {
     chrome.toast(`${SIZE_LABEL[cfg.size]} · ${cfg.mode === 'blitz' ? '限时 90 秒' : '休闲模式'}`, 1500);
   }
 
-  padUp.addEventListener('click', () => move(-1, 0));
-  padDown.addEventListener('click', () => move(1, 0));
-  padLeft.addEventListener('click', () => move(0, -1));
-  padRight.addEventListener('click', () => move(0, 1));
   hintBtn.addEventListener('click', useHint);
   modalRestart.addEventListener('click', () => {
     sfx.play('click');
     newGame();
   });
 
-  boardEl.addEventListener('pointerdown', (e) => {
-    swipe = { id: e.pointerId, x: e.clientX, y: e.clientY };
-  });
-  boardEl.addEventListener('pointerup', (e) => {
-    if (!swipe || swipe.id !== e.pointerId) return;
-    const dx = e.clientX - swipe.x;
-    const dy = e.clientY - swipe.y;
-    swipe = null;
-    const ax = Math.abs(dx);
-    const ay = Math.abs(dy);
-    if (Math.max(ax, ay) < 18) return;
-    if (ax >= ay) move(0, dx > 0 ? 1 : -1);
-    else move(dy > 0 ? 1 : -1, 0);
-  });
-  boardEl.addEventListener('pointercancel', () => {
-    swipe = null;
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    let dr = 0;
-    let dc = 0;
-    switch (e.key) {
-      case 'ArrowUp':
-      case 'w':
-      case 'W':
-        dr = -1;
-        break;
-      case 'ArrowDown':
-      case 's':
-      case 'S':
-        dr = 1;
-        break;
-      case 'ArrowLeft':
-      case 'a':
-      case 'A':
-        dc = -1;
-        break;
-      case 'ArrowRight':
-      case 'd':
-      case 'D':
-        dc = 1;
-        break;
-      default:
-        return;
-    }
-    if (dialog.isOpen) return;
-    e.preventDefault();
-    move(dr, dc);
+  bindDirectionalInput({
+    swipeTarget: boardEl,
+    pad: { up: padUp, down: padDown, left: padLeft, right: padRight },
+    isBlocked: () => dialog.isOpen,
+    onDir: (dir) => {
+      const v = DIR_VECTORS[dir];
+      move(v.dr, v.dc);
+    },
   });
 
   window.addEventListener('pointerdown', () => sfx.unlock(), { passive: true });

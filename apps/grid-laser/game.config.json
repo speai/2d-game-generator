@@ -1,0 +1,19 @@
+{
+  "id": "grid-laser",
+  "name": "激光反射",
+  "tagline": "转一转镜子，点亮光束",
+  "description": "转动棋盘上的镜子，让光束从光源出发射中目标。轻松、标准、挑战三档关卡，带提示、重置与计分。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "level": "normal"
+  }
+}
