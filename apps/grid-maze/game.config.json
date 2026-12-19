@@ -1,0 +1,20 @@
+{
+  "id": "grid-maze",
+  "name": "迷宫穿行",
+  "tagline": "穿过弯道 · 找到出口",
+  "description": "在随机生成的完美迷宫中从左上走到右下，支持 7×7、9×9、11×11 三档尺寸，以及休闲与 90 秒限时两种模式，卡住时可使用最短路径提示。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 9,
+    "mode": "classic"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "grid-peg",
+  "name": "孔明棋",
+  "tagline": "隔子跳跃 · 留到最后一子",
+  "description": "在 33 孔十字棋盘上隔子跳吃，被跳过的棋子随即取走。中心或顶口两种开局、可跳标记与悔棋、内置求解器提供必胜提示，目标是棋盘只剩一子。",
+  "defaultTheme": "ember",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "opening": "center",
+    "assist": "on"
+  }
+}

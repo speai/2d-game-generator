@@ -1,0 +1,212 @@
+/* 迷宫穿行 — procedural perfect maze with a tactile D-pad */
+
+.gmaze .stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.mz-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent-strong);
+  min-height: 18px;
+}
+
+.gmaze .stat__value.is-urgent {
+  color: #dc2626;
+}
+
+.mz-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.mz-board {
+  --cols: 19;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--cols), minmax(0, 1fr));
+  gap: 1px;
+  width: min(
+    100%,
+    var(--stage-max),
+    max(200px, calc(100dvh - var(--safe-top, 0px) - var(--safe-bottom, 0px) - 400px))
+  );
+  aspect-ratio: 1;
+  padding: clamp(4px, 1.2vw, 8px);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, #78350f 42%, var(--surface-3));
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mz-cell {
+  min-width: 0;
+  min-height: 0;
+  border-radius: clamp(1px, 0.4vw, 3px);
+}
+
+.mz-cell.is-wall {
+  background: color-mix(in srgb, #92400e 62%, #3b1a06 22%, var(--surface-3));
+}
+
+:root[data-theme='noir'] .mz-cell.is-wall,
+:root[data-theme='midnight'] .mz-cell.is-wall,
+:root[data-theme='ember'] .mz-cell.is-wall {
+  background: color-mix(in srgb, #78350f 48%, var(--surface-3));
+}
+
+.mz-cell.is-open {
+  background: color-mix(in srgb, #fef3c7 86%, var(--surface));
+}
+
+:root[data-theme='noir'] .mz-cell.is-open,
+:root[data-theme='midnight'] .mz-cell.is-open,
+:root[data-theme='ember'] .mz-cell.is-open {
+  background: color-mix(in srgb, #fde68a 20%, var(--surface-2));
+}
+
+.mz-cell.is-visited {
+  background: color-mix(in srgb, var(--accent) 38%, #fef3c7);
+}
+
+:root[data-theme='noir'] .mz-cell.is-visited,
+:root[data-theme='midnight'] .mz-cell.is-visited,
+:root[data-theme='ember'] .mz-cell.is-visited {
+  background: color-mix(in srgb, var(--accent) 46%, var(--surface-2));
+}
+
+.mz-cell.is-hint {
+  background: color-mix(in srgb, #f59e0b 68%, #fef3c7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.mz-cell.is-goal {
+  background: color-mix(in srgb, #22c55e 72%, #fef3c7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.mz-cell.is-goal.is-visited {
+  background: #16a34a;
+}
+
+.mz-token {
+  z-index: 2;
+  width: 78%;
+  height: 78%;
+  place-self: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffffff 0%, var(--accent) 42%, var(--accent-strong) 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.mz-toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.mz-pad {
+  --pad: clamp(36px, 10vw, 44px);
+  display: grid;
+  grid-template-columns: repeat(3, var(--pad));
+  grid-template-rows: repeat(3, var(--pad));
+  gap: clamp(4px, 1.4vw, 7px);
+  place-items: stretch;
+  touch-action: manipulation;
+}
+
+.mz-key {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: color-mix(in srgb, var(--surface-3) 88%, var(--accent) 12%);
+  color: var(--text-strong, var(--text));
+  font: inherit;
+  font-size: clamp(13px, 3.6vw, 16px);
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mz-key:active {
+  transform: translateY(1px) scale(0.97);
+  background: color-mix(in srgb, var(--accent) 26%, var(--surface-3));
+}
+
+.mz-key:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mz-key:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.mz-key--up {
+  grid-area: 1 / 2;
+}
+
+.mz-key--left {
+  grid-area: 2 / 1;
+}
+
+.mz-key--right {
+  grid-area: 2 / 3;
+}
+
+.mz-key--down {
+  grid-area: 3 / 2;
+}
+
+.mz-key--hint {
+  grid-area: 2 / 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 24%, var(--surface-3));
+  font-size: clamp(10px, 2.8vw, 12px);
+  font-weight: 800;
+}
+
+.mz-key--hint small {
+  font-size: clamp(8px, 2.2vw, 10px);
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 380px) {
+  .gmaze .hint {
+    display: none;
+  }
+
+  .mz-pad {
+    --pad: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mz-key:active {
+    transform: none;
+  }
+}

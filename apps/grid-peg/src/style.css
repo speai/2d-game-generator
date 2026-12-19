@@ -1,0 +1,166 @@
+/* 孔明棋 — walnut cross board with glossy pegs */
+
+.gpeg .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pg-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent-strong);
+  min-height: 18px;
+}
+
+.pg-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.pg-board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: clamp(2px, 0.9vw, 6px);
+  width: min(
+    100%,
+    var(--stage-max),
+    max(230px, calc(100dvh - var(--safe-top, 0px) - var(--safe-bottom, 0px) - 330px))
+  );
+  aspect-ratio: 1;
+  padding: clamp(5px, 1.6vw, 10px);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, #7c2d12 56%, #3b1206 18%, var(--surface-3));
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root[data-theme='noir'] .pg-board,
+:root[data-theme='midnight'] .pg-board,
+:root[data-theme='ember'] .pg-board {
+  background: color-mix(in srgb, #7c2d12 42%, var(--surface-3));
+}
+
+.pg-void {
+  pointer-events: none;
+}
+
+.pg-hole {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: color-mix(in srgb, #451a03 62%, #1c0a03 18%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pg-hole:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.pg-hole.is-peg::after {
+  content: '';
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff7ed 0%, #fbbf24 38%, #b45309 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 -1px 2px rgba(255, 255, 255, 0.3);
+  transition: transform 140ms var(--ease-out);
+}
+
+.pg-hole.is-peg.is-movable::before {
+  content: '';
+  position: absolute;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 247, 237, 0.55);
+  opacity: 0.9;
+}
+
+.pg-hole.is-peg:hover::after {
+  transform: scale(1.06);
+}
+
+.pg-hole.is-selected::after {
+  background: radial-gradient(circle at 34% 28%, #ffffff 0%, #38bdf8 44%, #0369a1 100%);
+  box-shadow: 0 0 0 3px #e0f2fe, 0 0 14px rgba(56, 189, 248, 0.85);
+}
+
+.pg-hole.is-target::before {
+  content: '';
+  position: absolute;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  border: 2px solid #bae6fd;
+  background: color-mix(in srgb, #38bdf8 46%, transparent);
+  animation: pg-pulse 1.1s ease-in-out infinite;
+}
+
+.pg-hole.is-hint-from::after {
+  box-shadow: 0 0 0 3px #34d399, 0 0 14px rgba(52, 211, 153, 0.85);
+}
+
+.pg-hole.is-hint-to::before {
+  content: '';
+  position: absolute;
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  border: 2px dashed #6ee7b7;
+  background: color-mix(in srgb, #34d399 34%, transparent);
+  animation: pg-pulse 1.1s ease-in-out infinite;
+}
+
+.pg-hole.is-hint-over::before {
+  content: '';
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: #fca5a5;
+  opacity: 0.85;
+}
+
+@keyframes pg-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-hole.is-target::before,
+  .pg-hole.is-hint-to::before {
+    animation: none;
+  }
+
+  .pg-hole.is-peg::after {
+    transition: none;
+  }
+}

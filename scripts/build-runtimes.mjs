@@ -58,6 +58,10 @@ const TEMPLATES = [
   { app: 'apps/story-chat', out: 'apps/studio/public/runtimes/story-chat.js' },
   { app: 'apps/gadget-spot', out: 'apps/studio/public/runtimes/spot-diff.js' },
   { app: 'apps/sim-cafe', out: 'apps/studio/public/runtimes/sim-cafe.js' },
+  { app: 'apps/board-reversi', out: 'apps/studio/public/runtimes/board-reversi.js' },
+  { app: 'apps/board-battleship', out: 'apps/studio/public/runtimes/board-battleship.js' },
+  { app: 'apps/grid-maze', out: 'apps/studio/public/runtimes/grid-maze.js' },
+  { app: 'apps/grid-peg', out: 'apps/studio/public/runtimes/grid-peg.js' },
 ];
 
 const viteBin = [

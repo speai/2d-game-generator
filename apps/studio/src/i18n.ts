@@ -62,11 +62,16 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'story-chat': { name: 'Chat Mystery', tagline: 'Ask, gather clues, find truth', description: 'Chat with clients, unlock clues and pick the right answer in two original cases.' },
   'gadget-spot': { name: 'Spot the Diff', tagline: 'Two scenes, tap every change', description: 'Compare two original scenes and tap every difference; hints and misses cost points.' },
   'sim-cafe': { name: 'Cloud Cafe', tagline: 'Brew orders, grow your cafe', description: 'Brew recipes to order, earn tips, upgrade your machine and collect idle takeaway coins.' },
+  'board-reversi': { name: 'Reversi', tagline: 'Flip discs and own the board', description: 'Place discs to bracket and flip rivals on 6x6 or 8x8, with three AI levels and undo.' },
+  'board-battleship': { name: 'Fleet Grid', tagline: 'Deploy, aim, sink the fleet', description: 'Arrange your 8x8 fleet, then trade shots with hunt-and-target AI in light or full mode.' },
+  'grid-maze': { name: 'Maze Path', tagline: 'Find the exit in a perfect maze', description: 'Escape a random maze from start to exit in 3 sizes, relaxed or 90-second blitz.' },
+  'grid-peg': { name: 'Peg Solitaire', tagline: 'Jump pegs until one remains', description: 'Jump pegs on a 33-hole cross board with center or top opening, undo and solver hints.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
 export const EN_OPTION_LABELS: Record<string, string> = {
   ai: 'Opponent AI',
+  level: 'AI level',
   ammo: 'Ammo',
   bank: 'Question bank',
   bombs: 'Bomb density',
@@ -118,6 +123,9 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   story: 'Story',
   case: 'Case',
   spots: 'Differences',
+  fleet: 'Fleet size',
+  opening: 'Opening hole',
+  assist: 'Move markers',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -195,6 +203,19 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   '7 处': '7 spots',
   高峰: 'Rush',
   悠闲经营: 'Endless',
+  稳健: 'Balanced',
+  深算: 'Deep',
+  '8 × 8': '8 x 8',
+  '6 × 6': '6 x 6',
+  '7 × 7': '7 x 7',
+  '9 × 9': '9 x 9',
+  '11 × 11': '11 x 11',
+  完整舰队: 'Full fleet',
+  轻型舰队: 'Light fleet',
+  休闲模式: 'Relaxed',
+  '限时 90 秒': '90s blitz',
+  中心开局: 'Center opening',
+  顶口开局: 'Top opening',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

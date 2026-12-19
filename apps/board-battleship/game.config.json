@@ -1,0 +1,20 @@
+{
+  "id": "board-battleship",
+  "name": "海战棋",
+  "tagline": "排兵布阵 · 猜位开火",
+  "description": "在 8×8 双棋盘上布置舰队，轮流开火寻找对手船只。轻型与完整两种舰队、三档电脑对手，击沉全部敌舰即可获胜。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "level": "normal",
+    "fleet": "full"
+  }
+}

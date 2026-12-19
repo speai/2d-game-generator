@@ -1,0 +1,20 @@
+{
+  "id": "board-reversi",
+  "name": "黑白棋",
+  "tagline": "夹住翻面 · 抢占棋盘",
+  "description": "在 6×6 或 8×8 棋盘上落子，夹住对方棋子即可翻面。三档电脑对手、自动跳过无子可落的回合，先手执黑，把更多棋子留在棋盘上。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 8,
+    "level": "normal"
+  }
+}

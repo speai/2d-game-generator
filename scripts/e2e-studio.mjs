@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 43 template cards, category filter, search, share-link encode/restore,
-//          then walk 43 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 47 template cards, category filter, search, share-link encode/restore,
+//          then walk 47 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -629,6 +629,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'ember',
     name: '高峰咖啡屋',
   },
+  {
+    id: 'board-reversi',
+    chip: '黑白棋',
+    defCfg: '"game":{"size":8,"level":"normal"}',
+    tweaks: [
+      ['size', '6'],
+      ['level', 'hard'],
+    ],
+    cfg: '"game":{"size":6,"level":"hard"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷黑白棋',
+  },
+  {
+    id: 'board-battleship',
+    chip: '海战棋',
+    defCfg: '"game":{"level":"normal","fleet":"full"}',
+    tweaks: [
+      ['level', 'hard'],
+      ['fleet', 'light'],
+    ],
+    cfg: '"game":{"level":"hard","fleet":"light"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜海战棋',
+  },
+  {
+    id: 'grid-maze',
+    chip: '迷宫穿行',
+    defCfg: '"game":{"size":9,"mode":"classic"}',
+    tweaks: [
+      ['size', '7'],
+      ['mode', 'blitz'],
+    ],
+    cfg: '"game":{"size":7,"mode":"blitz"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '奶油迷宫',
+  },
+  {
+    id: 'grid-peg',
+    chip: '孔明棋',
+    defCfg: '"game":{"opening":"center","assist":"on"}',
+    tweaks: [
+      ['opening', 'top'],
+      ['assist', 'off'],
+    ],
+    cfg: '"game":{"opening":"top","assist":"off"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '余烬孔明棋',
+  },
 ];
 
 async function main() {
@@ -777,12 +829,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe'];
-  check('43 template cards online', init.tplCards === 43, String(init.tplCards));
-  check('template ids include all 43', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg'];
+  check('47 template cards online', init.tplCards === 47, String(init.tplCards));
+  check('template ids include all 47', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('41 generic art tiles with glyphs', init.genericArt === 41 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖', JSON.stringify(init.glyphs));
+  check('45 generic art tiles with glyphs', init.genericArt === 45 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -849,7 +901,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 12, puzzle: 15, board: 2, quiz: 3, casual: 9, all: 43 };
+  const CAT_WANT = { merge: 2, arcade: 12, puzzle: 17, board: 4, quiz: 3, casual: 9, all: 47 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -860,7 +912,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/12/15/2/3/9/43)', catsOk);
+  check('picker: each category filters to the right templates (2/12/17/4/3/9/47)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -881,7 +933,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 43 cards', (await countCards()) === 43);
+  check('picker: clearing search restores 47 cards', (await countCards()) === 47);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1018,7 +1070,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 43,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 47,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -3261,6 +3313,233 @@ async function main() {
     check('sim-cafe: upgrade spends 30 coins and raises take-away rate to Lv.1', up.rate === 'Lv.1 · +1.8/秒' && up.upgrade === '升级咖啡机 · 48' && up.coins < beforeUp.coins && up.coins >= beforeUp.coins - 30 && up.status === '咖啡机升级 Lv.1' && beforeUp.upgrade === '升级咖啡机 · 30', JSON.stringify({ beforeUp, up }));
     await shoot('b4-sim-cafe-02-upgrade.png');
   }
+
+  // ---------- 42. board-reversi ----------
+  {
+    const f = exp['board-reversi'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'board-reversi');
+    const b = await evalJson(`({
+      cells: document.querySelectorAll('#board .rv-cell').length,
+      black: document.querySelectorAll('#board .rv-cell.is-black').length,
+      white: document.querySelectorAll('#board .rv-cell.is-white').length,
+      legal: document.querySelectorAll('#board .rv-cell.is-legal').length,
+      moves: document.querySelector('#st-moves')?.textContent,
+      wins: document.querySelector('#st-wins')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      undoDisabled: document.querySelector('#btn-undo')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  board-reversi boot:', JSON.stringify(b));
+    check('board-reversi: 6x6/hard boot shows 36 cells, 2 black / 2 white and 4 legal moves', b.cells === 36 && b.black === 2 && b.white === 2 && b.legal === 4 && b.moves === '0' && b.wins === '0' && b.status === '轮到你落子（执黑）' && b.undoDisabled === true && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-board-reversi-01.png');
+    await evaluate(`(() => { document.querySelector('#board .rv-cell.is-legal')?.click(); return true; })()`);
+    const thinking = await evalJson(`({ moves: document.querySelector('#st-moves')?.textContent, black: document.querySelectorAll('#board .rv-cell.is-black').length, legal: document.querySelectorAll('#board .rv-cell.is-legal').length, status: document.querySelector('#status')?.textContent, flipped: document.querySelectorAll('#board .rv-cell.is-flipped').length })`);
+    check('board-reversi: black places a legal disc, flips white and AI starts thinking', thinking.moves === '1' && thinking.black >= 4 && thinking.legal === 0 && thinking.flipped >= 1 && thinking.status === '白棋思考中…', JSON.stringify(thinking));
+    await waitFor(`(document.querySelector('#status')?.textContent === '轮到你落子（执黑）') || !!document.querySelector('#modal.is-open')`, 20000, 'board-reversi AI reply');
+    const reply = await evalJson(`({ moves: document.querySelector('#st-moves')?.textContent, black: document.querySelector('#st-black')?.textContent, white: document.querySelector('#st-white')?.textContent, status: document.querySelector('#status')?.textContent, legal: document.querySelectorAll('#board .rv-cell.is-legal').length, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    console.log('  board-reversi AI reply:', JSON.stringify(reply));
+    check('board-reversi: hard AI replies and returns the turn to black', Number(reply.moves) >= 2 && Number(reply.black) + Number(reply.white) >= 5 && (reply.status === '轮到你落子（执黑）' || reply.modalOpen) && reply.legal >= 1, JSON.stringify(reply));
+    await shoot('b4-board-reversi-02-ai-reply.png');
+    await click('#btn-undo');
+    await sleep(180);
+    const undone = await evalJson(`({ moves: document.querySelector('#st-moves')?.textContent, black: document.querySelectorAll('#board .rv-cell.is-black').length, white: document.querySelectorAll('#board .rv-cell.is-white').length, legal: document.querySelectorAll('#board .rv-cell.is-legal').length, status: document.querySelector('#status')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled })`);
+    check('board-reversi: undo restores the opening position with 4 legal moves', undone.moves === '0' && undone.black === 2 && undone.white === 2 && undone.legal === 4 && undone.status === '已悔棋 · 轮到你落子（执黑）' && undone.undoDisabled === true, JSON.stringify(undone));
+  }
+
+  // ---------- 43. board-battleship ----------
+  {
+    const f = exp['board-battleship'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'board-battleship');
+    const b = await evalJson(`({
+      enemyCells: document.querySelectorAll('#enemy-grid .bs-cell').length,
+      ownCells: document.querySelectorAll('#player-grid .bs-cell').length,
+      ownShips: document.querySelectorAll('#player-grid .bs-cell.is-ship').length,
+      enemyShips: document.querySelectorAll('#enemy-grid .bs-cell.is-ship').length,
+      fleet: document.querySelector('#st-fleet')?.textContent,
+      hits: document.querySelector('#st-hits')?.textContent,
+      shots: document.querySelector('#st-shots')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      enemyHidden: document.querySelector('#enemy-grid')?.hidden,
+      playerHidden: document.querySelector('#player-grid')?.hidden,
+      shuffleHidden: document.querySelector('#btn-shuffle')?.hidden,
+      startHidden: document.querySelector('#btn-start')?.hidden,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  board-battleship boot:', JSON.stringify(b));
+    check('board-battleship: hard/light placing boot shows 7 own ship cells, 3 enemy ships and hidden enemy grid', b.enemyCells === 64 && b.ownCells === 64 && b.ownShips === 7 && b.enemyShips === 0 && b.fleet === '3' && b.hits === '0' && b.shots === '0' && b.status === '换阵后点击「开始作战」' && b.enemyHidden === true && b.playerHidden === false && b.shuffleHidden === false && b.startHidden === false && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-board-battleship-01-placing.png');
+    const before = await evalJson(`[...document.querySelectorAll('#player-grid .bs-cell.is-ship')].map((e) => e.dataset.i)`);
+    await click('#btn-shuffle');
+    await sleep(160);
+    const afterShuffle = await evalJson(`[...document.querySelectorAll('#player-grid .bs-cell.is-ship')].map((e) => e.dataset.i)`);
+    check('board-battleship: shuffle keeps 7 ship cells and rearranges the fleet', afterShuffle.length === 7 && JSON.stringify(afterShuffle) !== JSON.stringify(before), JSON.stringify({ before, afterShuffle }));
+    await click('#btn-start');
+    await sleep(180);
+    const started = await evalJson(`({ enemyHidden: document.querySelector('#enemy-grid')?.hidden, playerHidden: document.querySelector('#player-grid')?.hidden, status: document.querySelector('#status')?.textContent, shuffleHidden: document.querySelector('#btn-shuffle')?.hidden, startHidden: document.querySelector('#btn-start')?.hidden })`);
+    check('board-battleship: start switches to the enemy grid and hides placing controls', started.enemyHidden === false && started.playerHidden === true && started.status === '轮到你开火 · 点击敌方海域' && started.shuffleHidden === true && started.startHidden === true, JSON.stringify(started));
+    await evaluate(`(() => { document.querySelector('#enemy-grid .bs-cell[data-i="0"]')?.click(); return true; })()`);
+    const fired1 = await evalJson(`({ shots: document.querySelector('#st-shots')?.textContent, hits: document.querySelector('#st-hits')?.textContent, fleet: document.querySelector('#st-fleet')?.textContent, status: document.querySelector('#status')?.textContent, marked: document.querySelectorAll('#enemy-grid .bs-cell.is-miss, #enemy-grid .bs-cell.is-hit, #enemy-grid .bs-cell.is-sunk').length, disabled: document.querySelectorAll('#enemy-grid .bs-cell:disabled').length })`);
+    check('board-battleship: firing at an unknown cell spends a shot and locks the board during the enemy turn', fired1.shots === '1' && Number(fired1.hits) >= 0 && fired1.marked === 1 && fired1.status === '敌方开火中…' && fired1.disabled === 64, JSON.stringify(fired1));
+    await waitFor(`document.querySelector('#st-shots')?.textContent === '1' && (document.querySelector('#status')?.textContent === '轮到你开火 · 点击敌方海域' || !!document.querySelector('#modal.is-open'))`, 6000, 'board-battleship enemy reply');
+    const afterReply = await evalJson(`({
+      shots: document.querySelector('#st-shots')?.textContent,
+      playerMarks: document.querySelectorAll('#player-grid .bs-cell.is-miss, #player-grid .bs-cell.is-hit, #player-grid .bs-cell.is-sunk').length,
+      enemyShipsLeaked: document.querySelectorAll('#enemy-grid .bs-cell.is-ship').length,
+      enemyHidden: document.querySelector('#enemy-grid')?.hidden,
+      playerHidden: document.querySelector('#player-grid')?.hidden,
+      status: document.querySelector('#status')?.textContent,
+    })`);
+    console.log('  board-battleship enemy reply:', JSON.stringify(afterReply));
+    check('board-battleship: enemy fires one shot, never leaks enemy ships, and switches view on a hit', afterReply.playerMarks === 1 && afterReply.enemyShipsLeaked === 0 && (afterReply.enemyHidden || afterReply.playerHidden) && !(afterReply.enemyHidden && afterReply.playerHidden) && afterReply.status === '轮到你开火 · 点击敌方海域', JSON.stringify(afterReply));
+    await click('#tab-enemy');
+    await sleep(120);
+    await evaluate(`(() => { document.querySelector('#enemy-grid .bs-cell[data-i="1"]')?.click(); return true; })()`);
+    await waitFor(`document.querySelector('#st-shots')?.textContent === '2' && (document.querySelector('#status')?.textContent === '轮到你开火 · 点击敌方海域' || !!document.querySelector('#modal.is-open'))`, 6000, 'board-battleship second enemy reply');
+    const round2 = await evalJson(`({ shots: document.querySelector('#st-shots')?.textContent, marked: document.querySelectorAll('#enemy-grid .bs-cell.is-miss, #enemy-grid .bs-cell.is-hit, #enemy-grid .bs-cell.is-sunk').length, playerMarks: document.querySelectorAll('#player-grid .bs-cell.is-miss, #player-grid .bs-cell.is-hit, #player-grid .bs-cell.is-sunk').length, modalOpen: !!document.querySelector('#modal.is-open') })`);
+    check('board-battleship: second shot and reply advance both boards without ending early', round2.shots === '2' && round2.marked === 2 && round2.playerMarks === 2 && round2.modalOpen === false, JSON.stringify(round2));
+    await shoot('b4-board-battleship-02-playing.png');
+  }
+
+  // ---------- 44. grid-maze ----------
+  {
+    const f = exp['grid-maze'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-maze');
+    const b = await evalJson(`({
+      cells: document.querySelectorAll('#maze-board .mz-cell').length,
+      walls: document.querySelectorAll('#maze-board .mz-cell.is-wall').length,
+      open: document.querySelectorAll('#maze-board .mz-cell.is-open').length,
+      goal: document.querySelectorAll('#maze-board .mz-cell.is-goal').length,
+      tokenRow: document.querySelector('#mz-player')?.style.gridRow,
+      tokenCol: document.querySelector('#mz-player')?.style.gridColumn,
+      moves: document.querySelector('#st-moves')?.textContent,
+      hints: document.querySelector('#st-hints')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      time: document.querySelector('#st-time')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  grid-maze boot:', JSON.stringify(b));
+    check('grid-maze: 7x7 blitz boot renders 225 wall cells, start token and 1:30 countdown', b.cells === 225 && b.walls > 20 && b.open > 20 && b.goal === 1 && b.tokenRow === '2' && b.tokenCol === '2' && b.moves === '0' && b.hints === '0' && b.best === '—' && /^1:(30|29)$/.test(b.time) && b.status === '限时 90 秒 · 走向右下角出口' && b.hintDisabled === false && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-grid-maze-01.png');
+    const t1 = b.time;
+    await sleep(1250);
+    const t2 = await evaluate(`document.querySelector('#st-time')?.textContent`);
+    check('grid-maze: blitz rAF clock counts down', t2 !== t1 && /^1:(2[0-9])$/.test(t2), JSON.stringify({ t1, t2 }));
+    await click('#btn-hint');
+    await sleep(160);
+    const hint = await evalJson(`({ hints: document.querySelector('#st-hints')?.textContent, hintCells: document.querySelectorAll('#maze-board .mz-cell.is-hint').length, hintDisabled: document.querySelector('#btn-hint')?.disabled, status: document.querySelector('#status')?.textContent })`);
+    check('grid-maze: hint marks a BFS route, increments hints and locks the hint button', hint.hints === '1' && hint.hintCells >= 2 && hint.hintDisabled === true && hint.status === '沿高亮路线走向出口', JSON.stringify(hint));
+    await shoot('b4-grid-maze-02-hint.png');
+    const route = await evalJson(`(() => {
+      const cells = [...document.querySelectorAll('#maze-board .mz-cell')];
+      const cols = 15;
+      const open = (r, c) => r >= 0 && c >= 0 && r < cols && c < cols && !cells[r * cols + c].classList.contains('is-wall');
+      const tok = document.querySelector('#mz-player');
+      const sr = Number(tok.style.gridRow) - 1;
+      const sc = Number(tok.style.gridColumn) - 1;
+      const goalEl = document.querySelector('#maze-board .is-goal');
+      const gr = Number(goalEl.dataset.r);
+      const gc = Number(goalEl.dataset.c);
+      const q = [[sr, sc]];
+      const prev = new Map();
+      const seen = new Set([sr + ',' + sc]);
+      const dirs = [[-1, 0, 'ArrowUp'], [1, 0, 'ArrowDown'], [0, -1, 'ArrowLeft'], [0, 1, 'ArrowRight']];
+      let out = null;
+      for (let i = 0; i < q.length && !out; i++) {
+        const [r, c] = q[i];
+        if (r === gr && c === gc) {
+          const rev = [];
+          let cur = r + ',' + c;
+          while (prev.has(cur)) { const p = prev.get(cur); rev.push(p.k); cur = p.from; }
+          out = rev.reverse();
+          break;
+        }
+        for (const [dr, dc, k] of dirs) {
+          const nr = r + dr, nc = c + dc, nk = nr + ',' + nc;
+          if (open(nr, nc) && !seen.has(nk)) { seen.add(nk); prev.set(nk, { from: r + ',' + c, k }); q.push([nr, nc]); }
+        }
+      }
+      return { len: out ? out.length : -1, keys: out ?? [] };
+    })()`);
+    console.log('  grid-maze BFS route length:', route.len);
+    check('grid-maze: BFS solver finds a deterministic route from DOM cells', route.len >= 1 && route.len <= 120 && route.keys.length === route.len, JSON.stringify({ len: route.len }));
+    for (const k of route.keys) {
+      await key(k);
+      await sleep(18);
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 3000, 'grid-maze win modal');
+    const over = await evalJson(`({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      moves: document.querySelector('#modal-moves')?.textContent,
+      time: document.querySelector('#modal-time')?.textContent,
+      best: document.querySelector('#modal-best')?.textContent,
+      statMoves: document.querySelector('#st-moves')?.textContent,
+      statBest: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('maze:best:7:blitz')),
+    })`);
+    console.log('  grid-maze win:', JSON.stringify(over));
+    check('grid-maze: following the shortest route reaches the exit and saves the best score', over.eyebrow === 'MAZE CLEAR' && over.title === '抵达出口！' && (over.text ?? '').includes('7×7') && (over.text ?? '').includes('限时 90 秒') && (over.text ?? '').includes('使用提示 1 次') && (over.text ?? '').includes('得分') && over.moves === String(route.len) && over.statMoves === String(route.len) && /^\d+:\d{2}$/.test(over.time ?? '') && over.best !== '—' && over.best === over.statBest && over.status === '抵达出口！' && over.saved === true, JSON.stringify(over));
+    await shoot('b4-grid-maze-03-win.png');
+    await click('#modal-restart');
+    await sleep(220);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), moves: document.querySelector('#st-moves')?.textContent, hints: document.querySelector('#st-hints')?.textContent, best: document.querySelector('#st-best')?.textContent, tokenRow: document.querySelector('#mz-player')?.style.gridRow, tokenCol: document.querySelector('#mz-player')?.style.gridColumn, time: document.querySelector('#st-time')?.textContent, status: document.querySelector('#status')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled })`);
+    check('grid-maze: modal restart resets the maze, token and clock while keeping the best score', again.modalOpen === false && again.moves === '0' && again.hints === '0' && again.best === over.best && again.tokenRow === '2' && again.tokenCol === '2' && /^1:(30|29)$/.test(again.time) && again.status === '限时 90 秒 · 走向右下角出口' && again.hintDisabled === false, JSON.stringify(again));
+  }
+
+  // ---------- 45. grid-peg ----------
+  {
+    const f = exp['grid-peg'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-peg');
+    const b = await evalJson(`({
+      holes: document.querySelectorAll('#board .pg-hole').length,
+      voids: document.querySelectorAll('#board .pg-void').length,
+      pegs: document.querySelectorAll('#board .pg-hole.is-peg').length,
+      movable: document.querySelectorAll('#board .pg-hole.is-movable').length,
+      statPegs: document.querySelector('#st-pegs')?.textContent,
+      moves: document.querySelector('#st-moves')?.textContent,
+      best: document.querySelector('#st-best')?.textContent,
+      status: document.querySelector('#status')?.textContent,
+      hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      undoDisabled: document.querySelector('#btn-undo')?.disabled,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  grid-peg boot:', JSON.stringify(b));
+    check('grid-peg: top/off boot shows 33 holes, 32 pegs, no move markers and best dash', b.holes === 33 && b.voids === 16 && b.pegs === 32 && b.movable === 0 && b.statPegs === '32' && b.moves === '0' && b.best === '—' && b.status === '点击棋子，再点落点跳过它' && b.hintDisabled === false && b.undoDisabled === true && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-grid-peg-01.png');
+    await click('#btn-hint');
+    await sleep(160);
+    const hint = await evalJson(`({ from: document.querySelectorAll('#board .pg-hole.is-hint-from').length, to: document.querySelectorAll('#board .pg-hole.is-hint-to').length, over: document.querySelectorAll('#board .pg-hole.is-hint-over').length, status: document.querySelector('#status')?.textContent, hintDisabled: document.querySelector('#btn-hint')?.disabled, moves: document.querySelector('#st-moves')?.textContent, pegs: document.querySelector('#st-pegs')?.textContent })`);
+    check('grid-peg: solver hint highlights from/over/to, locks hint button and keeps counters', hint.from === 1 && hint.to === 1 && hint.over === 1 && hint.status === '提示已标出 · 点击虚线落点直接跳' && hint.hintDisabled === true && hint.moves === '0' && hint.pegs === '32', JSON.stringify(hint));
+    await shoot('b4-grid-peg-02-hint.png');
+    await click('#board .pg-hole.is-hint-to');
+    await sleep(180);
+    const afterHintMove = await evalJson(`({ pegs: document.querySelector('#st-pegs')?.textContent, moves: document.querySelector('#st-moves')?.textContent, hintMarks: document.querySelectorAll('#board .pg-hole.is-hint-from, #board .pg-hole.is-hint-to, #board .pg-hole.is-hint-over').length, selected: document.querySelectorAll('#board .pg-hole.is-selected').length, targets: document.querySelectorAll('#board .pg-hole.is-target').length, undoDisabled: document.querySelector('#btn-undo')?.disabled, hintDisabled: document.querySelector('#btn-hint')?.disabled, status: document.querySelector('#status')?.textContent })`);
+    check('grid-peg: tapping the hinted landing spot performs the jump and removes two pegs total', afterHintMove.pegs === '31' && afterHintMove.moves === '1' && afterHintMove.hintMarks === 0 && afterHintMove.selected === 0 && afterHintMove.targets === 0 && afterHintMove.undoDisabled === false && afterHintMove.hintDisabled === false && afterHintMove.status === '点击棋子，再点落点跳过它', JSON.stringify(afterHintMove));
+    await click('#btn-undo');
+    await sleep(140);
+    const undone = await evalJson(`({ pegs: document.querySelector('#st-pegs')?.textContent, moves: document.querySelector('#st-moves')?.textContent, undoDisabled: document.querySelector('#btn-undo')?.disabled, status: document.querySelector('#status')?.textContent })`);
+    check('grid-peg: undo restores the removed peg and step count', undone.pegs === '32' && undone.moves === '0' && undone.undoDisabled === true && undone.status === '已悔棋', JSON.stringify(undone));
+    await evaluate(`(() => { document.querySelector('#board .pg-hole[data-r="2"][data-c="3"]')?.click(); return true; })()`);
+    await sleep(120);
+    const picked = await evalJson(`({ selected: document.querySelectorAll('#board .pg-hole.is-selected').length, targets: document.querySelectorAll('#board .pg-hole.is-target').length, status: document.querySelector('#status')?.textContent })`);
+    check('grid-peg: selecting a peg marks its legal landing spots with assist off', picked.selected === 1 && picked.targets >= 1 && picked.status === '点击高亮落点跳过去', JSON.stringify(picked));
+    await click('#board .pg-hole[data-r="0"][data-c="3"]');
+    await sleep(180);
+    const moved = await evalJson(`({ pegs: document.querySelector('#st-pegs')?.textContent, moves: document.querySelector('#st-moves')?.textContent, selected: document.querySelectorAll('#board .pg-hole.is-selected').length, targets: document.querySelectorAll('#board .pg-hole.is-target').length, best: document.querySelector('#st-best')?.textContent, modalOpen: !!document.querySelector('#modal.is-open'), status: document.querySelector('#status')?.textContent })`);
+    check('grid-peg: manual peg jump lands in the top opening and advances stats', moved.pegs === '31' && moved.moves === '1' && moved.selected === 0 && moved.targets === 0 && moved.best === '—' && moved.modalOpen === false && moved.status === '点击棋子，再点落点跳过它', JSON.stringify(moved));
+  }
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -3287,7 +3566,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 43 cards + phone preview fits', mob.cards === 43 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 47 cards + phone preview fits', mob.cards === 47 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

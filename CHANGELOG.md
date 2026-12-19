@@ -5,9 +5,49 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类未开始；`@games/platform` 已通过平台桥接入全部 43 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（103 个）未开始；`@games/platform` 已通过平台桥接入全部 47 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.15.0] - 2026-12-19
+
+阶段 F 批次五（棋盘 / 回合制 / 网格寻路）：新增零依赖共用底座 `@games/board`、4 个内核与 4 个原创移动端模板——`board-reversi`（黑白棋）、`board-battleship`（海战棋）、`grid-maze`（迷宫穿行）、`grid-peg`（孔明棋），模板 **43 → 47**；修复 `kernel-battleship` 敌方击沉玩家末舰不结算的真实缺陷；全量重导出 47 份 `examples/`、补齐 4 张导出实玩截图与 `studio-04-templates-47.png`。所有棋盘图形、图标、文案均为原创或通用规则描述，命名规避第三方注册品牌。批次指南见 `docs/22-阶段F批次五与棋盘寻路模板指南.md`。
+
+### 新增
+
+- **共用棋盘与搜索底座 `@games/board`**（零依赖，11 单测）：`Cell / Size / Side`、`DIRS4 / DIRS8`、`opponent`、`createGrid`、`cloneGrid`、`inBounds`、`neighbors4 / neighbors8`、`bfsPath`、`bfsDistances`、`generateMaze(cols, rows, rand)`（1 墙 / 0 通道，DFS 挖通）与 `searchBestMove({ state, moves, apply, evaluate, depth, nodeBudget, order })`（迭代加深 negamax + alpha-beta 剪枝，节点预算耗尽回退已完成层，确定性 tie-break）。
+- **4 个内核（22 条单测）**：
+  - `@games/kernel-reversi`（6）：`normalizeConfigReversi`（`size: 8/6`、`level: easy/normal/hard`）、`createStateReversi`、`reversiLegalMoves`、`reversiCounts`、`dispatchReversi`（`place`）、`bestReversiMove`（easy depth1/2500 节点、normal depth2/15000、hard depth4/60000）；黑先行，自动跳过无子可落方（事件 `placed / passed / ended`），终局 `winner: Side | 'draw'`。
+  - `@games/kernel-battleship`（7）：8×8 网格，`BATTLESHIP_FLEETS = { light: [3,2,2], full: [4,3,3,2] }`（7 / 12 格）；`createStateBattleship(seed, raw?)`、`dispatchBattleship`（`shuffle / start / fire / enemy-fire`）、`chooseEnemyShot`（easy 随机；normal/hard 奇偶搜索 + 命中追打）；状态含 `shotsOnEnemy / shotsOnPlayer`（0 未知 / 1 未中 / 2 命中 / 3 击沉）、`turn / winner / playerShots / enemyShots`。
+  - `@games/kernel-maze`（5）：`MazeSize = 7 | 9 | 11`、`classic | blitz`（90 秒）、`createStateMaze(seed, raw?)`、`dispatchMaze`（`move / hint / tick`）、`mazeOpen(walls, r, c)`、`mazeTimeLeftMs`、`mazeScore = max(0, 1000 + pathLength×10 − moves×6 − hintsUsed×150 −（限时 floor(elapsedMs/1000)×5）)`，超时 0 分。
+  - `@games/kernel-peg`（4）：7×7 网格 33 个有效孔，`normalizeConfigPeg`（`opening: center/top`、`assist: on/off`）、`createStatePeg`、`pegMoves`、`pegHintMove(cells, budget = 80000)`（BigInt 位板记忆化 DFS，超预算回退启发式）、`dispatchPeg`（`move / undo / hint`）；终局状态 `won / stuck`。
+- **4 个新模板（`apps/`，纯 DOM/CSS + 原创图形，无远程素材）**：
+  - `board-reversi`（端口 4215，runtime `board-reversi.js`，根 `greversi`）：6×6/8×8 棋盘、玩家执黑、AI 延迟 280ms（连续行动 240ms）+ token 防竞态、最多 50 步撤销、自动跳过、终局弹窗（YOU WIN / DRAW / AI WINS）、胜场 `reversi:wins:<size>:<level>`。
+  - `board-battleship`（4216，`board-battleship.js`，根 `gbattleship`）：单大棋盘视角切换，摆舰阶段显示我方 `#player-grid`、`#enemy-grid` 初始 `hidden`；`#btn-shuffle` / `#btn-start`；开火锁盘，敌方回合延时 430ms，命中/击沉自动切回我方视角并 toast；**敌方舰船位置绝不入 DOM**；胜场 `battleship:wins:<level>:<fleet>`。
+  - `grid-maze`（4217，`grid-maze.js`，根 `gmaze`）：`(2×size+1)` CSS Grid 墙格 + 独立棋子 `#mz-player`；键盘方向键 / WASD / 滑动（18px 阈值）/ 屏幕方向键；`classic` 正向计时、`blitz` 90 秒倒计时（rAF，dt 封顶 250ms，弹窗暂停）；BFS 提示扣 150 分；最高分 `maze:best:<size>:<mode>`；`MAZE CLEAR` / `TIME UP` 弹窗。
+  - `grid-peg`（4218，`grid-peg.js`，根 `gpeg`）：33 个 `button.pg-hole[data-r][data-c]` 有效孔 + `.pg-void` 无效格；中心 / 顶口开局；`assist=on` 预标可跳棋子、`off` 不预标；求解器「必胜提示」高亮 from/over/to 并可直接点落点执行；撤销；最少剩余子存档 `peg:best:<opening>`；`SOLVED` / `NO MOVES` 弹窗。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` 增加 `board-reversi / board-battleship / grid-maze / grid-peg`（分类：board 2→4、puzzle 15→17，总数 `merge 2 / arcade 12 / puzzle 17 / board 4 / quiz 3 / casual 9 / all 47`），通用 glyph 41→45（末四位 `黑舰迷孔`）；`i18n.ts` 增加英文模板文案（`Reversi / Fleet Grid / Maze Path / Peg Solitaire`）、选项键 `level / fleet / opening / assist` 与选项值字典（标签 56 个）；`scripts/build-runtimes.mjs`、根 `package.json` `build`、`scripts/adapt-smoke.mjs`（`#board` / `#enemy-grid` / `#maze-board` / `#board`）追加 4 项；`scripts/e2e-studio.mjs` FLOW 与 Phase B 追加 4 段离线实玩（黑白棋 AI 应手与撤销、海战棋换阵/开火/敌方回合且不泄露敌舰、迷宫 BFS 实走通关与最佳分、孔明棋提示跳跃/撤销/手动跳子）。
+- **合规与数据**：`docs/data/games-catalog.mjs` 四行（`C1-11 grid-maze`、`C1-16 grid-peg`、`C11-02 board-reversi`、`C11-09 board-battleship`）P2→P0，`npm run catalog` 刷新（P0 47 / P2 103 / cfg 1,249 / looks 7,494）；`docs/19`、`docs/20` 补记批次五命名规避与原创素材准入；`npm run compliance` 通过（972 文本 / 47 examples / 115 依赖，0 命中 / 0 警告，依赖分布不变）。
+- **示例与截图**：`examples/` 新增 4 份（`board-reversi-mint-6x6-hard.html` 62.4KB、`board-battleship-midnight-hard-light.html` 66.1KB、`grid-maze-cream-7x7-blitz.html` 65.4KB、`grid-peg-ember-top-assist-off.html` 62.6KB），`npm run examples` 用最新 Studio 合成器与运行时重导出 47/47；`docs/screenshots/` 新增 `exported-board-reversi.png`、`exported-board-battleship.png`、`exported-grid-maze.png`、`exported-grid-peg.png`（780×1688）与 `studio-04-templates-47.png`（1440×900，共 64 张）。
+
+### 修复
+
+- **`kernel-battleship` 敌方击沉玩家末舰不结算**：`applyShot` 中 `const ended = allShipsSunk(shootingPlayer ? ships : state.playerShips)` 在敌方开火（`shootingPlayer === false`）时误用旧玩家舰队判断，导致敌方击沉最后一艘船后不进入 `ended`、游戏无法结束。改为 `allShipsSunk(ships)`，并新增回归断言（敌方击沉末舰 → `status === 'ended'`、`winner === 'enemy'`）。
+- **`kernel-battleship` 单测口径**：舰队不重叠断言改为分别检查 `playerShips`、`enemyShips` 各自棋盘（两舰队分处不同棋盘，同坐标允许重叠）；hard 奇偶 AI 断言改为 `(pc.r + pc.c) % 2 === 0`。
+- **`kernel-reversi` 单测盘面与类型**：auto-pass 测试改为 6×6 明确盘面（黑落 `(0,2)` 仅翻 `(0,1)`，白无步、黑可落 `(3,5)`，事件 `['placed','passed']`）；平局测试改为 `d[1][2]=1; d[1][5]=2`（初始 16 黑 / 19 白，黑落 `(0,2)` 翻 1 子，终局 18:18）；`normalizeConfigReversi` 用 `levelRaw = raw?.level` 收窄避免 `raw` 为空报错。
+- **`kernel-maze` 类型签名**：`mazeOpen` 从联合类型收窄为 `mazeOpen(walls: readonly (readonly number[])[], r, c)`，调用统一传 `state.walls`。
+- **Studio 英文文案长度**：4 个新模板英文描述与 tagline 调整至 tagline ≤ 32、description ≤ 90 字符，并补齐 `EN_OPTION_LABELS.level`，`apps/studio/test/i18n.test.ts` 全绿（此前 `npm test` 曾报 2 失败，修复后 819/819）。
+
+### 变更
+
+- 根 `package.json` 版本升至 `0.15.0`，`build` 追加 4 个新 app；`package-lock.json` 因 5 个新 workspace（`@games/board` + 4 内核依赖关系变化仅在 workspace 内）与新 app 链接更新。
+- 同步 `README.md`、`docs/01`、`docs/03`、`docs/05`、`docs/06`、`docs/07`、`docs/08`、`docs/10`、`docs/11`、`docs/19`、`docs/20`，新增 `docs/22`。
+
+### 验证与边界
+
+- `npm run typecheck` 通过；`npm test` **74 文件 819/819 通过**（+5 文件 33 条）；`npm run build` 成功（47 runtime 合计 **3638.6KB** + 47 app + Studio 137.75KB / gzip 49.73KB）；`ONLY_GAME=board-reversi,board-battleship,grid-maze,grid-peg node scripts/adapt-smoke.mjs` **172 runs / 0 flagged**；全量 `npm run adapt:smoke` **2032 runs / 0 flagged**（matrix 1081 + safe 141 + rotate 94 + dpr 94 + resize 94 + stress 141 + modal 141 + touch 4 + theme 47 + sound 47 + a11y 47 + zoom 94 + studio 7）。
+- `npm run e2e:studio` **948 passed / 0 failed**（0.14.0 为 870；+47 模板卡 / +45 glyph / 计数更新 / +4 段新模板离线实玩）；`npm run compliance` **PASS**（972 文本 / 47 examples / 115 依赖，0 命中 0 警告）；`npm run budget` **0 fail / 3 warn**（Studio gzip 53.2KB / raw 152.7KB；47 runtime 合计 3638.6KB；47 示例全部 ≤ 700KB，新 4 个 62.4–66.1KB；warn 仍为 `2048.js` 627.2KB、runtimes 总量、`2048-midnight-4096.html` 629.1KB/TTI 1055ms）；`npm run build:pages` **51 文件 3.70MB**；`npm run catalog` 刷新成功；`examples/` 47 份 3.64MB（最大 629.1KB）；`docs/screenshots/` 64 张。
+- **如实边界**：① 无头 Chromium 自动化，真机观察不在验收范围；② APK（缺 JDK / Android SDK 36）与 iOS 工程（需 macOS）仍未编译；③ 4 个新模板为薄内核 + 通用规则小游戏（黑白棋 6×6/8×8 × 三档 AI、海战棋 8×8 × 三档 AI × 两档舰队、迷宫 7/9/11 × 休闲/限时 90 秒、孔明棋中心/顶口 × 提示开关），不含联网排行/服务端存档/每日挑战/真实美术素材包；④ 英文名 `Reversi` / `Fleet Grid` 仅用于 Studio 英文界面，全部棋盘/图标/文案为原创或通用规则描述；CNIPA 官方商标近似检索与商业上架前法务复核仍为 P2 项；⑤ 阶段 F 其余 P2 候选（103 个）与阶段 G 生态（`@games/cloud` 接入、文档站、贡献者演练、主题市场、迁移工具）未开始。
 
 ## [0.14.0] - 2026-12-19
 

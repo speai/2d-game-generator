@@ -76,7 +76,11 @@ export type TemplateId =
   | 'story-choices'
   | 'story-chat'
   | 'gadget-spot'
-  | 'sim-cafe';
+  | 'sim-cafe'
+  | 'board-reversi'
+  | 'board-battleship'
+  | 'grid-maze'
+  | 'grid-peg';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -134,6 +138,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'story-chat': 'puzzle',
   'gadget-spot': 'puzzle',
   'sim-cafe': 'casual',
+  'board-reversi': 'board',
+  'board-battleship': 'board',
+  'grid-maze': 'puzzle',
+  'grid-peg': 'puzzle',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -181,6 +189,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'story-chat': ['聊天谜案', '对话', '叙事', '推理', '线索', '多结局'],
   'gadget-spot': ['找不同', '寻物', '观察', '眼力', '双图', '眼力挑战'],
   'sim-cafe': ['云朵咖啡', '咖啡馆', '经营', '模拟', '配方', '咖啡', '放置'],
+  'board-reversi': ['黑白棋', '翻转棋', '夹击', '翻面', '棋', '人机', 'AI'],
+  'board-battleship': ['海战棋', '舰队', '排阵', '开火', '猜位', '棋盘', '人机'],
+  'grid-maze': ['迷宫', '寻路', '穿行', '完美迷宫', '限时', '方向键', '滑动'],
+  'grid-peg': ['孔明棋', '跳棋', '隔子跳跃', '十字棋盘', '求解器', '必胜提示'],
 };
 
 export interface ChoiceSpec {
@@ -1912,6 +1924,153 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ pace: a.pace, mode: a.mode }),
+  },
+  {
+    id: 'board-reversi',
+    runtime: 'board-reversi.js',
+    name: '黑白棋',
+    badge: '棋类内核',
+    kernel: 'kernel-reversi',
+    summary: '在 6×6 或 8×8 棋盘上夹击翻面，三档 AI 陪你从入门磨到深算。',
+    features: ['6×6 快局 / 8×8 标准棋盘', '三档 AI：入门 / 稳健 / 深算', '自动跳过无子可落回合 · 悔棋 · 胜场记录'],
+    defName: '黑白棋',
+    defTagline: '夹住翻面 · 抢占棋盘',
+    defDescription: '在 6×6 或 8×8 棋盘上落子，夹住对方棋子即可翻面。三档电脑对手、自动跳过无子可落的回合，先手执黑，把更多棋子留在棋盘上。',
+    glyph: '黑',
+    toneA: '#bbf7d0',
+    toneB: '#16a34a',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘大小',
+        default: '8',
+        choices: [
+          { value: '8', label: '8 × 8', note: '标准棋盘 · 经典节奏' },
+          { value: '6', label: '6 × 6', note: '快局 · 三五分钟一盘' },
+        ],
+      },
+      {
+        key: 'level',
+        label: '电脑水平',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '入门', note: '只看眼前一步' },
+          { value: 'normal', label: '稳健', note: '会算两步交换' },
+          { value: 'hard', label: '深算', note: '四层搜索 · 更难对付' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), level: a.level }),
+  },
+  {
+    id: 'board-battleship',
+    runtime: 'board-battleship.js',
+    name: '海战棋',
+    badge: '棋类内核',
+    kernel: 'kernel-battleship',
+    summary: '在 8×8 双棋盘上排兵布阵、轮流开火，三档 AI 与两种舰队规模等你挑战。',
+    features: ['8×8 双棋盘 · 轻型 / 完整舰队', '三档 AI：随机搜索 → 猎杀追击 → 奇偶网格', '换阵与视角切换 · 命中 / 击沉反馈 · 胜场记录'],
+    defName: '海战棋',
+    defTagline: '排兵布阵 · 猜位开火',
+    defDescription: '在 8×8 双棋盘上布置舰队，轮流开火寻找对手船只。轻型与完整两种舰队、三档电脑对手，击沉全部敌舰即可获胜。',
+    glyph: '舰',
+    toneA: '#bfdbfe',
+    toneB: '#1d4ed8',
+    options: [
+      {
+        key: 'level',
+        label: '电脑水平',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '入门', note: '偶尔追打命中点' },
+          { value: 'normal', label: '稳健', note: '优先追击 · 兼顾奇偶' },
+          { value: 'hard', label: '深算', note: '猎杀追击 + 奇偶网格' },
+        ],
+      },
+      {
+        key: 'fleet',
+        label: '舰队规模',
+        default: 'full',
+        choices: [
+          { value: 'full', label: '完整舰队', note: '4 艘 · 4/3/3/2 格' },
+          { value: 'light', label: '轻型舰队', note: '3 艘 · 3/2/2 格 · 快局' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ level: a.level, fleet: a.fleet }),
+  },
+  {
+    id: 'grid-maze',
+    runtime: 'grid-maze.js',
+    name: '迷宫穿行',
+    badge: '寻路内核',
+    kernel: 'kernel-maze',
+    summary: '在随机生成的完美迷宫里从左上走到右下，支持三档尺寸与 90 秒限时挑战。',
+    features: ['7×7 / 9×9 / 11×11 确定性完美迷宫', '休闲 / 90 秒限时双模式', '滑动 + 方向键 + WASD · BFS 最短路线提示（扣分）'],
+    defName: '迷宫穿行',
+    defTagline: '穿过弯道 · 找到出口',
+    defDescription: '在随机生成的完美迷宫中从左上走到右下，支持 7×7、9×9、11×11 三档尺寸，以及休闲与 90 秒限时两种模式，卡住时可使用最短路径提示。',
+    glyph: '迷',
+    toneA: '#fef3c7',
+    toneB: '#f59e0b',
+    options: [
+      {
+        key: 'size',
+        label: '迷宫尺寸',
+        default: '9',
+        choices: [
+          { value: '7', label: '7 × 7', note: '轻松热身' },
+          { value: '9', label: '9 × 9', note: '标准体验' },
+          { value: '11', label: '11 × 11', note: '进阶挑战' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '休闲模式', note: '不计时，慢慢想' },
+          { value: 'blitz', label: '限时 90 秒', note: '倒计时冲刺，计分含用时' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), mode: a.mode }),
+  },
+  {
+    id: 'grid-peg',
+    runtime: 'grid-peg.js',
+    name: '孔明棋',
+    badge: '求解内核',
+    kernel: 'kernel-peg',
+    summary: '33 孔十字棋盘上隔子跳跃，内置求解器的必胜提示带你挑战一子定局。',
+    features: ['33 孔十字棋盘 · 中心 / 顶口两种开局', 'BigInt 记忆化求解器给出真正必胜提示', '可跳标记 · 悔棋 · 最少剩余子纪录'],
+    defName: '孔明棋',
+    defTagline: '隔子跳跃 · 留到最后一子',
+    defDescription: '在 33 孔十字棋盘上隔子跳吃，被跳过的棋子随即取走。中心或顶口两种开局、可跳标记与悔棋、内置求解器提供必胜提示，目标是棋盘只剩一子。',
+    glyph: '孔',
+    toneA: '#ffedd5',
+    toneB: '#ea580c',
+    options: [
+      {
+        key: 'opening',
+        label: '开局空位',
+        default: 'center',
+        choices: [
+          { value: 'center', label: '中心开局', note: '经典玩法' },
+          { value: 'top', label: '顶口开局', note: '从顶端开始' },
+        ],
+      },
+      {
+        key: 'assist',
+        label: '可跳标记',
+        default: 'on',
+        choices: [
+          { value: 'on', label: '开启', note: '虚线标出可跳棋子' },
+          { value: 'off', label: '关闭', note: '自己寻找跳步' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ opening: a.opening, assist: a.assist }),
   },
 ];
 
