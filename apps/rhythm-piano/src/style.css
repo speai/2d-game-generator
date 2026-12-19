@@ -1,0 +1,73 @@
+/* 节拍琴键 — 360×520 four-lane rhythm stage */
+
+.gkeys .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gkeys .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.gkeys .stats--4 .stat__value--text {
+  font-size: clamp(12px, 3.5vw, 15px);
+}
+
+.stage-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 480px, calc((100dvh - 196px) * 360 / 520));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #070b18;
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.aim-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4%;
+  transform: translateX(-50%);
+  max-width: 88%;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 11, 24, 0.78);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: var(--shadow-1);
+  transition: opacity 180ms ease;
+}
+
+.aim-tip.is-hidden {
+  opacity: 0;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .stage {
+    width: min(100%, 440px, calc((100dvh - 112px) * 360 / 520));
+  }
+}

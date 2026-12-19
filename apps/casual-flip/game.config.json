@@ -1,0 +1,20 @@
+{
+  "id": "casual-flip",
+  "name": "翻转瓶",
+  "tagline": "看准时机 · 稳稳立住",
+  "description": "看准时机停下摆动指针，让水瓶腾空翻转后稳稳落地。三档难度与两种模式，连续成功还能叠高连击倍率。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "mode": "classic",
+    "difficulty": "normal"
+  }
+}

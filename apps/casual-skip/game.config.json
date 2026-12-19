@@ -1,0 +1,20 @@
+{
+  "id": "casual-skip",
+  "name": "打水漂",
+  "tagline": "贴着水面 · 一跳再跳",
+  "description": "看准摆动指针抛出石子，在石子触水的瞬间再次点按让它继续连跳。三档抛力与两种玩法，越跳越远，连击越高。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "power": "normal",
+    "mode": "stones"
+  }
+}

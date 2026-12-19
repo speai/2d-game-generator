@@ -1,0 +1,20 @@
+{
+  "id": "rhythm-piano",
+  "name": "节拍琴键",
+  "tagline": "音符下落 · 踩拍敲键",
+  "description": "四轨下落音符节奏游戏：音符落到判定线时按 A S D F 或方向键，也能直接点按轨道；三首原创五声音阶曲目与三档速度，连击越高得分倍率越高。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "track": "starlight",
+    "speed": "normal"
+  }
+}

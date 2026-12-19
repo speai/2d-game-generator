@@ -1,0 +1,21 @@
+{
+  "name": "@games/casual-flip",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4231 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/kernel-flip": "*",
+    "@games/render": "*",
+    "@games/timing": "*",
+    "@games/ui": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

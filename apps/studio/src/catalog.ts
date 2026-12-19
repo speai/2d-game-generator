@@ -92,7 +92,11 @@ export type TemplateId =
   | 'physics-pool'
   | 'physics-golf'
   | 'physics-soccer'
-  | 'physics-darts';
+  | 'physics-darts'
+  | 'casual-flip'
+  | 'casual-skip'
+  | 'sim-fishing'
+  | 'rhythm-piano';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -166,6 +170,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'physics-golf': 'arcade',
   'physics-soccer': 'arcade',
   'physics-darts': 'arcade',
+  'casual-flip': 'casual',
+  'casual-skip': 'arcade',
+  'sim-fishing': 'casual',
+  'rhythm-piano': 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -229,6 +237,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'physics-golf': ['迷你高尔夫', '高尔夫', '推杆', '球洞', '沙地', '水池', '球场', '杆数'],
   'physics-soccer': ['点球', '射门', '门将', '弧线', '足球', '罚球', '死角', '限时'],
   'physics-darts': ['飞镖', '镖盘', '红心', '靶心', '三倍', '双倍', '瞄准', '投掷'],
+  'casual-flip': ['翻转瓶', '翻瓶', '翻转', '时机', '指针', '玻璃瓶', '休闲', 'flip'],
+  'casual-skip': ['打水漂', '水漂', '石子', '水面', '连跳', '时机', '抛力', 'skip'],
+  'sim-fishing': ['垂钓', '钓鱼', '鱼竿', '收线', '张力', '鱼图鉴', '淡水鱼', 'fishing'],
+  'rhythm-piano': ['节拍', '琴键', '音游', '四轨', '音符', '五声音阶', '连击', 'rhythm'],
 };
 
 export interface ChoiceSpec {
@@ -2542,6 +2554,155 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ difficulty: a.difficulty, darts: Number(a.darts) }),
+  },
+  {
+    id: 'casual-flip',
+    runtime: 'casual-flip.js',
+    name: '翻转瓶',
+    badge: '翻转内核',
+    kernel: 'kernel-flip',
+    summary: '看准摆动指针抛起玻璃瓶，让瓶身翻个跟头稳稳立住。经典十翻与无尽三条命两种模式，轻松 / 标准 / 硬核三档手感。',
+    features: ['摆针时机判定 · 完美 / 不错 / 还行三档', '经典十翻挑战 · 无尽三条命模式', '轻松 / 标准 / 硬核三档手感 · 最佳分与新纪录'],
+    defName: '翻转瓶',
+    defTagline: '掐准时机 · 一翻立稳',
+    defDescription: '看准摆动指针抛起玻璃瓶，让它翻个跟头稳稳立在台面上。经典十翻或无尽三条命，三档难度可选。',
+    glyph: '瓶',
+    toneA: '#e0f2fe',
+    toneB: '#0369a1',
+    options: [
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '经典十翻', note: '连翻 10 次，成功次数越多得分越高' },
+          { value: 'endless', label: '无尽挑战', note: '三条命，失手三次结束' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '指针慢 · 判定宽容' },
+          { value: 'normal', label: '标准', note: '均衡手感' },
+          { value: 'hard', label: '硬核', note: '指针快 · 判定严格' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ mode: a.mode, difficulty: a.difficulty }),
+  },
+  {
+    id: 'casual-skip',
+    runtime: 'casual-skip.js',
+    name: '打水漂',
+    badge: '水漂内核',
+    kernel: 'kernel-skip',
+    summary: '看准摆动指针抛出石子，在石子触水的瞬间再次点按让它继续连跳。三档抛力与两种玩法，越跳越远，连击越高。',
+    features: ['抛石时机 + 触水连跳双重判定', '轻抛 / 标准 / 重抛三档抛力各有取舍', '计石挑战（3 块）或限时 45 秒 · 距离与连跳统计'],
+    defName: '打水漂',
+    defTagline: '贴着水面 · 一跳再跳',
+    defDescription: '看准摆动指针抛出石子，在石子触水的瞬间再次点按让它继续连跳。三档抛力与两种玩法，越跳越远，连击越高。',
+    glyph: '漂',
+    toneA: '#ccfbf1',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'power',
+        label: '抛力',
+        default: 'normal',
+        choices: [
+          { value: 'light', label: '轻抛', note: '弧线短 · 得分加成 1.15 倍' },
+          { value: 'normal', label: '标准', note: '均衡手感' },
+          { value: 'heavy', label: '重抛', note: '飞得更远 · 得分 0.9 倍' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'stones',
+        choices: [
+          { value: 'stones', label: '计石挑战', note: '3 块石子，耗尽结束' },
+          { value: 'timed', label: '限时 45 秒', note: '石子沉底自动补一块' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ power: a.power, mode: a.mode }),
+  },
+  {
+    id: 'sim-fishing',
+    runtime: 'sim-fishing.js',
+    name: '静水垂钓',
+    badge: '垂钓内核',
+    kernel: 'kernel-fishing',
+    summary: '挑选水域与鱼竿，看准指针抛竿，在浮漂下沉的瞬间提竿，再按住收线、松开泄力，用张力节奏钓起 12 种淡水鱼。',
+    features: ['三片水域 · 竹竿 / 碳素竿两种手感', '抛竿时机 · 提竿窗口 · 收线张力三重操作', '12 种淡水鱼图鉴 · 8 竿一局 · 重量与得分记录'],
+    defName: '静水垂钓',
+    defTagline: '抛竿 · 提竿 · 收线',
+    defDescription: '选一片水域、带上鱼竿，看准指针抛竿，在浮漂下沉的瞬间提竿，再按住收线、松开泄力，钓起 12 种淡水鱼。',
+    glyph: '钓',
+    toneA: '#dbeafe',
+    toneB: '#1d4ed8',
+    options: [
+      {
+        key: 'water',
+        label: '水域',
+        default: 'lake',
+        choices: [
+          { value: 'pond', label: '池塘', note: '鱼讯稳 · 节奏从容' },
+          { value: 'lake', label: '湖泊', note: '等待略长 · 稀有度更高' },
+          { value: 'river', label: '溪流', note: '咬钩更快 · 鱼儿更凶' },
+        ],
+      },
+      {
+        key: 'rod',
+        label: '鱼竿',
+        default: 'carbon',
+        choices: [
+          { value: 'bamboo', label: '竹竿', note: '张力增长更快 · 考验松手' },
+          { value: 'carbon', label: '碳素竿', note: '咬钩窗口更宽 · 稀有加成' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ water: a.water, rod: a.rod }),
+  },
+  {
+    id: 'rhythm-piano',
+    runtime: 'rhythm-piano.js',
+    name: '节拍琴键',
+    badge: '节拍内核',
+    kernel: 'kernel-keys',
+    summary: '四轨音符随节拍下落，落到判定线时敲下 A S D F 或方向键，三首原创五声音阶曲目、三档速度，连击越高倍率越高。',
+    features: ['四轨下落音符 · 完美 / 不错 / 还行 / 漏拍判定', 'A S D F · 方向键 · 点按轨道三种输入', '三首原创五声音阶曲目 · 三档速度 · 连击倍率与最佳分'],
+    defName: '节拍琴键',
+    defTagline: '踩准节拍 · 敲响琴键',
+    defDescription: '四轨音符随节拍下落，在判定线处敲下 A S D F 或方向键得分。三首原创五声音阶曲目与三档速度，连击越高倍率越高。',
+    glyph: '键',
+    toneA: '#ede9fe',
+    toneB: '#4f46e5',
+    options: [
+      {
+        key: 'track',
+        label: '练习曲',
+        default: 'starlight',
+        choices: [
+          { value: 'dawn', label: '晨光', note: 'BPM 92 · 舒缓 46 音符' },
+          { value: 'starlight', label: '星夜', note: 'BPM 104 · 流动 54 音符' },
+          { value: 'breeze', label: '清风', note: 'BPM 118 · 明快 62 音符' },
+        ],
+      },
+      {
+        key: 'speed',
+        label: '速度',
+        default: 'normal',
+        choices: [
+          { value: 'slow', label: '慢速', note: '流速放缓 · 更从容' },
+          { value: 'normal', label: '标准', note: '原速体验' },
+          { value: 'fast', label: '快速', note: '流速加快 · 更紧凑' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ track: a.track, speed: a.speed }),
   },
 ];
 

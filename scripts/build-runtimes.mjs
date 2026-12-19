@@ -74,6 +74,10 @@ const TEMPLATES = [
   { app: 'apps/physics-golf', out: 'apps/studio/public/runtimes/physics-golf.js' },
   { app: 'apps/physics-soccer', out: 'apps/studio/public/runtimes/physics-soccer.js' },
   { app: 'apps/physics-darts', out: 'apps/studio/public/runtimes/physics-darts.js' },
+  { app: 'apps/casual-flip', out: 'apps/studio/public/runtimes/casual-flip.js' },
+  { app: 'apps/casual-skip', out: 'apps/studio/public/runtimes/casual-skip.js' },
+  { app: 'apps/sim-fishing', out: 'apps/studio/public/runtimes/sim-fishing.js' },
+  { app: 'apps/rhythm-piano', out: 'apps/studio/public/runtimes/rhythm-piano.js' },
 ];
 
 const viteBin = [

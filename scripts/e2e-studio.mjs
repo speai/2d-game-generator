@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 59 template cards, category filter, search, share-link encode/restore,
-//          then walk 59 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 63 template cards, category filter, search, share-link encode/restore,
+//          then walk 63 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -830,6 +830,55 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'sakura',
     name: '樱花飞镖',
   },
+  {
+    id: 'casual-flip',
+    chip: '翻转瓶',
+    defCfg: '"game":{"mode":"classic","difficulty":"normal"}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['mode', 'endless'],
+    ],
+    cfg: '"game":{"mode":"endless","difficulty":"hard"}',
+    skin: 'noir',
+    theme: 'noir',
+    name: '暗夜翻瓶',
+  },
+  {
+    id: 'casual-skip',
+    chip: '打水漂',
+    defCfg: '"game":{"power":"normal","mode":"stones"}',
+    tweaks: [['power', 'heavy']],
+    cfg: '"game":{"power":"heavy","mode":"stones"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '余烬水漂',
+  },
+  {
+    id: 'sim-fishing',
+    chip: '静水垂钓',
+    defCfg: '"game":{"water":"lake","rod":"carbon"}',
+    tweaks: [
+      ['water', 'river'],
+      ['rod', 'bamboo'],
+    ],
+    cfg: '"game":{"water":"river","rod":"bamboo"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜垂钓',
+  },
+  {
+    id: 'rhythm-piano',
+    chip: '节拍琴键',
+    defCfg: '"game":{"track":"starlight","speed":"normal"}',
+    tweaks: [
+      ['track', 'dawn'],
+      ['speed', 'fast'],
+    ],
+    cfg: '"game":{"track":"dawn","speed":"fast"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱花琴键',
+  },
 ];
 
 async function main() {
@@ -978,12 +1027,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts'];
-  check('59 template cards online', init.tplCards === 59, String(init.tplCards));
-  check('template ids include all 59', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano'];
+  check('63 template cards online', init.tplCards === 63, String(init.tplCards));
+  check('template ids include all 63', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('57 generic art tiles with glyphs', init.genericArt === 57 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖', JSON.stringify(init.glyphs));
+  check('61 generic art tiles with glyphs', init.genericArt === 61 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1050,7 +1099,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 17, puzzle: 22, board: 6, quiz: 3, casual: 9, all: 59 };
+  const CAT_WANT = { merge: 2, arcade: 19, puzzle: 22, board: 6, quiz: 3, casual: 11, all: 63 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1061,7 +1110,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/17/22/6/3/9/59)', catsOk);
+  check('picker: each category filters to the right templates (2/19/22/6/3/11/63)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1082,7 +1131,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 59 cards', (await countCards()) === 59);
+  check('picker: clearing search restores 63 cards', (await countCards()) === 63);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1219,7 +1268,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 59,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 63,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -3033,9 +3082,24 @@ async function main() {
       return { holdMs: Math.round(Math.max(0, Math.min(700, charge * 700))), nextWidth: nw };
     })()`);
     await evaluate(`document.querySelector('#stage').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 2, isPrimary: true })); true`);
-    await sleep(Math.max(120, aim.holdMs));
-    const charging = await evalJson(`({ charge: Number((document.querySelector('#charge-text')?.textContent ?? '0').replace('%','')), held: document.querySelector('#btn-jump')?.classList.contains('is-held') })`);
-    await evaluate(`window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 2, isPrimary: true })); true`);
+    // Poll the live charge meter instead of sleeping a fixed time: under slow CI the old setTimeout overshot the next platform.
+    const targetPct = Math.max(12, Math.min(100, Math.round((aim.holdMs / 700) * 100)));
+    const charging = await evaluate(`new Promise((resolve) => {
+      const target = ${targetPct};
+      const t0 = performance.now();
+      const tick = () => {
+        const v = Number((document.querySelector('#charge-text')?.textContent ?? '0').replace('%', ''));
+        const held = document.querySelector('#btn-jump')?.classList.contains('is-held');
+        if (v >= target - 2 || performance.now() - t0 > 1500) {
+          window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 2, isPrimary: true }));
+          resolve({ charge: v, held });
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+    console.log('  jump charge meter:', JSON.stringify({ targetPct, charging }));
     await sleep(200);
     const landed = await evalJson(`({ score: Number(document.querySelector('#score')?.textContent), combo: document.querySelector('#combo')?.textContent, index: document.querySelector('.jump-platform.is-current')?.dataset.index ?? null, best: Number(document.querySelector('#best')?.textContent), tip: document.querySelector('#tip')?.textContent })`);
     console.log('  jump after release:', JSON.stringify({ aim, charging, landed }));
@@ -4625,6 +4689,577 @@ async function main() {
     check('darts: modal restart resets score, darts-left, last dart and status while keeping best', again.modalOpen === false && again.score === '0' && again.left === '5' && again.last === '—' && again.thrown === '0' && again.status === 'playing' && again.tipHidden === false && Number(again.best) === over.score, JSON.stringify(again));
   }
 
+  // ---------- 58. casual-flip ----------
+  {
+    const f = exp['casual-flip'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'flip');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        mode: stage?.dataset.mode ?? null,
+        difficulty: stage?.dataset.difficulty ?? null,
+        status: stage?.dataset.status ?? null,
+        phase: stage?.dataset.phase ?? null,
+        attempts: stage?.dataset.attempts ?? null,
+        successes: stage?.dataset.successes ?? null,
+        left: stage?.dataset.left ?? null,
+        lives: stage?.dataset.lives ?? null,
+        score: document.querySelector('#score')?.textContent,
+        leftHud: document.querySelector('#left')?.textContent,
+        combo: document.querySelector('#combo')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'),
+        vstageMode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  flip boot:', JSON.stringify(b));
+    check('flip: endless/hard boot on 360x520 stage with 3 lives, ready tip and empty score', b.mode === 'endless' && b.difficulty === 'hard' && b.status === 'playing' && b.phase === 'ready' && b.attempts === '0' && b.successes === '0' && b.left === '3' && b.lives === '3' && b.score === '0' && b.leftHud === '3' && b.combo === 'x0' && b.best === '0' && (b.tip ?? '').includes('指针到中间') && b.tipHidden === false && b.vstageMode === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-casual-flip-01.png');
+
+    // First toss: press Space when the swinging meter is near center.
+    await evaluate(`new Promise((resolve) => {
+      const stage = document.querySelector('#stage');
+      const t0 = performance.now();
+      const tick = () => {
+        const p = parseFloat(stage.dataset.pointer || '0');
+        if (stage.dataset.phase === 'ready' && Math.abs(p - 0.5) < 0.04) {
+          window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true, cancelable: true }));
+          resolve(true);
+          return;
+        }
+        if (performance.now() - t0 > 3000) { resolve(false); return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+    await waitFor(`document.querySelector('#stage')?.dataset.attempts === '1'`, 1500, 'flip toss 1 counted');
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'ready' && document.querySelector('#stage')?.dataset.successes === '1'`, 5000, 'flip first toss landed and reset');
+    const s1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        attempts: stage.dataset.attempts,
+        successes: stage.dataset.successes,
+        left: stage.dataset.left,
+        lives: stage.dataset.lives,
+        score: stage.dataset.score,
+        scoreHud: document.querySelector('#score')?.textContent,
+        leftHud: document.querySelector('#left')?.textContent,
+        combo: document.querySelector('#combo')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        lastGrade: stage.dataset.lastGrade,
+        lastSuccess: stage.dataset.lastSuccess,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        toast: document.querySelector('#toast')?.textContent ?? '',
+      };
+    })()`);
+    console.log('  flip first success:', JSON.stringify(s1));
+    check('flip: a centred toss lands upright, scores, keeps 3 lives in endless and saves best', Number(s1.score) > 0 && s1.scoreHud === s1.score && s1.left === '3' && s1.leftHud === '3' && s1.lives === '3' && s1.combo === 'x1' && s1.best === s1.score && s1.successes === '1' && s1.lastSuccess === '1' && ['perfect', 'good', 'ok'].includes(s1.lastGrade) && (s1.tip ?? '').includes('指针到中间') && s1.toast.includes('连击 x1'), JSON.stringify(s1));
+    await shoot('b4-casual-flip-02-landed.png');
+
+    // Three deliberate misses (Space at the far edge of the swing) end an endless run.
+    for (let i = 0; i < 3; i++) {
+      await waitFor(`document.querySelector('#stage')?.dataset.phase === 'ready'`, 5000, 'flip ready for miss ' + (i + 1));
+      await evaluate(`new Promise((resolve) => {
+        const stage = document.querySelector('#stage');
+        const t0 = performance.now();
+        const tick = () => {
+          const p = parseFloat(stage.dataset.pointer || '0');
+          if (stage.dataset.phase === 'ready' && p > 0.92 && p < 0.985) {
+            window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true, cancelable: true }));
+            resolve(true);
+            return;
+          }
+          if (performance.now() - t0 > 2500) { resolve(false); return; }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      })`);
+      const want = String(i + 2);
+      await waitFor(`document.querySelector('#stage')?.dataset.attempts === '${want}'`, 2000, 'flip miss counted ' + want);
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 8000, 'flip endless over modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        score: stage?.dataset.score,
+        best: document.querySelector('#best')?.textContent,
+        left: stage?.dataset.left,
+        lives: stage?.dataset.lives,
+        attempts: stage?.dataset.attempts,
+        successes: stage?.dataset.successes,
+        status: stage?.dataset.status,
+        saved: Object.keys(localStorage).some((k) => k.includes('flip:best:endless:hard')),
+      };
+    })()`);
+    console.log('  flip endless over:', JSON.stringify(over));
+    check('flip: three misses end endless with the GAME OVER summary, score/best and saved record', over.modalOpen === true && over.eyebrow === 'GAME OVER' && over.title === '三次失手，翻转结束！' && (over.text ?? '').includes('无尽三命') && (over.text ?? '').includes('硬核') && (over.text ?? '').includes('成功 1/4 次') && (over.text ?? '').includes('最高连击 x1') && (over.text ?? '').includes('新纪录！') && over.score === s1.score && over.modalScore === s1.score && over.modalBest === s1.score && over.best === s1.score && over.left === '0' && over.lives === '0' && over.attempts === '4' && over.successes === '1' && over.status === 'over' && over.saved === true, JSON.stringify(over));
+    await shoot('b4-casual-flip-03-over.png');
+    await click('#modal-restart');
+    await sleep(280);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        phase: stage?.dataset.phase,
+        status: stage?.dataset.status,
+        score: document.querySelector('#score')?.textContent,
+        left: document.querySelector('#left')?.textContent,
+        combo: document.querySelector('#combo')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'),
+      };
+    })()`);
+    console.log('  flip restart:', JSON.stringify(again));
+    check('flip: modal restart resets score/lives/phase and keeps the best score', again.modalOpen === false && again.phase === 'ready' && again.status === 'playing' && again.score === '0' && again.left === '3' && again.combo === 'x0' && again.best === s1.score && again.tip === '指针到中间时点按，抛起瓶子' && again.tipHidden === false, JSON.stringify(again));
+  }
+
+  // ---------- 59. casual-skip ----------
+  {
+    const f = exp['casual-skip'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'skip');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        power: stage?.dataset.power ?? null,
+        mode: stage?.dataset.mode ?? null,
+        status: stage?.dataset.status ?? null,
+        phase: stage?.dataset.phase ?? null,
+        stones: stage?.dataset.stones ?? null,
+        score: document.querySelector('#score')?.textContent,
+        distance: document.querySelector('#distance')?.textContent,
+        bounces: document.querySelector('#bounces')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'),
+        vstageMode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  skip boot:', JSON.stringify(b));
+    check('skip: heavy/stones boot on 360x520 stage with 3 stones and cast tip', b.power === 'heavy' && b.mode === 'stones' && b.status === 'playing' && b.phase === 'ready' && b.stones === '3' && b.score === '0' && b.distance === '0 m' && b.bounces === 'x0' && b.best === '0' && (b.tip ?? '').includes('指针到中间') && b.tipHidden === false && b.vstageMode === 'contain' && b.lw === 360 && b.lh === 520 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-casual-skip-01.png');
+
+    const launchAtCenter = () => evaluate(`new Promise((resolve) => {
+      const stage = document.querySelector('#stage');
+      const t0 = performance.now();
+      const tick = () => {
+        const p = parseFloat(stage.dataset.pointer || '0');
+        if (stage.dataset.phase === 'ready' && Math.abs(p - 0.5) < 0.04) {
+          window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true, cancelable: true }));
+          resolve(true);
+          return;
+        }
+        if (performance.now() - t0 > 3000) { resolve(false); return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+
+    // First stone: launch, then tap Space on the ripple to keep it skipping once.
+    await launchAtCenter();
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'flying'`, 1500, 'skip first launch');
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'ripple'`, 3500, 'skip first ripple');
+    await evaluate(`new Promise((resolve) => {
+      const stage = document.querySelector('#stage');
+      const t0 = performance.now();
+      const tick = () => {
+        const p = parseFloat(stage.dataset.pointer || '0');
+        if (stage.dataset.phase === 'ripple' && Math.abs(p - 0.5) < 0.04) {
+          window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true, cancelable: true }));
+          resolve(true);
+          return;
+        }
+        if (performance.now() - t0 > 2000) { resolve(false); return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+    await waitFor(`document.querySelector('#stage')?.dataset.bounces === '1' && document.querySelector('#stage')?.dataset.bounce === '1'`, 1500, 'skip bounce counted');
+    await sleep(70);
+    const s1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        phase: stage.dataset.phase,
+        score: Number(stage.dataset.score),
+        scoreHud: document.querySelector('#score')?.textContent,
+        distance: Number(stage.dataset.distance),
+        distanceHud: document.querySelector('#distance')?.textContent,
+        totalBounces: stage.dataset.bounces,
+        currentBounce: stage.dataset.bounce,
+        bouncesHud: document.querySelector('#bounces')?.textContent,
+        combo: stage.dataset.combo,
+        lastKind: stage.dataset.lastKind,
+        lastGrade: stage.dataset.lastGrade,
+        bestHud: document.querySelector('#best')?.textContent,
+        stones: stage.dataset.stones,
+      };
+    })()`);
+    console.log('  skip first skip:', JSON.stringify(s1));
+    check('skip: a centred launch + ripple tap scores, counts a bounce and updates best/distance HUD', s1.phase === 'flying' && s1.score > 0 && s1.scoreHud === String(s1.score) && s1.distance > 0 && s1.distanceHud === s1.distance + ' m' && s1.totalBounces === '1' && s1.currentBounce === '1' && s1.bouncesHud === 'x1' && s1.combo === '1' && s1.lastKind === 'skip' && ['perfect', 'good', 'ok'].includes(s1.lastGrade) && s1.bestHud === String(s1.score) && s1.stones === '3', JSON.stringify(s1));
+    await shoot('b4-casual-skip-02-skip.png');
+
+    // Let stone 1 sink on the next ripple (timeout), then auto-advance to stone 2.
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'ripple'`, 3000, 'skip second ripple');
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'result'`, 3000, 'skip first stone sunk');
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'ready' && document.querySelector('#stage')?.dataset.stones === '2'`, 3000, 'skip ready with 2 stones');
+    const sunk = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        phase: stage.dataset.phase,
+        stones: stage.dataset.stones,
+        score: stage.dataset.score,
+        bounces: stage.dataset.bounces,
+        totalBounces: stage.dataset.bounces,
+        currentBounce: stage.dataset.bounce,
+        combo: stage.dataset.combo,
+        lastKind: stage.dataset.lastKind,
+        bouncesHud: document.querySelector('#bounces')?.textContent,
+      };
+    })()`);
+    console.log('  skip first stone sunk:', JSON.stringify(sunk));
+    check('skip: a missed ripple sinks the stone, spends one stone and keeps accumulated score', sunk.phase === 'ready' && sunk.stones === '2' && Number(sunk.score) === s1.score && sunk.bounces === '1' && sunk.currentBounce === '0' && sunk.totalBounces === '1' && sunk.combo === '0' && sunk.lastKind === 'sink' && sunk.bouncesHud === 'x1', JSON.stringify(sunk));
+
+    // Stones 2 and 3: launch and let each time out.
+    await launchAtCenter();
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'result'`, 5000, 'skip stone 2 sunk');
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'ready' && document.querySelector('#stage')?.dataset.stones === '1'`, 3000, 'skip ready with 1 stone');
+    await launchAtCenter();
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'result'`, 5000, 'skip stone 3 sunk');
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'skip over modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        score: stage?.dataset.score,
+        stones: stage?.dataset.stones,
+        status: stage?.dataset.status,
+        totalBounces: stage?.dataset.bounces,
+        best: document.querySelector('#best')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('skip:best:heavy:stones')),
+      };
+    })()`);
+    console.log('  skip game over:', JSON.stringify(over));
+    check('skip: three sunk stones end the run with the GAME OVER summary, distance/bounce totals and saved best', over.modalOpen === true && over.eyebrow === 'GAME OVER' && over.title === '石子用完了！' && (over.text ?? '').includes('重抛') && (over.text ?? '').includes('计石挑战') && (over.text ?? '').includes('最远 ') && (over.text ?? '').includes('连跳 1 次') && (over.text ?? '').includes('最高连击 x1') && (over.text ?? '').includes('新纪录！') && Number(over.score) >= s1.score && over.modalScore === over.score && over.modalBest === over.score && over.totalBounces === '1' && over.stones === '0' && over.status === 'over' && over.best === over.score && over.saved === true, JSON.stringify(over));
+    await shoot('b4-casual-skip-03-over.png');
+    await click('#modal-restart');
+    await sleep(280);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        phase: stage?.dataset.phase,
+        status: stage?.dataset.status,
+        stones: stage?.dataset.stones,
+        score: document.querySelector('#score')?.textContent,
+        distance: document.querySelector('#distance')?.textContent,
+        bounces: document.querySelector('#bounces')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+      };
+    })()`);
+    console.log('  skip restart:', JSON.stringify(again));
+    check('skip: modal restart resets stones/score/distance and keeps best', again.modalOpen === false && again.phase === 'ready' && again.status === 'playing' && again.stones === '3' && again.score === '0' && again.distance === '0 m' && again.bounces === 'x0' && again.best === over.score && (again.tip ?? '').includes('指针到中间'), JSON.stringify(again));
+  }
+
+  // ---------- 60. sim-fishing ----------
+  {
+    const f = exp['sim-fishing'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'fishing');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        water: stage?.dataset.water ?? null,
+        rod: stage?.dataset.rod ?? null,
+        status: stage?.dataset.status ?? null,
+        phase: stage?.dataset.phase ?? null,
+        castsLeft: stage?.dataset.castsLeft ?? null,
+        castsHud: document.querySelector('#casts')?.textContent,
+        score: document.querySelector('#score')?.textContent,
+        weight: document.querySelector('#weight')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        vstageMode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  fishing boot:', JSON.stringify(b));
+    check('fishing: river/bamboo boot on 360x520 stage with 8 casts and cast tip', b.water === 'river' && b.rod === 'bamboo' && b.status === 'playing' && b.phase === 'ready' && b.castsLeft === '8' && b.castsHud === '8' && b.score === '0' && b.weight === '0 g' && b.best === '0' && (b.tip ?? '').includes('抛竿') && b.vstageMode === 'contain' && b.lw === 360 && b.lh === 520 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-sim-fishing-01.png');
+
+    // First cast autopilot: centred cast → hook the bite → hold/release tension until landed.
+    const firstResult = await evaluate(`new Promise((resolve, reject) => {
+      const stage = document.querySelector('#stage');
+      const t0 = performance.now();
+      let hooked = false;
+      const key = (type) => window.dispatchEvent(new KeyboardEvent(type, { key: ' ', code: 'Space', bubbles: true, cancelable: true }));
+      const tick = () => {
+        const d = stage.dataset;
+        if (performance.now() - t0 > 24000) { reject(new Error('fishing first-cast timeout ' + d.phase + ' tension=' + d.tension + ' progress=' + d.progress)); return; }
+        if (d.status !== 'playing') { resolve('over'); return; }
+        if (d.phase === 'ready') {
+          const p = parseFloat(d.pointer || '0');
+          if (Math.abs(p - 0.5) < 0.04) key('keydown');
+        } else if (d.phase === 'bite') {
+          if (!hooked) { hooked = true; key('keydown'); }
+        } else if (d.phase === 'reeling') {
+          const ten = parseFloat(d.tension || '0');
+          const hold = d.hold === '1';
+          if (!hold && ten < 0.22) key('keydown');
+          else if (hold && ten > 0.8) key('keyup');
+        } else if (d.phase === 'waiting') {
+          hooked = false;
+        }
+        if (d.lastType === 'caught' || d.lastType === 'escaped') {
+          if (d.hold === '1') key('keyup');
+          resolve(d.lastType);
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+    await sleep(80);
+    const first = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        firstResult: ${JSON.stringify(firstResult)},
+        phase: stage?.dataset.phase,
+        lastType: stage?.dataset.lastType,
+        lastReason: stage?.dataset.lastReason,
+        fish: stage?.dataset.fish,
+        fishName: stage?.dataset.fishName,
+        score: Number(stage?.dataset.score),
+        scoreHud: document.querySelector('#score')?.textContent,
+        caught: stage?.dataset.caught,
+        castsLeft: stage?.dataset.castsLeft,
+        castsHud: document.querySelector('#casts')?.textContent,
+        weightG: Number(stage?.dataset.weight),
+        weightHud: document.querySelector('#weight')?.textContent,
+        best: stage?.dataset.best,
+        bestHud: document.querySelector('#best')?.textContent,
+        dexCount: Number(stage?.dataset.dexCount),
+        storedDex: !!localStorage.getItem('games:fishing:dex') || Object.keys(localStorage).some((k) => k.includes('fishing:dex')),
+        savedBest: Object.keys(localStorage).some((k) => k.includes('fishing:best:river:bamboo')),
+        tension: Number(stage?.dataset.tension),
+        tip: document.querySelector('#aim-tip')?.textContent,
+      };
+    })()`);
+    console.log('  fishing first cast:', JSON.stringify(first));
+    check('fishing: cast, hook and tension-controlled reel lands a fish, updates dex/weight/best and spends one cast', first.firstResult === 'caught' && first.phase === 'result' && first.lastType === 'caught' && first.lastReason === 'landed' && first.score > 0 && first.scoreHud === String(first.score) && first.caught === '1' && first.castsLeft === '7' && first.castsHud === '7' && first.weightG > 0 && first.weightHud !== '0 g' && first.best === String(first.score) && first.bestHud === String(first.score) && first.dexCount >= 1 && first.storedDex && first.savedBest && first.tension < 1 && (first.tip ?? '').includes('点按继续'), JSON.stringify(first));
+    await shoot('b4-sim-fishing-02-caught.png');
+
+    // Remaining 7 casts: cast near centre and let each bite window expire (fast, exercises late escapes).
+    await evaluate(`new Promise((resolve, reject) => {
+      const stage = document.querySelector('#stage');
+      const key = (type) => window.dispatchEvent(new KeyboardEvent(type, { key: ' ', code: 'Space', bubbles: true, cancelable: true }));
+      const t0 = performance.now();
+      const tick = () => {
+        const d = stage.dataset;
+        if (d.status !== 'playing') { resolve(true); return; }
+        if (performance.now() - t0 > 50000) { reject(new Error('fishing rest timeout ' + d.phase + ' left=' + d.castsLeft)); return; }
+        if (d.phase === 'ready') {
+          if (d.resultLocked === '1') { requestAnimationFrame(tick); return; }
+          const p = parseFloat(d.pointer || '0');
+          if (Math.abs(p - 0.5) < 0.05) { key('keydown'); key('keyup'); }
+        } else if (d.phase === 'result' && d.resultLocked === '0') {
+          key('keydown'); key('keyup');
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'fishing over modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        score: stage?.dataset.score,
+        best: document.querySelector('#best')?.textContent,
+        castsLeft: stage?.dataset.castsLeft,
+        castsHud: document.querySelector('#casts')?.textContent,
+        caught: stage?.dataset.caught,
+        status: stage?.dataset.status,
+        dexCount: stage?.dataset.dexCount,
+        savedDex: Object.keys(localStorage).some((k) => k.includes('fishing:dex')),
+        savedBest: Object.keys(localStorage).some((k) => k.includes('fishing:best:river:bamboo')),
+      };
+    })()`);
+    console.log('  fishing over:', JSON.stringify(over));
+    check('fishing: eight casts finish with the FISHING LOG summary, 1/8 landed, dex and saved best', over.modalOpen === true && over.eyebrow === 'FISHING LOG' && over.title === '八竿收工！' && (over.text ?? '').includes('溪流') && (over.text ?? '').includes('竹竿') && (over.text ?? '').includes('收获 1/8 尾') && (over.text ?? '').includes('最重 ') && (over.text ?? '').includes('图鉴 ') && (over.text ?? '').includes('新纪录！') && over.score === String(first.score) && over.modalScore === String(first.score) && over.modalBest === String(first.score) && over.best === String(first.score) && over.castsLeft === '0' && over.castsHud === '0' && over.caught === '1' && over.status === 'over' && Number(over.dexCount) >= 1 && over.savedDex && over.savedBest, JSON.stringify(over));
+    await shoot('b4-sim-fishing-03-over.png');
+    await click('#modal-restart');
+    await sleep(280);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        phase: stage?.dataset.phase,
+        status: stage?.dataset.status,
+        castsLeft: stage?.dataset.castsLeft,
+        castsHud: document.querySelector('#casts')?.textContent,
+        score: document.querySelector('#score')?.textContent,
+        weight: document.querySelector('#weight')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        dexCount: stage?.dataset.dexCount,
+        tip: document.querySelector('#aim-tip')?.textContent,
+      };
+    })()`);
+    console.log('  fishing restart:', JSON.stringify(again));
+    check('fishing: modal restart resets casts/score/weight, keeps best and dex progress', again.modalOpen === false && again.phase === 'ready' && again.status === 'playing' && again.castsLeft === '8' && again.castsHud === '8' && again.score === '0' && again.weight === '0 g' && again.best === String(first.score) && Number(again.dexCount) >= 1 && (again.tip ?? '').includes('抛竿'), JSON.stringify(again));
+  }
+
+  // ---------- 61. rhythm-piano ----------
+  {
+    const f = exp['rhythm-piano'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'keys');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        status: stage?.dataset.status ?? null,
+        track: stage?.dataset.track ?? null,
+        speed: stage?.dataset.speed ?? null,
+        totalNotes: stage?.dataset.totalNotes ?? null,
+        resolved: stage?.dataset.resolved ?? null,
+        score: document.querySelector('#score')?.textContent,
+        combo: document.querySelector('#combo')?.textContent,
+        accuracy: document.querySelector('#accuracy')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        vstageMode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  keys boot:', JSON.stringify(b));
+    check('keys: dawn/fast boot on 360x520 stage with 46 notes, ready overlay tip and full HUD', b.status === 'ready' && b.track === 'dawn' && b.speed === 'fast' && b.totalNotes === '46' && b.resolved === '0' && b.score === '0' && b.combo === 'x0' && b.accuracy === '100%' && b.best === '0' && (b.tip ?? '').includes('开始') && b.vstageMode === 'contain' && b.lw === 360 && b.lh === 520 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-rhythm-piano-01.png');
+
+    // Kick off an in-page autopilot that starts with Space and presses A/S/D/F near each note time.
+    await evaluate(`(() => {
+      const map = ['a', 's', 'd', 'f'];
+      window.__keysAuto = new Promise((resolve) => {
+        const stage = document.querySelector('#stage');
+        const t0 = performance.now();
+        let started = false;
+        const tick = () => {
+          const d = stage.dataset;
+          if (d.status === 'over') { resolve({ done: true, resolved: d.resolved, miss: d.miss }); return; }
+          if (performance.now() - t0 > 34000) { resolve({ done: false, status: d.status, resolved: d.resolved }); return; }
+          if (d.status === 'ready' && !started) {
+            started = true;
+            window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true, cancelable: true }));
+          } else if (d.status === 'playing') {
+            const lane = Number(d.nextLane);
+            const dt = Number(d.nextTime);
+            if (lane >= 0 && dt >= -36 && dt <= 36) {
+              window.dispatchEvent(new KeyboardEvent('keydown', { key: map[lane], bubbles: true, cancelable: true }));
+            }
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      return true;
+    })()`);
+    await sleep(4200);
+    const mid = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return { status: stage?.dataset.status, timeMs: stage?.dataset.timeMs, resolved: stage?.dataset.resolved, score: Number(stage?.dataset.score), combo: stage?.dataset.combo, accuracy: document.querySelector('#accuracy')?.textContent, multiplier: stage?.dataset.multiplier };
+    })()`);
+    console.log('  keys mid-run:', JSON.stringify(mid));
+    check('keys: autopilot is scoring mid-run with status playing and resolved notes', mid.status === 'playing' && Number(mid.timeMs) > 3000 && Number(mid.resolved) >= 4 && mid.score > 0 && Number(mid.accuracy.replace('%', '')) >= 90, JSON.stringify(mid));
+    await shoot('b4-rhythm-piano-02-play.png');
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 32000, 'keys stage clear modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status,
+        score: stage?.dataset.score,
+        best: document.querySelector('#best')?.textContent,
+        combo: document.querySelector('#combo')?.textContent,
+        accuracyHud: document.querySelector('#accuracy')?.textContent,
+        accuracyData: stage?.dataset.accuracy,
+        resolved: stage?.dataset.resolved,
+        totalNotes: stage?.dataset.totalNotes,
+        perfect: stage?.dataset.perfect,
+        good: stage?.dataset.good,
+        ok: stage?.dataset.ok,
+        miss: stage?.dataset.miss,
+        maxCombo: stage?.dataset.maxCombo,
+        saved: Object.keys(localStorage).some((k) => k.includes('keys:best:dawn:fast')),
+      };
+    })()`);
+    console.log('  keys stage clear:', JSON.stringify(over));
+    check('keys: 46 notes finish with STAGE CLEAR summary, perfect-heavy accuracy, combo record and saved best', over.modalOpen === true && over.eyebrow === 'STAGE CLEAR' && over.title === '新纪录！' && (over.text ?? '').includes('晨光') && (over.text ?? '').includes('快速') && (over.text ?? '').includes('最大连击 x') && (over.text ?? '').includes('准确率 ') && (over.text ?? '').includes('新纪录！') && over.status === 'over' && over.resolved === '46' && over.totalNotes === '46' && Number(over.score) > 0 && over.modalScore === over.score && over.modalBest === over.score && over.best === over.score && over.accuracyHud === over.accuracyData + '%' && Number(over.accuracyData) >= 90 && Number(over.miss) <= 2 && Number(over.perfect) >= 30 && Number(over.maxCombo) >= 20 && over.saved === true, JSON.stringify(over));
+    await shoot('b4-rhythm-piano-03-over.png');
+    await click('#modal-restart');
+    await sleep(280);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        status: stage?.dataset.status,
+        resolved: stage?.dataset.resolved,
+        score: document.querySelector('#score')?.textContent,
+        combo: document.querySelector('#combo')?.textContent,
+        accuracy: document.querySelector('#accuracy')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+      };
+    })()`);
+    console.log('  keys restart:', JSON.stringify(again));
+    check('keys: modal restart returns to ready with zeroed HUD and keeps best', again.modalOpen === false && again.status === 'ready' && again.resolved === '0' && again.score === '0' && again.combo === 'x0' && again.accuracy === '100%' && again.best === over.score && (again.tip ?? '').includes('开始'), JSON.stringify(again));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -4651,7 +5286,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 59 cards + phone preview fits', mob.cards === 59 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 63 cards + phone preview fits', mob.cards === 63 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

@@ -1,0 +1,20 @@
+{
+  "id": "sim-fishing",
+  "name": "静水垂钓",
+  "tagline": "抛竿 · 提竿 · 收线",
+  "description": "挑选水域与鱼竿，看准指针抛竿，在浮漂下沉的瞬间提竿，再按住收线、松开泄力，用张力节奏钓起 12 种淡水鱼。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "water": "lake",
+    "rod": "carbon"
+  }
+}

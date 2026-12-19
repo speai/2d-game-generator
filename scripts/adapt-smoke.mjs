@@ -129,6 +129,10 @@ const GAMES = [
   ['physics-golf', 'physics-golf', '#stage'],
   ['physics-soccer', 'physics-soccer', '#stage'],
   ['physics-darts', 'physics-darts', '#stage'],
+  ['casual-flip', 'casual-flip', '#stage'],
+  ['casual-skip', 'casual-skip', '#stage'],
+  ['sim-fishing', 'sim-fishing', '#stage'],
+  ['rhythm-piano', 'rhythm-piano', '#stage'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
@@ -392,6 +396,10 @@ const VSTAGE_SPECS = new Map([
   ['physics-golf', { w: 360, h: 520 }],
   ['physics-soccer', { w: 360, h: 520 }],
   ['physics-darts', { w: 360, h: 440 }],
+  ['casual-flip', { w: 360, h: 520 }],
+  ['casual-skip', { w: 360, h: 520 }],
+  ['sim-fishing', { w: 360, h: 520 }],
+  ['rhythm-piano', { w: 360, h: 520 }],
 ]);
 const VSTAGE_GAMES = new Set(VSTAGE_SPECS.keys());
 

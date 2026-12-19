@@ -78,6 +78,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'physics-golf': { name: 'Mini Golf', tagline: 'Putt past walls, sink in fewer', description: 'Putt with drag power past walls, sand and water into the cup across 3, 5 or 7 holes.' },
   'physics-soccer': { name: 'Penalty Kick', tagline: 'Curve past the diving keeper', description: 'Aim a curving penalty past the keeper in a five-kick series or a 60-second timed run.' },
   'physics-darts': { name: 'Dart Board', tagline: 'Steady aim, hit the bullseye', description: 'Throw darts with steady power; score bulls, triples and doubles in a 3 or 5-dart run.' },
+  'casual-flip': { name: 'Flip Bottle', tagline: 'Time the meter, land it upright', description: 'Time the meter to flip the bottle upright across 10 flips or a three-life endless run.' },
+  'casual-skip': { name: 'Stone Skipper', tagline: 'Time the throw, keep it skipping', description: 'Time your throw, then tap when the stone touches water to keep it skipping for combos.' },
+  'sim-fishing': { name: 'Pond Fishing', tagline: 'Cast, hook, keep the tension', description: 'Pick water and rod, time the cast, hook the bite and ease the line to land 12 species.' },
+  'rhythm-piano': { name: 'Beat Keys', tagline: 'Tap falling notes on the beat', description: 'Hit falling notes across four lanes on original pentatonic tunes in three speeds.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -146,6 +150,10 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   balls: 'Object balls',
   aimGuide: 'Aim guide',
   darts: 'Darts per run',
+  power: 'Throw power',
+  water: 'Water',
+  rod: 'Rod',
+  track: 'Track',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -261,6 +269,20 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   '限时 60 秒': '60s timed',
   '3 镖': '3 darts',
   '5 镖': '5 darts',
+  经典十翻: '10-flip classic',
+  无尽挑战: 'Endless lives',
+  轻抛: 'Light throw',
+  重抛: 'Heavy throw',
+  计石挑战: '3-stone run',
+  '限时 45 秒': '45s timed',
+  池塘: 'Pond',
+  湖泊: 'Lake',
+  溪流: 'River',
+  竹竿: 'Bamboo rod',
+  碳素竿: 'Carbon rod',
+  晨光: 'Dawn',
+  星夜: 'Starlight',
+  清风: 'Breeze',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

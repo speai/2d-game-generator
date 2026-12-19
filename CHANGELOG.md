@@ -5,9 +5,41 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（91 个）未开始；`@games/platform` 已通过平台桥接入全部 59 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（87 个）未开始；`@games/platform` 已通过平台桥接入全部 63 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.19.0] - 2026-12-19
+
+阶段 F 批次九（时机判定与节奏手感）：新增时机判定/节奏交互共用层 `@games/timing` 与 4 个零第三方运行时依赖内核 `@games/kernel-flip / kernel-skip / kernel-fishing / kernel-keys`，以及 4 个原创移动端 Canvas 2D 模板 `casual-flip`（翻转瓶）、`casual-skip`（打水漂）、`sim-fishing`（静水垂钓）、`rhythm-piano`（节拍琴键），模板 **59 → 63**、`VirtualStage` 场景类模板 14 → **18**。全部瓶身、水面、鱼种、琴键、轨道与图标为代码绘制或原创几何 SVG，无第三方 IP/品牌/音乐/字体/音频/远程素材；四个英文通用名 `Flip Bottle / Stone Skipper / Pond Fishing / Beat Keys`，清单旧名「钢琴块」更名为「节拍琴键」。批次指南见 `docs/26-阶段F批次九与翻转瓶打水漂垂钓节拍琴键模板指南.md`。
+
+### 新增
+
+- **共用交互层 `@games/timing`（8 条单测，零运行时依赖）**：时机判定/节奏底座。判定档位 `DEFAULT_WINDOWS = { perfect: 55, good: 110, ok: 170 }`、`GRADE_LABEL`（完美/不错/还行/错过）、`GRADE_MULTIPLIER`（1 / 0.72 / 0.42 / 0）；指针区 `ZoneSpec`；`clamp / clamp01 / cycle01 / chargePower / positionError / accuracyAt`；判定 `judgeOffset / judgePosition / gradeQuality`；连击 `createCombo / comboMultiplier / applyGrade`；轨道 `laneFromX / laneFromKey`（4 轨 `a s d f`、方向键、`j/k`）；音高 `semitoneFreq / scaleSemitone / PENTATONIC_MAJOR [0,2,4,7,9]`；Canvas `drawTimingMeter / drawTimingRing`；DOM `bindTimingInput`。
+- **4 个内核（37 条单测）**：
+  - `@games/kernel-flip`（9）：360×520、地面 `y=438`、中心 `x=180`、半高 38；`classic` 经典十翻 / `endless` 无尽三命；难度 `easy/normal/hard` 指针周期 `1500/1150/860ms`、允许倾角 `28°/20°/12°`、重力 `1050/1100/1160`；准确度 `1 − 2·|timing − 0.5|`，档位 `.9/.68/.35`；落地倾角误差 ≤ 难度允许且非 miss 才成功，成功分 `100/70/42 × 连击倍率`（每 3 连击 +0.5×，上限 4×），无尽失手扣 1 命；命令 `toss { timing } / next`，事件 `toss / landed / over`。
+  - `@games/kernel-skip`（10）：360×520、水面 `y=360`、起点 `(70,300)`、重力 560；`stones` 三石 / `timed` 限时 45 秒；力度 `light/normal/heavy` 倍率 `{vx .88, vy .86, score 1.15} / {1, 1, 1} / {1.14, 1.12, .9}`；两段时机：`launch` 抛石（基础分 `18 × 力度分 × (0.4 + 0.6×准确度)`，距离 `3.5 + 3×准确度` 米），`skip` 触水涟漪连跳（准确度 ≥ 0.4 成功，基础分 perfect 80 / good 56 / ok 34 × 连击倍率（每 3 跳 +0.5×，上限 4×）× 力度分）；涟漪窗口 1500ms、收缩周期 780ms；命令 `launch / skip / next`，事件 `launch / skip / sink / over`。
+  - `@games/kernel-fishing`（9）：360×520、每局 8 竿、收线子步 20ms；水域 `pond/lake/river`（等待倍率 1.0/1.08/0.85、稀有 1.0/1.12/1.05）× 鱼竿 `bamboo/carbon`（张力 1.0/0.8、进度 1.0/1.08、咬钩窗口 1.0/1.16、稀有 1.0/1.12）；12 种原创鱼种（池塘 鲫鱼/草鱼/鲤鱼/锦鲤、湖泊 鳊鱼/青鱼/鳜鱼/金鳞鲤、溪流 鲶鱼/鲈鱼/溪鳟/鲟鱼），含稀有度 1–3、基础分、体重范围、拉力与灵活度；流程 `ready → waiting → bite → reeling → result`：`cast { timing }` 定等待时长与咬钩窗口、`hook` 仅咬钩阶段生效、`reel { hold }` 按住收线（进度升、张力升）松开泄力（张力降、进度微退），张力 ≥1 断线、进度 ≥1 上岸；得分 `基础分 + round(体重g / 50)`；8 竿结束发 `over { score, caughtCount, totalWeightG, bestWeightG }`；确定性 LCG 可重放。
+  - `@games/kernel-keys`（9）：4 轨、`KEYS_LEAD_IN_MS=1800`、`KEYS_END_PAD_MS=1500`，判定窗口 `55/110/170ms`、漏拍 `185ms`，基础分 `perfect 100 / good 72 / ok 42`，连击倍率每 10 连击 +0.5×（上限 4×）；3 首原创五声曲目 `dawn`（晨光，46 音符，BPM 92）/ `starlight`（星夜，54，104）/ `breeze`（清风，62，118），由种子洗牌 + 乐句镜像生成谱面；速度 `slow/normal/fast` 倍率 `1.32/1.0/0.78`；命令 `start / hit { lane } / tick { dtMs }`，事件 `start / hit / miss / over`。
+- **4 个新模板（`apps/`，VirtualStage(contain) 360×520 + Canvas 2D + 原创图形，无远程素材）**：
+  - `casual-flip`（端口 4231，runtime `casual-flip.js`，`GameCasualFlipRuntime`）：聚光灯舞台 + 原创瓶身；指针来回摆动，点按舞台或空格/回车抛起，按落地倾角与档位判定；HUD 得分/剩余命数/连击/最佳，dataset 暴露 `status / phase / mode / difficulty / attempts / successes / left / lives / score / combo / pointer / lastGrade / lastSuccess`（最佳分只在 HUD `#best`）；弹窗 `GAME OVER` /「三次失手，翻转结束！」或「十次翻转完成！」；最佳 `flip:best:<mode>:<difficulty>`；`R` 重开。
+  - `casual-skip`（4232，`casual-skip.js`，`GameCasualSkipRuntime`）：天空/远山/水体渐变、栈桥芦苇、石子抛物线残影、水面涟漪与 `drawTimingRing` 超时环；两段时机（指针到中间抛石、触水涟漪到中间再点按连跳）；HUD 得分/距离/累计连跳/最佳，dataset 暴露 `status / phase / power / mode / stones / timeLeftMs / score / distance / bounces / bounce / combo / bestBounce / pointer / lastKind / lastGrade`（最佳分只在 HUD `#best`；`bounces` 为累计跳数、`bounce` 为当前连跳）；弹窗 `GAME OVER` /「石子用完了！」或「时间到！」；最佳 `skip:best:<power>:<mode>`。
+  - `sim-fishing`（4233，`sim-fishing.js`，`GameSimFishingRuntime`）：三套水域配色、竹竿/碳素竿、浮漂、12 种原创鱼（体色/鳍/条纹/眼/鳃，尺寸随体重）；抛竿判定条 + 收线/张力双条；`pointerdown` 抛竿/提竿/按住收线，`pointerup / pointercancel / blur` 松开收线，键盘空格按住/松开收放线；图鉴 `fishing:dex` 记录 12 种鱼钓获次数与最重，最佳 `fishing:best:<water>:<rod>`；HUD 得分/剩余竿/最重/最佳，dataset 暴露 `status / phase / water / rod / castsLeft / score / caught / weight / totalWeight / tension / progress / hold / waitMs / biteLeftMs / fish / fishName / fishRarity / lastType / lastReason / pointer / dexCount / resultLocked / best`；弹窗 `FISHING LOG` /「八竿收工！」。
+  - `rhythm-piano`（4234，`rhythm-piano.js`，`GameRhythmPianoRuntime`）：四轨深色星空舞台（固定夜空配色 + 星光、判定线、键帽 A/S/D/F、飘字与连击数字）；点按轨道或 `A/S/D/F`（方向键 / `j/k` 等价）命中，命中时 `AudioDirector.playTone` 按五声音阶实时合成音高（完美加泛音），每满 10 连击提示并提升倍率；准备/演奏/曲终三态；HUD 得分/连击/准确率/最佳，dataset 暴露 `status / track / speed / timeMs / endMs / score / combo / maxCombo / multiplier / resolved / totalNotes / perfect / good / ok / miss / accuracy / lastGrade / lastOffset / nextLane / nextTime / best`；弹窗 `STAGE CLEAR` /「新纪录！」或「曲终！」；最佳 `keys:best:<track>:<speed>`。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `casual-flip / casual-skip / sim-fishing / rhythm-piano`（arcade 17→19、casual 9→11，总数 `merge 2 / arcade 19 / puzzle 22 / board 6 / quiz 3 / casual 11 / all 63`），通用 glyph 57→61（末四位 `瓶漂钓键`），新增选项键 `power / water / rod / track` 及对应选项值英文标签（轻抛 Light throw / 重抛 Heavy throw、水域 Pond / Lake / River、鱼竿 Bamboo rod / Carbon rod、曲目 Dawn / Starlight / Breeze）；英文模板名 `Flip Bottle / Stone Skipper / Pond Fishing / Beat Keys` 与关键词全部描述性通用词；根 `package.json` 版本升至 `0.19.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/adapt-smoke.mjs`（4 项 `#stage` + 4 个 360×520 `VSTAGE_SPECS`）、`scripts/e2e-studio.mjs`（顶部注释/Phase A 59→63、FLOW 末尾 4 项、Phase B 4 段离线实玩与截图）同步接入。
+- **合规与数据**：`docs/data/games-catalog.mjs` 四行（`C15-05 casual-flip` 翻转瓶、`C15-11 casual-skip` 打水漂、`C09-09 sim-fishing` 静水垂钓、`C15-03 rhythm-piano` 节拍琴键）更新为已交付实现与 P2→P0，`npm run catalog` 刷新（P0 **63** / P2 **87** / P3 23 / cfg **535** / looks **3,210** / variants **192**）；`docs/19 §5.6`、`docs/20 §6.5` 补记批次九命名规避（避开 Bottle Flip / Piano Tiles 等在售名称）、原创五声程序化曲目与原创素材准入；`npm run compliance` 通过（1253 文本 / 63 examples / 115 依赖，0 命中 / 0 警告，依赖分布不变）。
+- **示例与截图**：`examples/` 新增 4 份（`casual-flip-noir-endless-hard.html` 72.7KB、`casual-skip-ember-heavy-stones.html` 75.9KB、`sim-fishing-midnight-river-bamboo.html` 87.0KB、`rhythm-piano-sakura-dawn-fast.html` 75.4KB），`npm run examples` 用最新 Studio 合成器与运行时重导出 63/63（合计 4.77MB）；`docs/screenshots/` 新增 `exported-casual-flip.png`、`exported-casual-skip.png`、`exported-sim-fishing.png`、`exported-rhythm-piano.png`（780×1688）与 `studio-04-templates-63.png`（1440×900，共 84 张）。
+
+### 修复
+
+- **音效 cue 与类型校正**：`casual-flip` / `casual-skip` 初版调用 `sfx.play('tap')`，`AudioDirector` 并无 `tap` cue（可用 `click / select / match / fail / over / win / record / combo / step / hit / miss / score / warn` 等），改为 `'select'`；`ConfigKeys` 类型名修正为 `kernel-keys` 实际导出的 `KeysConfig`，删除 `sim-fishing` 未使用的 `RARITY_COLOR / FISH_SPECIES` 导入，`npm run typecheck` 0 错误。
+- **e2e 新模板字段口径**：`casual-skip` 离线实玩初版误用 `dataset.totalBounces`，而模板 dataset 实际字段为 `bounces`（累计）与 `bounce`（当前连跳）；最佳分只在 HUD，完赛分数含三次抛石各自的抛掷得分，断言改读真实字段与 HUD/弹窗值后通过。
+- **e2e 既有模板时序稳定性**：`arcade-jump` 蓄力段由固定 `sleep(holdMs)` 改为轮询 `#charge-text` 实时蓄力条到达目标百分比后立即松手（高负载下旧写法会过冲落空导致偶发失败）。
+
+### 变更
+
+- `docs/01`–`03`、`04`、`05`、`07`、`08`、`09`、`10`、`11`、`19`、`20` 同步 0.19.0 基线；新增 `docs/26-阶段F批次九与翻转瓶打水漂垂钓节拍琴键模板指南.md`。
+- **验证**：`npm run typecheck` 0 错误；`npm test` **93 文件 962/962**；`npm run build` 通过（63 runtime 合计 4757.3KB + 63 app + Studio）；`npm run compliance` PASS；`npm run e2e:studio` **1263/1263**（0 失败）；`ONLY_GAME=casual-flip,casual-skip,sim-fishing,rhythm-piano node scripts/adapt-smoke.mjs` **172 runs / 0 flagged**；`npm run adapt:smoke` ****2720 runs / 0 flagged**（matrix 1449 / safe 189 / rotate 126 / dpr 126 / resize 126 / stress 189 / modal 189 / touch 4 / theme 63 / sound 63 / a11y 63 / zoom 126 / studio 7）**；`npm run budget` 0 fail / 3 warn；`npm run build:pages` 67 文件 4.82MB；`npm run examples` 63/63。
 
 ## [0.18.0] - 2026-12-19
 
