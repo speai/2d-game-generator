@@ -54,6 +54,10 @@ const TEMPLATES = [
   { app: 'apps/arcade-pong', out: 'apps/studio/public/runtimes/arcade-pong.js' },
   { app: 'apps/physics-hoop', out: 'apps/studio/public/runtimes/physics-hoop.js' },
   { app: 'apps/rhythm-memory', out: 'apps/studio/public/runtimes/rhythm-memory.js' },
+  { app: 'apps/story-choices', out: 'apps/studio/public/runtimes/story-choices.js' },
+  { app: 'apps/story-chat', out: 'apps/studio/public/runtimes/story-chat.js' },
+  { app: 'apps/gadget-spot', out: 'apps/studio/public/runtimes/spot-diff.js' },
+  { app: 'apps/sim-cafe', out: 'apps/studio/public/runtimes/sim-cafe.js' },
 ];
 
 const viteBin = [

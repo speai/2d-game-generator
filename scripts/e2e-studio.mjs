@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 25 template cards, category filter, search, share-link encode/restore,
-//          then walk 39 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 43 template cards, category filter, search, share-link encode/restore,
+//          then walk 43 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -577,6 +577,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'sakura',
     name: '节拍复现',
   },
+  {
+    id: 'story-choices',
+    chip: '分支故事',
+    defCfg: '"game":{"story":"bookshop","guide":"on"}',
+    tweaks: [
+      ['story', 'lighthouse'],
+      ['guide', 'off'],
+    ],
+    cfg: '"game":{"story":"lighthouse","guide":"off"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '雾夜灯塔',
+  },
+  {
+    id: 'story-chat',
+    chip: '聊天谜案',
+    defCfg: '"game":{"case":"lostfound","hints":"on"}',
+    tweaks: [
+      ['case', 'radio'],
+      ['hints', 'off'],
+    ],
+    cfg: '"game":{"case":"radio","hints":"off"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '深夜频率谜案',
+  },
+  {
+    id: 'gadget-spot',
+    chip: '找不同',
+    defCfg: '"game":{"scene":"garden","spots":5}',
+    tweaks: [
+      ['scene', 'camp'],
+      ['spots', '7'],
+    ],
+    cfg: '"game":{"scene":"camp","spots":7}',
+    skin: 'noir',
+    theme: 'noir',
+    name: '星空营地找不同',
+  },
+  {
+    id: 'sim-cafe',
+    chip: '云朵咖啡',
+    defCfg: '"game":{"pace":"relaxed","mode":"timed"}',
+    tweaks: [
+      ['pace', 'rush'],
+      ['mode', 'endless'],
+    ],
+    cfg: '"game":{"pace":"rush","mode":"endless"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '高峰咖啡屋',
+  },
 ];
 
 async function main() {
@@ -725,12 +777,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory'];
-  check('39 template cards online', init.tplCards === 39, String(init.tplCards));
-  check('template ids include all 39', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe'];
+  check('43 template cards online', init.tplCards === 43, String(init.tplCards));
+  check('template ids include all 43', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('37 generic art tiles with glyphs', init.genericArt === 37 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律', JSON.stringify(init.glyphs));
+  check('41 generic art tiles with glyphs', init.genericArt === 41 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -748,7 +800,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 12, puzzle: 13, board: 2, quiz: 3, casual: 7, all: 39 };
+  const CAT_WANT = { merge: 2, arcade: 12, puzzle: 15, board: 2, quiz: 3, casual: 9, all: 43 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -759,7 +811,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/12/13/2/3/7/39)', catsOk);
+  check('picker: each category filters to the right templates (2/12/15/2/3/9/43)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -780,7 +832,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 39 cards', (await countCards()) === 39);
+  check('picker: clearing search restores 43 cards', (await countCards()) === 43);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -908,7 +960,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 39,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 43,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -2902,7 +2954,254 @@ async function main() {
     await sleep(300);
     const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), score: document.querySelector('#score')?.textContent, round: document.querySelector('#round')?.textContent, best: document.querySelector('#best')?.textContent, disabled: document.querySelectorAll('#pads .memory-pad:disabled').length, status: document.querySelector('#memory-status')?.textContent, wrong: document.querySelectorAll('.memory-pad.is-wrong').length, hint: document.querySelectorAll('.memory-pad.is-hint').length })`);
     check('memory: modal restart starts a fresh 2-note round and keeps best', again.modalOpen === false && again.score === '0' && again.round === '2' && again.best === '1' && again.disabled === 4 && (again.status ?? '').startsWith('先看一遍') && again.wrong === 0 && again.hint === 0, JSON.stringify(again));
-  }  const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
+  }
+
+  // ---------- 38. story-choices ----------
+  {
+    const f = exp['story-choices'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'story-choices');
+    const b = await evalJson(`({
+      storyTitle: document.querySelector('#story-title')?.textContent,
+      chapterTag: document.querySelector('#story-chapter')?.textContent,
+      chapter: document.querySelector('#chapter')?.textContent,
+      insight: document.querySelector('#st-insight')?.textContent,
+      warmth: document.querySelector('#st-warmth')?.textContent,
+      courage: document.querySelector('#st-courage')?.textContent,
+      endings: document.querySelector('#endings')?.textContent,
+      lines: document.querySelectorAll('#story-lines .story-line').length,
+      choices: [...document.querySelectorAll('#story-choices .story-choice')].map((e) => e.dataset.choice),
+      hints: document.querySelectorAll('#story-choices .story-choice__hint').length,
+      status: document.querySelector('#story-status')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  story-choices boot:', JSON.stringify(b));
+    check('story-choices: lighthouse/guide-off boot with 1/4 chapter, 0/3 endings and no hints', b.storyTitle === '潮汐灯塔' && b.chapterTag === '第一章 · 雾夜值守' && b.chapter === '1/4' && b.insight === '0' && b.warmth === '0' && b.courage === '0' && b.endings === '0/3' && b.lines === 3 && JSON.stringify(b.choices) === JSON.stringify(['panel', 'climb']) && b.hints === 0 && b.status === '沉浸阅读中…' && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-story-choices-01.png');
+    await click('#story-choices [data-choice="panel"]');
+    await sleep(180);
+    const s1 = await evalJson(`({ chapter: document.querySelector('#chapter')?.textContent, insight: document.querySelector('#st-insight')?.textContent, chapterTag: document.querySelector('#story-chapter')?.textContent, choices: [...document.querySelectorAll('#story-choices .story-choice')].map((e) => e.dataset.choice) })`);
+    check('story-choices: panel raises insight to 1 and advances to chapter 2', s1.chapter === '2/4' && s1.insight === '1' && s1.chapterTag === '第二章 · 控制台' && JSON.stringify(s1.choices) === JSON.stringify(['battery', 'report']), JSON.stringify(s1));
+    await click('#story-choices [data-choice="battery"]');
+    await sleep(160);
+    await click('#story-choices [data-choice="answer"]');
+    await sleep(160);
+    const s2 = await evalJson(`({ chapter: document.querySelector('#chapter')?.textContent, insight: document.querySelector('#st-insight')?.textContent, warmth: document.querySelector('#st-warmth')?.textContent, courage: document.querySelector('#st-courage')?.textContent, choices: [...document.querySelectorAll('#story-choices .story-choice')].map((e) => e.dataset.choice), hints: document.querySelectorAll('#story-choices .story-choice__hint').length })`);
+    check('story-choices: battery+answer reach harbor with insight 2 / warmth 1 and three choices', s2.chapter === '4/4' && s2.insight === '2' && s2.warmth === '1' && s2.courage === '0' && JSON.stringify(s2.choices) === JSON.stringify(['beacon', 'voice', 'wait']) && s2.hints === 0, JSON.stringify(s2));
+    await click('#story-choices [data-choice="beacon"]');
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 3000, 'story-choices ending modal');
+    const over = await evalJson(`({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      insight: document.querySelector('#modal-insight')?.textContent,
+      warmth: document.querySelector('#modal-warmth')?.textContent,
+      courage: document.querySelector('#modal-courage')?.textContent,
+      endings: document.querySelector('#modal-endings')?.textContent,
+      choices: document.querySelectorAll('#story-choices .story-choice').length,
+      status: document.querySelector('#story-status')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('story-choices:endings:lighthouse')),
+    })`);
+    console.log('  story-choices ending:', JSON.stringify(over));
+    check('story-choices: beacon unlocks S ending 雾中灯亮 with traits and 1/3 endings', over.eyebrow === 'ENDING · S' && over.title === '雾中灯亮' && (over.text ?? '').includes('新结局') && over.insight === '2' && over.warmth === '1' && over.courage === '1' && over.endings === '1/3' && over.choices === 0 && over.status === '达成结局 · 雾中灯亮' && over.saved === true, JSON.stringify(over));
+    await shoot('b4-story-choices-02-ending.png');
+    await click('#modal-restart');
+    await sleep(250);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), chapter: document.querySelector('#chapter')?.textContent, insight: document.querySelector('#st-insight')?.textContent, courage: document.querySelector('#st-courage')?.textContent, endings: document.querySelector('#endings')?.textContent, choices: document.querySelectorAll('#story-choices .story-choice').length, status: document.querySelector('#story-status')?.textContent })`);
+    check('story-choices: modal restart resets the story while keeping unlocked endings', again.modalOpen === false && again.chapter === '1/4' && again.insight === '0' && again.courage === '0' && again.endings === '1/3' && again.choices === 2 && again.status === '沉浸阅读中…', JSON.stringify(again));
+    await key('1');
+    await sleep(180);
+    const kbd = await evalJson(`({ chapter: document.querySelector('#chapter')?.textContent, insight: document.querySelector('#st-insight')?.textContent })`);
+    check('story-choices: keyboard 1 picks the first choice', kbd.chapter === '2/4' && kbd.insight === '1', JSON.stringify(kbd));
+  }
+
+  // ---------- 39. story-chat ----------
+  {
+    const f = exp['story-chat'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'story-chat');
+    const b = await evalJson(`({
+      name: document.querySelector('#chat-name')?.textContent,
+      role: document.querySelector('#chat-role')?.textContent,
+      caseTitle: document.querySelector('#chat-case')?.textContent,
+      avatar: document.querySelector('#chat-avatar')?.textContent,
+      them: document.querySelectorAll('#messages .msg--them').length,
+      me: document.querySelectorAll('#messages .msg--me').length,
+      replies: [...document.querySelectorAll('#replies .reply')].map((e) => e.dataset.choice),
+      hints: document.querySelectorAll('#replies .reply__hint').length,
+      clues: document.querySelector('#st-clues')?.textContent,
+      turns: document.querySelector('#st-turns')?.textContent,
+      endings: document.querySelector('#endings')?.textContent,
+      emptyClue: document.querySelector('#clue-list .clue--empty')?.textContent,
+      status: document.querySelector('#chat-status')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  story-chat boot:', JSON.stringify(b));
+    check('story-chat: radio/hints-off boot with 小北, 3 messages and empty clue book', b.name === '小北' && b.role === '电台编辑' && b.caseTitle === '深夜频率' && b.avatar === '小' && b.them === 3 && b.me === 0 && JSON.stringify(b.replies) === JSON.stringify(['open']) && b.hints === 0 && b.clues === '0/3' && b.turns === '0' && b.endings === '0/3' && b.emptyClue === '尚未发现线索' && b.status === '无提示模式 · 选择你的回复…' && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-story-chat-01.png');
+    await click('#replies [data-choice="open"]');
+    await sleep(140);
+    const h = await evalJson(`({ replies: [...document.querySelectorAll('#replies .reply')].map((e) => e.dataset.choice), turns: document.querySelector('#st-turns')?.textContent })`);
+    check('story-chat: opening the hub offers 4 reply choices and counts 1 turn', JSON.stringify(h.replies) === JSON.stringify(['ask_post', 'ask_records', 'ask_voice', 'ready']) && h.turns === '1', JSON.stringify(h));
+    await click('#replies [data-choice="ask_post"]');
+    await sleep(140);
+    const c1 = await evalJson(`({ clues: [...document.querySelectorAll('#clue-list .clue')].map((e) => e.textContent), stat: document.querySelector('#st-clues')?.textContent, status: document.querySelector('#chat-status')?.textContent, replies: [...document.querySelectorAll('#replies .reply')].map((e) => e.dataset.choice) })`);
+    check('story-chat: postmark question reveals 邮戳 clue (1/3)', JSON.stringify(c1.clues) === JSON.stringify(['邮戳']) && c1.stat === '1/3' && c1.status === '获得线索 · 邮戳' && JSON.stringify(c1.replies) === JSON.stringify(['post_back']), JSON.stringify(c1));
+    await click('#replies [data-choice="post_back"]');
+    await sleep(120);
+    await click('#replies [data-choice="ask_voice"]');
+    await sleep(140);
+    await click('#replies [data-choice="voice_back"]');
+    await sleep(120);
+    const c2 = await evalJson(`({ clues: [...document.querySelectorAll('#clue-list .clue')].map((e) => e.textContent), stat: document.querySelector('#st-clues')?.textContent })`);
+    check('story-chat: background-voice clue collected alongside 邮戳 (2/3)', JSON.stringify(c2.clues) === JSON.stringify(['邮戳', '留言背景音']) && c2.stat === '2/3', JSON.stringify(c2));
+    await click('#replies [data-choice="ready"]');
+    await sleep(140);
+    const acc = await evalJson(`({ replies: [...document.querySelectorAll('#replies .reply')].map((e) => e.dataset.choice), status: document.querySelector('#chat-status')?.textContent })`);
+    check('story-chat: accuse node lists 4 final guesses', JSON.stringify(acc.replies) === JSON.stringify(['guess_keeper', 'guess_florist', 'guess_driver', 'guess_wait']) && acc.status === '选择你的最终判断', JSON.stringify(acc));
+    await click('#replies [data-choice="guess_keeper"]');
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 3000, 'story-chat ending modal');
+    const over = await evalJson(`({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      clues: document.querySelector('#modal-clues')?.textContent,
+      turns: document.querySelector('#modal-turns')?.textContent,
+      statTurns: document.querySelector('#st-turns')?.textContent,
+      endings: document.querySelector('#modal-endings')?.textContent,
+      replies: document.querySelectorAll('#replies .reply').length,
+      status: document.querySelector('#chat-status')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('story-chat:endings:radio')),
+    })`);
+    console.log('  story-chat ending:', JSON.stringify(over));
+    check('story-chat: guess_keeper unlocks S ending 电波里的回信 with clue/turn stats', over.eyebrow === 'CASE CLOSED · S' && over.title === '电波里的回信' && (over.text ?? '').includes('新结局') && over.clues === '2/3' && over.turns === over.statTurns && Number(over.turns) >= 6 && over.endings === '1/3' && over.replies === 0 && over.status === '结案 · 电波里的回信' && over.saved === true, JSON.stringify(over));
+    await shoot('b4-story-chat-02-ending.png');
+    await click('#modal-restart');
+    await sleep(220);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), them: document.querySelectorAll('#messages .msg--them').length, replies: document.querySelectorAll('#replies .reply').length, clues: document.querySelectorAll('#clue-list .clue').length, emptyClue: document.querySelector('#clue-list .clue--empty')?.textContent, stat: document.querySelector('#st-clues')?.textContent, turns: document.querySelector('#st-turns')?.textContent, endings: document.querySelector('#endings')?.textContent, status: document.querySelector('#chat-status')?.textContent })`);
+    check('story-chat: modal restart resets chat, clues and turns while keeping endings', again.modalOpen === false && again.them === 3 && again.replies === 1 && again.clues === 1 && again.emptyClue === '尚未发现线索' && again.stat === '0/3' && again.turns === '0' && again.endings === '1/3' && again.status === '无提示模式 · 选择你的回复…', JSON.stringify(again));
+  }
+
+  // ---------- 40. gadget-spot ----------
+  {
+    const f = exp['gadget-spot'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'gadget-spot');
+    const b = await evalJson(`({
+      found: document.querySelector('#st-found')?.textContent,
+      misses: document.querySelector('#st-misses')?.textContent,
+      score: document.querySelector('#st-score')?.textContent,
+      status: document.querySelector('#spot-status')?.textContent,
+      diffs: [...document.querySelectorAll('#art-right [data-diff-id]')].map((e) => e.dataset.diffId),
+      leftDiffs: document.querySelectorAll('#art-left [data-diff-id]').length,
+      svg: document.querySelectorAll('#art-right svg').length,
+      panelW: Math.round(document.querySelector('#panel-right')?.getBoundingClientRect().width ?? 0),
+      rings: document.querySelectorAll('.spot-ring').length,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  gadget-spot boot:', JSON.stringify(b));
+    check('gadget-spot: camp/7 boot shows 7 marked differences and 0/7 found at 1000', b.found === '0/7' && b.misses === '0' && b.score === '1000' && b.status === '点击右图中不一样的地方' && b.diffs.length === 7 && new Set(b.diffs).size === 7 && b.leftDiffs === 0 && b.svg === 1 && b.panelW > 180 && b.rings === 0 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-gadget-spot-01.png');
+    await click('#btn-hint');
+    await sleep(160);
+    const hint = await evalJson(`({ misses: document.querySelector('#st-misses')?.textContent, score: document.querySelector('#st-score')?.textContent, status: document.querySelector('#spot-status')?.textContent, hintRings: document.querySelectorAll('.spot-ring--hint').length, leftRings: document.querySelectorAll('#rings-left .spot-ring--hint').length })`);
+    check('gadget-spot: hint marks one difference on both panels and costs 80 points', hint.misses === '1' && hint.score === '920' && hint.status === '提示已标出 · 扣 80 分' && hint.hintRings === 2 && hint.leftRings === 1, JSON.stringify(hint));
+    const clicked = await evaluate(`(() => {
+      const els = [...document.querySelectorAll('#art-right [data-diff-id]')];
+      const out = [];
+      for (const el of els) {
+        const r = el.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+        el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
+        out.push({ id: el.dataset.diffId, w: Math.round(r.width), h: Math.round(r.height) });
+      }
+      return out;
+    })()`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 3000, 'gadget-spot win modal');
+    const after = await evalJson(`({ found: document.querySelector('#st-found')?.textContent, misses: document.querySelector('#st-misses')?.textContent, score: document.querySelector('#st-score')?.textContent, rings: document.querySelectorAll('.spot-ring').length, status: document.querySelector('#spot-status')?.textContent, clicked: ${JSON.stringify(clicked)} })`);
+    check('gadget-spot: clicking each marked group finds all 7/7 differences', after.found === '7/7' && after.misses === '1' && after.score === '920' && after.rings === 14 && after.status === '全部找到了！' && after.clicked.length === 7 && after.clicked.every((c) => c.w > 0 && c.h > 0), JSON.stringify(after));
+    const over = await evalJson(`({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      score: document.querySelector('#modal-score')?.textContent,
+      misses: document.querySelector('#modal-misses')?.textContent,
+      best: document.querySelector('#modal-best')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('spot:best:camp:7')),
+    })`);
+    console.log('  gadget-spot win:', JSON.stringify(over));
+    check('gadget-spot: win modal reports SHARP EYE, 920 score, 1 miss and saves best', over.eyebrow === 'SHARP EYE' && over.title === '全部找到了' && (over.text ?? '').includes('星空营地 · 7 处不同') && (over.text ?? '').includes('失误 1 次') && (over.text ?? '').includes('新纪录') && over.score === '920' && over.misses === '1' && over.best === '920' && over.saved === true, JSON.stringify(over));
+    await shoot('b4-gadget-spot-02-win.png');
+    await click('#modal-restart');
+    await sleep(220);
+    const again = await evalJson(`({ modalOpen: !!document.querySelector('#modal.is-open'), found: document.querySelector('#st-found')?.textContent, misses: document.querySelector('#st-misses')?.textContent, score: document.querySelector('#st-score')?.textContent, rings: document.querySelectorAll('.spot-ring').length, diffs: document.querySelectorAll('#art-right [data-diff-id]').length, status: document.querySelector('#spot-status')?.textContent })`);
+    check('gadget-spot: modal restart resets the scene to 0/7, 0 misses and 1000', again.modalOpen === false && again.found === '0/7' && again.misses === '0' && again.score === '1000' && again.rings === 0 && again.diffs === 7 && again.status === '点击右图中不一样的地方', JSON.stringify(again));
+  }
+
+  // ---------- 41. sim-cafe ----------
+  {
+    const f = exp['sim-cafe'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'sim-cafe');
+    const b = await evalJson(`({
+      recipe: document.querySelector('#order-card')?.dataset.recipe,
+      steps: [...document.querySelectorAll('#order-steps .step')].map((e) => e.dataset.ingredient),
+      nextIng: document.querySelector('#order-steps .step.is-next')?.dataset.ingredient,
+      coins: document.querySelector('#st-coins')?.textContent,
+      served: document.querySelector('#st-served')?.textContent,
+      combo: document.querySelector('#st-combo')?.textContent,
+      clockLabel: document.querySelector('#st-clock-label')?.textContent,
+      time: document.querySelector('#st-time')?.textContent,
+      rate: document.querySelector('#idle-rate')?.textContent,
+      upgrade: document.querySelector('#btn-upgrade')?.textContent,
+      upgradeDisabled: document.querySelector('#btn-upgrade')?.disabled,
+      ingredients: document.querySelectorAll('#ingredients button.ingredient').length,
+      status: document.querySelector('#cafe-status')?.textContent,
+      modalOpen: !!document.querySelector('#modal.is-open'),
+    })`);
+    console.log('  sim-cafe boot:', JSON.stringify(b));
+    check('sim-cafe: rush/endless boot with active recipe, 6 ingredients and Lv.0 rate', ['americano', 'latte', 'cocoa'].includes(b.recipe) && b.steps.length >= 2 && b.steps[0] === b.nextIng && Number(b.coins) >= 0 && Number(b.coins) < 1 && b.served === '0' && b.combo === '×0' && b.clockLabel === '失误' && b.time === '0/3' && b.rate === 'Lv.0 · +1/秒' && b.upgrade === '升级咖啡机 · 30' && b.upgradeDisabled === true && b.ingredients === 6 && b.status === '按配方顺序点原料' && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-sim-cafe-01.png');
+    const mkOrderClicks = (wrong) => `(() => {
+      const steps = [...document.querySelectorAll('#order-steps .step')].map((e) => e.dataset.ingredient);
+      if (${wrong ? 'true' : 'false'}) {
+        const other = ['espresso', 'water', 'milk', 'foam', 'cocoa', 'marshmallow'].find((x) => x !== steps[0]);
+        document.querySelector('#ingredients button[data-ingredient="' + other + '"]')?.click();
+        return { expected: steps[0], wrong: other };
+      }
+      for (const ing of steps) document.querySelector('#ingredients button[data-ingredient="' + ing + '"]')?.click();
+      return { steps };
+    })()`;
+    const firstOrder = await evaluate(mkOrderClicks(false));
+    await waitFor(`document.querySelector('#st-served')?.textContent === '1'`, 2500, 'sim-cafe first order served');
+    const s1 = await evalJson(`({ served: document.querySelector('#st-served')?.textContent, combo: document.querySelector('#st-combo')?.textContent, coins: Number((document.querySelector('#st-coins')?.textContent ?? '0').replace(/,/g, '')), status: document.querySelector('#cafe-status')?.textContent, wrongClass: document.querySelector('#order-card')?.classList.contains('is-wrong') })`);
+    console.log('  sim-cafe first served:', JSON.stringify({ firstOrder, s1 }));
+    check('sim-cafe: brewing the recipe in order serves 1 cup with combo x1 and coins', s1.served === '1' && s1.combo === '×1' && s1.coins >= 12 && (s1.status ?? '').startsWith('出餐：') && s1.wrongClass === false, JSON.stringify(s1));
+    await waitFor(`document.querySelectorAll('#order-steps .step').length >= 2 && !!document.querySelector('#order-card')?.dataset.recipe`, 9000, 'sim-cafe second customer');
+    const wrong = await evaluate(mkOrderClicks(true));
+    await sleep(60);
+    const w1 = await evalJson(`({ served: document.querySelector('#st-served')?.textContent, combo: document.querySelector('#st-combo')?.textContent, status: document.querySelector('#cafe-status')?.textContent, wrongClass: document.querySelector('#order-card')?.classList.contains('is-wrong'), missed: document.querySelector('#st-time')?.textContent })`);
+    console.log('  sim-cafe wrong ingredient:', JSON.stringify({ wrong, w1 }));
+    check('sim-cafe: wrong ingredient resets combo to x0 and reports the expected first step', w1.served === '1' && w1.combo === '×0' && w1.wrongClass === true && w1.missed === '0/3' && (w1.status ?? '').startsWith('原料不对：应该先放') && (w1.status ?? '').length > 8, JSON.stringify(w1));
+    await evaluate(mkOrderClicks(false));
+    await waitFor(`document.querySelector('#st-served')?.textContent === '2'`, 2500, 'sim-cafe second order served');
+    const s2 = await evalJson(`({ served: document.querySelector('#st-served')?.textContent, combo: document.querySelector('#st-combo')?.textContent, coins: Number((document.querySelector('#st-coins')?.textContent ?? '0').replace(/,/g, '')), status: document.querySelector('#cafe-status')?.textContent })`);
+    check('sim-cafe: finishing the second order restores combo x1 and raises served to 2', s2.served === '2' && s2.combo === '×1' && s2.coins >= 24 && (s2.status ?? '').startsWith('出餐：'), JSON.stringify(s2));
+    await waitFor(`document.querySelector('#btn-upgrade') && document.querySelector('#btn-upgrade').disabled === false`, 15000, 'sim-cafe upgrade affordable');
+    const beforeUp = await evalJson(`({ coins: Number((document.querySelector('#st-coins')?.textContent ?? '0').replace(/,/g, '')), rate: document.querySelector('#idle-rate')?.textContent, upgrade: document.querySelector('#btn-upgrade')?.textContent })`);
+    await click('#btn-upgrade');
+    await waitFor(`(document.querySelector('#idle-rate')?.textContent ?? '').includes('Lv.1')`, 2000, 'sim-cafe upgrade applied');
+    const up = await evalJson(`({ rate: document.querySelector('#idle-rate')?.textContent, upgrade: document.querySelector('#btn-upgrade')?.textContent, coins: Number((document.querySelector('#st-coins')?.textContent ?? '0').replace(/,/g, '')), status: document.querySelector('#cafe-status')?.textContent })`);
+    console.log('  sim-cafe upgrade:', JSON.stringify({ beforeUp, up }));
+    check('sim-cafe: upgrade spends 30 coins and raises take-away rate to Lv.1', up.rate === 'Lv.1 · +1.8/秒' && up.upgrade === '升级咖啡机 · 48' && up.coins < beforeUp.coins && up.coins >= beforeUp.coins - 30 && up.status === '咖啡机升级 Lv.1' && beforeUp.upgrade === '升级咖啡机 · 30', JSON.stringify({ beforeUp, up }));
+    await shoot('b4-sim-cafe-02-upgrade.png');
+  }
+  const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
   // ================= PHASE C: Studio mobile 390x844 =================
@@ -2928,7 +3227,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 39 cards + phone preview fits', mob.cards === 39 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 43 cards + phone preview fits', mob.cards === 43 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

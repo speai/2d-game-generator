@@ -58,6 +58,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'arcade-pong': { name: 'Paddle Duel', tagline: 'Rally past the AI to target', description: 'Drag your paddle to rally against the computer and reach the target score first.' },
   'physics-hoop': { name: 'Hoop Shot', tagline: 'Drag, arc, sink the basket', description: 'Drag to preview the arc, release to shoot, and score in timed or streak mode.' },
   'rhythm-memory': { name: 'Beat Memory', tagline: 'Watch, remember, repeat pads', description: 'Watch four pads light up in order, then repeat the sequence as it grows longer.' },
+  'story-choices': { name: 'Story Choices', tagline: 'One bookshop, three endings', description: 'Choose replies in two original tales and shape three traits toward three endings.' },
+  'story-chat': { name: 'Chat Mystery', tagline: 'Ask, gather clues, find truth', description: 'Chat with clients, unlock clues and pick the right answer in two original cases.' },
+  'gadget-spot': { name: 'Spot the Diff', tagline: 'Two scenes, tap every change', description: 'Compare two original scenes and tap every difference; hints and misses cost points.' },
+  'sim-cafe': { name: 'Cloud Cafe', tagline: 'Brew orders, grow your cafe', description: 'Brew recipes to order, earn tips, upgrade your machine and collect idle takeaway coins.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -111,6 +115,9 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   timbre: 'Timbre',
   dungeon: 'Dungeon size',
   enemies: 'Monster count',
+  story: 'Story',
+  case: 'Case',
+  spots: 'Differences',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -178,6 +185,16 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   '3 件': '3 items',
   '5 件': '5 items',
   '8 件': '8 items',
+  旧书铺的灯: 'The Bookshop Lamp',
+  潮汐灯塔: 'Tide Lighthouse',
+  失物招领处: 'Lost & Found',
+  深夜频率: 'Midnight Frequency',
+  午后花园: 'Sunny Garden',
+  星空营地: 'Starry Camp',
+  '5 处': '5 spots',
+  '7 处': '7 spots',
+  高峰: 'Rush',
+  悠闲经营: 'Endless',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

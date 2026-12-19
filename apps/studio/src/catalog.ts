@@ -72,7 +72,11 @@ export type TemplateId =
   | 'arcade-jump'
   | 'arcade-pong'
   | 'physics-hoop'
-  | 'rhythm-memory';
+  | 'rhythm-memory'
+  | 'story-choices'
+  | 'story-chat'
+  | 'gadget-spot'
+  | 'sim-cafe';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -126,6 +130,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'arcade-pong': 'arcade',
   'physics-hoop': 'arcade',
   'rhythm-memory': 'casual',
+  'story-choices': 'casual',
+  'story-chat': 'puzzle',
+  'gadget-spot': 'puzzle',
+  'sim-cafe': 'casual',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -169,6 +177,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'arcade-pong': ['乒乓球', '对打', '球拍', 'arcade-pong', '人机', '街机'],
   'physics-hoop': ['投篮', '篮球', '抛射', 'physics-hoop', '抛物线', '空心'],
   'rhythm-memory': ['节奏', '记忆', '音序', '音块', '复现'],
+  'story-choices': ['互动小说', '分支故事', '剧情', '多结局', '文字', '选择'],
+  'story-chat': ['聊天谜案', '对话', '叙事', '推理', '线索', '多结局'],
+  'gadget-spot': ['找不同', '寻物', '观察', '眼力', '双图', '眼力挑战'],
+  'sim-cafe': ['云朵咖啡', '咖啡馆', '经营', '模拟', '配方', '咖啡', '放置'],
 };
 
 export interface ChoiceSpec {
@@ -1756,6 +1768,150 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ timbre: a.timbre, pace: a.pace }),
+  },
+  {
+    id: 'story-choices',
+    runtime: 'story-choices.js',
+    name: '分支故事',
+    badge: '叙事内核',
+    kernel: 'kernel-story-choices',
+    summary: '在雨夜旧书铺与雾夜灯塔之间做出选择，收集洞察、温度与勇气，走向不同的结局。',
+    features: ['@games/narrative 分支图引擎 · 2 个原创短篇', '洞察 / 温度 / 勇气三项心境，部分选项需前置条件', '每个故事 3 个结局，已读结局与选项提示可配置'],
+    defName: '分支故事',
+    defTagline: '一书一灯 · 每次选择都算数',
+    defDescription: '在雨夜旧书铺与雾夜灯塔之间做出选择，收集洞察、温度与勇气，走向不同的结局。',
+    glyph: '事',
+    toneA: '#fef3c7',
+    toneB: '#f59e0b',
+    options: [
+      {
+        key: 'story',
+        label: '故事',
+        default: 'bookshop',
+        choices: [
+          { value: 'bookshop', label: '旧书铺的灯', note: '雨夜 · 一封未寄出的信' },
+          { value: 'lighthouse', label: '潮汐灯塔', note: '雾夜 · 一班补给船' },
+        ],
+      },
+      {
+        key: 'guide',
+        label: '选项提示',
+        default: 'on',
+        choices: [
+          { value: 'on', label: '开启', note: '标出属性变化' },
+          { value: 'off', label: '关闭', note: '沉浸阅读' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ story: a.story, guide: a.guide }),
+  },
+  {
+    id: 'story-chat',
+    runtime: 'story-chat.js',
+    name: '聊天谜案',
+    badge: '对话内核',
+    kernel: 'kernel-story-chat',
+    summary: '在聊天对话里问出关键线索，再决定把信任交给谁。两个原创案件，每个 3 个结局。',
+    features: ['@games/narrative 分支图引擎 · 2 个原创案件', '提问解锁线索，关键选项需集齐指定证据', '聊天气泡式界面 · 线索簿 · 每个案件 3 个结局'],
+    defName: '聊天谜案',
+    defTagline: '对话问线索 · 找出真相',
+    defDescription: '在聊天对话里问出关键线索，再决定把信任交给谁。两个原创案件，每个 3 个结局。',
+    glyph: '聊',
+    toneA: '#d1fae5',
+    toneB: '#14b8a6',
+    options: [
+      {
+        key: 'case',
+        label: '案件',
+        default: 'lostfound',
+        choices: [
+          { value: 'lostfound', label: '失物招领处', note: '末班车 · 一只灰色帆布包' },
+          { value: 'radio', label: '深夜频率', note: '明信片 · 一位老听众' },
+        ],
+      },
+      {
+        key: 'hints',
+        label: '线索提示',
+        default: 'on',
+        choices: [
+          { value: 'on', label: '开启', note: '标出可得线索' },
+          { value: 'off', label: '关闭', note: '更有挑战' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ case: a.case, hints: a.hints }),
+  },
+  {
+    id: 'gadget-spot',
+    runtime: 'spot-diff.js',
+    name: '找不同',
+    badge: '观察内核',
+    kernel: 'kernel-spot',
+    summary: '对比左右两幅原创几何场景，点击找出所有不同之处；提示会扣分，零失误可拿满分。',
+    features: ['午后花园 / 星空营地两张原创 SVG 场景', '每局随机抽选 5 处或 7 处差异', '点击圈出 · 提示扣分 · 最佳得分本地保存'],
+    defName: '找不同',
+    defTagline: '两幅画里 · 找出不同',
+    defDescription: '对比左右两幅原创几何场景，点击找出所有不同之处；提示会扣分，零失误可拿满分。',
+    glyph: '找',
+    toneA: '#fde68a',
+    toneB: '#f59e0b',
+    options: [
+      {
+        key: 'scene',
+        label: '场景',
+        default: 'garden',
+        choices: [
+          { value: 'garden', label: '午后花园', note: '暖色白天场景' },
+          { value: 'camp', label: '星空营地', note: '夜色营地场景' },
+        ],
+      },
+      {
+        key: 'spots',
+        label: '差异数量',
+        default: '5',
+        choices: [
+          { value: '5', label: '5 处', note: '轻松观察' },
+          { value: '7', label: '7 处', note: '眼力挑战' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ scene: a.scene, spots: Number(a.spots) }),
+  },
+  {
+    id: 'sim-cafe',
+    runtime: 'sim-cafe.js',
+    name: '云朵咖啡',
+    badge: '经营内核',
+    kernel: 'kernel-cafe',
+    summary: '按配方接单出餐，外带窗口自动攒金币并升级咖啡机；舒缓或高峰节奏，限时或悠闲经营。',
+    features: ['美式 / 拿铁 / 热可可三种配方', '出餐连击加小费 · 点错扣耐心并清空连击', '@games/idle 外带窗口离线收益与咖啡机升级'],
+    defName: '云朵咖啡',
+    defTagline: '接单调制 · 慢慢经营',
+    defDescription: '按配方接单出餐，外带窗口自动攒金币并升级咖啡机；舒缓或高峰节奏，限时或悠闲经营。',
+    glyph: '咖',
+    toneA: '#ffe4c7',
+    toneB: '#fb923c',
+    options: [
+      {
+        key: 'pace',
+        label: '节奏',
+        default: 'relaxed',
+        choices: [
+          { value: 'relaxed', label: '舒缓', note: '客人耐心更久' },
+          { value: 'rush', label: '高峰', note: '客人更多、耐心更短' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '经营模式',
+        default: 'timed',
+        choices: [
+          { value: 'timed', label: '限时', note: '60 秒营业' },
+          { value: 'endless', label: '悠闲经营', note: '失误满 3 次收摊' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pace: a.pace, mode: a.mode }),
   },
 ];
 

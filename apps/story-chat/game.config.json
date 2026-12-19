@@ -1,0 +1,20 @@
+{
+  "id": "story-chat",
+  "name": "聊天谜案",
+  "tagline": "对话问线索 · 找出真相",
+  "description": "和失主或编辑对话，问出关键线索，在最终选项里找出真相。两个原创案件，每个有 3 个结局。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "case": "lostfound",
+    "hints": "on"
+  }
+}

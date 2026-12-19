@@ -5,8 +5,48 @@
 ## [Unreleased]
 
 - 真机听感/触感与屏幕人工验收待人工确认；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（寻物叙事变体、模拟经营扩展等）未开始；`@games/platform` 已通过平台桥接入全部 39 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）；水果罐罐尚未回改 `@games/physics`。
+- 阶段 F 持续项：其余 P2 候选品类（分支叙事变体、模拟经营扩展之外的长线品类）未开始；`@games/platform` 已通过平台桥接入全部 43 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）；水果罐罐尚未回改 `@games/physics`。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
+
+## [0.13.0] - 2026-12-19
+
+阶段 F 批次四（寻物叙事 + 模拟经营扩展）：新增零依赖共用分支叙事引擎 `@games/narrative`、4 个内核与 4 个模板——`story-choices`（分支故事）、`story-chat`（聊天谜案）、`gadget-spot`（找不同）、`sim-cafe`（云朵咖啡），模板 **39 → 43**；同时把 0.12.1 遗留的 Studio 素材合规提示落到品牌区 UI。全部故事、案件、场景图形、配方与文案均为原创，无第三方 IP 或素材。批次指南见 `docs/21-阶段F批次四与分支叙事模板指南.md`。
+
+### 新增
+
+- **共用分支叙事框架 `@games/narrative`**（零依赖，8 单测）：纯数据叙事图 `NarrativeScript / Node / Choice / Ending / State`；`validateNarrativeScript` 校验起点缺失、键/ID 不一致、悬空目标、未知结局、死路节点、结局节点带选项、重复选项 ID；`narrativeCurrentNode / narrativeEnding / narrativeConditionMet / narrativeAvailableChoices / narrativeApplyEffects / createNarrativeState / narrativeChoose`，未知 / 未解锁 / 重复 / 结局后的选择返回原状态且无事件。
+- **4 个内核（28 条单测）**：
+  - `@games/kernel-story-choices`（7）：两篇原创短篇《旧书铺的灯》《潮汐灯塔》，`insight / warmth / courage` 三属性，每篇 3 个结局；`ConfigStoryChoices { story, guide }`，灯塔 S 结局 `beacon`《雾中灯亮》需 `insight ≥ 1`。
+  - `@games/kernel-story-chat`（7）：两个原创案件《失物招领处》（林夏）与《深夜频率》（小北），聊天节点 + 线索册 + 指认，S 结局需集齐两条关键线索（`clue_record + clue_monitor` → `claim_scarf`；`clue_post + clue_clock` → `guess_keeper`）；`STORY_CHAT_CASES`、`ConfigStoryChat { case, hints }`、`storyChatCase / Node / Replies / Clues / ClueTotal / Ending / Solved / Turns`。
+  - `@games/kernel-spot`（6）：`garden` / `camp` 两张 360×270 原创场景，各 7 个候选差异点（命中半径 32、候选间距 > 64）；`click` / `hint` 命令，`hinted` 每点只提示一次且提示计 1 次失误；`spotScore = max(0, 1000 - misses × 80)`；全找出 emit `won`。
+  - `@games/kernel-cafe`（8）：3 个配方（`americano` 12 / `latte` 18 / `cocoa` 22）、2 档节奏（`relaxed` 22s/5.2s/1.5s，`rush` 15s/3.6s/2.5s）、2 种模式（`timed` 60s / `endless` 3 次失误打烊）、排队上限 3；复用 `@games/idle` 的钱包与外带窗口（`baseRate 1/s`、升级 `30 × 1.6^level`、每级 +0.8/s、离线上限 2h）；连击小费每级 +2（封顶 5 级）。
+- **4 个新模板（`apps/`）**：
+  - `story-choices`（runtime `story-choices.js`，`story` × `guide`）：阅读卡片、2–3 选项、`guide=on` 显示不剧透提示、键盘 `1–4`、章节按「第N章」去重、结局存档 `story-choices:endings:<story>`、结局弹窗延迟 680ms。
+  - `story-chat`（runtime `story-chat.js`，`case` × `hints`）：仿聊天界面对话、线索册、指认、S/A/B 结局、结局存档 `story-chat:endings:<case>`、`hints=off` 无提示模式。
+  - `gadget-spot`（runtime `spot-diff.js`，`scene` × `spots`）：`src/art.ts` 原创几何 SVG 双图，右图候选组带 `data-diff-id`；面板点击按 `getBoundingClientRect()` 映射到 360×270 逻辑坐标；提示橙圈、已找到绿圈；最佳分 `spot:best:<scene>:<spots>`；竖屏 / 横屏两套面板尺寸公式。
+  - `sim-cafe`（runtime `sim-cafe.js`，`pace` × `mode`）：订单步骤条、耐心条、6 种原料、连击小费、外带窗口金币与咖啡机升级（Lv.1 1.8/s，下次 48）；钱包 `sim-cafe:wallet` 跨局保留，启动与回到前台以 `collectIdle` 结算离线收益；单局最佳 `sim-cafe:best:<pace>:<mode>`。
+- **Studio 登记**：`catalog.ts` 追加 4 个 `TemplateSpec`（分类：`story-choices` 休闲、`story-chat` 益智、`gadget-spot` 益智、`sim-cafe` 休闲），通用 glyph 37 → 41（`事聊找咖`）+ 2 个专属卡；`i18n.ts` 补全英文 tagline / 描述、选项键 `story / case / spots` 与选项值字典；分类计数 `merge 2 / arcade 12 / puzzle 15 / board 2 / quiz 3 / casual 9 / all 43`。
+- **Studio 素材合规提示**：`apps/studio/src/main.ts` 品牌区新增 `#compliance-note`（原创/授权提示，不引入外链），补上 0.12.1 遗留的 UI 提示。
+- **工具链与资产**：`scripts/build-runtimes.mjs`、根 `build` 脚本、`scripts/adapt-smoke.mjs` 追加 4 项（主玩法选择器 `#story-card` / `#messages` / `#panel-right` / `#order-card`）；`scripts/e2e-studio.mjs` FLOW 追加 4 项与 4 段离线实玩（保留 2 秒内完成 2 单、错料、升级链路验证）；`docs/data/games-catalog.mjs` 4 行转 P0 并 `npm run catalog` 刷新（cfg 1249 / looks 7494）；`examples/` 新增 4 份（共 43）、`docs/screenshots/` 新增 4 张导出实玩图 + `studio-04-templates-43.png`（共 59 张）。
+
+### 修复
+
+- **`sim-cafe` 时钟偏慢**：`schedule()` 曾用 `performance.now()` 覆盖 `lastFrame`，而 rAF 参数 `ts` 早于回调执行时刻，导致 `ts - lastFrame` 常低于 16ms 并跳过 tick（被跳过帧的时间永久丢失）。改为统一使用 rAF 时间戳、`dt > 0` 即推进（保留 400ms 封顶），重开 / 回到前台重置 `lastFrame = 0`，游戏速度恢复实时。
+- **`story-chat` 首屏空白**：`bootStoryChat` 启动时未渲染起始节点台词也未设置状态栏文案。补上初始台词与 `hints` 对应状态提示。
+- **`story-choices` 章节数重复**：由按完整章节字符串去重改为按「第N章」分组（子场景「第二章 · 控制台 / 灯室」不再重复计章），两篇故事均正确显示 4 章。
+- **`story-choices` 窄屏 / 短横屏溢出**：卡片改为 `overflow: hidden`、正文 `.story-lines` 内滚、选项固定底部；`max-height: 480px` 改两列网格（左正文滚动、右选项列），修复 260×563 选项与底部按钮重叠、480×320 选项出视口两处 adapt 告警。
+
+### 变更
+
+- 根 `package.json` 与 `package-lock.json` 版本升至 `0.13.0`；`npm install --offline --ignore-scripts` 链接 5 个新内核 / 框架包与 4 个新 app workspace。
+- `docs/data/games-catalog.mjs`：`C13-01 story-choices`、`C13-04 gadget-spot`、`C13-07 story-chat`、`C9-05 sim-cafe` 由 P2 转为已交付 P0，标题/简介/内核/配置组合更新，P0 交付数 39 → 43。
+
+### 验证与变更
+
+- `npm run typecheck` 通过；`npm test` **69 文件 786 条全过**（+5 文件 36 条）；`npm run build` 成功（43 runtime 合计 **3388.6KB** + 43 app + Studio）；`ONLY_GAME=story-choices,story-chat,gadget-spot,sim-cafe node scripts/adapt-smoke.mjs` **172 runs / 0 flagged**（修正后 `ONLY_GAME=story-choices` 复跑 43 runs / 0 flagged）；全量 `npm run adapt:smoke` **1860 runs / 0 flagged**（matrix 989 + safe 129 + rotate 86 + dpr 86 + resize 86 + stress 129 + modal 129 + touch 4 + theme 43 + sound 43 + a11y 43 + zoom 86 + studio 7）。
+- `npm run e2e:studio` **866 passed / 0 failed**（0.12.1 为 787；+43 模板卡 / +41 glyph / 4 段新模板离线实玩）；`npm run budget` **0 fail / 3 warn**（Studio JS+CSS gzip 49.9KB / raw 143KB；43 runtime 合计 3388.6KB；43 示例全部 ≤ 700KB，新示例 68.6 / 69 / 68.9 / 72KB，warn 仍为 `2048.js` 627.2KB、runtimes 总量、`2048-midnight-4096.html` 628.9KB/TTI 1055ms）；`npm run build:pages` **47 文件 3.45MB**；`npm run catalog` 刷新成功；`examples/` 43 份 3.39MB（最大 628.9KB），`docs/screenshots/` 59 张。
+- 同步 `README.md`、`docs/01`、`docs/03`、`docs/07`、`docs/10`、`docs/11` 与新增 `docs/21`。
+- **如实边界**：① 无头 Chromium 自动化，真机听感/触感与 23 视口人工回归仍待人工验收；② Android APK（缺 JDK / Android SDK 36）与 iOS 工程（需 macOS）仍未编译；③ 4 个新模板为薄内核 + 短篇内容（两篇故事 / 两个案件 / 两张场景 / 三个配方），无联网排行与服务端存档，画面为阅读文本与几何 SVG 而非手绘资产；④ 0.12.1 遗留中：CNIPA 官方商标近似检索与商业上架前法务复核未做、4 张改名截图仍为旧像素、旧 `examples/` 未重新导出、Studio 仅新增提示文案（未做用户协议 / 上传审核流程）、APK 未构建；⑤ 阶段 F 其余 P2 品类、阶段 G 文档站/贡献者演练/主题市场/迁移工具未开始，`@games/cloud` 未接入，水果罐罐未回改 `@games/physics`。
 
 ## [0.12.1] - 2026-12-19
 

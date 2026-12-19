@@ -1,0 +1,20 @@
+{
+  "id": "story-choices",
+  "name": "分支故事",
+  "tagline": "一书一灯 · 每次选择都算数",
+  "description": "在雨夜旧书铺与雾夜灯塔之间做出选择，收集洞察、温度与勇气，走向不同的结局。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "story": "bookshop",
+    "guide": "on"
+  }
+}

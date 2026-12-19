@@ -1,0 +1,20 @@
+{
+  "id": "sim-cafe",
+  "name": "云朵咖啡",
+  "tagline": "接单调制 · 慢慢经营",
+  "description": "小镇上的云朵咖啡馆：按配方接单出餐，外带窗口自动攒金币，升级咖啡机提高收入。舒缓或高峰节奏，限时或悠闲经营。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pace": "relaxed",
+    "mode": "timed"
+  }
+}

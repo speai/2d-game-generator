@@ -175,6 +175,7 @@ root.innerHTML = /* html */ `
           <p id="logo-hint" class="field-hint" role="status"></p>
         </div>
       </div>
+      <p class="field-hint" id="compliance-note">原创与合规提示：请使用原创或已获授权的游戏名称、图标、文案与素材；不要使用他人商标、角色形象、字体或受版权保护的作品，发布前请核对素材授权。</p>
       <p id="form-error" class="form-error" role="alert" hidden></p>
     </section>
   </div>
