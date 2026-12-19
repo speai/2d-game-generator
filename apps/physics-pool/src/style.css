@@ -1,0 +1,88 @@
+/* 台球 — 360×240 top-down table */
+
+.gpool {
+  --pool-felt: #0f766e;
+  --pool-felt-2: #0a5b55;
+  --pool-cushion: #0a3f3b;
+}
+
+[data-theme="midnight"] .gpool {
+  --pool-felt: #155e75;
+  --pool-felt-2: #0c4a5e;
+  --pool-cushion: #082f3f;
+}
+
+[data-theme="noir"] .gpool {
+  --pool-felt: #1f513f;
+  --pool-felt-2: #143c2e;
+  --pool-cushion: #0b2a20;
+}
+
+[data-theme="ember"] .gpool {
+  --pool-felt: #6b3a2a;
+  --pool-felt-2: #4f2a1e;
+  --pool-cushion: #331810;
+}
+
+.gpool .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gpool .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.stage-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 720px, calc((100dvh - 230px) * 1.5));
+  aspect-ratio: 360 / 240;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0b4f4a;
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.aim-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 84%, transparent);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-1);
+  transition: opacity 180ms ease;
+}
+
+.aim-tip.is-hidden {
+  opacity: 0;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .stage {
+    width: min(100%, 720px, calc((100dvh - 116px) * 1.5));
+  }
+}

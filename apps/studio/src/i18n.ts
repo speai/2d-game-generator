@@ -74,6 +74,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'grid-arrow': { name: 'Arrow Out', tagline: 'Clear a path for every arrow', description: 'Tap arrows to slide them off the board once unblocked; three sizes and difficulties.' },
   'grid-pop': { name: 'Color Pop', tagline: 'Tap a group, pop the colors', description: 'Tap two or more connected same-color tiles to pop them; three sizes, goals or endless.' },
   'arcade-stack': { name: 'Stack Master', tagline: 'Time the drop, stack higher', description: 'Drop sliding blocks near centre for perfect width and combos; three difficulties.' },
+  'physics-pool': { name: 'Pool Clear', tagline: 'Aim, strike, clear the table', description: 'Aim and strike the cue ball to pot six or ten balls, with an aim guide and best score.' },
+  'physics-golf': { name: 'Mini Golf', tagline: 'Putt past walls, sink in fewer', description: 'Putt with drag power past walls, sand and water into the cup across 3, 5 or 7 holes.' },
+  'physics-soccer': { name: 'Penalty Kick', tagline: 'Curve past the diving keeper', description: 'Aim a curving penalty past the keeper in a five-kick series or a 60-second timed run.' },
+  'physics-darts': { name: 'Dart Board', tagline: 'Steady aim, hit the bullseye', description: 'Throw darts with steady power; score bulls, triples and doubles in a 3 or 5-dart run.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -139,6 +143,9 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   preview: 'Previews',
   goal: 'Goal score',
   blockStyle: 'Block style',
+  balls: 'Object balls',
+  aimGuide: 'Aim guide',
+  darts: 'Darts per run',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -245,6 +252,15 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   无尽模式: 'Endless mode',
   实心: 'Solid',
   棱镜: 'Prism',
+  '6 球': '6 balls',
+  '10 球': '10 balls',
+  '3 洞': '3 holes',
+  '5 洞': '5 holes',
+  '7 洞': '7 holes',
+  '5 球挑战': '5-kick series',
+  '限时 60 秒': '60s timed',
+  '3 镖': '3 darts',
+  '5 镖': '5 darts',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

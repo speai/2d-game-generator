@@ -2,9 +2,15 @@
 
 一套可开源、可白标的移动端 2D 游戏底座：**平台底座（`packages/*`）100% 共用，玩法按品类做成内核与模板，生成器（`apps/studio`）把模板变成用户点选即得的成品游戏**。同模板只改名字/规则/皮肤就能上线；换玩法只写一个新内核，底座照用。
 
-当前仓库包含可运行底座、**55 款模板**（数字合并、打地鼠，12 个第一批薄模板/内核模板，以及 11 个 P1 模板：连连看、猜词、知识答题、纸牌接龙、点击放置、打砖块、飞机射击、彩球连消、三消、水果罐罐、2D 跑酷，0.9.0 新增的 4 个阶段 F 第一批模板：数织、华容道、弹弓抛射、切水果，以及 0.10.0 新增的 6 个阶段 F 第二批模板：塔防、肉鸽牌组、挖矿放置、农场种植、寻找隐藏物、回合地牢，0.11.0 新增的 4 个阶段 F 第三批模板：屋檐连跳、乒乓球对打、投篮、节奏记忆，0.12.1 完成全仓版权与知识产权合规清理，0.13.0 新增的 4 个阶段 F 第四批模板：分支故事、聊天谜案、找不同、云朵咖啡——共用新 `@games/narrative` 分支叙事框架，剧情/场景/配方 100% 原创，0.15.0 新增的 4 个阶段 F 第五批模板：黑白棋、海战棋、迷宫穿行、孔明棋——共用新 `@games/board` 棋盘/寻路/搜索底座，图形文案 100% 原创并规避注册品牌名，0.16.0 新增的 4 个阶段 F 第六批模板：方格跳棋、一笔画、激光反射、快艇骰子——共用新零依赖 `@games/grid-ui` 棋盘/网格交互层，4 个既有模板回迁，0.17.0 新增的 4 个阶段 F 第七批模板：方块消行、箭头消消、同色点消、堆叠大师——新增 4 个零运行时依赖内核并把候选名 `grid-tetris` 改名为 `grid-fall` 规避商标风险），**6 套皮肤**、**每日挑战/本地榜/连续打卡**与**PWA 安装套件导出**，以及 **Studio 2.0 网页端游戏生成器**（0.7.0：自定义品牌主色/本地上传图标、分享链接带筛选 + 本机二维码、配置 JSON 导出/恢复、中英基础文案、PWA 更新提示、包体预算门禁；0.8.0 新增 `@games/platform` 平台契约、Capacitor 原生发布壳、PWA 安装引导与离线回退、小游戏 NO-GO 报告；0.9.0 新增 `@games/physics`、4 个新模板与可选 `@games/cloud` 离线优先云内核；0.10.0 新增 `@games/roguelike` / `@games/deck` / `@games/idle` 三个共用框架与 6 个新模板；0.11.0 新增屋檐连跳、乒乓球对打、投篮、节奏记忆 4 个体育/节奏模板；0.12.0 把 `@games/platform` 平台适配层通过 `@games/ui` 平台桥接入全部 43 个模板并修复 Web 存储驱动；0.13.0 新增分支故事、聊天谜案、找不同、云朵咖啡与 Studio 素材合规提示；0.14.0 新增自动合规门禁 `npm run compliance`、Studio 使用条款与导出合规确认，重导出 43 份示例，水果罐罐回改 `@games/physics`；0.15.0 新增 `@games/board` 共用底座与黑白棋 / 海战棋 / 迷宫穿行 / 孔明棋 4 个模板，模板 43→47，全量重导出 47 份示例；0.16.0 新增 `@games/grid-ui` 共用交互层与方格跳棋 / 一笔画 / 激光反射 / 快艇骰子 4 个模板，模板 47→51，全量重导出 51 份示例；0.17.0 新增 `kernel-fall / kernel-arrow / kernel-pop / kernel-stack` 与方块消行 / 箭头消消 / 同色点消 / 堆叠大师 4 个模板，模板 51→55，全量重导出 55 份示例）：搜索/按分类选玩法 → 调规则 → 挑皮肤 → 起名字 → 实时预览 → 下载单文件 HTML（零依赖、可离线双击打开）、打包 PWA 安装套件（可装到桌面、断网可玩）、复制分享链接，或经 Capacitor 壳打成 Android/iOS 工程。
+当前仓库包含可运行底座、**59 款模板**（数字合并、打地鼠，12 个第一批薄模板/内核模板，以及 11 个 P1 模板：连连看、猜词、知识答题、纸牌接龙、点击放置、打砖块、飞机射击、彩球连消、三消、水果罐罐、2D 跑酷，0.9.0 新增的 4 个阶段 F 第一批模板：数织、华容道、弹弓抛射、切水果，以及 0.10.0 新增的 6 个阶段 F 第二批模板：塔防、肉鸽牌组、挖矿放置、农场种植、寻找隐藏物、回合地牢，0.11.0 新增的 4 个阶段 F 第三批模板：屋檐连跳、乒乓球对打、投篮、节奏记忆，0.12.1 完成全仓版权与知识产权合规清理，0.13.0 新增的 4 个阶段 F 第四批模板：分支故事、聊天谜案、找不同、云朵咖啡——共用新 `@games/narrative` 分支叙事框架，剧情/场景/配方 100% 原创，0.15.0 新增的 4 个阶段 F 第五批模板：黑白棋、海战棋、迷宫穿行、孔明棋——共用新 `@games/board` 棋盘/寻路/搜索底座，图形文案 100% 原创并规避注册品牌名，0.16.0 新增的 4 个阶段 F 第六批模板：方格跳棋、一笔画、激光反射、快艇骰子——共用新零依赖 `@games/grid-ui` 棋盘/网格交互层，4 个既有模板回迁，0.18.0 新增的 4 个阶段 F 第八批模板：台球、迷你高尔夫、点球射门、飞镖挑战——新增零依赖瞄准/拖拽/轨迹交互共用层 `@games/aim` 与 4 个零第三方依赖内核，全部 Canvas 2D 过程式绘制、零第三方素材，英文名 `Pool Clear / Mini Golf / Penalty Kick / Dart Board`），**6 套皮肤**、**每日挑战/本地榜/连续打卡**与**PWA 安装套件导出**，以及 **Studio 2.0 网页端游戏生成器**（0.7.0：自定义品牌主色/本地上传图标、分享链接带筛选 + 本机二维码、配置 JSON 导出/恢复、中英基础文案、PWA 更新提示、包体预算门禁；0.8.0 新增 `@games/platform` 平台契约、Capacitor 原生发布壳、PWA 安装引导与离线回退、小游戏 NO-GO 报告；0.9.0 新增 `@games/physics`、4 个新模板与可选 `@games/cloud` 离线优先云内核；0.10.0 新增 `@games/roguelike` / `@games/deck` / `@games/idle` 三个共用框架与 6 个新模板；0.11.0 新增屋檐连跳、乒乓球对打、投篮、节奏记忆 4 个体育/节奏模板；0.12.0 把 `@games/platform` 平台适配层通过 `@games/ui` 平台桥接入全部 43 个模板并修复 Web 存储驱动；0.13.0 新增分支故事、聊天谜案、找不同、云朵咖啡与 Studio 素材合规提示；0.14.0 新增自动合规门禁 `npm run compliance`、Studio 使用条款与导出合规确认，重导出 43 份示例，水果罐罐回改 `@games/physics`；0.15.0 新增 `@games/board` 共用底座与黑白棋 / 海战棋 / 迷宫穿行 / 孔明棋 4 个模板，模板 43→47，全量重导出 47 份示例；0.16.0 新增 `@games/grid-ui` 共用交互层与方格跳棋 / 一笔画 / 激光反射 / 快艇骰子 4 个模板，模板 47→51，全量重导出 51 份示例；0.17.0 新增 `kernel-fall / kernel-arrow / kernel-pop / kernel-stack` 与方块消行 / 箭头消消 / 同色点消 / 堆叠大师 4 个模板，模板 51→55，全量重导出 55 份示例；0.18.0 新增 `@games/aim`、`kernel-pool / kernel-golf / kernel-soccer / kernel-darts` 与台球 / 迷你高尔夫 / 点球射门 / 飞镖挑战 4 个模板，模板 55→59，全量重导出 59 份示例）：搜索/按分类选玩法 → 调规则 → 挑皮肤 → 起名字 → 实时预览 → 下载单文件 HTML（零依赖、可离线双击打开）、打包 PWA 安装套件（可装到桌面、断网可玩）、复制分享链接，或经 Capacitor 壳打成 Android/iOS 工程。
 
-![游戏生成器：55 个模板在线 + 六套皮肤 + 实时预览](docs/screenshots/studio-04-templates-55.png)
+![游戏生成器：59 个模板在线 + 六套皮肤 + 实时预览](docs/screenshots/studio-04-templates-59.png)
+
+0.18.0 阶段 F 第八批（体育精准弹射）新模板的导出成品（离线 `file://` 390×844 实测；台球桌、球道、球门、门将、靶面与图标均为原创 Canvas 2D 过程式绘制，英文名采用通用描述词）：
+
+| 台球（10 球 · 关闭辅助线 · 午夜台球） | 迷你高尔夫（5 洞 · 关闭引导线 · 薄荷球场） | 点球射门（硬核 · 5 球挑战 · 余烬点球） | 飞镖挑战（硬核 · 5 镖 · 樱花飞镖） |
+| --- | --- | --- | --- |
+| ![导出 台球](docs/screenshots/exported-physics-pool.png) | ![导出 迷你高尔夫](docs/screenshots/exported-physics-golf.png) | ![导出 点球射门](docs/screenshots/exported-physics-soccer.png) | ![导出 飞镖挑战](docs/screenshots/exported-physics-darts.png) |
 
 0.17.0 阶段 F 第七批（方块下落 / 箭头消除 / 同色点消 / 叠塔）新模板的导出成品（离线 `file://` 390×844 实测；方块、箭头、色块与舞台均为原创 CSS/DOM 图形，命名规避注册品牌）：
 
@@ -98,21 +104,21 @@ npm run dev:studio   # 网页游戏生成器（先自动构建模板运行时）
 npm run dev          # 数字合并独立模板开发：http://localhost:5173
 npm run dev:whack    # 打地鼠独立模板开发
 npm run dev -w @games/grid-sudoku   # 其余模板独立开发（端口 4176–4218，见下表/ docs/05）
-npm test             # 单元测试：83 个文件 874 个（含新增 @games/kernel-fall 8 条、@games/kernel-arrow 7 条、@games/kernel-pop 8 条、@games/kernel-stack 7 条，以及 @games/grid-ui 3 条、@games/kernel-path 7 条、@games/kernel-laser 5 条、@games/kernel-checkers 5 条、@games/kernel-dice 5 条、@games/board 11 条、@games/kernel-reversi 6 条、@games/kernel-battleship 7 条、@games/kernel-maze 5 条、@games/kernel-peg 4 条、@games/narrative 8 条、@games/audio 26 条、@games/render VirtualStage 61 条、@games/platform 13 条、@games/ui platform 桥 5 条、@games/physics 16 条、@games/roguelike 6 条、@games/deck 6 条、@games/idle 6 条、@games/kernel-jump 6 条、@games/kernel-pong 7 条、@games/kernel-hoop 6 条、@games/kernel-rhythm-memory 6 条、@games/kernel-story-choices 7 条、@games/kernel-story-chat 7 条、@games/kernel-spot 6 条、@games/kernel-cafe 8 条、@games/cloud 12 条、@games/ui a11y 6 条、Studio 2.0 品牌/字典/create-game/PWA 等）
+npm test             # 单元测试：88 个文件 917 个（含新增 @games/aim 10 条、@games/kernel-pool 9 条、@games/kernel-golf 8 条、@games/kernel-soccer 10 条、@games/kernel-darts 6 条，以及 @games/kernel-fall 8、@games/kernel-arrow 7、@games/kernel-pop 8、@games/kernel-stack 7、@games/grid-ui 3、@games/kernel-path 7、@games/kernel-laser 5、@games/kernel-checkers 5、@games/kernel-dice 5、@games/board 11、@games/kernel-reversi 6、@games/kernel-battleship 7、@games/kernel-maze 5、@games/kernel-peg 4、@games/narrative 8、@games/audio 26、@games/render VirtualStage 61、@games/platform 13、@games/ui platform 桥 5、@games/physics 16 等）
 npm run typecheck    # TypeScript 严格检查
-npm run build        # build:runtimes（55 个运行时）→ 55 个模板 app → studio，全部产物到各自 dist/
+npm run build        # build:runtimes（59 个运行时）→ 59 个模板 app → studio，全部产物到各自 dist/
 npm run preview:studio  # 预览构建好的生成器：http://localhost:4174
 npm run preview      # 预览构建好的数字合并独立版：http://localhost:4173
 npm run smoke        # 另开终端运行：数字合并的 390×844 手机视口冒烟测试（需 preview 正在运行）
-npm run adapt:smoke  # 全屏与多屏适配审计：55 模板 + Studio 共 2376 次运行 0 flagged（23 视口/安全区/旋转/DPR/动态高度/长文案/弹窗/触摸/皮肤/声音/无障碍与生命周期/缩放/逻辑视口/报错），本次 0 flagged（先 npm run build）
-npm run e2e:studio   # 生成器端到端：自动起 preview + 无头浏览器跑 1118 项检查（含合规确认/使用条款断言；E2E_OUT=目录 可留截图/导出物）
-npm run build:runtimes  # 只重建 55 个模板运行时 -> apps/studio/public/runtimes/*.js
+npm run adapt:smoke  # 全屏与多屏适配审计：59 模板 + Studio 共 2548 次运行 0 flagged（23 视口/安全区/旋转/DPR/动态高度/长文案/弹窗/触摸/皮肤/声音/无障碍与生命周期/缩放/逻辑视口/报错），本次 0 flagged（先 npm run build）
+npm run e2e:studio   # 生成器端到端：自动起 preview + 无头浏览器跑 1191 项检查（含合规确认/使用条款断言；E2E_OUT=目录 可留截图/导出物）
+npm run build:runtimes  # 只重建 59 个模板运行时 -> apps/studio/public/runtimes/*.js
 npm run catalog      # 按 docs/data/games-catalog.mjs 刷新 docs/06 的统计表与 CSV
 npm run rebrand -- --name "水果罐罐" --id merge-watermelon --theme noir   # 白标改名 CLI（独立版）
 npm run create-game -- --list   # 新模板工厂：列出可克隆模板；--template 2048 --name "我的数字合并" --id my-merge --theme noir 生成并登记新 app
 npm run budget       # 包体与首屏预算门禁（Studio gzip ≤200KB、runtime/示例体积、估算首屏可交互；CI 已接入）
 npm run compliance   # 自动合规门禁（历史标识/禁用关键词/远程素材/字体/未登记素材/examples 自包含/依赖许可/合规文档）
-npm run examples     # 用当前 Studio 合成器与最新运行时重导出全部 55 份 examples/*.html（先 build:runtimes）
+npm run examples     # 用当前 Studio 合成器与最新运行时重导出全部 59 份 examples/*.html（先 build:runtimes）
 npm run build:pages  # 构建在线 Demo 到 dist-pages/（GitHub Pages workflow 自动发布，Cloudflare Pages 同命令）
 npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name "我的数字合并" --orientation portrait   # 生成 Capacitor 壳的 www 与配置（详见 docs/12 与 platforms/capacitor/README.md）
 ```
@@ -170,6 +176,10 @@ npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name
 | 箭头消消 | `@games/kernel-arrow`（逆向生成保证有解 + 步数/提示/用时计分） | 纯 DOM + CSS（方向箭头按钮 + 提示脉冲） | 棋盘 5×5 / 6×6 / 7×7；密度 轻松 / 标准 / 烧脑 | `apps/grid-arrow`（4224） | ~62KB |
 | 同色点消 | `@games/kernel-pop`（四色连通组、重力塌落、空列左移、清盘奖励） | 纯 DOM + CSS（色块渐变 + 形状符号双区分） | 棋盘 8×8 / 9×9 / 10×10；目标 600 / 1000 / 1600；模式 目标 / 无尽 | `apps/grid-pop`（4225） | ~62KB |
 | 堆叠大师 | `@games/kernel-stack`（重叠切片保留宽度、完美判定与连击、逐步提速） | 纯 DOM + CSS（舞台叠块 + 完美光晕/飘字） | 难度 轻松 / 标准 / 硬核；样式 实心 / 棱镜 | `apps/arcade-stack`（4226） | ~63KB |
+| 台球 | `@games/kernel-pool`（120Hz 子步碰撞、6 袋口、幽灵球/库边反弹预测） | Canvas 2D + `VirtualStage` 360×240 | 目标球 6 球 / 10 球；辅助线 开启 / 关闭 | `apps/physics-pool`（4227） | ~74KB |
+| 迷你高尔夫 | `@games/kernel-golf`（围墙反弹、沙地减速、水池罚杆、7 个原创球洞） | Canvas 2D + `VirtualStage` 360×520 | 球洞 3 洞 / 5 洞 / 7 洞；引导线 开启 / 关闭 | `apps/physics-golf`（4228） | ~78KB |
+| 点球射门 | `@games/kernel-soccer`（弧线门将预判、死角/连击加分、系列赛/限时） | Canvas 2D + `VirtualStage` 360×520 | 难度 轻松 / 标准 / 硬核；模式 5 球挑战 / 限时 60 秒 | `apps/physics-soccer`（4229） | ~75KB |
+| 飞镖挑战 | `@games/kernel-darts`（20 分区环计分、力度衰减晃动、确定性随机） | Canvas 2D + `VirtualStage` 360×440 | 难度 轻松 / 标准 / 硬核；每局 3 镖 / 5 镖 | `apps/physics-darts`（4230） | ~74KB |
 
 - **数字合并**：滑动/方向键/WASD、合并粒子/飘字/分级震屏/合成音效、10 步撤销、断点续玩、最高分；提示语里的目标值随配置变化。
 - **打地鼠**：连击加成、金色地鼠三倍分、炸弹扣分清连击、最后 5 秒倒计时音、结算弹窗（分数/最高连击/命中与溜走）、最高分与皮肤偏好记忆、pointerdown 即时响应 + 键盘可玩。
@@ -191,15 +201,16 @@ npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name
 - **数织 / 华容道 / 弹弓抛射 / 切水果（0.9.0 阶段 F 批次一）**：数织含行列数字线索、划叉模式/右键划叉、清空与换题、最少步数存档；华容道支持指针拖拽（22px 阈值）、点选+方向键/WASD/屏幕方向键、撤销/重置与严格步数限制；弹弓抛射用 `@games/physics` 预测抛物线与命中爆炸，含木/石/金目标 hp 与剩余弹药加分；切水果含刀光轨迹、粒子/飘分、连击倍率、漏果扣命、切炸弹即死与每日挑战。四个模板均过 43 项 adapt、导出离线实玩与预算门禁。
 - **塔防 / 肉鸽牌组 / 挖矿放置 / 农场种植 / 寻找隐藏物 / 回合地牢（0.10.0 阶段 F 批次二）**：塔防 6 建塔位 × 7×5 网格 × 3 波怪，箭塔/炮塔与 30 金升级；肉鸽牌组 3 层战斗（抽牌/费用/格挡/敌人意图/三选一奖励，战士与法师两种职业）；挖矿放置点击 + 自动产出、每 8 次进深、工具升级与 8 小时离线结算；农场种植 3 种作物、3×3/4×4 田、春秋季生长与收益修正、内置 `@games/idle` 摊位；寻找隐藏物 5×4 候选网格从场景清单找 3/5/8 件，错点扣分；回合地牢石柱墙与敌人回合、遗物/药水、到达出口过关。六个模板分别使用新增共用包 `@games/roguelike` / `@games/deck` / `@games/idle`，全部过 43 项 adapt、导出离线实玩与预算门禁。
 - **屋檐连跳 / 乒乓球对打 / 投篮 / 节奏记忆（0.11.0 阶段 F 批次三）**：屋檐连跳按住蓄力松开起跳、完美命中额外加分并累计连击、越界结束；乒乓球对打支持键盘/拖动/屏幕按钮移动球拍，回球角度随击球点变化、来回加速、先到 7/11 分获胜；投篮用指针拖拽瞄准，抛物线飞行、篮筐与篮板真实反弹，空心入网额外 +1，支持 60 秒定时与一击即止的连中模式；节奏记忆先亮灯并播放木琴/玻璃/泡泡音色，再按顺序复现，每过一轮音序 +1。四个模板均过 43 项 adapt、导出离线实玩与预算门禁。
+- **台球 / 迷你高尔夫 / 点球射门 / 飞镖挑战（0.18.0 阶段 F 批次八，共用 `@games/aim`）**：台球拖白球反向蓄力，幽灵球 + 库边反弹预演（辅助线可关），单杆多进球奖励、白球落袋扣分回位、清台额外奖励；迷你高尔夫 7 个原创球洞（标准杆 2/3/3/3/3/4/4）、围墙反弹、沙地减速、水池罚杆、满 8 杆捡球、低杆最佳存档；点球射门从罚球点拖出弧线，门将预判扑救，死角 +25 与连击加分，5 球系列赛或限时 60 秒；飞镖挑战点按/拖到靶面投镖，硬核晃动随力度衰减，内红心 50 / 外红心 25 / 三倍 ×3 / 双倍 ×2，3 或 5 镖一局。四个模板均为 Canvas 2D 过程式绘制 + 原创几何图标，无真实球队/球员/赛事/厂商素材，英文名使用通用描述词。
 - **方块消行 / 箭头消消 / 同色点消 / 堆叠大师（0.17.0 阶段 F 批次七）**：方块消行 7 种方块 + 7-bag 发牌、10×20/8×16、三档速度、1/3 预览、Hold、落点虚影、旋转踢墙、锁定延迟、每 10 行升级；箭头消消 5/6/7 阶棋盘、三档密度、逆向生成保证有解、点按飞出、受挡抖动提示、提示标格、计时与最佳分；同色点消 8/9/10 阶、四色配形状符号、600/1000/1600 目标分与无尽模式、整组计分、清盘奖励、最大连通组提示；堆叠大师 移动方块时机落下、靠中心保留宽度、完美保持原宽并累计连击、轻松/标准/硬核三档难度、实心/棱镜两种样式与最高分。四个模板均过全量 adapt、e2e 离线实玩与预算门禁，命名与图形全原创/通用并规避品牌。
 - **方格跳棋 / 一笔画 / 激光反射 / 快艇骰子（0.16.0 阶段 F 批次六）**：共用新零依赖 `@games/grid-ui`（网格建格/按钮网格/事件委托/坐标反查/方向输入），`grid-maze / grid-peg / board-reversi / board-battleship` 4 个既有模板回迁。方格跳棋 8×8、三档 AI（easy 伪随机 / normal 2 层 / hard 4 层）、有吃必吃、升王、80 步无吃子判和、悔棋与胜场存档；一笔画 5×5/6×6/7×7 × 计时/悠闲、手指拖拽或逐格点按、撤销、参考解提示、最佳分存档；激光反射 7×7/8×8/9×9 与 2/3/4 面镜子、点按翻转实时重算光束、提示摆镜、最佳分存档；快艇骰子 5 骰 3 掷、锁定保留、13 栏记分、上区满 63 奖 35、最高分提示、最佳分存档。四个模板均过全量 adapt、e2e 离线实玩与预算门禁，命名与图形全原创/通用并规避品牌。
 - **黑白棋 / 海战棋 / 迷宫穿行 / 孔明棋（0.15.0 阶段 F 批次五）**：共用新零依赖 `@games/board`（棋盘/邻域/BFS/随机迷宫/迭代加深 negamax+alpha-beta 搜索）。黑白棋支持 6×6/8×8、三档 AI（节点预算 2500/15000/60000）、自动跳过、50 步撤销与胜场存档；海战棋 8×8 双棋盘视角切换、完整/轻型舰队、三档 AI（easy 随机，normal/hard 奇偶+追打）、换阵与敌方舰船不入 DOM；迷宫穿行随机完美迷宫 7/9/11 尺寸、休闲/限时 90 秒、BFS 提示扣 150 分、键盘/WASD/滑动/屏幕键、最高分存档；孔明棋 33 孔中心/顶口开局、可跳标记、撤销、BigInt 记忆化 DFS 必胜提示与最少剩余子存档。四个模板均过全量 adapt、e2e 离线实玩与预算门禁，命名与图形全原创/通用并规避品牌。
 - **可选云内核 `@games/cloud`（0.9.0 阶段 G，未接入运行时/Studio）**：零依赖离线优先客户端——匿名身份、本地优先存档与 outbox、确定性冲突合并、FNV-1a 回放信封、榜单提交重试与白名单远端配置；`CloudTransport` 契约可接任意自托管后端；反作弊需服务端重放内核，隐私边界见 [docs/15 隐私政策模板](docs/15-隐私政策模板.md)。详见 [docs/14 阶段 F 批次一与云能力指南](docs/14-阶段F批次一与云能力指南.md)。
-- 以上 53 个薄模板/内核模板都基于 `@games/ui` 共享壳工具 `kit.ts`（统一顶栏、皮肤/静音偏好、toast）与 `@games/audio` 的 `AudioDirector`（WebAudio 合成音效 / 程序化 BGM / 静音持久化）、`DialogController`（弹窗焦点管理与 `aria-live` 成绩播报），共用 `@games/level` 进度/每日挑战/本地榜/打卡工具，零图片资源、零音频文件。
-- **音频、生命周期与旗舰手感（0.5.0 阶段 B）**：全部 55 个模板接入 `@games/audio`——零素材合成音效 + 程序化 BGM（`calm` / `pulse`，弹窗时自动 `duck`）、单音增益上限防炸耳、静音开关刷新后保持；数字合并 / 打地鼠 / 贪吃蛇 / 穿越缝隙切后台自动暂停、回前台恢复（打地鼠计时冻结实测 700ms）；尊重系统 `prefers-reduced-motion`（停用震屏/粒子/位移动画，打地鼠与 dodge 关闭动态装饰）；触觉按语义分级（`tap/select/step/hit/combo/success/fail/record/warning`）并在降级环境静默；弹窗打开自动聚焦/关闭还原焦点/Tab 循环/背景 `inert`，结算成绩经 `#live-region` 播报。正式契约见 [docs/09 音频与手感契约](docs/09-音频与手感契约.md)。
-- **多屏与全屏适配（0.4.0 适配 2.0）**：55 个模板支持 23 个代表视口：320×570 小屏、360–430px 主流直板、344×882 折叠屏外屏、673×841 展开内屏、480×320 / 570×320 / 667×375 / 812×375 / 932×430 / 882×344 各类手机横屏（含超矮横屏）、844×390 横屏，以及 iPad mini / Air / 11 寸 / 12.9 寸竖屏与横屏。基座 `ui.css` 提供四层响应式（紧凑竖屏 / 平板竖屏 / 横屏双栏 / 超矮横屏，横屏双栏断点 480px），横屏时棋盘在左、状态与操作在右。**全屏原生体验**：`html/body` 锁滚动、防回弹、防双击/双指缩放、禁长按菜单与文本选中，刘海与 Home 指示条四向安全区（含模态框与弹窗滚动），系统状态栏颜色跟随皮肤（缺省色回退到真实 `--bg`），顶栏在支持的环境提供「进入全屏」按钮；导出 PWA 套件后安装到主屏幕即无地址栏独立全屏、横竖屏自适应、离线可玩。**场景类适配底座 `@games/render` → `VirtualStage`**（固定逻辑坐标 + contain/cover/expand + 安全框 + 指针反算 + DPR 上限，穿越缝隙已迁移试点）。`npm run adapt:smoke` 覆盖 **2376 runs / 0 flagged**（matrix 1265 + safe 165 + rotate 110 + dpr 110 + resize 110 + stress 165 + modal 165 + touch 4 + theme 55 + sound 55 + a11y 55 + zoom 110 + studio 7）：55 模板 × 23 视口 + 安全区 + 免刷新旋转 + DPR 2×/3× + 动态视口高度 + 长文案/弹窗压力 + 真实触摸 + 6 套皮肤 + 静音持久化与开关状态 + reduced-motion/Modal 焦点与 live 播报/切后台暂停 + 120%/150% 缩放等价视口 + 逻辑视口探针 + Studio 7 视口 + 运行时报错/控件重叠，当前 0 失败。正式标准见 [docs/08 屏幕适配契约](docs/08-屏幕适配契约.md)，音频与手感见 [docs/09 音频与手感契约](docs/09-音频与手感契约.md)，细化说明见 [docs/05 多屏适配节](docs/05-游戏生成器使用与扩展指南.md)。
-- **Studio 2.0 与模板工厂（0.7.0 阶段 D）**：`create-game` CLI 从现有模板克隆新 app 并自动登记 build-runtimes / Studio catalog / adapt-smoke / 根 build（10 条单测；已用临时探针实跑 生成→install→build→typecheck→43 runs adapt 0 flagged）；Studio 支持自定义品牌主色（自动派生 CSS 变量 + WCAG 对比度提示）、本地上传图标（favicon + PWA 图标，不上传服务器）、分享链接 v2（模板/选项/品牌/主色/搜索/分类/语言）+ 本机 Canvas 二维码、配置 JSON schema 2 导出与恢复、中英基础文案字典（55 模板 + 61 选项键标签）、预览懒加载与切模板销毁旧运行时、PWA「有新版本，点击更新」提示；`npm run budget` 已进 CI；`npm run build:pages` + GitHub Pages workflow 可发布在线 Demo。单测 570（42 文件，0.7.0 时）、e2e 524/524、Studio 7 视口审计 0 flagged。详见 [docs/05](docs/05-游戏生成器使用与扩展指南.md)。
-- **平台适配与原生发布（0.8.0 阶段 E）**：`@games/platform`（zero-dep 的 `PlatformDriver` 契约 + Web/Capacitor 驱动，12 条单测）；`platforms/capacitor` 发布壳（Capacitor 8.7.1 + 6 个官方插件，`native:prepare` 把 app dist/单文件 HTML 装入 `www` 并注入 bridge/配置/方向；已实跑依赖安装、`cap add android`、`cap sync android`；**APK 因本机无 JDK/Android SDK 未编译，iOS 需 macOS**）；Studio PWA 套件新增安装引导（`beforeinstallprompt` / iOS 分享路径提示）、断网横幅与 Service Worker 内置离线回退页；小游戏可行性报告结论 **NO-GO**。单测 586（44 文件）、e2e 524/524、Studio 7 视口 0 flagged、budget 0 fail / 2 warn。**0.12.0 已通过 `@games/ui` 平台桥接入全部 43 个模板的存档/触感/状态栏主题/生命周期钩子（单测 13 条），0.15.0 起全部 47 个、0.16.0 起全部 51 个、0.17.0 起全部 55 个模板均已接入**。详见 [docs/12 平台适配与原生发布指南](docs/12-平台适配与原生发布指南.md) 与 [docs/13 小游戏适配可行性报告](docs/13-小游戏适配可行性报告.md)。
+- 以上 57 个薄模板/内核模板都基于 `@games/ui` 共享壳工具 `kit.ts`（统一顶栏、皮肤/静音偏好、toast）与 `@games/audio` 的 `AudioDirector`（WebAudio 合成音效 / 程序化 BGM / 静音持久化）、`DialogController`（弹窗焦点管理与 `aria-live` 成绩播报），共用 `@games/level` 进度/每日挑战/本地榜/打卡工具，零图片资源、零音频文件。
+- **音频、生命周期与旗舰手感（0.5.0 阶段 B）**：全部 59 个模板接入 `@games/audio`——零素材合成音效 + 程序化 BGM（`calm` / `pulse`，弹窗时自动 `duck`）、单音增益上限防炸耳、静音开关刷新后保持；数字合并 / 打地鼠 / 贪吃蛇 / 穿越缝隙切后台自动暂停、回前台恢复（打地鼠计时冻结实测 700ms）；尊重系统 `prefers-reduced-motion`（停用震屏/粒子/位移动画，打地鼠与 dodge 关闭动态装饰）；触觉按语义分级（`tap/select/step/hit/combo/success/fail/record/warning`）并在降级环境静默；弹窗打开自动聚焦/关闭还原焦点/Tab 循环/背景 `inert`，结算成绩经 `#live-region` 播报。正式契约见 [docs/09 音频与手感契约](docs/09-音频与手感契约.md)。
+- **多屏与全屏适配（0.4.0 适配 2.0）**：59 个模板支持 23 个代表视口：320×570 小屏、360–430px 主流直板、344×882 折叠屏外屏、673×841 展开内屏、480×320 / 570×320 / 667×375 / 812×375 / 932×430 / 882×344 各类手机横屏（含超矮横屏）、844×390 横屏，以及 iPad mini / Air / 11 寸 / 12.9 寸竖屏与横屏。基座 `ui.css` 提供四层响应式（紧凑竖屏 / 平板竖屏 / 横屏双栏 / 超矮横屏，横屏双栏断点 480px），横屏时棋盘在左、状态与操作在右。**全屏原生体验**：`html/body` 锁滚动、防回弹、防双击/双指缩放、禁长按菜单与文本选中，刘海与 Home 指示条四向安全区（含模态框与弹窗滚动），系统状态栏颜色跟随皮肤（缺省色回退到真实 `--bg`），顶栏在支持的环境提供「进入全屏」按钮；导出 PWA 套件后安装到主屏幕即无地址栏独立全屏、横竖屏自适应、离线可玩。**场景类适配底座 `@games/render` → `VirtualStage`**（固定逻辑坐标 + contain/cover/expand + 安全框 + 指针反算 + DPR 上限，穿越缝隙已迁移试点）。`npm run adapt:smoke` 覆盖 **2548 runs / 0 flagged**（matrix 1357 + safe 177 + rotate 118 + dpr 118 + resize 118 + stress 177 + modal 177 + touch 4 + theme 59 + sound 59 + a11y 59 + zoom 118 + studio 7）：59 模板 × 23 视口 + 安全区 + 免刷新旋转 + DPR 2×/3× + 动态视口高度 + 长文案/弹窗压力 + 真实触摸 + 6 套皮肤 + 静音持久化与开关状态 + reduced-motion/Modal 焦点与 live 播报/切后台暂停 + 120%/150% 缩放等价视口 + 逻辑视口探针 + Studio 7 视口 + 运行时报错/控件重叠，当前 0 失败。正式标准见 [docs/08 屏幕适配契约](docs/08-屏幕适配契约.md)，音频与手感见 [docs/09 音频与手感契约](docs/09-音频与手感契约.md)，细化说明见 [docs/05 多屏适配节](docs/05-游戏生成器使用与扩展指南.md)。
+- **Studio 2.0 与模板工厂（0.7.0 阶段 D）**：`create-game` CLI 从现有模板克隆新 app 并自动登记 build-runtimes / Studio catalog / adapt-smoke / 根 build（10 条单测；已用临时探针实跑 生成→install→build→typecheck→43 runs adapt 0 flagged）；Studio 支持自定义品牌主色（自动派生 CSS 变量 + WCAG 对比度提示）、本地上传图标（favicon + PWA 图标，不上传服务器）、分享链接 v2（模板/选项/品牌/主色/搜索/分类/语言）+ 本机 Canvas 二维码、配置 JSON schema 2 导出与恢复、中英基础文案字典（59 模板 + 64 选项键标签）、预览懒加载与切模板销毁旧运行时、PWA「有新版本，点击更新」提示；`npm run budget` 已进 CI；`npm run build:pages` + GitHub Pages workflow 可发布在线 Demo。单测 570（42 文件，0.7.0 时）、e2e 524/524、Studio 7 视口审计 0 flagged。详见 [docs/05](docs/05-游戏生成器使用与扩展指南.md)。
+- **平台适配与原生发布（0.8.0 阶段 E）**：`@games/platform`（zero-dep 的 `PlatformDriver` 契约 + Web/Capacitor 驱动，12 条单测）；`platforms/capacitor` 发布壳（Capacitor 8.7.1 + 6 个官方插件，`native:prepare` 把 app dist/单文件 HTML 装入 `www` 并注入 bridge/配置/方向；已实跑依赖安装、`cap add android`、`cap sync android`；**APK 因本机无 JDK/Android SDK 未编译，iOS 需 macOS**）；Studio PWA 套件新增安装引导（`beforeinstallprompt` / iOS 分享路径提示）、断网横幅与 Service Worker 内置离线回退页；小游戏可行性报告结论 **NO-GO**。单测 586（44 文件）、e2e 524/524、Studio 7 视口 0 flagged、budget 0 fail / 2 warn。**0.12.0 已通过 `@games/ui` 平台桥接入全部 43 个模板的存档/触感/状态栏主题/生命周期钩子（单测 13 条），0.15.0 起全部 47 个、0.16.0 起全部 51 个、0.17.0 起全部 55 个、0.18.0 起全部 59 个模板均已接入**。详见 [docs/12 平台适配与原生发布指南](docs/12-平台适配与原生发布指南.md) 与 [docs/13 小游戏适配可行性报告](docs/13-小游戏适配可行性报告.md)。
 - **阶段 F 第三批：体育竞速与节奏解压 4 个模板（0.11.0）**：新增 `@games/kernel-jump`（6 单测）/`@games/kernel-pong`（7）/`@games/kernel-hoop`（6，复用 `@games/physics`）/`@games/kernel-rhythm-memory`（6）与 4 个模板（屋檐连跳 4205 / 乒乓球对打 4206 / 投篮 4207 / 节奏记忆 4208，模板 35→39）；`npm test` **63 文件 744 条**、`e2e:studio` **787 项**、全量 `adapt:smoke` **1688 runs 0 flagged**、budget **0 fail / 3 warn**（Studio gzip 47.8 KB / raw 137.2 KB；39 模板 runtime 合计 2867.7 KB）、`build:pages` 43 文件 2.94 MB；`examples/` 39 份、`docs/screenshots/` 54 张。详见 [docs/17](docs/17-阶段F批次三与体育节奏模板指南.md)。
 - **平台适配层接入与底座加固（0.12.0）**：新增 `packages/ui/src/platform.ts` 平台桥（`getPlatform/getActivePlatform/setActivePlatform/initPlatform/platformStorage/platformHaptic`），39 个模板存档统一走 `platformStorage`、触感走 `PlatformDriver.haptic`、状态栏主题经 `syncSystemChrome` 同步原生；`GameChrome` 暴露 `chrome.platform` 与可选 `onBack/onVisibility/onResume` 钩子；修复 0.8.0 Web 存储驱动只读 `navigator.localStorage` 导致真实浏览器退化为内存的真实缺陷（改读 `window.localStorage`）；`npm test` **64 文件 750 条**、`e2e:studio` **787/787**、全量 `adapt:smoke` **1688 runs 0 flagged**、budget **0 fail / 3 warn**（39 runtime 合计 3117.9KB）、`build:pages` 43 文件 3.18MB、examples 39 份 3.12MB。详见 [docs/18](docs/18-平台适配层接入与底座加固指南.md)。
 - **版权与知识产权合规清理（0.12.1）**：完成全仓名称/素材/依赖许可核查并整改——下线与第三方知名游戏重名的中文/英文展示名及搜索关键词（如 2048 品牌位→数字合并、数字连并、屋檐连跳、水果罐罐、彩球连消、推箱入位、Word Guess、Fruit Merge、Beat Memory、Box Push、Mole Tap、Brick Buster、Bubble Match、Block Escape、Mine Clicker），内部标识 `wordle/suika/simon/sokoban` 全量改为中性 ID；Android 脚手架 26 张 PNG + 3 个 XML 占位图标/启动图/矢量替换为原创四格资产，新增 `npm run native:icons` 与 `platforms/capacitor/resources/` 覆盖层，`native:prepare` 自动套用；新增 [docs/19 合规审查报告](docs/19-版权与知识产权合规审查报告.md)、[docs/20 内容合规与素材准入规范](docs/20-内容合规与素材准入规范.md) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（含 2048 MIT 参考声明与全部依赖宽松许可核查）。所有新内容须先过名称/素材/许可准入。
@@ -207,7 +218,7 @@ npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name
 - **阶段 F 第四批：分支叙事、寻物与模拟经营 4 个模板（0.13.0）**：新增零依赖共用分支叙事引擎 `@games/narrative`（8 单测）与 4 个内核（story-choices 7 / story-chat 7 / spot 6 / cafe 8）与 4 个模板（分支故事 / 聊天谜案 / 找不同 / 云朵咖啡，模板 39→43，全部剧情/案件/场景 SVG/配方均为原创）；Studio 同步 43 卡 + 41 通用 glyph + 英文文案 + 素材合规 UI 提示；`npm test` **69 文件 786 条**、`e2e:studio` **866 项**、新模板 `adapt:smoke` **172 runs 0 flagged**、全量 `adapt:smoke` **1860 次运行 0 flagged**、budget **0 fail / 3 warn**（Studio gzip 49.9 KB / raw 143 KB；43 runtime 合计 3388.6 KB）、`build:pages` 47 文件 3.45 MB；`examples/` 43 份、`docs/screenshots/` 59 张。详见 [docs/21](docs/21-阶段F批次四与分支叙事模板指南.md)。
 - **阶段 F 第二批：共用框架与 6 个 P2 模板（0.10.0）**：新增 `@games/roguelike`（6 单测）、`@games/deck`（6 单测）、`@games/idle`（6 单测）三个共用框架，6 个内核（tower-defense 6 / cards-roguelike 5 / idle-miner 4 / farm 6 / hidden 3 / roguelike-grid 5）与 6 个模板（模板 29→35）；`npm test` **59 文件 719 条**、`e2e:studio` **713 项**、全量 `adapt:smoke` **1516 runs 0 flagged**、budget **0 fail / 3 warn**（Studio gzip 46 KB / raw 131.8 KB；35 模板 runtime 合计 2636.7 KB）、`build:pages` 39 文件 2.70 MB；`examples/` 35 份、`docs/screenshots/` 49 张。详见 [docs/16](docs/16-阶段F批次二与共用框架指南.md)。
 - **阶段 F 第一批 + 可选云内核（0.9.0，当轮基线）**：新增 `@games/physics`（16 单测）、4 个玩法内核（nonogram 13 / slide 14 / slingshot 14 / slice 16）与 4 个模板（模板 25→29）；新增零依赖 `@games/cloud`（12 单测，未接入运行时/Studio/无托管后端）；`npm test` **50 文件 672 条**、`e2e:studio` **597 项**、全量 `adapt:smoke` **1258 runs 0 flagged**、budget **0 fail / 2 warn**（Studio gzip 43 KB / raw 123.5 KB；29 模板 runtime 合计 2315.6 KB）、`build:pages` 33 文件 2.38 MB；`examples/` 29 份、`docs/screenshots/` 41 张。详见 [docs/14](docs/14-阶段F批次一与云能力指南.md)；阶段 F 其余共用能力（roguelike / 牌组引擎 / 放置数值）与后续 P2 模板、APK/iOS 原生构建仍如实列为未完成。
-- **阶段 C 全部 P1 模板（0.6.0 / 0.6.1）**：11 个新模板全部上线，生成器「在路上」占位清空（`UPCOMING = []`）。新模板同步登记 build-runtimes、Studio catalog、adapt-smoke 与 e2e 导出成品离线实玩（0.6.0 时 e2e 508/508，0.6.1 补每日挑战后 e2e 514 项全过；全量 `adapt:smoke` 当时 1086 次 0 flagged，0.9.0 已升至 1258 次）。0.6.1 补齐三消/跑酷/纸牌接龙每日挑战（确定性每日种子 + 本地 Top-10 榜 + 连续打卡 7 天）。已知遗留（如实标注）：水果罐罐已回改 `@games/physics`；真机观察不在验收范围。完整选型与全量清单（16 大类 173 个玩法模板，当前 55 个已交付；阶段 F 持续批次）见 [全量可做游戏清单](docs/06-全量可做游戏清单与产量质量评估.md)（概览版：[游戏品类与适配总表](docs/04-游戏品类与适配总表.md)）。
+- **阶段 C 全部 P1 模板（0.6.0 / 0.6.1）**：11 个新模板全部上线，生成器「在路上」占位清空（`UPCOMING = []`）。新模板同步登记 build-runtimes、Studio catalog、adapt-smoke 与 e2e 导出成品离线实玩（0.6.0 时 e2e 508/508，0.6.1 补每日挑战后 e2e 514 项全过；全量 `adapt:smoke` 当时 1086 次 0 flagged，0.9.0 已升至 1258 次）。0.6.1 补齐三消/跑酷/纸牌接龙每日挑战（确定性每日种子 + 本地 Top-10 榜 + 连续打卡 7 天）。已知遗留（如实标注）：水果罐罐已回改 `@games/physics`；真机观察不在验收范围。完整选型与全量清单（16 大类 173 个玩法模板，当前 59 个已交付；阶段 F 持续批次）见 [全量可做游戏清单](docs/06-全量可做游戏清单与产量质量评估.md)（概览版：[游戏品类与适配总表](docs/04-游戏品类与适配总表.md)）。
 
 ### 皮肤（6 套，三浅三深）
 
@@ -219,7 +230,8 @@ npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name
 - 模板区支持**关键词搜索**（空格分词，可搜名称/玩法/特点）与**分类筛选**（全部 / 数字合并 / 街机反应 / 网格益智 / 棋类对弈 / 问答知识 / 休闲创意，共 7 个标签）；配置自动写入 URL `#c=…`，刷新、收藏或发给别人打开都能原样恢复，「复制分享链接」一键复制。
 - 还能下载 `<id>.config.json`（与 `game.config.json` 同构的配置底稿），或点**「下载 PWA 安装套件」**得到 `<id>-pwa.zip`：`index.html` + `manifest.webmanifest` + `sw.js` + 192/512 PNG 图标 + 部署说明，解压丢到任意 HTTPS 静态托管即可安装到桌面、离线启动、竖屏全屏运行。0.8.0 起套件内含安装引导按钮（Android/桌面 Chromium 调起系统安装、iOS 显示分享路径提示）、断网横幅与 Service Worker 内置离线回退页。
 - 详细说明、原理、如何加新模板：见 [05-游戏生成器使用与扩展指南](docs/05-游戏生成器使用与扩展指南.md)。
-- **可直接双击游玩的示例成品**（就是生成器导出的那份单文件，共 55 个；0.17.0 已用最新运行时与 Studio 合成器全部重导出）：`examples/` 下
+- **可直接双击游玩的示例成品**（就是生成器导出的那份单文件，共 59 个；0.18.0 已用最新运行时与 Studio 合成器全部重导出）：`examples/` 下
+  - 阶段 F 第八批（73–78KB，0.18.0）：`physics-pool-midnight-10-ball-off.html`、`physics-golf-mint-5-hole-off.html`、`physics-soccer-ember-hard-series.html`、`physics-darts-sakura-hard-5.html`
   - 阶段 F 第七批（64–76KB，0.17.0）：`grid-fall-midnight-8x16-fast.html`、`grid-arrow-mint-5x5-hard.html`、`grid-pop-cream-8x8-endless.html`、`arcade-stack-ember-easy-prism.html`
   - 阶段 F 第六批（65–67KB，0.16.0）：`board-checkers-mint-hard.html`、`grid-path-midnight-5x5-relaxed.html`、`grid-laser-cream-hard.html`、`board-dice-noir-assist-off.html`
   - 阶段 F 第五批（62–66KB，0.15.0）：`board-reversi-mint-6x6-hard.html`、`board-battleship-midnight-hard-light.html`、`grid-maze-cream-7x7-blitz.html`、`grid-peg-ember-top-assist-off.html`
@@ -243,7 +255,7 @@ npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name
 
 ```
 packages/cloud          L0 可选云能力（0.9.0，零依赖，未接入运行时）：匿名身份/本地优先存档 outbox/确定性冲突合并/回放信封/榜单重试/白名单远端配置/CloudTransport 契约
-packages/platform       L0 平台契约（0.8.0）：PlatformDriver（init/状态栏/触感/可见性/恢复/返回/分享/存储/dispose）+ Web 驱动 + Capacitor 驱动（零依赖，不污染 Web 包；0.12.0 修复真实浏览器 window.localStorage 探测并从 @games/ui 平台桥接入全部模板，0.15.0 起全部 47 模板，0.16.0 起全部 51 模板，0.17.0 起全部 55 模板）
+packages/platform       L0 平台契约（0.8.0）：PlatformDriver（init/状态栏/触感/可见性/恢复/返回/分享/存储/dispose）+ Web 驱动 + Capacitor 驱动（零依赖，不污染 Web 包；0.12.0 修复真实浏览器 window.localStorage 探测并从 @games/ui 平台桥接入全部模板，0.15.0 起全部 47 模板，0.16.0 起全部 51 模板，0.17.0 起全部 55 模板，0.18.0 起全部 59 模板）
 packages/core           L0 平台底座：固定步长循环、随机、存档迁移、事件、补间、手势分类、回放、内核契约（零依赖）
 packages/level          L0 关卡与进度：关卡包校验、逐关解锁、星级/步数存档、日期→seed 每日挑战、本地 Top-10 排行榜、连续打卡与 7 天日历
 packages/physics        L1 物理与弹道（0.9.0）：圆形刚体世界、闭合弹道、线段-圆/矩形命中（供弹弓抛射/切水果）
@@ -276,6 +288,9 @@ packages/board          0.15.0 新增零依赖共用棋盘/寻路/搜索底座�
 packages/kernel-reversi / kernel-battleship / kernel-maze / kernel-peg   0.15.0 新增阶段 F 内核（黑白棋 / 海战棋 / 迷宫穿行 / 孔明棋；前两者与迷宫复用 @games/board，孔明棋含 BigInt 求解提示）
 packages/grid-ui        0.16.0 新增零运行时依赖棋盘/网格交互共用层（buildGrid/buildButtonGrid/bindGridClicks/cellFromPoint/bindDirectionalInput/directionFromSwipe/setClasses/setGridVars，3 单测；4 个既有模板回迁）
 packages/kernel-path / kernel-laser / kernel-checkers / kernel-dice   0.16.0 新增阶段 F 内核（一笔画 7 / 激光反射 5 / 方格跳棋 5 / 快艇骰子 5 单测；path/laser/checkers 复用 @games/board 与 @games/core，dice 仅依赖 @games/core）
+packages/kernel-fall / kernel-arrow / kernel-pop / kernel-stack   0.17.0 新增阶段 F 第七批内核（方块消行 8 / 箭头消消 7 / 同色点消 8 / 堆叠大师 7 单测，均零运行时依赖）
+packages/aim            0.18.0 新增零依赖瞄准/拖拽/轨迹交互共用层（pull/toward、aimFromDir/steerAim/createAimStepper/chargePower、trajectoryPoints/rayCircle/rayRect/raySegment/reflect、Canvas 绘制 drawAimLine/drawDottedPath/drawPowerArc、DOM bindAimDrag，10 单测）
+packages/kernel-pool / kernel-golf / kernel-soccer / kernel-darts   0.18.0 新增阶段 F 第八批内核（台球 9 / 迷你高尔夫 8 / 点球射门 10 / 飞镖挑战 6 单测；均零运行时依赖，池/高尔夫/点球/飞镖各自确定性内核）
 apps/demo-2048          L2 模板：2048 独立版 + 生成器运行时（shell / boot / runtime）
   └─ game.config.json   白标配置（名字/副标题/描述/id/默认主题/主题色/存储前缀）
 apps/arcade-whack       L2 模板：打地鼠独立版 + 生成器运行时（纯 DOM/CSS）
@@ -299,12 +314,14 @@ apps/arcade-jump / arcade-pong / physics-hoop / rhythm-memory   0.11.0 新增阶
 apps/story-choices / story-chat / gadget-spot / sim-cafe   0.13.0 新增阶段 F 第四批模板（4211–4214；共享 @games/narrative，找不同用原创几何 SVG，云朵咖啡复用 @games/idle）
 apps/board-reversi / board-battleship / grid-maze / grid-peg   0.15.0 新增阶段 F 第五批模板（4215–4218；纯 DOM/CSS 原创图形，共享 @games/board，命名规避注册品牌）
 apps/board-checkers / grid-path / grid-laser / board-dice   0.16.0 新增阶段 F 第六批模板（4219–4222；纯 DOM/CSS 原创图形与字符棋子/CSS 点阵骰子，共享 @games/grid-ui，命名规避注册品牌）
+apps/grid-fall / grid-arrow / grid-pop / arcade-stack   0.17.0 新增阶段 F 第七批模板（4223–4226；纯 DOM/CSS 原创图形，命名规避注册品牌）
+apps/physics-pool / physics-golf / physics-soccer / physics-darts   0.18.0 新增阶段 F 第八批模板（4227–4230；Canvas 2D + VirtualStage contain + 原创几何 SVG 图标，共享 @games/aim，英文通用名 Pool Clear / Mini Golf / Penalty Kick / Dart Board）
 apps/studio             L3 网页游戏生成器：catalog（模板/分类/关键词/皮肤清单）+ compose（单文件 HTML 组装）+ zip/pwa（PWA 安装套件打包）+ main（交互/搜索/分类/分享链接/PWA 导出）
-  └─ public/runtimes/   构建产物：55 个 <name>.js（由 npm run build:runtimes 生成，已 gitignore）
+  └─ public/runtimes/   构建产物：59 个 <name>.js（由 npm run build:runtimes 生成，已 gitignore）
 scripts/build-runtimes.mjs  把各模板打成单文件 IIFE 运行时
 scripts/mobile-smoke.mjs    手机视口冒烟测试（CDP 驱动无头 Edge/Chrome，输出截图与 JSON 结果）
-scripts/adapt-smoke.mjs     全屏与多屏适配审计（55 模板 × 43 + Studio 7 + 触摸 4 = 2376 次运行：矩阵/安全区/旋转/DPR/动态高度/长内容/弹窗/触摸/皮肤/声音/无障碍/缩放；壳层契约/VirtualStage 探针/重叠/报错/静音状态/Modal 焦点与播报/切后台暂停检查；失败退出码 1）
-scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，1118 项检查：55 模板/7 分类搜索/分享链接/Studio 2.0 主色·图标·二维码·配置恢复·中英切换/PWA 套件/数独每日一题/每日挑战切换/55 个导出成品离线实玩）
+scripts/adapt-smoke.mjs     全屏与多屏适配审计（59 模板 × 43 + Studio 7 + 触摸 4 = 2548 次运行：矩阵/安全区/旋转/DPR/动态高度/长内容/弹窗/触摸/皮肤/声音/无障碍/缩放/逻辑视口；壳层契约/VirtualStage 探针/重叠/报错/静音状态/Modal 焦点与播报/切后台暂停检查；失败退出码 1）
+scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，1191 项检查：59 模板/7 分类搜索/分享链接/Studio 2.0 主色·图标·二维码·配置恢复·中英切换/PWA 套件/数独每日一题/每日挑战切换/59 个导出成品离线实玩）
 scripts/rebrand.mjs         白标改名 CLI
 scripts/create-game.mjs     模板工厂 CLI：克隆 app / 写配置 / 占位图标 / 自动登记 build-runtimes·catalog·adapt-smoke·root build
 scripts/check-budgets.mjs   包体与首屏预算门禁（Studio JS+CSS gzip ≤200KB、runtime ≤700KB/总 ≤4MB、示例 ≤700KB、估算 TTI）
@@ -314,17 +331,17 @@ scripts/build-pages.mjs     构建 dist-pages/ 在线 Demo（Studio + 按需 run
 scripts/native-prepare.mjs  Capacitor 壳打包脚本（0.8.0）：app dist/单文件 HTML → www + 注入 bridge + 写 Capacitor 配置 + 同步 Android 屏幕方向与原创品牌图标（0.12.1）
 scripts/generate-native-icons.ps1  0.12.1 原创四格 Android 图标/启动图/自适应矢量生成脚本（npm run native:icons）
 platforms/capacitor         Capacitor 8.7.1 原生发布壳（独立工程，不加入 workspaces；bridge/native-bridge.js + 原创 SVG 母版与 resources/android 覆盖层 + README；android/ios/www 不提交）
-examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 55 个）
+examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 59 个）
 docs/                       总体计划与核心原则、游戏基座完善计划、屏幕适配契约（唯一正式适配标准）、音频与手感契约（唯一正式音频/无障碍标准）、架构与核心边界、AI 交接文档、品类总表、生成器指南、平台适配与原生发布指南（docs/12）、小游戏可行性报告（docs/13）、阶段 F 批次一与云能力指南（docs/14）、隐私政策模板（docs/15）、阶段 F 批次二与共用框架指南（docs/16）、阶段 F 批次三与体育节奏模板指南（docs/17）、平台适配层接入与底座加固指南（docs/18）、版权与知识产权合规审查报告（docs/19）、内容合规与素材准入规范（docs/20）、阶段 F 批次四与分支叙事模板指南（docs/21）、阶段 F 批次五与棋盘寻路模板指南（docs/22）、阶段 F 批次六与网格桌游模板指南（docs/23）、全量清单与数据、截图
-.github/workflows/ci.yml    CI：typecheck · test · compliance 合规门禁 · build · budget 预算门禁 · adapt:smoke（55 模板 + Studio 多维度审计）· catalog 无漂移校验
+.github/workflows/ci.yml    CI：typecheck · test · compliance 合规门禁 · build · budget 预算门禁 · adapt:smoke（59 模板 + Studio 多维度审计）· catalog 无漂移校验
 .github/workflows/deploy-pages.yml  GitHub Pages 自动部署（npm run build:pages → dist-pages）
 LICENSE / THIRD_PARTY_NOTICES.md / CONTRIBUTING.md   开源许可（MIT）、第三方组件与参考声明、贡献指南
 ```
 
 ## 文档
 
-- [**新 AI 交接手册（0.16.0）**：先读这一篇——当前状态、硬约束、仓库地图、命令与基线、下一阶段开工步骤、避雷与用户协作约定](docs/11-新AI交接手册.md)
-- [**项目总结报告（截至 0.16.0）**：完整交付总览、原始要求落地对应、架构决定、适配/音频证据、版本演进、产能路线与真机观察边界](docs/10-项目总结报告.md)
+- [**新 AI 交接手册（0.18.0）**：先读这一篇——当前状态、硬约束、仓库地图、命令与基线、下一阶段开工步骤、避雷与用户协作约定](docs/11-新AI交接手册.md)
+- [**项目总结报告（截至 0.18.0）**：完整交付总览、原始要求落地对应、架构决定、适配/音频证据、版本演进、产能路线与真机观察边界](docs/10-项目总结报告.md)
 - [总体计划（v3 · 屏幕体验第一优先）：屏幕适配五条硬规则与当前基线、白标路径、品类内核选型、全品类覆盖策略与边界、P0/P1/P2 路线图、开源治理](docs/01-总体计划.md)
 - [**屏幕适配契约（v1 · 0.4.0；0.5.0 增补）**：唯一正式适配标准——23 视口档位、10 项全屏壳层契约、四层响应式与核心区宽高双约束、`VirtualStage` 三模式/公式/接入约定/审计探针、Studio 适配、触控与缩放、613 次审计通过线、真机回归清单](docs/08-屏幕适配契约.md)
 - [**音频与手感契约（v1 · 0.5.0）**：唯一正式音频/手感/无障碍标准——`@games/audio` 分层与 `AudioDirector` API、`AudioDriver` 接口、默认 38 个 cue 与 `calm`/`pulse` BGM、不炸耳四道约束、切后台生命周期、reduced-motion/`Haptics` 九种语义与降级、Modal 焦点与 `#live-region`、14 模板接入清单、613 次审计口径、新模板接入清单、真机观察边界](docs/09-音频与手感契约.md)
@@ -336,6 +353,8 @@ LICENSE / THIRD_PARTY_NOTICES.md / CONTRIBUTING.md   开源许可（MIT）、第
 - [**阶段 F 批次四与分支叙事模板指南（0.13.0）**：`@games/narrative` 数据图 API、4 个原创内核与模板（分支故事 / 聊天谜案 / 找不同 / 云朵咖啡）、Studio 43 卡登记、时钟与首屏修复、验证基线与如实边界](docs/21-阶段F批次四与分支叙事模板指南.md)
 - [**阶段 F 批次五与棋盘寻路模板指南（0.15.0）**：`@games/board` API、黑白棋 / 海战棋 / 迷宫穿行 / 孔明棋 4 个内核与模板、Studio 47 卡登记、海战棋结算修复、验证基线与如实边界](docs/22-阶段F批次五与棋盘寻路模板指南.md)
 - [**阶段 F 批次六与网格桌游模板指南（0.16.0）**：`@games/grid-ui` 交互层与 4 模板回迁、一笔画 / 激光反射 / 方格跳棋 / 快艇骰子 4 个内核与模板、Studio 51 卡登记、棋盘布局与超矮横屏修复、合规命名与验证基线](docs/23-阶段F批次六与网格桌游模板指南.md)
+- [**阶段 F 批次七与下落消除叠塔模板指南（0.17.0）**：方块消行 / 箭头消消 / 同色点消 / 堆叠大师 4 个内核与模板、`grid-tetris` 改名 `grid-fall` 的商标合规调整、Studio 55 卡登记、验证基线与如实边界](docs/24-阶段F批次七与下落消除叠塔模板指南.md)
+- [**阶段 F 批次八与台球迷你高尔夫点球飞镖模板指南（0.18.0）**：`@games/aim` 共用瞄准/拖拽/轨迹交互层、台球 / 迷你高尔夫 / 点球射门 / 飞镖挑战 4 个内核与模板、Studio 59 卡登记、版权与命名合规口径、验证基线与如实边界](docs/25-阶段F批次八与台球迷你高尔夫点球飞镖模板指南.md)
 - [第三方组件与素材声明：运行时依赖、Capacitor、2048 MIT 参考声明、宽松许可核查与 MIT 全文](THIRD_PARTY_NOTICES.md)
 - [隐私政策模板（云同步可选功能，占位文本）](docs/15-隐私政策模板.md)
 - [全量可做游戏清单与产量质量评估：16 大类 173 个玩法模板明细（玩法/形式/内核/可调参数/质量上限/工作量/优先级/题材包），总量分期估算、S/A/B/C 质量分级、能力补齐清单与分波路线；数据源 `docs/data/games-catalog.mjs`，Excel 版 `docs/data/games-catalog.csv`，`npm run catalog` 刷新](docs/06-全量可做游戏清单与产量质量评估.md)

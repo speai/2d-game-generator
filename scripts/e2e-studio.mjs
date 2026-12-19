@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 55 template cards, category filter, search, share-link encode/restore,
-//          then walk 55 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 59 template cards, category filter, search, share-link encode/restore,
+//          then walk 59 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -778,6 +778,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'ember',
     name: '余烬叠塔',
   },
+  {
+    id: 'physics-pool',
+    chip: '台球',
+    defCfg: '"game":{"balls":6,"assist":"on"}',
+    tweaks: [
+      ['balls', '10'],
+      ['aimGuide', 'off'],
+    ],
+    cfg: '"game":{"balls":10,"assist":"off"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜台球',
+  },
+  {
+    id: 'physics-golf',
+    chip: '迷你高尔夫',
+    defCfg: '"game":{"holes":3,"guide":"on"}',
+    tweaks: [
+      ['holes', '5'],
+      ['guide', 'off'],
+    ],
+    cfg: '"game":{"holes":5,"guide":"off"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷球场',
+  },
+  {
+    id: 'physics-soccer',
+    chip: '点球射门',
+    defCfg: '"game":{"difficulty":"normal","mode":"series"}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['mode', 'series'],
+    ],
+    cfg: '"game":{"difficulty":"hard","mode":"series"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '余烬点球',
+  },
+  {
+    id: 'physics-darts',
+    chip: '飞镖挑战',
+    defCfg: '"game":{"difficulty":"normal","darts":3}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['darts', '5'],
+    ],
+    cfg: '"game":{"difficulty":"hard","darts":5}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱花飞镖',
+  },
 ];
 
 async function main() {
@@ -926,12 +978,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack'];
-  check('55 template cards online', init.tplCards === 55, String(init.tplCards));
-  check('template ids include all 55', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts'];
+  check('59 template cards online', init.tplCards === 59, String(init.tplCards));
+  check('template ids include all 59', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('53 generic art tiles with glyphs', init.genericArt === 53 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠', JSON.stringify(init.glyphs));
+  check('57 generic art tiles with glyphs', init.genericArt === 57 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -998,7 +1050,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 13, puzzle: 22, board: 6, quiz: 3, casual: 9, all: 55 };
+  const CAT_WANT = { merge: 2, arcade: 17, puzzle: 22, board: 6, quiz: 3, casual: 9, all: 59 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1009,7 +1061,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/13/22/6/3/9/55)', catsOk);
+  check('picker: each category filters to the right templates (2/17/22/6/3/9/59)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1030,7 +1082,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 55 cards', (await countCards()) === 55);
+  check('picker: clearing search restores 59 cards', (await countCards()) === 59);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1167,7 +1219,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 55,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 59,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -2185,6 +2237,20 @@ async function main() {
         bubbles: true, cancelable: true, pointerId: ${id}, pointerType: 'touch', isPrimary: true,
         button: 0, buttons: ${type === 'pointermove' ? 1 : 0}, clientX: x, clientY: y,
       }));
+      return true;
+    })()`);
+  // Dispatch a full touch gesture on #stage using logical VirtualStage coordinates (works for points outside the canvas too).
+  const vstageGesture = (pts, id = 11) =>
+    evaluate(`(() => {
+      const stage = document.querySelector('#stage');
+      const rect = stage.getBoundingClientRect();
+      const p = JSON.parse(stage.dataset.vstage);
+      const toClient = (x, y) => ({ clientX: rect.left + p.offsetX + x * p.scale, clientY: rect.top + p.offsetY + y * p.scale });
+      const pts = ${JSON.stringify(pts)}.map(([x, y]) => toClient(x, y));
+      const mk = (type, pt) => new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: ${id}, pointerType: 'touch', isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, clientX: pt.clientX, clientY: pt.clientY });
+      stage.dispatchEvent(mk('pointerdown', pts[0]));
+      for (let i = 1; i < pts.length; i++) stage.dispatchEvent(mk('pointermove', pts[i]));
+      stage.dispatchEvent(mk('pointerup', pts[pts.length - 1]));
       return true;
     })()`);
 
@@ -4280,6 +4346,285 @@ async function main() {
     check('arcade-stack: modal restart resets the tower and keeps the best score', again.modalOpen === false && again.blocks === 1 && again.base === 1 && again.moving === 1 && again.drops === '0' && again.score === '0' && again.combo === 'x0' && again.best === '30' && again.status === '移动方块对准下方 · 点按落下' && again.stageStatus === 'playing' && again.overClass === false && again.tipHidden === false, JSON.stringify(again));
   }
 
+  // ---------- 54. physics-pool ----------
+  {
+    const f = exp['physics-pool'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'pool');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        balls: stage?.dataset.balls ?? null,
+        assist: stage?.dataset.assist ?? null,
+        status: stage?.dataset.status ?? null,
+        pottedData: stage?.dataset.potted ?? null,
+        shotsData: stage?.dataset.shots ?? null,
+        score: document.querySelector('#score')?.textContent,
+        potted: document.querySelector('#potted')?.textContent,
+        shots: document.querySelector('#shots')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') ?? null,
+        mode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  pool boot:', JSON.stringify(b));
+    check('pool: 10-ball/assist-off boot on 360x240 table with zero stats', b.balls === '10' && b.assist === 'off' && b.status === 'aiming' && b.pottedData === '0' && b.shotsData === '0' && b.score === '0' && b.potted === '0/10' && b.shots === '0' && b.best === '0' && b.tipHidden === false && b.mode === 'contain' && b.lw === 360 && b.lh === 240 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-physics-pool-01.png');
+    // a tiny drag on the cue ball is under the minimum power: toast only, still aiming, no shot counted
+    await vstageGesture([[86, 120], [88, 120]], 13);
+    await sleep(160);
+    const weak = await evalJson(`({ shots: document.querySelector('#shots')?.textContent, status: document.querySelector('#stage')?.dataset.status, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'), toast: document.querySelector('#toast')?.textContent ?? '' })`);
+    console.log('  pool weak drag:', JSON.stringify(weak));
+    check('pool: under-power drag is rejected with the pull-further tip and keeps aiming', weak.shots === '0' && weak.status === 'aiming' && weak.tipHidden === false && weak.toast.includes('拖远'), JSON.stringify(weak));
+    // pull straight back from the cue ball (logical x=-24 lies outside the table; the synthetic event still reaches the captured stage)
+    await vstageGesture([[86, 120], [-24, 120]], 14);
+    await waitFor(`document.querySelector('#stage')?.dataset.shots === '1'`, 2000, 'pool first shot counted');
+    const moving = await evalJson(`({ status: document.querySelector('#stage')?.dataset.status, shots: document.querySelector('#shots')?.textContent, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') })`);
+    check('pool: releasing a full pull fires the break, counts one shot and hides the aim tip', moving.shots === '1' && moving.status === 'moving' && moving.tipHidden === true, JSON.stringify(moving));
+    await shoot('b4-physics-pool-02-break.png');
+    await waitFor(`document.querySelector('#stage')?.dataset.status === 'aiming'`, 9000, 'pool break settles');
+    const settled = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        status: stage?.dataset.status,
+        shots: document.querySelector('#shots')?.textContent,
+        potted: document.querySelector('#potted')?.textContent,
+        pottedData: stage?.dataset.potted,
+        score: document.querySelector('#score')?.textContent,
+        scoreData: stage?.dataset.score,
+        best: document.querySelector('#best')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        saved: Object.keys(localStorage).some((k) => k.includes('pool:best:10:off')),
+      };
+    })()`);
+    console.log('  pool break settled:', JSON.stringify(settled));
+    check('pool: break settles back to aiming with consistent HUD, dataset and saved best slot', settled.status === 'aiming' && settled.shots === '1' && settled.potted === `${settled.pottedData}/10` && settled.score === settled.scoreData && Number(settled.best) >= Number(settled.score) && settled.tipHidden === true && settled.modalOpen === false && (Number(settled.score) > 0 ? settled.saved === true : settled.best === '0'), JSON.stringify(settled));
+    await shoot('b4-physics-pool-03-settled.png');
+  }
+
+  // ---------- 55. physics-golf ----------
+  {
+    const f = exp['physics-golf'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'golf');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        holeData: stage?.dataset.hole ?? null,
+        holesData: stage?.dataset.holes ?? null,
+        guide: stage?.dataset.guide ?? null,
+        status: stage?.dataset.status ?? null,
+        strokesData: stage?.dataset.strokes ?? null,
+        parData: stage?.dataset.par ?? null,
+        hole: document.querySelector('#hole')?.textContent,
+        strokes: document.querySelector('#strokes')?.textContent,
+        par: document.querySelector('#par')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') ?? null,
+        mode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  golf boot:', JSON.stringify(b));
+    check('golf: 5-hole/guide-off boot on 360x520 course with par 14 and zero strokes', b.holeData === '1' && b.holesData === '5' && b.guide === 'off' && b.status === 'aiming' && b.strokesData === '0' && b.parData === '14' && b.hole === '1/5' && b.strokes === '0' && b.par === '14' && b.best === '—' && b.tipHidden === false && b.mode === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-physics-golf-01.png');
+    // pull straight back from the tee at (180,455): logical (180,565) sits below the canvas, the synthetic capture still delivers it
+    await vstageGesture([[180, 455], [180, 565]], 15);
+    await waitFor(`document.querySelector('#stage')?.dataset.strokes === '1'`, 2000, 'golf first stroke counted');
+    const moving = await evalJson(`({ status: document.querySelector('#stage')?.dataset.status, strokes: document.querySelector('#strokes')?.textContent, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') })`);
+    check('golf: releasing a full pull starts the putt, counts one stroke and hides the aim tip', moving.strokes === '1' && moving.status === 'moving' && moving.tipHidden === true, JSON.stringify(moving));
+    await shoot('b4-physics-golf-02-putt.png');
+    await waitFor(`document.querySelector('#stage')?.dataset.status === 'aiming'`, 10000, 'golf putt settles');
+    const settled = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        status: stage?.dataset.status,
+        hole: document.querySelector('#hole')?.textContent,
+        strokes: document.querySelector('#strokes')?.textContent,
+        strokesData: stage?.dataset.strokes,
+        best: document.querySelector('#best')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  golf putt settled:', JSON.stringify(settled));
+    check('golf: putt settles back to aiming with the stroke on the HUD and no best row yet', settled.status === 'aiming' && settled.hole === '1/5' && settled.strokes === '1' && settled.strokesData === '1' && settled.best === '—' && settled.tipHidden === true && settled.modalOpen === false, JSON.stringify(settled));
+    await shoot('b4-physics-golf-03-settled.png');
+    await click('#btn-restart');
+    await sleep(260);
+    const again = await evalJson(`({ status: document.querySelector('#stage')?.dataset.status, hole: document.querySelector('#hole')?.textContent, strokes: document.querySelector('#strokes')?.textContent, strokesData: document.querySelector('#stage')?.dataset.strokes, best: document.querySelector('#best')?.textContent, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'), modalOpen: !!document.querySelector('#modal.is-open') })`);
+    check('golf: topbar restart resets the round to hole 1/5, 0 strokes and shows the aim tip again', again.status === 'aiming' && again.hole === '1/5' && again.strokes === '0' && again.strokesData === '0' && again.best === '—' && again.tipHidden === false && again.modalOpen === false, JSON.stringify(again));
+  }
+
+  // ---------- 56. physics-soccer ----------
+  {
+    const f = exp['physics-soccer'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'soccer');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        difficulty: stage?.dataset.difficulty ?? null,
+        mode: stage?.dataset.mode ?? null,
+        phase: stage?.dataset.phase ?? null,
+        status: stage?.dataset.status ?? null,
+        goalsData: stage?.dataset.goals ?? null,
+        shotsData: stage?.dataset.shots ?? null,
+        scoreData: stage?.dataset.score ?? null,
+        streakData: stage?.dataset.streak ?? null,
+        score: document.querySelector('#score')?.textContent,
+        goals: document.querySelector('#goals')?.textContent,
+        streak: document.querySelector('#streak')?.textContent,
+        left: document.querySelector('#left')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') ?? null,
+        modeV: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  soccer boot:', JSON.stringify(b));
+    check('soccer: hard/series boot on 360x520 pitch with 0/5, x0 and 5 left', b.difficulty === 'hard' && b.mode === 'series' && b.phase === 'aiming' && b.status === 'aiming' && b.goalsData === '0' && b.shotsData === '0' && b.scoreData === '0' && b.streakData === '0' && b.score === '0' && b.goals === '0/5' && b.streak === 'x0' && b.left === '5' && b.tipHidden === false && b.modeV === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-physics-soccer-01.png');
+    // first kick: drag from the penalty spot toward the right corner (aimX ~ 252, inside the corner zone)
+    await vstageGesture([[180, 398], [212.5, 261.8]], 21);
+    await waitFor(`document.querySelector('#stage')?.dataset.shots === '1'`, 2000, 'soccer first kick counted');
+    const flying = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { phase: stage?.dataset.phase, shots: stage?.dataset.shots, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') }; })()`);
+    check('soccer: releasing a corner drag shoots, counts one kick and hides the aim tip', flying.phase === 'flying' && flying.shots === '1' && flying.tipHidden === true, JSON.stringify(flying));
+    await waitFor(`document.querySelector('#stage')?.dataset.phase === 'aiming' && document.querySelector('#stage')?.dataset.shots === '1'`, 5000, 'soccer first kick resolved');
+    const first = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { phase: stage?.dataset.phase, shots: stage?.dataset.shots, goals: Number(stage?.dataset.goals), goalsText: document.querySelector('#goals')?.textContent, score: Number(document.querySelector('#score')?.textContent), scoreData: Number(stage?.dataset.score), streak: stage?.dataset.streak, left: document.querySelector('#left')?.textContent, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') }; })()`);
+    console.log('  soccer first kick:', JSON.stringify(first));
+    check('soccer: first corner kick resolves (goal or save) and returns to aiming with consistent HUD', first.phase === 'aiming' && first.shots === '1' && (first.goals === 0 || first.goals === 1) && first.goalsText === `${first.goals}/5` && first.score === first.scoreData && (first.goals === 1 ? first.score >= 100 && first.streak === '1' : first.score === 0 && first.streak === '0') && first.left === '4' && first.tipHidden === true, JSON.stringify(first));
+    await shoot('b4-physics-soccer-02-first-kick.png');
+    // four deliberate wide drags finish the series; each recovers to aiming except the last which opens the modal
+    for (let i = 0; i < 4; i++) {
+      await vstageGesture([[180, 398], [235.7, 270.3]], 22 + i);
+      const targetShots = String(i + 2);
+      await waitFor(`document.querySelector('#stage')?.dataset.shots === '${targetShots}'`, 2000, `soccer kick ${targetShots} counted`);
+      if (i < 3) {
+        await waitFor(`document.querySelector('#stage')?.dataset.phase === 'aiming' && document.querySelector('#stage')?.dataset.shots === '${targetShots}'`, 5000, `soccer kick ${targetShots} resolved`);
+      }
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'soccer series over modal');
+    const over = await evalJson(`(() => { const stage = document.querySelector('#stage'); return {
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      score: document.querySelector('#score')?.textContent,
+      goals: document.querySelector('#goals')?.textContent,
+      streak: document.querySelector('#streak')?.textContent,
+      left: document.querySelector('#left')?.textContent,
+      phase: stage?.dataset.phase,
+      statusData: stage?.dataset.status,
+      goalsData: stage?.dataset.goals,
+      saved: Object.keys(localStorage).some((k) => k.includes('soccer:best:hard:series')),
+    }; })()`);
+    console.log('  soccer series over:', JSON.stringify(over));
+    check('soccer: five kicks end the series with the SHOOTOUT OVER summary, dynamic goals and saved best', over.modalOpen === true && over.eyebrow === 'SHOOTOUT OVER' && over.title === '全部罚完！' && (over.text ?? '').includes(`5 罚 ${first.goals} 中`) && (over.text ?? '').includes('最高连击 x') && (over.text ?? '').includes('硬核') && over.score === String(first.score) && over.modalScore === String(first.score) && over.goals === `${first.goals}/5` && Number(over.goalsData) === first.goals && over.left === '0' && over.phase === 'over' && over.statusData === 'over' && (first.goals === 1 ? (over.text ?? '').includes('新纪录！') && over.modalBest === String(first.score) && over.saved === true : !(over.text ?? '').includes('新纪录！') && over.modalBest === '0'), JSON.stringify({ first, over }));
+    await shoot('b4-physics-soccer-03-over.png');
+    await click('#modal-restart');
+    await sleep(280);
+    const again = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { modalOpen: !!document.querySelector('#modal.is-open'), phase: stage?.dataset.phase, score: document.querySelector('#score')?.textContent, goals: document.querySelector('#goals')?.textContent, streak: document.querySelector('#streak')?.textContent, left: document.querySelector('#left')?.textContent, best: document.querySelector('#best')?.textContent ?? null, modalBest: document.querySelector('#modal-best')?.textContent, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'), shotsData: stage?.dataset.shots }; })()`);
+    console.log('  soccer restart:', JSON.stringify({ ...again, expectedBest: first.goals === 1 ? first.score : 0 }));
+    check('soccer: modal restart clears the shootout to 0/5 with 5 left and keeps the best score', again.modalOpen === false && again.phase === 'aiming' && again.score === '0' && again.goals === '0/5' && again.streak === 'x0' && again.left === '5' && again.shotsData === '0' && again.tipHidden === false && again.modalBest === (first.goals === 1 ? String(first.score) : '0'), JSON.stringify(again));
+  }
+
+  // ---------- 57. physics-darts ----------
+  {
+    const f = exp['physics-darts'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'darts');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        difficulty: stage?.dataset.difficulty ?? null,
+        dartsData: stage?.dataset.darts ?? null,
+        status: stage?.dataset.status ?? null,
+        thrown: stage?.dataset.thrown ?? null,
+        leftData: stage?.dataset.left ?? null,
+        scoreData: stage?.dataset.score ?? null,
+        lastData: stage?.dataset.last ?? null,
+        score: document.querySelector('#score')?.textContent,
+        left: document.querySelector('#left')?.textContent,
+        last: document.querySelector('#last')?.textContent,
+        best: document.querySelector('#best')?.textContent,
+        tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden') ?? null,
+        mode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  darts boot:', JSON.stringify(b));
+    check('darts: hard/5-dart boot on 360x440 board with 5 left and empty last dart', b.difficulty === 'hard' && b.dartsData === '5' && b.status === 'playing' && b.thrown === '0' && b.leftData === '5' && b.scoreData === '0' && b.lastData === '' && b.score === '0' && b.left === '5' && b.last === '—' && b.best === '0' && b.tipHidden === false && b.mode === 'contain' && b.lw === 360 && b.lh === 440 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b4-physics-darts-01.png');
+    // throw at the bull: drag from the throw point (180,398) to the board centre (180,176); power 0.74 keeps the hard sway inside the outer bull
+    await vstageGesture([[180, 398], [180, 176]], 31);
+    await waitFor(`document.querySelector('#stage')?.dataset.thrown === '1'`, 2000, 'darts first throw counted');
+    await sleep(480);
+    const s1 = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { thrown: stage?.dataset.thrown, status: stage?.dataset.status, score: Number(document.querySelector('#score')?.textContent), scoreData: Number(stage?.dataset.score), left: document.querySelector('#left')?.textContent, last: document.querySelector('#last')?.textContent, lastData: stage?.dataset.last, best: document.querySelector('#best')?.textContent, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'), toast: document.querySelector('#toast')?.textContent ?? '', modalOpen: !!document.querySelector('#modal.is-open') }; })()`);
+    console.log('  darts first throw:', JSON.stringify(s1));
+    check('darts: a centre tap lands a bull (>=25), updates last/score/best and hides the aim tip', s1.thrown === '1' && s1.status === 'playing' && s1.score >= 25 && s1.scoreData === s1.score && (s1.last ?? '').includes('心') && s1.lastData === s1.last && s1.best === String(s1.score) && s1.left === '4' && s1.tipHidden === true && s1.toast.includes(`+${s1.score}`) && s1.modalOpen === false, JSON.stringify(s1));
+    await shoot('b4-physics-darts-02-bull.png');
+    for (let i = 0; i < 4; i++) {
+      await vstageGesture([[180, 398], [180, 176]], 32 + i);
+      const targetThrown = String(i + 2);
+      await waitFor(`document.querySelector('#stage')?.dataset.thrown === '${targetThrown}'`, 2000, `darts throw ${targetThrown} counted`);
+      await sleep(430);
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'darts game over modal');
+    const over = await evalJson(`(() => { const stage = document.querySelector('#stage'); const score = Number(document.querySelector('#score')?.textContent); return {
+      modalOpen: !!document.querySelector('#modal.is-open'),
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      score,
+      scoreData: Number(stage?.dataset.score),
+      left: document.querySelector('#left')?.textContent,
+      leftData: stage?.dataset.left,
+      thrown: stage?.dataset.thrown,
+      last: document.querySelector('#last')?.textContent,
+      status: stage?.dataset.status,
+      best: document.querySelector('#best')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('darts:best:hard:5')),
+    }; })()`);
+    console.log('  darts game over:', JSON.stringify(over));
+    check('darts: five bulls finish the run with the GAME OVER summary, saved best and consistent totals', over.modalOpen === true && over.eyebrow === 'GAME OVER' && over.title === '五镖投完！' && (over.text ?? '').includes('共 5 镖') && (over.text ?? '').includes(`总分 ${over.score}`) && (over.text ?? '').includes('最高单镖') && (over.text ?? '').includes('新纪录！') && over.score >= 125 && over.scoreData === over.score && over.modalScore === String(over.score) && over.modalBest === String(over.score) && over.best === String(over.score) && over.left === '0' && over.leftData === '0' && over.thrown === '5' && over.status === 'over' && (over.last ?? '').includes('心') && over.saved === true, JSON.stringify(over));
+    await shoot('b4-physics-darts-03-over.png');
+    await click('#modal-restart');
+    await sleep(280);
+    const again = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { modalOpen: !!document.querySelector('#modal.is-open'), score: document.querySelector('#score')?.textContent, left: document.querySelector('#left')?.textContent, last: document.querySelector('#last')?.textContent, thrown: stage?.dataset.thrown, status: stage?.dataset.status, tipHidden: document.querySelector('#aim-tip')?.classList.contains('is-hidden'), best: document.querySelector('#best')?.textContent }; })()`);
+    console.log('  darts restart:', JSON.stringify({ ...again, expectedBest: s1.score }));
+    check('darts: modal restart resets score, darts-left, last dart and status while keeping best', again.modalOpen === false && again.score === '0' && again.left === '5' && again.last === '—' && again.thrown === '0' && again.status === 'playing' && again.tipHidden === false && Number(again.best) === over.score, JSON.stringify(again));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -4306,7 +4651,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 55 cards + phone preview fits', mob.cards === 55 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 59 cards + phone preview fits', mob.cards === 59 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

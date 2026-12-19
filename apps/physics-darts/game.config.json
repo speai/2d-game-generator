@@ -1,0 +1,20 @@
+{
+  "id": "physics-darts",
+  "name": "飞镖挑战",
+  "tagline": "稳住手腕 · 直取红心",
+  "description": "拖拽锁定靶面落点再松手投镖，力度越足越稳；靶心、三倍区与双倍区按环计分，三档难度可选 3 或 5 镖。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "darts": 3
+  }
+}

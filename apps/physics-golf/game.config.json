@@ -1,0 +1,20 @@
+{
+  "id": "physics-golf",
+  "name": "迷你高尔夫",
+  "tagline": "越少杆 · 越快进洞",
+  "description": "拖拽蓄力推杆，让小球绕过围墙、沙地与水池滚进洞杯。3 / 5 / 7 洞三档球场，杆数越少越好。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "holes": 3,
+    "guide": "on"
+  }
+}

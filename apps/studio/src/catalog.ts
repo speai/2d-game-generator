@@ -88,7 +88,11 @@ export type TemplateId =
   | 'grid-fall'
   | 'grid-arrow'
   | 'grid-pop'
-  | 'arcade-stack';
+  | 'arcade-stack'
+  | 'physics-pool'
+  | 'physics-golf'
+  | 'physics-soccer'
+  | 'physics-darts';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -158,6 +162,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'grid-arrow': 'puzzle',
   'grid-pop': 'puzzle',
   'arcade-stack': 'arcade',
+  'physics-pool': 'arcade',
+  'physics-golf': 'arcade',
+  'physics-soccer': 'arcade',
+  'physics-darts': 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -217,6 +225,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'grid-arrow': ['箭头消消', '箭头', '方向', '滑出', '清场', '益智'],
   'grid-pop': ['同色点消', '点消', '同色', '消除', '连消', '下落', '益智'],
   'arcade-stack': ['堆叠大师', '堆叠', '叠塔', '时机', '完美', '连击', '街机'],
+  'physics-pool': ['台球', '桌球', '白球', '瞄准', '反弹', '进袋', '清台'],
+  'physics-golf': ['迷你高尔夫', '高尔夫', '推杆', '球洞', '沙地', '水池', '球场', '杆数'],
+  'physics-soccer': ['点球', '射门', '门将', '弧线', '足球', '罚球', '死角', '限时'],
+  'physics-darts': ['飞镖', '镖盘', '红心', '靶心', '三倍', '双倍', '瞄准', '投掷'],
 };
 
 export interface ChoiceSpec {
@@ -2383,6 +2395,153 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ difficulty: a.difficulty, blockStyle: a.blockStyle }),
+  },
+  {
+    id: 'physics-pool',
+    runtime: 'physics-pool.js',
+    name: '台球',
+    badge: '台球内核',
+    kernel: 'kernel-pool',
+    summary: '拖拽白球蓄力送杆，借库边反弹把 6 或 10 颗目标球全部打进六个袋口，单杆多进还有额外加分。',
+    features: ['6 球 / 10 球两种摆球 · 蓄力拖动松手击球', '辅助瞄准线预演碰球与库边反弹 · 可关闭', '单杆多球奖励 · 白球落袋扣分 · 清台奖励 · 最佳分'],
+    defName: '台球',
+    defTagline: '瞄准送杆 · 一杆清台',
+    defDescription: '拖拽瞄准并蓄力击球，把 6 或 10 颗目标球全部打进袋口。支持辅助瞄准线与最佳分记录。',
+    glyph: '台',
+    toneA: '#e0f2fe',
+    toneB: '#0369a1',
+    options: [
+      {
+        key: 'balls',
+        label: '目标球数',
+        default: '6',
+        choices: [
+          { value: '6', label: '6 球', note: '轻松清台' },
+          { value: '10', label: '10 球', note: '标准三角摆球' },
+        ],
+      },
+      {
+        key: 'aimGuide',
+        label: '辅助瞄准线',
+        default: 'on',
+        choices: [
+          { value: 'on', label: '开启', note: '虚线预演碰球与库边反弹' },
+          { value: 'off', label: '关闭', note: '只保留短瞄准线' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ balls: Number(a.balls), assist: a.aimGuide }),
+  },
+  {
+    id: 'physics-golf',
+    runtime: 'physics-golf.js',
+    name: '迷你高尔夫',
+    badge: '球道内核',
+    kernel: 'kernel-golf',
+    summary: '拖拽蓄力推杆，让小球绕过围墙、沙地与水池滚进洞杯，3 / 5 / 7 洞三档球场，杆数越少越好。',
+    features: ['3 / 5 / 7 洞三档球场 · 七套原创球道布局', '围墙反弹 · 沙地减速 · 水池罚杆 · 进洞判定', '瞄准辅助线可关闭 · 每洞 8 杆上限 · 最佳杆数'],
+    defName: '迷你高尔夫',
+    defTagline: '越少杆 · 越快进洞',
+    defDescription: '拖拽蓄力推杆，让小球绕过围墙、沙地与水池滚进洞杯。3 / 5 / 7 洞三档球场，杆数越少越好。',
+    glyph: '高',
+    toneA: '#dcfce7',
+    toneB: '#15803d',
+    options: [
+      {
+        key: 'holes',
+        label: '球洞数',
+        default: '3',
+        choices: [
+          { value: '3', label: '3 洞', note: '短场热身 · 标准杆 8' },
+          { value: '5', label: '5 洞', note: '中巡球场 · 标准杆 14' },
+          { value: '7', label: '7 洞', note: '完整球赛 · 标准杆 22' },
+        ],
+      },
+      {
+        key: 'guide',
+        label: '瞄准辅助线',
+        default: 'on',
+        choices: [
+          { value: 'on', label: '开启', note: '预演一次撞墙反弹' },
+          { value: 'off', label: '关闭', note: '只显示短距离方向' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ holes: Number(a.holes), guide: a.guide }),
+  },
+  {
+    id: 'physics-soccer',
+    runtime: 'physics-soccer.js',
+    name: '点球射门',
+    badge: '点球内核',
+    kernel: 'kernel-soccer',
+    summary: '从罚球点拖向球门踢出弧线射门，骗过门将把球送进死角，5 球挑战与 60 秒限时两种玩法。',
+    features: ['拖拽瞄准 · 松手射门 · 弧线弹道', '门将预判与扑救 · 轻松 / 标准 / 硬核三档', '死角奖励 · 连击加成 · 5 球挑战或限时 60 秒 · 最佳分'],
+    defName: '点球射门',
+    defTagline: '弧线兜射 · 骗过门将',
+    defDescription: '拖拽瞄准球门，松手踢出带弧线的点球，骗过门将把球送进死角。三档门将强度，支持 5 球挑战与 60 秒限时。',
+    glyph: '足',
+    toneA: '#ffedd5',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'difficulty',
+        label: '门将难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '扑救范围小 · 预判慢' },
+          { value: 'normal', label: '标准', note: '均衡手感' },
+          { value: 'hard', label: '硬核', note: '扑救范围大 · 预判准' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'series',
+        choices: [
+          { value: 'series', label: '5 球挑战', note: '主罚 5 球，比进球与得分' },
+          { value: 'timed', label: '限时 60 秒', note: '连续主罚，时间到结算' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, mode: a.mode }),
+  },
+  {
+    id: 'physics-darts',
+    runtime: 'physics-darts.js',
+    name: '飞镖挑战',
+    badge: '飞镖内核',
+    kernel: 'kernel-darts',
+    summary: '点击或拖到靶面落点松手投镖，力度越足落点越稳；靶心、三倍区与双倍区按环计分，3 镖或 5 镖一局。',
+    features: ['20 分区靶面 · 内红心 50 / 外红心 25 / 三倍 / 双倍', '蓄力越大晃动越小 · 轻松 / 标准 / 硬核三档', '每局 3 镖或 5 镖 · 落镖动画与飘字 · 最佳分记录'],
+    defName: '飞镖挑战',
+    defTagline: '稳住手腕 · 直取红心',
+    defDescription: '拖拽锁定靶面落点再松手投镖，力度越足越稳；靶心、三倍区与双倍区按环计分，三档难度可选 3 或 5 镖。',
+    glyph: '镖',
+    toneA: '#fee2e2',
+    toneB: '#b91c1c',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '落点晃动小' },
+          { value: 'normal', label: '标准', note: '均衡手感' },
+          { value: 'hard', label: '硬核', note: '落点晃动大 · 更考验力度' },
+        ],
+      },
+      {
+        key: 'darts',
+        label: '每局镖数',
+        default: '3',
+        choices: [
+          { value: '3', label: '3 镖', note: '快速一局' },
+          { value: '5', label: '5 镖', note: '完整一局' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, darts: Number(a.darts) }),
   },
 ];
 

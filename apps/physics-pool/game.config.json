@@ -1,0 +1,20 @@
+{
+  "id": "physics-pool",
+  "name": "台球",
+  "tagline": "瞄准送杆 · 一杆清台",
+  "description": "拖拽瞄准并蓄力击球，把 6 或 10 颗目标球全部打进袋口。支持辅助瞄准线与最佳分记录。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "balls": 6,
+    "assist": "on"
+  }
+}

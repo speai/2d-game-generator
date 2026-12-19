@@ -70,6 +70,10 @@ const TEMPLATES = [
   { app: 'apps/grid-arrow', out: 'apps/studio/public/runtimes/grid-arrow.js' },
   { app: 'apps/grid-pop', out: 'apps/studio/public/runtimes/grid-pop.js' },
   { app: 'apps/arcade-stack', out: 'apps/studio/public/runtimes/arcade-stack.js' },
+  { app: 'apps/physics-pool', out: 'apps/studio/public/runtimes/physics-pool.js' },
+  { app: 'apps/physics-golf', out: 'apps/studio/public/runtimes/physics-golf.js' },
+  { app: 'apps/physics-soccer', out: 'apps/studio/public/runtimes/physics-soccer.js' },
+  { app: 'apps/physics-darts', out: 'apps/studio/public/runtimes/physics-darts.js' },
 ];
 
 const viteBin = [

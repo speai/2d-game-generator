@@ -1,0 +1,20 @@
+{
+  "id": "physics-soccer",
+  "name": "点球射门",
+  "tagline": "弧线兜射 · 骗过门将",
+  "description": "拖拽瞄准球门，松手踢出带弧线的点球，骗过门将把球送进死角。三档门将强度，支持 5 球挑战与 60 秒限时。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "mode": "series"
+  }
+}

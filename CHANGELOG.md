@@ -5,9 +5,40 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（95 个）未开始；`@games/platform` 已通过平台桥接入全部 55 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（91 个）未开始；`@games/platform` 已通过平台桥接入全部 59 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.18.0] - 2026-12-19
+
+阶段 F 批次八（体育精准弹射）：新增瞄准/拖拽/轨迹/击球交互共用层 `@games/aim` 与 4 个零第三方运行时依赖内核 `@games/kernel-pool / kernel-golf / kernel-soccer / kernel-darts`，以及 4 个原创移动端 Canvas 2D 模板 `physics-pool`（台球）、`physics-golf`（迷你高尔夫）、`physics-soccer`（点球射门）、`physics-darts`（飞镖挑战），模板 **55 → 59**、`VirtualStage` 场景类模板 10 → **14**。全部球桌、球道、围墙、沙地、水池、球门、门将、靶面与图标为代码绘制或原创几何 SVG，无真实人物/球队/赛事/厂商素材；四个英文名使用描述性通用词 `Pool Clear / Mini Golf / Penalty Kick / Dart Board`。批次指南见 `docs/25-阶段F批次八与台球迷你高尔夫点球飞镖模板指南.md`。
+
+### 新增
+
+- **共用交互层 `@games/aim`（10 条单测，零运行时依赖）**：瞄准/拖拽/轨迹/击球底座。常量 `TAU`、`AIM_KEY_ANGLE_STEP = π/45`（4°）、`AIM_KEY_POWER_STEP = 0.06`；换算 `clamp / normalize / wrapAngle / dragToAim(dx, dy, maxDrag, mode)`（`pull` 反向拉扯 / `toward` 指向蓄力）/ `aimFromDir` / `steerAim` / `createAimStepper`（键盘方向键步进）/ `chargePower`；几何预测 `trajectoryPoints / rayCircle / rayRect / raySegment / reflect`；Canvas helper `drawAimLine / drawDottedPath / drawPowerArc`；DOM 手势 `bindAimDrag`（pointer capture + `pointercancel` 清理，力度不足走 `onInvalid` 而不击球）。
+- **4 个内核（33 条单测）**：
+  - `@games/kernel-pool`（9）：360×240 球桌、球半径 8、袋口半径 15、6 袋口、白球起点 `(86,120)`；`balls 6/10 × assist on/off`；固定 120Hz 子步物理（减速度 180、停止阈值 4、速度 120–620、库边弹性 0.72、球间弹性 0.96）；单球 +10、单杆多进 `+5×球数`、白球落袋 −5 并自动回位、清台奖励 `max(0, 100 − 杆数×3)`；`aimPool` 预测幽灵球/库边反弹；命令 `shoot / tick`，事件 `shoot / pocketed / settled / won`。
+  - `@games/kernel-golf`（8）：360×520 球道、球半径 5、洞杯半径 11、每洞最多 8 杆；速度 110–620、摩擦 220、库墙弹性 0.76、沙地摩擦 ×3.2、洞杯捕获速度 420；7 个原创球洞（矩形围墙 + 圆形沙地/水池，标准杆 2/3/3/3/3/4/4，3/5/7 洞总标准杆 8/14/22）；落水罚 1 杆回发球台，满 8 杆捡球；`holes 3/5/7 × guide on/off`；命令 `shoot / tick / next`，事件 `shoot / bounce / water / holed / hole / done`。
+  - `@games/kernel-soccer`（10）：360×520 球场、球门 `x∈[84,276]`、门线 `y=96`、罚球点 `(180,398)`；5 球系列赛 / 限时 60 秒，结果展示 900ms；门将活动区 `[100,260]`、弧线弯曲 26；难度 `easy/normal/hard` 对应扑救范围 34/28/22、预判比例 0.12/0.32/0.5；进球 100 + 死角（距门柱 ≤32）25 + 连击每级 20（上限 +40）；命令 `shoot / tick`，事件 `shoot / goal / saved / wide / reset / over`（`reason: series | time`）。
+  - `@games/kernel-darts`（6）：360×440 靶盘、靶心 `(180,176)`、靶半径 126、投掷点 `(180,398)`；红心 11/24、三倍环 62–72、双倍环 110–120、最小拖距 60；难度晃动基数 5/12/21 按力度衰减 `sway = base × (1.25 − 0.55 × power)`；标准 20 分区顺序数组（公有领域通用排布）；内红心 50 / 外红心 25 / 单倍 / 三倍 ×3 / 双倍 ×2 / 脱靶 0；确定性 LCG 晃动（同 seed 可重放）；`difficulty × darts 3/5`；命令 `throw`，事件 `hit / over`。
+- **4 个新模板（`apps/`，VirtualStage(contain) + Canvas 2D + 原创图形，无远程素材）**：
+  - `physics-pool`（端口 4227，runtime `physics-pool.js`，`GamePhysicsPoolRuntime`）：360×240 台球桌；`pull` 拖拽蓄力（`maxDrag=130`、`minPower=0.05`）+ 键盘瞄准；`aimGuide=on` 幽灵球与库边反弹预演、`off` 仅短瞄准线；HUD 得分/进球/杆数/最佳；`GameLoop` 固定 1000/60 + `bindVisibilityPause`；最佳 `pool:best:<balls>:<assist>`；清台弹窗 `TABLE CLEARED` /「清台成功！」。
+  - `physics-golf`（4228，`physics-golf.js`，`GamePhysicsGolfRuntime`）：360×520 迷你高尔夫；`pull` 拖拽（`maxDrag=140`）+ 键盘步进；`guide=on` 用 `rayRect + reflect` 预演一次撞墙、`off` 短虚线；HUD 洞杯/杆数/标准杆/最佳；进洞 800ms 自动下一洞，落水罚杆回发球台，满 8 杆捡球；完成弹窗 `COURSE CLEAR` /「完成球场！」；最佳 `golf:best:<holes>:<guide>`（低杆更优）。
+  - `physics-soccer`（4229，`physics-soccer.js`，`GamePhysicsSoccerRuntime`）：360×520 点球；`toward` 拖拽（`anchor=罚球点`、`maxDrag=140`）+ 键盘空格射门；系列赛/限时模式；HUD 得分/进球/连击/剩余（或时钟）；结果后 900ms 自动重置或结束；结束弹窗 `SHOOTOUT OVER` /「全部罚完！」或 `FULL TIME` /「时间到！」；最佳 `soccer:best:<difficulty>:<mode>`。
+  - `physics-darts`（4230，`physics-darts.js`，`GamePhysicsDartsRuntime`）：360×440 飞镖靶；点按或拖向靶面松手投镖（`maxDrag=300`、`minPower=0.2`，落点取指针逻辑坐标）+ 键盘固定半径指向靶心；落镖 300ms 抛物线动画落地后飘字/提示；HUD 得分/剩余镖/最近一镖/最佳；3/5 镖结束 820ms 弹窗 `GAME OVER` /「三镖投完！ / 五镖投完！」；最佳 `darts:best:<difficulty>:<darts>`。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `physics-pool / physics-golf / physics-soccer / physics-darts`（4 者归 `arcade` 13→17，总数 `merge 2 / arcade 17 / puzzle 22 / board 6 / quiz 3 / casual 9 / all 59`），通用 glyph 53→57（末四位 `台高足镖`），新增选项键 `balls / aimGuide / darts` 与 9 个新选项值英文标签；英文模板名 `Pool Clear / Mini Golf / Penalty Kick / Dart Board` 与关键词全部描述性通用词；根 `package.json` 版本升至 `0.18.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/adapt-smoke.mjs`（4 项 `#stage` + 4 个 `VSTAGE_SPECS`）、`scripts/e2e-studio.mjs`（顶部注释/Phase A 55→59、FLOW 末尾 4 项、Phase B 4 段离线实玩 + `vstageGesture` 逻辑坐标手势 helper）同步接入。
+- **合规与数据**：`docs/data/games-catalog.mjs` 四行（`C14-03 physics-pool`、`C14-05 physics-soccer`、`C14-06 physics-golf`、`C14-07 physics-darts`）P2→P0，`npm run catalog` 刷新（P0 **59** / P2 **91** / P3 23 / cfg **508** / looks **3,048** / variants **181**）；`docs/04` 体育品类行更新为已交付并去除第三方商业游戏名引用；`docs/19 §5.5`、`docs/20 §6.4` 补记批次八命名规避、通用规则与原创素材准入；`npm run compliance` 通过（1182 文本 / 59 examples / 115 依赖，0 命中 / 0 警告，依赖分布不变）。
+- **示例与截图**：`examples/` 新增 4 份（`physics-pool-midnight-10-ball-off.html` 74.0KB、`physics-golf-mint-5-hole-off.html` 77.5KB、`physics-soccer-ember-hard-series.html` 74.8KB、`physics-darts-sakura-hard-5.html` 73.3KB），`npm run examples` 用最新 Studio 合成器与运行时重导出 59/59（合计 4.47MB）；`docs/screenshots/` 新增 `exported-physics-pool.png`、`exported-physics-golf.png`、`exported-physics-soccer.png`、`exported-physics-darts.png`（780×1688）与 `studio-04-templates-59.png`（1440×900，共 79 张）。
+
+### 修复
+
+- **首轮单测断言修正**：`kernel-golf` 反弹测试原 80 ticks 导致球再次撞底边（`vy` 变负），改为 40 ticks；`kernel-soccer` 角球测试点原 `170` 距门柱 86 超出 32 死角阈值，改为 `110` 与 `260` 两个真实死角点，并删除未使用的 `shootAndFly` 测试 helper。
+- **e2e 首轮通用图形计数断言**：新增 4 个通用 glyph 后原断言仍为 53 个/旧字符序列，更新为 57 个（末四位 `台高足镖`）后全量通过。
+- **文档合规清理**：`docs/04` 体育品类表内原 `8 Ball Pool 简化`、`狂野飙车 / FIFA` 等第三方商业游戏名引用替换为中性通用描述。
+
+### 变更
+
+- `docs/01`–`03`、`04`、`05`、`07`、`08`、`09`、`10`、`11`、`19`、`20` 同步 0.18.0 基线；新增 `docs/25-阶段F批次八与台球迷你高尔夫点球飞镖模板指南.md`。
 
 ## [0.17.0] - 2026-12-19
 

@@ -1,0 +1,91 @@
+/* 迷你高尔夫 — 360×520 vertical course */
+
+.ggolf {
+  --golf-rough: #0b4f3a;
+  --golf-fairway: #1fa36b;
+  --golf-fairway-2: #178a59;
+  --golf-sand: #f7e3a1;
+  --golf-sand-2: #e6c877;
+  --golf-water: #38bdf8;
+  --golf-water-2: #0284c7;
+  --golf-wall: #c98a4b;
+  --golf-wall-2: #9a612f;
+}
+
+[data-theme="midnight"] .ggolf,
+[data-theme="noir"] .ggolf {
+  --golf-rough: #082b33;
+  --golf-fairway: #0f766e;
+  --golf-fairway-2: #0b5f59;
+  --golf-wall: #a16207;
+  --golf-wall-2: #713f12;
+}
+
+[data-theme="ember"] .ggolf {
+  --golf-rough: #3a1d14;
+  --golf-fairway: #5f8f3e;
+  --golf-fairway-2: #4a7530;
+}
+
+.ggolf .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ggolf .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.stage-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 440px, calc((100dvh - 196px) * 360 / 520));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--golf-rough);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.aim-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 84%, transparent);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-1);
+  transition: opacity 180ms ease;
+}
+
+.aim-tip.is-hidden {
+  opacity: 0;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .stage {
+    width: min(100%, 420px, calc((100dvh - 112px) * 360 / 520));
+  }
+}
