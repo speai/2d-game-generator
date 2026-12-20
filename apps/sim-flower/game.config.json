@@ -1,0 +1,20 @@
+{
+  "id": "sim-flower",
+  "name": "花束工坊",
+  "tagline": "按订单顺序 · 插出一束花",
+  "description": "春日花语、盛夏花园、秋日私语三个原创花系，每个花系六种花材与四张花束订单：看清顺序，依次点选下一枝花材。点错会扣分扣时，整束零失误完成还有连击加分。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "scene": "spring",
+    "difficulty": "normal"
+  }
+}

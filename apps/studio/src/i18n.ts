@@ -90,6 +90,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'arcade-gravity': { name: 'Gravity Flip', tagline: 'Tap to flip and pass the gates', description: 'Tap to flip gravity and pass each gate; three speeds, classic or shield mode.' },
   'arcade-glider': { name: 'Paper Glider', tagline: 'Hold for lift, glide far ahead', description: 'Hold for lift and ride shifting winds to glide far; three craft, two wind levels.' },
   'arcade-tower': { name: 'Balance Tower', tagline: 'Time the crane, keep balance', description: 'Drop blocks when the crane lines up; stack ten layers while keeping the tower balanced.' },
+  'sim-cook': { name: 'Kitchen Steps', tagline: 'Pick ingredients, stir, serve', description: 'Pick ingredients, stir and serve each dish in order before time runs out.' },
+  'sim-fix': { name: 'Repair Room', tagline: 'Pick a tool, hold to repair', description: 'Pick the right tool, press and hold each spot to fix the room in time.' },
+  'sim-flower': { name: 'Bouquet Studio', tagline: 'Tap the next flower in order', description: 'Read each bouquet order and tap its flowers in sequence; perfect bouquets build combos.' },
+  'sim-dressup': { name: 'Wardrobe Match', tagline: 'Match tags, dress the mannequin', description: 'Read the tags and pick matching tops, bottoms and shoes for the mannequin.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -321,6 +325,18 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   尖翼机: 'Dart plane',
   微风: 'Light breeze',
   阵风: 'Gusty wind',
+  家常小炒: 'Home Stir-fry',
+  清淡素菜: 'Light Veggies',
+  暖心甜点: 'Warm Desserts',
+  厨房水槽: 'Kitchen Sink',
+  书房窗台: 'Study Window',
+  阳台花架: 'Balcony Shelf',
+  春日花语: 'Spring Blooms',
+  盛夏花园: 'Summer Garden',
+  秋日私语: 'Autumn Whispers',
+  都市衣橱: 'City Wardrobe',
+  校园衣橱: 'Campus Wardrobe',
+  假日衣橱: 'Holiday Wardrobe',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

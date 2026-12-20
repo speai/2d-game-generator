@@ -1,0 +1,19 @@
+{
+  "name": "@games/sim-fix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4244 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/kernel-fix": "*",
+    "@games/ui": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

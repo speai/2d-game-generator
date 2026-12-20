@@ -1,0 +1,20 @@
+{
+  "id": "sim-fix",
+  "name": "修补小屋",
+  "tagline": "选对工具 · 按住修好每一处",
+  "description": "厨房水槽、书房窗台、阳台花架三个原创场景：先选抹布、螺丝刀或扳手，再按住对应的修补位置。用错工具会扣分扣时，松手会中断进度，限时内修好全部九处。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "scene": "sink",
+    "difficulty": "normal"
+  }
+}

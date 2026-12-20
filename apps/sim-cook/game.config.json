@@ -1,0 +1,20 @@
+{
+  "id": "sim-cook",
+  "name": "下厨时刻",
+  "tagline": "配齐食材 · 按住翻炒出锅",
+  "description": "家常小炒、清淡素菜、暖心甜点三个原创菜系：先按菜品需要点齐食材，再按住翻炒键把菜炒熟。点错食材会扣分扣时，连续完美出锅还有连击加分。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "scene": "home",
+    "difficulty": "normal"
+  }
+}

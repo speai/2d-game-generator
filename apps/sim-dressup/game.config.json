@@ -1,0 +1,20 @@
+{
+  "id": "sim-dressup",
+  "name": "衣橱搭配",
+  "tagline": "看标签 · 搭出得体的穿搭",
+  "description": "都市、校园、假日三组原创衣橱，每组三个生活场合：每个部位都有两件候选单品，看清场合的风格标签，为纸娃娃挑出完全匹配的上装、下装和鞋履。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "scene": "city",
+    "difficulty": "normal"
+  }
+}

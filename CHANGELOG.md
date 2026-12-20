@@ -5,9 +5,25 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（79 个）未开始；`@games/platform` 已通过平台桥接入全部 71 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（75 个）未开始；`@games/platform` 已通过平台桥接入全部 75 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.22.0] - 2026-12-20
+
+阶段 F 批次十二（模拟互动）：新增零运行时依赖互动原语底座 `@games/interact`，4 个零第三方运行时依赖内核 `@games/kernel-cook / kernel-fix / kernel-flower / kernel-dressup`，以及 4 个原创移动端纯 DOM + 程序化 SVG 模板 `sim-cook`（下厨时刻）、`sim-fix`（修补小屋）、`sim-flower`（花束工坊）、`sim-dressup`（衣橱搭配），模板 **71 → 75**。全部食材、厨具、房间插画、工具、花朵、衣橱人偶、单品与图标为项目内原创程序化 SVG 或纯 DOM/CSS，无第三方图片/品牌/字体/音频/远程素材；四个英文通用名 `Kitchen Steps / Repair Room / Bouquet Studio / Wardrobe Match`。批次指南见 `docs/29-阶段F批次十二与下厨时刻修补小屋花束工坊衣橱搭配模板指南.md`。
+
+### 新增
+
+- **共用层 `@games/interact`**：零依赖纯函数（12 单测）：`holdProgress` 按住累计（夹在 `[0, targetMs]`，`active=false` 冻结）、`hitTestTargets` 后绘制优先矩形命中、`matchTags` 标签匹配评分、`streakBonus` 连击加成（combo=1 起每级 +20、封顶 80）、确定性 LCG（`createLcg / lcgNext / seededShuffle`）、槽位工具 `countFilled / firstEmptySlot`。
+- **4 个内核**：`@games/kernel-cook`（14 单测，三套菜谱 × 6 食材 × 3 道菜，三档 75/60/50 秒与 3/4/5 道、翻炒 700/900/1100ms，错食材 -15 分 / -2 秒，出锅 `100 + 完美 streakBonus`）、`@games/kernel-fix`（14 单测，三套场景各 9 点位 × 抹布/螺丝刀/扳手，三档按住 520/680/840ms，错工具 -15 分 / -2 秒，松手清零，每点 `100 + streakBonus`）、`@games/kernel-flower`（13 单测，三套花系各 6 花 × 4 张 3 枝订单，三档 3/4/5 束，点错 -10 分 / -2 秒，整束 `100 + 完美 streakBonus`）、`@games/kernel-dressup`（11 单测，三套衣橱各 3 场合 × 上装/下装/鞋履 × 2 候选，候选按场次确定性翻转，单件 `40 + 30×命中标签数`，三件全中完美连击，三档 75/65/55 秒与 3/4/5 套）。
+- **4 个模板**：`apps/sim-cook`（4243，`cook.js` 71.8KB）、`apps/sim-fix`（4244，`fix.js` 73.7KB）、`apps/sim-flower`（4245，`flower.js` 68.7KB）、`apps/sim-dressup`（4246，`dressup.js` 76.3KB）；统一共享壳、`SaveStore`、`AudioDirector`、`DialogController`、`GameChrome`、`hapticCue`、`aria-live`、`prefers-reduced-motion`、`GameLoop`；按住类模板在 `window pointerup/pointercancel/blur` 与 `visibilitychange` 兜底结束按住并支持键盘按住，原创场景/人偶/花朵/食材/工具 SVG 自绘；最佳分 `cook/fix/flower/dressup:best:<scene>:<difficulty>`。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `sim-cook / sim-fix / sim-flower / sim-dressup`（4 者归 `casual`，casual 15→19，总数 `merge 2 / arcade 23 / puzzle 22 / board 6 / quiz 3 / casual 19 / all 75`），通用 glyph 69→73（末四位 `厨修花搭`），新增 12 个场景中文 label 英文映射与 4 条英文模板文案（`Kitchen Steps / Repair Room / Bouquet Studio / Wardrobe Match`）；根 `package.json` 版本升至 `0.22.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/export-examples.ts`、`scripts/adapt-smoke.mjs`（4 项 `#stage`）、`scripts/e2e-studio.mjs`（顶部注释/Phase A 71→75、FLOW 末尾 4 项、Phase B 4 段离线实玩与截图）同步接入；`docs/data/games-catalog.mjs` 4 条占位行（C9-06/C9-07/C9-11/C9-12）原位改已交付并刷新（P0 75 / P2 75 / P3 23 / cfg 1271 / looks 7626 / variants 471）。
+- **示例、截图与文档**：全量重导出 75 份示例（新增 `sim-cook-ember-sweet-hard.html`、`sim-fix-mint-window-hard.html`、`sim-flower-sakura-autumn-hard.html`、`sim-dressup-midnight-holiday-hard.html`）；新增 4 张导出实玩截图 + `studio-04-templates-75.png`（共 99 张）；新增 `docs/29`，并将 `docs/01`–`03`、`05`–`08`、`11`、`19`、`20` 同步 0.22.0 基线。
+
+### 验证（自动化门禁）
+
+- `npm run typecheck` 通过；`npm test` **108 文件 1128/1128**（新增 5 文件 64 条）；`npm run build` 通过（75 runtime + 75 app + Studio）；`npm run compliance` PASS；`npm run budget` 0 fail / 3 warn（Studio gzip 66.8KB / raw 196.8KB；75 runtime 合计 5625.9KB，总量硬上限 6MB；75 示例全部 ≤700KB）；`npm run build:pages` 79 文件 5.69MB；`npm run catalog` 无漂移；定向 adapt 172 runs 0 flagged；全量 `npm run adapt:smoke` 3236 runs 0 flagged；`npm run e2e:studio` 1517 passed / 0 failed。真机观察不纳入验收门槛；APK/iOS 原生构建、CNIPA 官方检索与阶段 G 生态仍为后续项。
 
 ## [0.21.0] - 2026-12-20
 

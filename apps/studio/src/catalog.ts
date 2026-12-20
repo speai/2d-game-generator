@@ -104,7 +104,11 @@ export type TemplateId =
   | 'arcade-jet'
   | 'arcade-gravity'
   | 'arcade-glider'
-  | 'arcade-tower';
+  | 'arcade-tower'
+  | 'sim-cook'
+  | 'sim-fix'
+  | 'sim-flower'
+  | 'sim-dressup';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -190,6 +194,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'arcade-gravity': 'arcade',
   'arcade-glider': 'arcade',
   'arcade-tower': 'arcade',
+  'sim-cook': 'casual',
+  'sim-fix': 'casual',
+  'sim-flower': 'casual',
+  'sim-dressup': 'casual',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -265,6 +273,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'arcade-gravity': ['重力翻转', '重力', '翻转', '光球', '障碍门', 'gravity', 'arcade'],
   'arcade-glider': ['纸飞机滑翔', '纸飞机', '滑翔', '滑翔翼', '气流', 'glider', 'arcade'],
   'arcade-tower': ['平衡塔', '平衡', '叠塔', '吊车', '重心', '落块', 'tower', 'balance'],
+  'sim-cook': ['下厨时刻', '下厨', '做菜', '菜谱', '翻炒', '食材', 'cook', 'kitchen'],
+  'sim-fix': ['修补小屋', '修补', '修理', '工具', '按住', '维修', 'fix', 'repair'],
+  'sim-flower': ['花束工坊', '花束', '插花', '花材', '顺序', '花园', 'flower', 'bouquet'],
+  'sim-dressup': ['衣橱搭配', '衣橱', '搭配', '穿搭', '纸娃娃', '标签', 'dressup', 'wardrobe'],
 };
 
 export interface ChoiceSpec {
@@ -3014,6 +3026,158 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ difficulty: a.difficulty, mode: a.mode }),
+  },
+  {
+    id: 'sim-cook',
+    runtime: 'cook.js',
+    name: '下厨时刻',
+    badge: '下厨内核',
+    kernel: 'kernel-cook',
+    summary: '看菜谱依次点选食材，全部备齐后按住翻炒出锅。家常小炒、清淡素菜、暖心甜点三套原创菜谱，三档限时，上错食材会扣分扣时。',
+    features: ['看菜谱依次下料 · 全部备齐后按住翻炒', '三套菜谱（家常小炒 / 清淡素菜 / 暖心甜点）× 三档限时', '上错食材 -15 分 / -2 秒 · 整道零失误累计连击加分 · 原创食材与灶台'],
+    defName: '下厨时刻',
+    defTagline: '看菜谱依次下料 · 按住翻炒出锅',
+    defDescription: '按菜谱顺序点选食材，备齐后按住翻炒出锅。家常小炒、清淡素菜、暖心甜点三套菜谱，三档限时。',
+    glyph: '厨',
+    toneA: '#ffedd5',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'scene',
+        label: '菜谱',
+        default: 'home',
+        choices: [
+          { value: 'home', label: '家常小炒', note: '番茄炒蛋 / 青椒土豆丝 / 青椒炒蛋' },
+          { value: 'veg', label: '清淡素菜', note: '蒜蓉青菜 / 香菇豆腐 / 酸辣黄瓜' },
+          { value: 'sweet', label: '暖心甜点', note: '桂花藕粉 / 红豆圆子 / 椰香紫米露' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '75 秒 · 3 道 · 翻炒 0.7 秒' },
+          { value: 'normal', label: '标准', note: '60 秒 · 4 道 · 翻炒 0.9 秒' },
+          { value: 'hard', label: '困难', note: '50 秒 · 5 道 · 翻炒 1.1 秒' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ scene: a.scene, difficulty: a.difficulty }),
+  },
+  {
+    id: 'sim-fix',
+    runtime: 'fix.js',
+    name: '修补小屋',
+    badge: '修补内核',
+    kernel: 'kernel-fix',
+    summary: '先选抹布、螺丝刀或扳手，再按住对应的修补点位直到进度满格。厨房水槽、书房窗台、阳台花架三处原创场景，九个点位，用错工具会扣分扣时。',
+    features: ['先选工具再按住修补 · 松手会中断进度', '三处场景（厨房水槽 / 书房窗台 / 阳台花架）× 三档时长', '用错工具 -15 分 / -2 秒 · 连续修好有连击加分 · 原创矢量场景'],
+    defName: '修补小屋',
+    defTagline: '选对工具 · 按住修好每个点位',
+    defDescription: '先选抹布、螺丝刀或扳手，再按住对应的修补点位直到修好。三处原创场景与三档时长，用错工具扣分扣时。',
+    glyph: '修',
+    toneA: '#ccfbf1',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'scene',
+        label: '场景',
+        default: 'sink',
+        choices: [
+          { value: 'sink', label: '厨房水槽', note: '镜面水渍 / 水龙头底座 / 柜门合页' },
+          { value: 'window', label: '书房窗台', note: '玻璃手印 / 窗框螺钉 / 窗撑螺母' },
+          { value: 'shelf', label: '阳台花架', note: '层板水印 / 层板托螺丝 / 底脚调节螺母' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '75 秒 · 按住 0.52 秒' },
+          { value: 'normal', label: '标准', note: '60 秒 · 按住 0.68 秒' },
+          { value: 'hard', label: '困难', note: '50 秒 · 按住 0.84 秒' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ scene: a.scene, difficulty: a.difficulty }),
+  },
+  {
+    id: 'sim-flower',
+    runtime: 'flower.js',
+    name: '花束工坊',
+    badge: '花束内核',
+    kernel: 'kernel-flower',
+    summary: '看清每束花的三枝搭配顺序，从六种原创花材里依次点选下一枝。春日花语、盛夏花园、秋日私语三套花系，整束零失误完成还有连击加分。',
+    features: ['看清订单顺序 · 依次点选下一枝花材', '三套花系（春日花语 / 盛夏花园 / 秋日私语）× 三档限时', '点错 -10 分 / -2 秒 · 整束完美累计连击加分 · 原创程序化花朵'],
+    defName: '花束工坊',
+    defTagline: '看清顺序 · 依次点选下一枝花材',
+    defDescription: '看清每束花的三枝搭配顺序，从六种原创花材里依次点选下一枝。春日、盛夏、秋日三套花系，整束完美有连击加分。',
+    glyph: '花',
+    toneA: '#fce7f3',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'scene',
+        label: '花系',
+        default: 'spring',
+        choices: [
+          { value: 'spring', label: '春日花语', note: '郁金香 / 雏菊 / 铃兰 / 洋桔梗' },
+          { value: 'summer', label: '盛夏花园', note: '向日葵 / 绣球花 / 茉莉 / 鸢尾' },
+          { value: 'autumn', label: '秋日私语', note: '桂花 / 大丽花 / 秋菊 / 木槿' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '75 秒 · 3 束' },
+          { value: 'normal', label: '标准', note: '60 秒 · 4 束' },
+          { value: 'hard', label: '困难', note: '50 秒 · 5 束' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ scene: a.scene, difficulty: a.difficulty }),
+  },
+  {
+    id: 'sim-dressup',
+    runtime: 'dressup.js',
+    name: '衣橱搭配',
+    badge: '搭配内核',
+    kernel: 'kernel-dressup',
+    summary: '看清场合的两个风格标签，为上装、下装和鞋履各挑一件完全匹配的单品，再确认整套搭配。都市、校园、假日三组原创衣橱，三档限时。',
+    features: ['两件候选里挑出同时满足两个标签的单品', '三组衣橱（都市 / 校园 / 假日）× 三档限时', '三槽全中才累积连击加分 · 原创纸娃娃与矢量单品'],
+    defName: '衣橱搭配',
+    defTagline: '看清标签 · 搭出得体的穿搭',
+    defDescription: '看清场合的两个风格标签，为纸娃娃的上装、下装和鞋履各挑一件完全匹配的单品，再确认整套搭配。三组原创衣橱。',
+    glyph: '搭',
+    toneA: '#fef3c7',
+    toneB: '#b45309',
+    options: [
+      {
+        key: 'scene',
+        label: '衣橱',
+        default: 'city',
+        choices: [
+          { value: 'city', label: '都市衣橱', note: '都市通勤 / 周末咖啡 / 傍晚健身' },
+          { value: 'campus', label: '校园衣橱', note: '清晨上课 / 午后图书馆 / 操场活动' },
+          { value: 'holiday', label: '假日衣橱', note: '海边漫步 / 黄昏晚餐 / 清晨集市' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '75 秒 · 3 套' },
+          { value: 'normal', label: '标准', note: '65 秒 · 4 套' },
+          { value: 'hard', label: '困难', note: '55 秒 · 5 套' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ scene: a.scene, difficulty: a.difficulty }),
   },
 ];
 

@@ -25,6 +25,10 @@ const RUNTIME_FILE: Record<string, string> = {
   'arcade-gravity': 'gravity.js',
   'arcade-glider': 'glider.js',
   'arcade-tower': 'tower.js',
+  'sim-cook': 'cook.js',
+  'sim-fix': 'fix.js',
+  'sim-flower': 'flower.js',
+  'sim-dressup': 'dressup.js',
 };
 
 const ids = TEMPLATES.map((t) => t.id).sort((a, b) => b.length - a.length);

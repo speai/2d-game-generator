@@ -1,0 +1,478 @@
+/* 衣橱搭配 — read the occasion tags and dress the mannequin in fully matching pieces */
+
+.gdressup .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gdressup .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.du-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.du-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(6px, 1.2dvh, 10px);
+  min-height: 0;
+  width: min(100%, 440px);
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.du-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2.4vw, 12px);
+  padding: clamp(6px, 1.3dvh, 10px) clamp(8px, 2.2vw, 12px);
+  border-radius: var(--radius-md, 16px);
+  background: color-mix(in srgb, var(--surface-3) 58%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--border, rgba(127, 127, 127, 0.16)), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.du-doll {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 17vw, 84px);
+  height: clamp(74px, 19vw, 96px);
+  padding: 2px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.du-doll__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.du-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.du-info__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.du-name {
+  font-size: clamp(15px, 4.3vw, 18px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.du-idx {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  color: var(--accent-strong);
+  font-size: clamp(11px, 3.1vw, 13px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.du-brief {
+  margin: 0;
+  font-size: clamp(12px, 3.4vw, 14px);
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+
+.du-tip {
+  margin: 0;
+  font-size: clamp(10.5px, 2.8vw, 12px);
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+.du-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1.1dvh, 8px);
+  min-height: 0;
+}
+
+.du-row {
+  display: grid;
+  grid-template-columns: clamp(48px, 13vw, 58px) minmax(0, 1fr);
+  gap: clamp(4px, 1.4vw, 8px);
+  align-items: stretch;
+}
+
+.du-row__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 2px 1px;
+}
+
+.du-row__name {
+  font-size: clamp(12px, 3.2vw, 13.5px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.du-row__need {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+.du-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  color: var(--accent-strong);
+  font-size: clamp(9.5px, 2.6vw, 11px);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.du-row__opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(5px, 1.4vw, 8px);
+}
+
+.garment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: clamp(52px, 7dvh, 62px);
+  padding: 5px clamp(5px, 1.4vw, 8px);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 20%, var(--surface-3));
+  border-radius: var(--radius-sm, 12px);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 100ms ease, border-color 120ms ease, background 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.garment__swatch {
+  flex: none;
+  display: block;
+  width: clamp(28px, 7.8vw, 34px);
+  height: clamp(28px, 7.8vw, 34px);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--surface-3) 65%, var(--surface));
+}
+
+.garment__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.garment__label {
+  font-size: clamp(12.5px, 3.5vw, 14.5px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.garment__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.garment__tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-3) 78%, var(--surface));
+  color: var(--text-dim);
+  font-size: clamp(10px, 2.7vw, 11.5px);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.garment:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.garment:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.garment.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  box-shadow: 0 0 0 2px var(--accent), 0 4px 10px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.garment.is-selected .garment__swatch {
+  background: var(--surface);
+}
+
+.garment:disabled {
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.garment.is-selected:disabled {
+  opacity: 1;
+}
+
+.du-confirm {
+  flex: none;
+  min-height: clamp(44px, 6dvh, 50px);
+  font-size: clamp(14px, 3.8vw, 16px);
+  font-weight: 800;
+}
+
+.du-confirm.is-ready {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 36%, transparent),
+    0 4px 14px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.du-head.is-pop,
+.garment.is-pop {
+  animation: du-pop 260ms ease;
+}
+
+.du-confirm.is-shake {
+  animation: du-shake 260ms ease;
+}
+
+.du-float {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--accent-strong);
+  text-shadow: 0 1px 0 var(--surface), 0 0 6px var(--surface);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: du-float 760ms ease-out forwards;
+  z-index: 3;
+}
+
+@keyframes du-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes du-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes du-float {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1);
+  }
+}
+
+@media (max-height: 720px) and (orientation: portrait) {
+  .du-wrap {
+    gap: 6px;
+  }
+  .du-head {
+    gap: 8px;
+    padding: 5px 8px;
+  }
+  .du-doll {
+    width: 56px;
+    height: 66px;
+  }
+  .du-tip {
+    display: none;
+  }
+  .du-name {
+    font-size: 15px;
+  }
+  .du-rows {
+    gap: 5px;
+  }
+  .du-row {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 4px;
+  }
+  .garment {
+    min-height: 46px;
+    padding: 4px 5px;
+    gap: 4px;
+  }
+  .garment__swatch {
+    width: 24px;
+    height: 24px;
+  }
+  .garment__label {
+    font-size: 12px;
+  }
+  .garment__tag,
+  .du-tag {
+    font-size: 9.5px;
+    padding: 0 4px;
+  }
+  .du-confirm {
+    min-height: 42px;
+    font-size: 14px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 520px) {
+  .du-wrap {
+    width: min(100%, 100%);
+    gap: 5px;
+  }
+  .du-head {
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 12px;
+  }
+  .du-doll {
+    width: 34px;
+    height: 40px;
+    border-radius: 8px;
+  }
+  .du-info {
+    gap: 1px;
+  }
+  .du-name {
+    font-size: 13px;
+  }
+  .du-idx {
+    padding: 1px 6px;
+    font-size: 10.5px;
+  }
+  .du-brief {
+    font-size: 11px;
+  }
+  .du-tip {
+    display: none;
+  }
+  .du-rows {
+    gap: 4px;
+  }
+  .du-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 4px;
+  }
+  .du-row__label {
+    gap: 1px;
+    padding: 0;
+  }
+  .du-row__name {
+    font-size: 11px;
+  }
+  .du-row__need {
+    gap: 1px;
+  }
+  .du-tag {
+    padding: 0 3px;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .du-row__opts {
+    gap: 4px;
+  }
+  .garment {
+    min-height: 40px;
+    padding: 3px;
+    gap: 0;
+    border-radius: 10px;
+  }
+  .garment__swatch {
+    display: none;
+  }
+  .garment__info {
+    gap: 2px;
+  }
+  .garment__label {
+    font-size: 10.5px;
+  }
+  .garment__tags {
+    gap: 2px;
+  }
+  .garment__tag {
+    padding: 0 3px;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .du-confirm {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .du-float {
+    top: 4px;
+    right: 8px;
+    font-size: 14px;
+  }
+}

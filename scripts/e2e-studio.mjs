@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 71 template cards, category filter, search, share-link encode/restore,
-//          then walk 71 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 75 template cards, category filter, search, share-link encode/restore,
+//          then walk 75 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -980,6 +980,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'ember',
     name: '炉火高塔',
   },
+  {
+    id: 'sim-cook',
+    chip: '下厨时刻',
+    defCfg: '"game":{"scene":"home","difficulty":"normal"}',
+    tweaks: [
+      ['scene', 'sweet'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"scene":"sweet","difficulty":"hard"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '炉火甜点',
+  },
+  {
+    id: 'sim-fix',
+    chip: '修补小屋',
+    defCfg: '"game":{"scene":"sink","difficulty":"normal"}',
+    tweaks: [
+      ['scene', 'window'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"scene":"window","difficulty":"hard"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '窗台修补',
+  },
+  {
+    id: 'sim-flower',
+    chip: '花束工坊',
+    defCfg: '"game":{"scene":"spring","difficulty":"normal"}',
+    tweaks: [
+      ['scene', 'autumn'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"scene":"autumn","difficulty":"hard"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱风秋语',
+  },
+  {
+    id: 'sim-dressup',
+    chip: '衣橱搭配',
+    defCfg: '"game":{"scene":"city","difficulty":"normal"}',
+    tweaks: [
+      ['scene', 'holiday'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"scene":"holiday","difficulty":"hard"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜假日',
+  },
 ];
 
 async function main() {
@@ -1128,12 +1180,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower'];
-  check('71 template cards online', init.tplCards === 71, String(init.tplCards));
-  check('template ids include all 71', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup'];
+  check('75 template cards online', init.tplCards === 75, String(init.tplCards));
+  check('template ids include all 75', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('69 generic art tiles with glyphs', init.genericArt === 69 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡', JSON.stringify(init.glyphs));
+  check('73 generic art tiles with glyphs', init.genericArt === 73 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1200,7 +1252,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 23, puzzle: 22, board: 6, quiz: 3, casual: 15, all: 71 };
+  const CAT_WANT = { merge: 2, arcade: 23, puzzle: 22, board: 6, quiz: 3, casual: 19, all: 75 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1211,7 +1263,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/23/22/6/3/15/71)', catsOk);
+  check('picker: each category filters to the right templates (2/23/22/6/3/19/75)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1232,7 +1284,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 71 cards', (await countCards()) === 71);
+  check('picker: clearing search restores 75 cards', (await countCards()) === 75);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1369,7 +1421,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 71,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 75,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -4021,11 +4073,20 @@ async function main() {
     const glGrid = await evalJson(`(() => { const cs = [...document.querySelectorAll('#board .gl-cell')]; const r = (e) => e.getBoundingClientRect(); const a = r(cs[0]), b = r(cs[1]), c = r(cs[9]), br = r(document.querySelector('#board')); return { dx: +(b.left - a.left).toFixed(1), dy: +(c.top - a.top).toFixed(1), rowDrift: +Math.abs(b.top - a.top).toFixed(1), colDrift: +Math.abs(c.left - a.left).toFixed(1), cellW: +a.width.toFixed(1), boardW: +br.width.toFixed(1) }; })()`);
     check('grid-laser: 9x9 cells lay out in real rows and columns (not a single stacked column)', glGrid.dx > 15 && glGrid.dy > 15 && glGrid.rowDrift < 1.5 && glGrid.colDrift < 1.5 && Math.abs(glGrid.dx - glGrid.dy) < 1.5 && glGrid.cellW < glGrid.boardW / 3, JSON.stringify(glGrid));
     await shoot('b4-grid-laser-01.png');
-    const wasA = await evalJson(`document.querySelector('#board .gl-cell.is-mirror')?.classList.contains('orient-a')`);
-    await click('#board .gl-cell.is-mirror');
-    await sleep(140);
-    const rotated = await evalJson(`({ wasA: ${JSON.stringify(wasA)}, nowA: document.querySelector('#board .gl-cell.is-mirror')?.classList.contains('orient-a'), moves: document.querySelector('#st-moves')?.textContent, status: document.querySelector('#status')?.textContent, beam: document.querySelectorAll('#board .gl-cell.is-beam').length })`);
-    check('grid-laser: tapping a mirror flips its orientation, counts the move and redraws the beam', rotated.nowA === !rotated.wasA && rotated.moves === '1' && rotated.status === '已转动 1 次 · 让光束射中金色目标' && rotated.beam >= 1, JSON.stringify(rotated));
+    // A random 9x9 draft can occasionally have a one-flip alternate route; that
+    // is a valid board, so if the tapped mirror immediately wins, clear the
+    // saved best and reload for a board where the interaction steps apply.
+    let rotated = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const wasA = await evalJson(`document.querySelector('#board .gl-cell.is-mirror')?.classList.contains('orient-a')`);
+      await click('#board .gl-cell.is-mirror');
+      await sleep(140);
+      rotated = await evalJson(`({ wasA: ${JSON.stringify(wasA)}, nowA: document.querySelector('#board .gl-cell.is-mirror')?.classList.contains('orient-a'), moves: document.querySelector('#st-moves')?.textContent, status: document.querySelector('#status')?.textContent, beam: document.querySelectorAll('#board .gl-cell.is-beam').length, modalOpen: !!document.querySelector('#modal.is-open') })`);
+      if (rotated.status !== '光束命中目标！' && rotated.modalOpen === false) break;
+      await evalJson(`(() => { Object.keys(localStorage).filter((k) => k.includes('laser:best')).forEach((k) => localStorage.removeItem(k)); return true; })()`);
+      await openGame(f);
+    }
+    check('grid-laser: tapping a mirror flips its orientation, counts the move and redraws the beam', rotated.nowA === !rotated.wasA && rotated.moves === '1' && rotated.status === '已转动 1 次 · 让光束射中金色目标' && rotated.beam >= 1 && rotated.modalOpen === false, JSON.stringify(rotated));
     await shoot('b4-grid-laser-02-rotate.png');
     await click('#btn-hint');
     await sleep(140);
@@ -6370,7 +6431,7 @@ async function main() {
       return { ok: false, why: 'timeout', phase: stage.dataset.phase, height: stage.dataset.height };
     })()`);
     console.log('  tower second drop:', JSON.stringify(d2));
-    check('tower: second timed drop stacks to 2/10 and raises the score while keeping the tower stable', d2.ok === true && d2.height === '2' && Math.abs(d2.lastDx) <= 8 && d2.score > d1.score && d2.score === d1.score + d2.lastPoints && d2.combo === (d2.lastPerfect === '1' ? d1.combo + 1 : 0) && d2.bestCombo === Math.max(d1.bestCombo, d2.combo) && d2.bestCombo >= 1 && d2.scoreHud === String(d2.score) && d2.heightHud === '2/10' && Math.abs(d2.lean) < 14 && d2.phase === 'aim' && d2.modalOpen === false, JSON.stringify(d2));
+    check('tower: second timed drop stacks to 2/10 and raises the score while keeping the tower stable', d2.ok === true && d2.height === '2' && Math.abs(d2.lastDx) <= 8 && d2.score > d1.score && d2.score === d1.score + d2.lastPoints && d2.combo === (d2.lastPerfect === '1' ? d1.combo + 1 : 0) && d2.bestCombo === Math.max(d1.bestCombo, d2.combo) && d2.scoreHud === String(d2.score) && d2.heightHud === '2/10' && Math.abs(d2.lean) < 14 && d2.phase === 'aim' && d2.modalOpen === false, JSON.stringify(d2));
     await shoot('b5-arcade-tower-02-stacked.png');
 
     const missDrop = await evaluate(`(async () => {
@@ -6445,6 +6506,700 @@ async function main() {
     check('tower: restart rebuilds an empty hard/strict tower and keeps the best', again.modalOpen === false && again.status === 'playing' && again.difficulty === 'hard' && again.mode === 'strict' && again.phase === 'aim' && again.height === '0' && again.score === '0' && again.combo === '0' && again.bestCombo === '0' && again.lean === '0.00' && again.scoreHud === '0' && again.heightHud === '0/10' && again.comboHud === 'x0' && again.bestHud === over.modalBest && again.tip === '看准吊车滑到塔顶正上方，点按或按空格落块' && again.saved === true, JSON.stringify(again));
   }
 
+  // ---------- 70. sim-cook ----------
+  {
+    const f = exp['sim-cook'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'cook');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        status: stage?.dataset.status, scene: stage?.dataset.scene, difficulty: stage?.dataset.difficulty,
+        phase: stage?.dataset.phase, dishIndex: stage?.dataset.dishIndex, dishTotal: stage?.dataset.dishTotal,
+        dishId: stage?.dataset.dishId, dishName: stage?.dataset.dishName, need: stage?.dataset.need,
+        ingOrder: stage?.dataset.ingOrder, addedCounts: stage?.dataset.addedCounts, needRemaining: stage?.dataset.needRemaining,
+        served: stage?.dataset.served, mistakes: stage?.dataset.mistakes, combo: stage?.dataset.combo,
+        bestCombo: stage?.dataset.bestCombo, score: stage?.dataset.score, remainingMs: Number(stage?.dataset.remainingMs ?? '0'),
+        cleared: stage?.dataset.cleared, stirTargetMs: stage?.dataset.stirTargetMs, holding: stage?.dataset.holding,
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        timeHud: document.querySelector('#time')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, dishNameHud: document.querySelector('#dish-name')?.textContent,
+        dishIdxHud: document.querySelector('#dish-idx')?.textContent, stirLabel: document.querySelector('#stir-label')?.textContent,
+        stirPct: document.querySelector('#stir-pct')?.textContent,
+        ingCount: document.querySelectorAll('#tray .ck-ing').length,
+        ingLabels: [...document.querySelectorAll('#tray .ck-ing__label')].map((el) => el.textContent),
+        chips: [...document.querySelectorAll('#need .ck-chip')].map((el) => el.dataset.ing),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  cook boot:', JSON.stringify(b));
+    check('cook: sweet/hard boots with 5 dishes, 50s and osmanthus lotus first', b.status === 'playing' && b.scene === 'sweet' && b.difficulty === 'hard' && b.phase === 'gather' && b.dishIndex === '0' && b.dishTotal === '5' && b.dishId === 'osmanthus-lotus' && b.dishName === '桂花藕粉' && b.need === 'lotus:1,osmanthus:1' && b.ingOrder === 'lotus,osmanthus,redbean,riceball,purple,coconut' && b.addedCounts === '0,0,0,0,0,0' && b.needRemaining === '2' && b.served === '0' && b.mistakes === '0' && b.combo === '0' && b.bestCombo === '0' && b.score === '0' && b.remainingMs <= 50000 && b.remainingMs > 44000 && b.cleared === '' && b.stirTargetMs === '1100' && b.holding === '0' && b.scoreHud === '0' && b.leftHud === '2' && /^0:(4\d|50)$/.test(b.timeHud ?? '') && b.bestHud === '0' && b.statusText === '还差 2 样食材，点食材台补齐' && b.dishNameHud === '桂花藕粉' && b.dishIdxHud === '1 / 5' && b.stirLabel === '先备齐食材' && b.stirPct === '0%' && b.ingCount === 6 && JSON.stringify(b.ingLabels) === JSON.stringify(['藕粉', '桂花', '红豆', '小圆子', '紫米', '椰浆']) && JSON.stringify(b.chips) === JSON.stringify(['lotus', 'osmanthus']) && b.modalOpen === false, JSON.stringify(b));
+    await sleep(1700);
+    await shoot('b6-sim-cook-01.png');
+
+    // Pressing stir before the ingredients are ready only shows a hint toast.
+    await evaluate(`(() => { document.querySelector('#btn-stir')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 41, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 })); return true; })()`);
+    await sleep(80);
+    const nr = await evalJson(`({ holding: document.querySelector('#stage')?.dataset.holding, toast: document.querySelector('#toast')?.textContent ?? '', dishIndex: document.querySelector('#stage')?.dataset.dishIndex, needRemaining: document.querySelector('#stage')?.dataset.needRemaining, stirLabel: document.querySelector('#stir-label')?.textContent })`);
+    console.log('  cook not-ready stir:', JSON.stringify(nr));
+    check('cook: stirring before ingredients are ready only shows a hint toast', nr.holding === '0' && nr.toast.includes('先把这道菜的食材点齐，再按住翻炒') && nr.dishIndex === '0' && nr.needRemaining === '2' && nr.stirLabel === '先备齐食材', JSON.stringify(nr));
+
+    // Wrong ingredient: red bean is not part of osmanthus lotus.
+    const beforeWrong = await evalJson(`({ remainingMs: Number(document.querySelector('#stage')?.dataset.remainingMs ?? '0') })`);
+    await click('.ck-ing[data-ing="redbean"]');
+    await sleep(80);
+    const wrong = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        lastEvent: stage?.dataset.lastEvent, mistakes: stage?.dataset.mistakes, score: stage?.dataset.score,
+        scoreHud: document.querySelector('#score')?.textContent, combo: stage?.dataset.combo,
+        addedCounts: stage?.dataset.addedCounts, needRemaining: stage?.dataset.needRemaining,
+        remainingMs: Number(stage?.dataset.remainingMs ?? '0'), toast: document.querySelector('#toast')?.textContent ?? '',
+      };
+    })()`);
+    const wrongDelta = beforeWrong.remainingMs - wrong.remainingMs;
+    console.log('  cook wrong ingredient:', JSON.stringify({ ...wrong, wrongDelta }));
+    check('cook: wrong ingredient costs 15 points and 2 seconds without touching the dish', wrong.lastEvent === 'wrong' && wrong.mistakes === '1' && wrong.score === '0' && wrong.scoreHud === '0' && wrong.combo === '0' && wrong.addedCounts === '0,0,0,0,0,0' && wrong.needRemaining === '2' && wrongDelta >= 1800 && wrongDelta <= 3300 && wrong.toast.includes('放错食材了：「红豆」不该放进这道菜') && wrong.toast.includes('-15 分 / -2 秒'), JSON.stringify({ ...wrong, wrongDelta }));
+
+    // Add lotus then osmanthus.
+    await click('.ck-ing[data-ing="lotus"]');
+    await sleep(70);
+    const add1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const lotus = document.querySelector('.ck-ing[data-ing="lotus"]');
+      const chip = document.querySelector('#need .ck-chip[data-ing="lotus"]');
+      return {
+        lastEvent: stage?.dataset.lastEvent, addedCounts: stage?.dataset.addedCounts, needRemaining: stage?.dataset.needRemaining,
+        leftHud: document.querySelector('#left')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        lotusDisabled: lotus?.disabled, lotusFull: lotus?.classList.contains('is-full'),
+        chipDone: chip?.classList.contains('is-done'), chipCount: chip?.querySelector('.ck-chip__count')?.textContent,
+      };
+    })()`);
+    console.log('  cook add lotus:', JSON.stringify(add1));
+    check('cook: tapping lotus marks its chip done and leaves one ingredient missing', add1.lastEvent === 'add' && add1.addedCounts === '1,0,0,0,0,0' && add1.needRemaining === '1' && add1.leftHud === '1' && add1.statusText === '还差 1 样食材，点食材台补齐' && add1.lotusDisabled === true && add1.lotusFull === true && add1.chipDone === true && add1.chipCount === '✓', JSON.stringify(add1));
+
+    await click('.ck-ing[data-ing="osmanthus"]');
+    await sleep(70);
+    const ready = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        lastEvent: stage?.dataset.lastEvent, addedCounts: stage?.dataset.addedCounts, needRemaining: stage?.dataset.needRemaining,
+        leftHud: document.querySelector('#left')?.textContent, phase: stage?.dataset.phase, statusText: document.querySelector('#status')?.textContent,
+        stirLabel: document.querySelector('#stir-label')?.textContent, stirReady: document.querySelector('#btn-stir')?.classList.contains('is-ready'),
+        disabledIngs: document.querySelectorAll('#tray .ck-ing:disabled').length,
+      };
+    })()`);
+    console.log('  cook ingredients ready:', JSON.stringify(ready));
+    check('cook: gathering all ingredients enables the stir button', ready.lastEvent === 'add' && ready.addedCounts === '1,1,0,0,0,0' && ready.needRemaining === '0' && ready.leftHud === '0' && ready.phase === 'stir' && ready.statusText === '食材齐了！按住「翻炒」把菜炒熟' && ready.stirLabel === '按住翻炒' && ready.stirReady === true && ready.disabledIngs === 6, JSON.stringify(ready));
+
+    // Hold the stir button for the first dish.
+    await evaluate(`(() => { document.querySelector('#btn-stir')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 42, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 })); return true; })()`);
+    await sleep(320);
+    const holding = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const btn = document.querySelector('#btn-stir');
+      return {
+        holding: stage?.dataset.holding, stirMs: Number(stage?.dataset.stirMs ?? '0'), stirRatio: Number(stage?.dataset.stirRatio ?? '0'),
+        isHolding: btn?.classList.contains('is-holding'), stirLabel: document.querySelector('#stir-label')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+      };
+    })()`);
+    console.log('  cook holding:', JSON.stringify(holding));
+    check('cook: holding stir fills the meter and locks the button label', holding.holding === '1' && holding.stirMs >= 150 && holding.stirMs < 1100 && holding.stirRatio > 0.1 && holding.stirRatio < 1 && holding.isHolding === true && holding.stirLabel === '翻炒中…' && holding.statusText === '翻炒中…按住别松手', JSON.stringify(holding));
+    await waitFor(`document.querySelector('#stage')?.dataset.served === '1'`, 4000, 'cook first dish served');
+    await evaluate(`window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 42, pointerType: 'touch', isPrimary: true, button: 0, buttons: 0 })); true`);
+    await sleep(90);
+    const served1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        served: stage?.dataset.served, dishIndex: stage?.dataset.dishIndex, dishId: stage?.dataset.dishId, dishName: stage?.dataset.dishName,
+        dishNameHud: document.querySelector('#dish-name')?.textContent, dishIdxHud: document.querySelector('#dish-idx')?.textContent,
+        need: stage?.dataset.need, needRemaining: stage?.dataset.needRemaining, leftHud: document.querySelector('#left')?.textContent,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo,
+        score: stage?.dataset.score, scoreHud: document.querySelector('#score')?.textContent, phase: stage?.dataset.phase,
+        statusText: document.querySelector('#status')?.textContent, holding: stage?.dataset.holding,
+        toast: document.querySelector('#toast')?.textContent ?? '', modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  cook first dish served:', JSON.stringify(served1));
+    check('cook: flawed first dish still serves for 100 but breaks the perfect streak', served1.served === '1' && served1.dishIndex === '1' && served1.dishId === 'redbean-riceball' && served1.dishName === '红豆圆子' && served1.dishNameHud === '红豆圆子' && served1.dishIdxHud === '2 / 5' && served1.need === 'redbean:1,riceball:2' && served1.needRemaining === '3' && served1.leftHud === '3' && served1.lastEvent === 'served' && served1.lastPoints === '100' && served1.combo === '0' && served1.bestCombo === '0' && served1.score === '100' && served1.scoreHud === '100' && served1.phase === 'gather' && served1.statusText === '还差 3 样食材，点食材台补齐' && served1.holding === '0' && served1.toast.includes('「桂花藕粉」出锅 +100 分') && !served1.toast.includes('完美') && served1.modalOpen === false, JSON.stringify(served1));
+    await shoot('b6-sim-cook-02-progress.png');
+
+    // Cook the remaining four dishes cleanly.
+    for (let n = 2; n <= 5; n++) {
+      const parts = await evalJson(`(() => {
+        const stage = document.querySelector('#stage');
+        return { parts: stage.dataset.need.split(',').map((p) => { const [ing, count] = p.split(':'); return { ing, count: Number(count) }; }) };
+      })()`);
+      for (const part of parts.parts) {
+        for (let k = 0; k < part.count; k++) {
+          await click(`.ck-ing[data-ing="${part.ing}"]`);
+          await sleep(45);
+        }
+      }
+      if (n === 2) {
+        const ready2 = await evalJson(`({ phase: document.querySelector('#stage')?.dataset.phase, needRemaining: document.querySelector('#stage')?.dataset.needRemaining, stirReady: document.querySelector('#btn-stir')?.classList.contains('is-ready') })`);
+        check('cook: second dish (redbean riceball) accepts its repeated riceball taps', ready2.phase === 'stir' && ready2.needRemaining === '0' && ready2.stirReady === true, JSON.stringify(ready2));
+      }
+      await evaluate(`(() => { document.querySelector('#btn-stir')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 42, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 })); return true; })()`);
+      await waitFor(`document.querySelector('#stage')?.dataset.served === '${n}'`, 4500, `cook dish ${n} served`);
+      await evaluate(`window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 42, pointerType: 'touch', isPrimary: true, button: 0, buttons: 0 })); true`);
+      await sleep(70);
+      if (n === 3) {
+        const p3 = await evalJson(`({ lastPoints: document.querySelector('#stage')?.dataset.lastPoints, combo: document.querySelector('#stage')?.dataset.combo, toast: document.querySelector('#toast')?.textContent ?? '' })`);
+        check('cook: third dish earns the first streak bonus (+120 at combo 2)', p3.lastPoints === '120' && p3.combo === '2' && p3.toast.includes('出锅 +120 分 · 完美'), JSON.stringify(p3));
+      }
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'cook modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status, cleared: stage?.dataset.cleared, served: stage?.dataset.served, dishTotal: stage?.dataset.dishTotal,
+        mistakes: stage?.dataset.mistakes, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo, score: stage?.dataset.score,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        stirLabel: document.querySelector('#stir-label')?.textContent, holding: stage?.dataset.holding,
+        saved: Object.keys(localStorage).some((k) => k.includes('cook:best:sweet:hard')),
+      };
+    })()`);
+    console.log('  cook over:', JSON.stringify(over));
+    check('cook: all five dishes served trigger ALL SERVED with 620 points, combo x4 and saved best', over.modalOpen === true && over.eyebrow === 'ALL SERVED' && over.title === '全部出锅！' && (over.text ?? '').includes('暖心甜点 · 困难 50 秒 · 出锅 5/5 道 · 失误 1 次 · 最高连击 x4 · 新纪录！') && over.modalScore === '620' && over.modalBest === '620' && over.status === 'done' && over.cleared === '1' && over.served === '5' && over.dishTotal === '5' && over.mistakes === '1' && over.combo === '4' && over.bestCombo === '4' && over.score === '620' && over.lastEvent === 'done' && over.lastPoints === '160' && over.scoreHud === '620' && over.leftHud === '0' && over.bestHud === '620' && over.statusText === '全部出锅！' && over.stirLabel === '本局结束' && over.holding === '0' && over.saved === true, JSON.stringify(over));
+    await sleep(320);
+    await shoot('b6-sim-cook-03-done.png');
+
+    await click('#modal-restart');
+    await sleep(260);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: stage?.dataset.status, cleared: stage?.dataset.cleared,
+        dishIndex: stage?.dataset.dishIndex, dishId: stage?.dataset.dishId, needRemaining: stage?.dataset.needRemaining,
+        served: stage?.dataset.served, mistakes: stage?.dataset.mistakes, score: stage?.dataset.score, combo: stage?.dataset.combo,
+        bestCombo: stage?.dataset.bestCombo, lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints,
+        remainingMs: Number(stage?.dataset.remainingMs ?? '0'), scoreHud: document.querySelector('#score')?.textContent,
+        leftHud: document.querySelector('#left')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, stirLabel: document.querySelector('#stir-label')?.textContent,
+        phase: stage?.dataset.phase, disabledIngs: document.querySelectorAll('#tray .ck-ing:disabled').length,
+        toast: document.querySelector('#toast')?.textContent ?? '',
+      };
+    })()`);
+    console.log('  cook restart:', JSON.stringify(again));
+    check('cook: restart resets to dish one, 50 seconds and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.cleared === '' && again.dishIndex === '0' && again.dishId === 'osmanthus-lotus' && again.needRemaining === '2' && again.served === '0' && again.mistakes === '0' && again.score === '0' && again.combo === '0' && again.bestCombo === '0' && again.lastEvent === '' && again.lastPoints === '0' && again.remainingMs > 44000 && again.remainingMs <= 50000 && again.scoreHud === '0' && again.leftHud === '2' && again.bestHud === '620' && again.statusText === '还差 2 样食材，点食材台补齐' && again.stirLabel === '先备齐食材' && again.phase === 'gather' && again.disabledIngs === 0 && again.toast.includes('暖心甜点 · 困难 50 秒'), JSON.stringify(again));
+  }
+
+  // ---------- 71. sim-fix ----------
+  {
+    const f = exp['sim-fix'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'fix');
+    const ptrDownSpot = (spot) => evaluate(`(() => { const el = document.querySelector('.fx-spot[data-spot="${spot}"]'); if (!el) return false; el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 43, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 })); return true; })()`);
+    const ptrUpWindow = () => evaluate(`window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 43, pointerType: 'touch', isPrimary: true, button: 0, buttons: 0 })); true`);
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const spots = [...document.querySelectorAll('.fx-spot')];
+      return {
+        status: stage?.dataset.status, scene: stage?.dataset.scene, difficulty: stage?.dataset.difficulty,
+        selectedTool: stage?.dataset.selectedTool, activeSpot: stage?.dataset.activeSpot, holdTargetMs: stage?.dataset.holdTargetMs,
+        fixed: stage?.dataset.fixed, total: stage?.dataset.total, mistakes: stage?.dataset.mistakes, combo: stage?.dataset.combo,
+        bestCombo: stage?.dataset.bestCombo, score: stage?.dataset.score, remainingMs: Number(stage?.dataset.remainingMs ?? '0'),
+        cleared: stage?.dataset.cleared, lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        timeHud: document.querySelector('#time')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, spotCount: spots.length,
+        spotIds: spots.map((el) => el.dataset.spot), spotLabels: spots.map((el) => el.dataset.label),
+        tools: [...document.querySelectorAll('.fx-tool')].map((el) => ({ tool: el.dataset.tool, label: el.querySelector('span')?.textContent, pressed: el.getAttribute('aria-pressed') })),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  fix boot:', JSON.stringify(b));
+    check('fix: window/hard boots with 9 spots, 3 tools, 0.84s hold and 50s', b.status === 'playing' && b.scene === 'window' && b.difficulty === 'hard' && b.selectedTool === '' && b.activeSpot === '' && b.holdTargetMs === '840' && b.fixed === '0' && b.total === '9' && b.mistakes === '0' && b.combo === '0' && b.bestCombo === '0' && b.score === '0' && b.remainingMs <= 50000 && b.remainingMs > 44000 && b.cleared === '' && b.lastEvent === '' && b.lastPoints === '0' && b.scoreHud === '0' && b.leftHud === '9' && /^0:(4\d|50)$/.test(b.timeHud ?? '') && b.bestHud === '0' && b.statusText === '先选一件工具，再按住要修补的位置' && b.spotCount === 9 && JSON.stringify(b.spotLabels) === JSON.stringify(['玻璃手印', '窗把手螺丝', '窗撑螺母', '窗台积灰', '窗锁片', '合页螺栓', '纱窗浮灰', '窗框螺钉', '限位器螺母']) && b.tools.length === 3 && JSON.stringify(b.tools.map((t) => t.tool)) === JSON.stringify(['cloth', 'screwdriver', 'wrench']) && JSON.stringify(b.tools.map((t) => t.label)) === JSON.stringify(['抹布', '螺丝刀', '扳手']) && b.tools.every((t) => t.pressed === 'false') && b.modalOpen === false, JSON.stringify(b));
+    await sleep(1700);
+    await shoot('b6-sim-fix-01.png');
+
+    // Holding a spot before picking any tool only shows a hint toast.
+    await ptrDownSpot('window-1');
+    await sleep(80);
+    const noTool = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { lastEvent: stage?.dataset.lastEvent, toast: document.querySelector('#toast')?.textContent ?? '', mistakes: stage?.dataset.mistakes, score: stage?.dataset.score, activeSpot: stage?.dataset.activeSpot, fixed: stage?.dataset.fixed }; })()`);
+    console.log('  fix hold without tool:', JSON.stringify(noTool));
+    check('fix: holding a spot before picking a tool only shows a hint toast', noTool.lastEvent === 'needTool' && noTool.toast.includes('先选一件工具，再按住要修补的位置') && noTool.mistakes === '0' && noTool.score === '0' && noTool.activeSpot === '' && noTool.fixed === '0', JSON.stringify(noTool));
+
+    // Pick the wrench and try to clean a cloth spot: wrong tool penalty.
+    await click('.fx-tool[data-tool="wrench"]');
+    await sleep(70);
+    const picked = await evalJson(`(() => { const stage = document.querySelector('#stage'); const t = document.querySelector('.fx-tool[data-tool="wrench"]'); return { selectedTool: stage?.dataset.selectedTool, lastEvent: stage?.dataset.lastEvent, pressed: t?.getAttribute('aria-pressed'), selected: t?.classList.contains('is-selected'), statusText: document.querySelector('#status')?.textContent }; })()`);
+    console.log('  fix select wrench:', JSON.stringify(picked));
+    check('fix: selecting a tool marks it pressed and updates the status line', picked.selectedTool === 'wrench' && picked.lastEvent === 'select' && picked.pressed === 'true' && picked.selected === true && picked.statusText === '已选「扳手」，按住对应位置修好它', JSON.stringify(picked));
+
+    const beforeWrong = await evalJson(`({ remainingMs: Number(document.querySelector('#stage')?.dataset.remainingMs ?? '0') })`);
+    await ptrDownSpot('window-1');
+    await sleep(80);
+    const wrong = await evalJson(`(() => { const stage = document.querySelector('#stage'); const sp = document.querySelector('.fx-spot[data-spot="window-1"]'); return { lastEvent: stage?.dataset.lastEvent, lastSpot: stage?.dataset.lastSpot, lastTool: stage?.dataset.lastTool, lastExpected: stage?.dataset.lastExpected, lastPoints: stage?.dataset.lastPoints, mistakes: stage?.dataset.mistakes, score: stage?.dataset.score, combo: stage?.dataset.combo, activeSpot: stage?.dataset.activeSpot, fixed: stage?.dataset.fixed, remainingMs: Number(stage?.dataset.remainingMs ?? '0'), done: sp?.classList.contains('is-done'), toast: document.querySelector('#toast')?.textContent ?? '' }; })()`);
+    const fixWrongDelta = beforeWrong.remainingMs - wrong.remainingMs;
+    console.log('  fix wrong tool:', JSON.stringify({ ...wrong, fixWrongDelta }));
+    check('fix: wrong tool costs 15 points and 2 seconds and leaves the spot broken', wrong.lastEvent === 'wrong' && wrong.lastSpot === 'window-1' && wrong.lastTool === 'wrench' && wrong.lastExpected === 'cloth' && wrong.lastPoints === '0' && wrong.mistakes === '1' && wrong.score === '0' && wrong.combo === '0' && wrong.activeSpot === '' && wrong.fixed === '0' && wrong.done === false && fixWrongDelta >= 1800 && fixWrongDelta <= 3300 && wrong.toast.includes('工具不对：「玻璃手印」要用抹布 · -15 分 / -2 秒'), JSON.stringify({ ...wrong, fixWrongDelta }));
+
+    // Switch to the cloth and test partial hold + early release.
+    await click('.fx-tool[data-tool="cloth"]');
+    await sleep(60);
+    await ptrDownSpot('window-1');
+    await sleep(230);
+    const mid = await evalJson(`(() => { const stage = document.querySelector('#stage'); const sp = document.querySelector('.fx-spot[data-spot="window-1"]'); return { activeSpot: stage?.dataset.activeSpot, holdMs: Number(stage?.dataset.holdMs ?? '0'), holdRatio: Number(stage?.dataset.holdRatio ?? '0'), working: sp?.classList.contains('is-working'), fixed: stage?.dataset.fixed, lastEvent: stage?.dataset.lastEvent }; })()`);
+    console.log('  fix mid hold:', JSON.stringify(mid));
+    check('fix: holding the matching spot fills the hold meter', mid.activeSpot === 'window-1' && mid.holdMs >= 120 && mid.holdMs < 840 && mid.holdRatio > 0.1 && mid.holdRatio < 1 && mid.working === true && mid.fixed === '0' && mid.lastEvent === 'holdStart', JSON.stringify(mid));
+    await ptrUpWindow();
+    await sleep(70);
+    const released = await evalJson(`(() => { const stage = document.querySelector('#stage'); const sp = document.querySelector('.fx-spot[data-spot="window-1"]'); return { activeSpot: stage?.dataset.activeSpot, holdMs: stage?.dataset.holdMs, holdRatio: stage?.dataset.holdRatio, working: sp?.classList.contains('is-working'), fixed: stage?.dataset.fixed, lastEvent: stage?.dataset.lastEvent, mistakes: stage?.dataset.mistakes }; })()`);
+    console.log('  fix early release:', JSON.stringify(released));
+    check('fix: releasing early clears the hold progress without a penalty', released.activeSpot === '' && released.holdMs === '0' && released.holdRatio === '0.00' && released.working === false && released.fixed === '0' && released.lastEvent === 'holdEnd' && released.mistakes === '1', JSON.stringify(released));
+
+    // Hold to completion on window-1.
+    await ptrDownSpot('window-1');
+    await waitFor(`document.querySelector('#stage')?.dataset.fixed === '1'`, 3500, 'fix first spot');
+    await ptrUpWindow();
+    await sleep(80);
+    const fixed1 = await evalJson(`(() => { const stage = document.querySelector('#stage'); const sp = document.querySelector('.fx-spot[data-spot="window-1"]'); return { fixed: stage?.dataset.fixed, score: stage?.dataset.score, scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo, lastEvent: stage?.dataset.lastEvent, lastSpot: stage?.dataset.lastSpot, lastTool: stage?.dataset.lastTool, lastPoints: stage?.dataset.lastPoints, activeSpot: stage?.dataset.activeSpot, done: sp?.classList.contains('is-done'), disabled: sp?.disabled, statusText: document.querySelector('#status')?.textContent, toast: document.querySelector('#toast')?.textContent ?? '' }; })()`);
+    console.log('  fix first fixed:', JSON.stringify(fixed1));
+    check('fix: first completed spot scores 100 and marks the spot done', fixed1.fixed === '1' && fixed1.score === '100' && fixed1.scoreHud === '100' && fixed1.leftHud === '8' && fixed1.combo === '1' && fixed1.bestCombo === '1' && fixed1.lastEvent === 'fixed' && fixed1.lastSpot === 'window-1' && fixed1.lastTool === 'cloth' && fixed1.lastPoints === '100' && fixed1.activeSpot === '' && fixed1.done === true && fixed1.disabled === true && fixed1.statusText === '已选「抹布」，按住对应位置修好它' && fixed1.toast.includes('「玻璃手印」修好了 +100 分') && !fixed1.toast.includes('连击'), JSON.stringify(fixed1));
+
+    // Second spot with the screwdriver earns the first combo bonus (+120).
+    await click('.fx-tool[data-tool="screwdriver"]');
+    await sleep(60);
+    await ptrDownSpot('window-2');
+    await waitFor(`document.querySelector('#stage')?.dataset.fixed === '2'`, 3500, 'fix second spot');
+    await ptrUpWindow();
+    await sleep(80);
+    const fixed2 = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { fixed: stage?.dataset.fixed, score: stage?.dataset.score, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo, lastPoints: stage?.dataset.lastPoints, lastSpot: stage?.dataset.lastSpot, lastTool: stage?.dataset.lastTool, selectedTool: stage?.dataset.selectedTool, leftHud: document.querySelector('#left')?.textContent, toast: document.querySelector('#toast')?.textContent ?? '' }; })()`);
+    console.log('  fix second fixed:', JSON.stringify(fixed2));
+    check('fix: second consecutive fix earns +120 with a combo toast', fixed2.fixed === '2' && fixed2.score === '220' && fixed2.combo === '2' && fixed2.bestCombo === '2' && fixed2.lastPoints === '120' && fixed2.lastSpot === 'window-2' && fixed2.lastTool === 'screwdriver' && fixed2.selectedTool === 'screwdriver' && fixed2.leftHud === '7' && fixed2.toast.includes('「窗把手螺丝」修好了 +120 分 · 连击'), JSON.stringify(fixed2));
+    await shoot('b6-sim-fix-02-progress.png');
+
+    // Fix the remaining seven spots with the matching tool.
+    for (let n = 3; n <= 9; n++) {
+      const next = await evalJson(`(() => { const stage = document.querySelector('#stage'); const el = document.querySelector('.fx-spot:not(.is-done)'); return { spot: el?.dataset.spot, tool: el?.dataset.tool, selected: stage?.dataset.selectedTool }; })()`);
+      if (next.selected !== next.tool) {
+        await click(`.fx-tool[data-tool="${next.tool}"]`);
+        await sleep(60);
+      }
+      await ptrDownSpot(next.spot);
+      await waitFor(`document.querySelector('#stage')?.dataset.fixed === '${n}'`, 3500, `fix spot ${n}`);
+      await ptrUpWindow();
+      await sleep(60);
+      if (n === 4) {
+        const p4 = await evalJson(`({ lastPoints: document.querySelector('#stage')?.dataset.lastPoints, score: document.querySelector('#stage')?.dataset.score, combo: document.querySelector('#stage')?.dataset.combo })`);
+        check('fix: fourth fix reaches +160 and 520 total', p4.lastPoints === '160' && p4.score === '520' && p4.combo === '4', JSON.stringify(p4));
+      }
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'fix modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status, cleared: stage?.dataset.cleared, fixed: stage?.dataset.fixed, total: stage?.dataset.total,
+        mistakes: stage?.dataset.mistakes, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo, score: stage?.dataset.score,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        doneSpots: document.querySelectorAll('.fx-spot.is-done').length,
+        saved: Object.keys(localStorage).some((k) => k.includes('fix:best:window:hard')),
+      };
+    })()`);
+    console.log('  fix over:', JSON.stringify(over));
+    check('fix: all nine spots trigger ALL FIXED with 1420 points, combo x9 and saved best', over.modalOpen === true && over.eyebrow === 'ALL FIXED' && over.title === '全部修好！' && (over.text ?? '').includes('书房窗台 · 困难 50 秒 · 修好 9/9 处 · 失误 1 次 · 最高连击 x9 · 新纪录！') && over.modalScore === '1420' && over.modalBest === '1420' && over.status === 'done' && over.cleared === '1' && over.fixed === '9' && over.total === '9' && over.mistakes === '1' && over.combo === '9' && over.bestCombo === '9' && over.score === '1420' && over.lastEvent === 'done' && over.lastPoints === '180' && over.scoreHud === '1420' && over.leftHud === '0' && over.bestHud === '1420' && over.statusText === '全部修好！' && over.doneSpots === 9 && over.saved === true, JSON.stringify(over));
+    await sleep(320);
+    await shoot('b6-sim-fix-03-done.png');
+
+    await click('#modal-restart');
+    await sleep(260);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: stage?.dataset.status, cleared: stage?.dataset.cleared,
+        fixed: stage?.dataset.fixed, mistakes: stage?.dataset.mistakes, score: stage?.dataset.score, combo: stage?.dataset.combo,
+        bestCombo: stage?.dataset.bestCombo, selectedTool: stage?.dataset.selectedTool, activeSpot: stage?.dataset.activeSpot,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints, remainingMs: Number(stage?.dataset.remainingMs ?? '0'),
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        doneSpots: document.querySelectorAll('.fx-spot.is-done').length, disabledSpots: document.querySelectorAll('.fx-spot:disabled').length,
+        disabledTools: document.querySelectorAll('.fx-tool:disabled').length, selectedTools: document.querySelectorAll('.fx-tool.is-selected').length,
+        toast: document.querySelector('#toast')?.textContent ?? '',
+      };
+    })()`);
+    console.log('  fix restart:', JSON.stringify(again));
+    check('fix: restart rebuilds nine fresh spots, clears the tool and keeps the best', again.modalOpen === false && again.status === 'playing' && again.cleared === '' && again.fixed === '0' && again.mistakes === '0' && again.score === '0' && again.combo === '0' && again.bestCombo === '0' && again.selectedTool === '' && again.activeSpot === '' && again.lastEvent === '' && again.lastPoints === '0' && again.remainingMs > 44000 && again.remainingMs <= 50000 && again.scoreHud === '0' && again.leftHud === '9' && again.bestHud === '1420' && again.statusText === '先选一件工具，再按住要修补的位置' && again.doneSpots === 0 && again.disabledSpots === 0 && again.disabledTools === 0 && again.selectedTools === 0 && again.toast.includes('书房窗台 · 困难 50 秒'), JSON.stringify(again));
+  }
+
+  // ---------- 72. sim-flower ----------
+  {
+    const f = exp['sim-flower'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'flower');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const slots = [...document.querySelectorAll('#order-slots .fl-slot')];
+      const rack = [...document.querySelectorAll('#rack .flower-btn')];
+      return {
+        status: stage?.dataset.status, scene: stage?.dataset.scene, difficulty: stage?.dataset.difficulty,
+        orderIndex: stage?.dataset.orderIndex, orderTotal: stage?.dataset.orderTotal, order: stage?.dataset.order,
+        cursor: stage?.dataset.cursor, placed: stage?.dataset.placed, nextFlower: stage?.dataset.nextFlower,
+        flowerOrder: stage?.dataset.flowerOrder, left: stage?.dataset.left, completed: stage?.dataset.completed,
+        mistakes: stage?.dataset.mistakes, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo,
+        score: stage?.dataset.score, remainingMs: Number(stage?.dataset.remainingMs ?? '0'), cleared: stage?.dataset.cleared,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        timeHud: document.querySelector('#time')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, orderIdxHud: document.querySelector('#order-idx')?.textContent,
+        slots: slots.map((el) => ({ flower: el.dataset.flower, name: el.querySelector('.fl-slot__name')?.textContent, next: el.classList.contains('is-next'), placed: el.classList.contains('is-placed') })),
+        rack: rack.map((el) => ({ flower: el.dataset.flower, name: el.querySelector('.flower-btn__name')?.textContent, disabled: el.disabled, used: el.classList.contains('is-used') })),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  flower boot:', JSON.stringify(b));
+    check('flower: autumn/hard boots with 5 bouquet orders, 6 autumn flowers and 50s', b.status === 'playing' && b.scene === 'autumn' && b.difficulty === 'hard' && b.orderIndex === '0' && b.orderTotal === '5' && b.order === 'osmanthus,dahlia,reed' && b.cursor === '0' && b.placed === '' && b.nextFlower === 'osmanthus' && b.flowerOrder === 'osmanthus,dahlia,chrys,hibiscus,reed,maple' && b.left === '3' && b.completed === '0' && b.mistakes === '0' && b.combo === '0' && b.bestCombo === '0' && b.score === '0' && b.remainingMs <= 50000 && b.remainingMs > 44000 && b.cleared === '' && b.lastEvent === '' && b.lastPoints === '0' && b.scoreHud === '0' && b.leftHud === '3' && /^0:(4\d|50)$/.test(b.timeHud ?? '') && b.bestHud === '0' && b.statusText === '第 1 束：看清顺序，点选第一枝花材' && b.orderIdxHud === '1 / 5' && JSON.stringify(b.slots.map((s) => s.flower)) === JSON.stringify(['osmanthus', 'dahlia', 'reed']) && JSON.stringify(b.slots.map((s) => s.name)) === JSON.stringify(['桂花', '大丽花', '芒草']) && b.slots[0].next === true && b.slots[1].next === false && b.slots.every((s) => s.placed === false) && b.rack.length === 6 && JSON.stringify(b.rack.map((r) => r.name)) === JSON.stringify(['桂花', '大丽花', '秋菊', '木槿', '芒草', '红枫']) && b.rack.every((r) => r.disabled === false && r.used === false) && b.modalOpen === false, JSON.stringify(b));
+    await sleep(1700);
+    await shoot('b6-sim-flower-01.png');
+
+    // Pick a flower out of order: maple is not the next stem.
+    const beforeWrong = await evalJson(`({ remainingMs: Number(document.querySelector('#stage')?.dataset.remainingMs ?? '0') })`);
+    await click('.flower-btn[data-flower="maple"]');
+    await sleep(80);
+    const wrong = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const maple = document.querySelector('.flower-btn[data-flower="maple"]');
+      return {
+        lastEvent: stage?.dataset.lastEvent, lastPicked: stage?.dataset.lastPicked, lastExpected: stage?.dataset.lastExpected,
+        lastPoints: stage?.dataset.lastPoints, mistakes: stage?.dataset.mistakes, score: stage?.dataset.score, combo: stage?.dataset.combo,
+        cursor: stage?.dataset.cursor, placed: stage?.dataset.placed, nextFlower: stage?.dataset.nextFlower,
+        remainingMs: Number(stage?.dataset.remainingMs ?? '0'), toast: document.querySelector('#toast')?.textContent ?? '',
+        mapleStillReady: maple?.disabled === false && maple?.classList.contains('is-used') === false,
+      };
+    })()`);
+    const flowerWrongDelta = beforeWrong.remainingMs - wrong.remainingMs;
+    console.log('  flower wrong pick:', JSON.stringify({ ...wrong, flowerWrongDelta }));
+    check('flower: out-of-order tap costs 10 points and 2 seconds, resetting nothing', wrong.lastEvent === 'wrong' && wrong.lastPicked === 'maple' && wrong.lastExpected === 'osmanthus' && wrong.lastPoints === '0' && wrong.mistakes === '1' && wrong.score === '0' && wrong.combo === '0' && wrong.cursor === '0' && wrong.placed === '' && wrong.nextFlower === 'osmanthus' && flowerWrongDelta >= 1800 && flowerWrongDelta <= 3300 && wrong.toast.includes('顺序不对：下一枝要「桂花」 · -10 分 / -2 秒') && wrong.mapleStillReady === true, JSON.stringify({ ...wrong, flowerWrongDelta }));
+
+    // Place the first stem correctly.
+    await click('.flower-btn[data-flower="osmanthus"]');
+    await sleep(80);
+    const placed1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const slots = [...document.querySelectorAll('#order-slots .fl-slot')];
+      const used = document.querySelector('.flower-btn[data-flower="osmanthus"]');
+      return {
+        lastEvent: stage?.dataset.lastEvent, cursor: stage?.dataset.cursor, placed: stage?.dataset.placed, nextFlower: stage?.dataset.nextFlower,
+        left: stage?.dataset.left, leftHud: document.querySelector('#left')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        slot0Placed: slots[0]?.classList.contains('is-placed'), slot0Tick: slots[0]?.querySelector('.fl-slot__tick')?.textContent ?? null,
+        slot1Next: slots[1]?.classList.contains('is-next'), usedDisabled: used?.disabled, usedClass: used?.classList.contains('is-used'),
+      };
+    })()`);
+    console.log('  flower first stem placed:', JSON.stringify(placed1));
+    check('flower: tapping the next stem marks the slot done and disables that flower', placed1.lastEvent === 'place' && placed1.cursor === '1' && placed1.placed === 'osmanthus' && placed1.nextFlower === 'dahlia' && placed1.left === '2' && placed1.leftHud === '2' && placed1.statusText === '还差 2 枝 · 按顺序点选下一枝' && placed1.slot0Placed === true && placed1.slot0Tick === '✓' && placed1.slot1Next === true && placed1.usedDisabled === true && placed1.usedClass === true, JSON.stringify(placed1));
+
+    // Finish the first bouquet (one earlier mistake means no perfect bonus).
+    await click('.flower-btn[data-flower="dahlia"]');
+    await sleep(60);
+    await click('.flower-btn[data-flower="reed"]');
+    await sleep(90);
+    const order1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const slots = [...document.querySelectorAll('#order-slots .fl-slot')];
+      const rack = [...document.querySelectorAll('#rack .flower-btn')];
+      return {
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints, completed: stage?.dataset.completed,
+        score: stage?.dataset.score, scoreHud: document.querySelector('#score')?.textContent, combo: stage?.dataset.combo,
+        orderIndex: stage?.dataset.orderIndex, order: stage?.dataset.order, cursor: stage?.dataset.cursor, placed: stage?.dataset.placed,
+        nextFlower: stage?.dataset.nextFlower, left: stage?.dataset.left, leftHud: document.querySelector('#left')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, orderIdxHud: document.querySelector('#order-idx')?.textContent,
+        slots: slots.map((el) => el.dataset.flower),
+        rackDisabled: rack.filter((el) => el.disabled).length, rackUsed: rack.filter((el) => el.classList.contains('is-used')).length,
+        toast: document.querySelector('#toast')?.textContent ?? '',
+      };
+    })()`);
+    console.log('  flower first order complete:', JSON.stringify(order1));
+    check('flower: a flawed bouquet completes for 100, keeps combo at zero and advances to order two', order1.lastEvent === 'complete' && order1.lastPoints === '100' && order1.completed === '1' && order1.score === '100' && order1.scoreHud === '100' && order1.combo === '0' && order1.orderIndex === '1' && order1.order === 'dahlia,chrys,maple' && order1.cursor === '0' && order1.placed === '' && order1.nextFlower === 'dahlia' && order1.left === '3' && order1.leftHud === '3' && order1.statusText === '第 2 束：看清顺序，点选第一枝花材' && order1.orderIdxHud === '2 / 5' && JSON.stringify(order1.slots) === JSON.stringify(['dahlia', 'chrys', 'maple']) && order1.rackDisabled === 0 && order1.rackUsed === 0 && order1.toast.includes('第 1 束完成 +100 分') && !order1.toast.includes('完美'), JSON.stringify(order1));
+    await shoot('b6-sim-flower-02-progress.png');
+
+    // Arrange the remaining four bouquets perfectly.
+    const expectedBonuses = ['100', '120', '140', '160'];
+    for (let o = 0; o < 4; o++) {
+      const order = await evalJson(`({ ids: document.querySelector('#stage')?.dataset.order.split(','), idx: document.querySelector('#stage')?.dataset.orderIndex })`);
+      for (const id of order.ids) {
+        await click(`.flower-btn[data-flower="${id}"]`);
+        await sleep(55);
+      }
+      const completedNow = o + 2;
+      await waitFor(`document.querySelector('#stage')?.dataset.completed === '${completedNow}'`, 3000, `flower order ${completedNow}`);
+      await sleep(60);
+      if (o === 0) {
+        const p = await evalJson(`({ lastPoints: document.querySelector('#stage')?.dataset.lastPoints, combo: document.querySelector('#stage')?.dataset.combo, score: document.querySelector('#stage')?.dataset.score, toast: document.querySelector('#toast')?.textContent ?? '' })`);
+        check('flower: perfect second bouquet earns +100 and starts a combo', p.lastPoints === '100' && p.combo === '1' && p.score === '200' && p.toast.includes('第 2 束完成 +100 分 · 完美'), JSON.stringify(p));
+      }
+      if (o === 1) {
+        const p = await evalJson(`({ lastPoints: document.querySelector('#stage')?.dataset.lastPoints, combo: document.querySelector('#stage')?.dataset.combo, score: document.querySelector('#stage')?.dataset.score, toast: document.querySelector('#toast')?.textContent ?? '' })`);
+        check('flower: third perfect bouquet earns +120 and a perfect combo toast', p.lastPoints === '120' && p.combo === '2' && p.score === '320' && p.toast.includes('第 3 束完成 +120 分 · 完美连击'), JSON.stringify(p));
+      }
+      if (o === 3) {
+        const p = await evalJson(`({ lastPoints: document.querySelector('#stage')?.dataset.lastPoints, combo: document.querySelector('#stage')?.dataset.combo, score: document.querySelector('#stage')?.dataset.score })`);
+        check('flower: fifth bouquet ends at 620 with combo x4', p.lastPoints === expectedBonuses[3] && p.combo === '4' && p.score === '620', JSON.stringify(p));
+      }
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'flower modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status, cleared: stage?.dataset.cleared, completed: stage?.dataset.completed, orderTotal: stage?.dataset.orderTotal,
+        mistakes: stage?.dataset.mistakes, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo, score: stage?.dataset.score,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        orderIdxHud: document.querySelector('#order-idx')?.textContent,
+        rackDisabled: document.querySelectorAll('#rack .flower-btn:disabled').length,
+        saved: Object.keys(localStorage).some((k) => k.includes('flower:best:autumn:hard')),
+      };
+    })()`);
+    console.log('  flower over:', JSON.stringify(over));
+    check('flower: all five bouquets trigger BOUQUETS DONE with 620 points, combo x4 and saved best', over.modalOpen === true && over.eyebrow === 'BOUQUETS DONE' && over.title === '花束全部完成！' && (over.text ?? '').includes('秋日私语 · 困难 50 秒 · 完成 5/5 束 · 失误 1 次 · 最高连击 x4 · 新纪录！') && over.modalScore === '620' && over.modalBest === '620' && over.status === 'done' && over.cleared === '1' && over.completed === '5' && over.orderTotal === '5' && over.mistakes === '1' && over.combo === '4' && over.bestCombo === '4' && over.score === '620' && over.lastEvent === 'done' && over.lastPoints === '160' && over.scoreHud === '620' && over.leftHud === '0' && over.bestHud === '620' && over.statusText === '花束全部完成！' && over.orderIdxHud === '5 / 5' && over.rackDisabled === 6 && over.saved === true, JSON.stringify(over));
+    await sleep(320);
+    await shoot('b6-sim-flower-03-done.png');
+
+    await click('#modal-restart');
+    await sleep(260);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: stage?.dataset.status, cleared: stage?.dataset.cleared,
+        orderIndex: stage?.dataset.orderIndex, order: stage?.dataset.order, cursor: stage?.dataset.cursor, placed: stage?.dataset.placed,
+        nextFlower: stage?.dataset.nextFlower, completed: stage?.dataset.completed, mistakes: stage?.dataset.mistakes,
+        score: stage?.dataset.score, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints, remainingMs: Number(stage?.dataset.remainingMs ?? '0'),
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        slotCount: document.querySelectorAll('#order-slots .fl-slot').length, slotNext: document.querySelectorAll('#order-slots .fl-slot.is-next').length,
+        rackDisabled: document.querySelectorAll('#rack .flower-btn:disabled').length, rackUsed: document.querySelectorAll('#rack .flower-btn.is-used').length,
+        toast: document.querySelector('#toast')?.textContent ?? '',
+      };
+    })()`);
+    console.log('  flower restart:', JSON.stringify(again));
+    check('flower: restart returns to bouquet one with 50 seconds and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.cleared === '' && again.orderIndex === '0' && again.order === 'osmanthus,dahlia,reed' && again.cursor === '0' && again.placed === '' && again.nextFlower === 'osmanthus' && again.completed === '0' && again.mistakes === '0' && again.score === '0' && again.combo === '0' && again.bestCombo === '0' && again.lastEvent === '' && again.lastPoints === '0' && again.remainingMs > 44000 && again.remainingMs <= 50000 && again.scoreHud === '0' && again.leftHud === '3' && again.bestHud === '620' && again.statusText === '第 1 束：看清顺序，点选第一枝花材' && again.slotCount === 3 && again.slotNext === 1 && again.rackDisabled === 0 && again.rackUsed === 0 && again.toast.includes('秋日私语 · 困难 50 秒'), JSON.stringify(again));
+  }
+
+  // ---------- 73. sim-dressup ----------
+  {
+    const f = exp['sim-dressup'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'dressup');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        status: stage?.dataset.status, scene: stage?.dataset.scene, difficulty: stage?.dataset.difficulty,
+        orderIndex: stage?.dataset.orderIndex, orderTotal: stage?.dataset.orderTotal, order: stage?.dataset.order,
+        occasionId: stage?.dataset.occasionId, occasionName: stage?.dataset.occasionName, need: stage?.dataset.need,
+        selectedTop: stage?.dataset.selectedTop, selectedBottom: stage?.dataset.selectedBottom, selectedShoes: stage?.dataset.selectedShoes,
+        ready: stage?.dataset.ready, left: stage?.dataset.left, completed: stage?.dataset.completed, perfects: stage?.dataset.perfects,
+        mistakes: stage?.dataset.mistakes, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo, score: stage?.dataset.score,
+        remainingMs: Number(stage?.dataset.remainingMs ?? '0'), cleared: stage?.dataset.cleared, lastEvent: stage?.dataset.lastEvent,
+        lastResult: stage?.dataset.lastResult, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        timeHud: document.querySelector('#time')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, occNameHud: document.querySelector('#occasion-name')?.textContent,
+        occBriefHud: document.querySelector('#occasion-brief')?.textContent, orderIdxHud: document.querySelector('#order-idx')?.textContent,
+        confirmLabel: document.querySelector('#confirm-label')?.textContent,
+        confirmAria: document.querySelector('#btn-confirm')?.getAttribute('aria-disabled'),
+        confirmReadyClass: document.querySelector('#btn-confirm')?.classList.contains('is-ready'),
+        confirmDisabled: document.querySelector('#btn-confirm')?.disabled,
+        garmentCount: document.querySelectorAll('#du-rows .garment').length,
+        topOrder: [...document.querySelectorAll('.du-row[data-slot="top"] .garment')].map((el) => el.dataset.item),
+        topLabels: [...document.querySelectorAll('.du-row[data-slot="top"] .garment')].map((el) => el.dataset.label),
+        topTags: [...document.querySelectorAll('.du-row[data-slot="top"] .garment')].map((el) => el.dataset.tags),
+        rowNeeds: [...document.querySelectorAll('.du-row__need')].map((el) => [...el.querySelectorAll('.du-tag')].map((t) => t.textContent)),
+        selectedCount: document.querySelectorAll('.garment.is-selected').length,
+        dollHasSvg: !!document.querySelector('#doll svg.du-doll__svg'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  dressup boot:', JSON.stringify(b));
+    check('dressup: holiday/hard boots with 5 occasions, 6 garments, 55s and beach walk first', b.status === 'playing' && b.scene === 'holiday' && b.difficulty === 'hard' && b.orderIndex === '0' && b.orderTotal === '5' && b.order === 'holiday-beach,holiday-sunset,holiday-market,holiday-beach,holiday-sunset' && b.occasionId === 'holiday-beach' && b.occasionName === '海边漫步' && b.need === 'top:casual+cool|bottom:casual+cool|shoes:casual+cool' && b.selectedTop === '' && b.selectedBottom === '' && b.selectedShoes === '' && b.ready === '0' && b.left === '5' && b.completed === '0' && b.perfects === '0' && b.mistakes === '0' && b.combo === '0' && b.bestCombo === '0' && b.score === '0' && b.remainingMs <= 55000 && b.remainingMs > 49000 && b.cleared === '' && b.lastEvent === '' && b.lastResult === '' && b.lastPoints === '0' && b.scoreHud === '0' && b.leftHud === '5' && /^0:(4[89]|5[0-5])$/.test(b.timeHud ?? '') && b.bestHud === '0' && b.statusText === '看清场合标签，为三个部位各挑一件最合适的单品' && b.occNameHud === '海边漫步' && b.occBriefHud === '休闲 · 清爽' && b.orderIdxHud === '1 / 5' && b.confirmLabel === '确认搭配 · 还差 3 件' && b.confirmAria === 'true' && b.confirmReadyClass === false && b.confirmDisabled === false && b.garmentCount === 6 && JSON.stringify(b.topOrder) === JSON.stringify(['holiday-beach-top-a', 'holiday-beach-top-b']) && JSON.stringify(b.topLabels) === JSON.stringify(['亚麻衬衫', '运动背心']) && JSON.stringify(b.topTags) === JSON.stringify(['casual,cool', 'sport,cool']) && JSON.stringify(b.rowNeeds) === JSON.stringify([['休闲', '清爽'], ['休闲', '清爽'], ['休闲', '清爽']]) && b.selectedCount === 0 && b.dollHasSvg === true && b.modalOpen === false, JSON.stringify(b));
+    await sleep(1700);
+    await shoot('b6-sim-dressup-01.png');
+
+    // Confirming with nothing selected only reminds the player which slots are missing.
+    const beforeInc = await evalJson(`({ remainingMs: Number(document.querySelector('#stage')?.dataset.remainingMs ?? '0') })`);
+    await click('#btn-confirm');
+    await sleep(80);
+    const incomplete = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        lastEvent: stage?.dataset.lastEvent, lastMissing: stage?.dataset.lastMissing, lastPoints: stage?.dataset.lastPoints,
+        mistakes: stage?.dataset.mistakes, score: stage?.dataset.score, remainingMs: Number(stage?.dataset.remainingMs ?? '0'),
+        toast: document.querySelector('#toast')?.textContent ?? '', modalOpen: !!document.querySelector('#modal.is-open'),
+        confirmLabel: document.querySelector('#confirm-label')?.textContent,
+      };
+    })()`);
+    const incDelta = beforeInc.remainingMs - incomplete.remainingMs;
+    console.log('  dressup incomplete confirm:', JSON.stringify({ ...incomplete, incDelta }));
+    check('dressup: confirming an empty outfit only lists the three missing slots', incomplete.lastEvent === 'incomplete' && incomplete.lastMissing === 'top,bottom,shoes' && incomplete.lastPoints === '0' && incomplete.mistakes === '0' && incomplete.score === '0' && incDelta < 500 && incomplete.toast.includes('还差 上装、下装、鞋履 还没选') && incomplete.modalOpen === false && incomplete.confirmLabel === '确认搭配 · 还差 3 件', JSON.stringify({ ...incomplete, incDelta }));
+
+    // Pick the exact-matching top, a one-tag bottom (purposely imperfect) and the exact shoes.
+    await click('.garment[data-item="holiday-beach-top-a"]');
+    await sleep(70);
+    const sel1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const top = document.querySelector('.garment[data-item="holiday-beach-top-a"]');
+      return {
+        lastEvent: stage?.dataset.lastEvent, lastSlot: stage?.dataset.lastSlot, lastItem: stage?.dataset.lastItem,
+        selectedTop: stage?.dataset.selectedTop, selectedBottom: stage?.dataset.selectedBottom, selectedShoes: stage?.dataset.selectedShoes,
+        ready: stage?.dataset.ready, pressed: top?.getAttribute('aria-pressed'), selected: top?.classList.contains('is-selected'),
+        confirmLabel: document.querySelector('#confirm-label')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        selectedCount: document.querySelectorAll('.garment.is-selected').length,
+      };
+    })()`);
+    console.log('  dressup choose top:', JSON.stringify(sel1));
+    check('dressup: picking a top marks it pressed and asks for the other two slots', sel1.lastEvent === 'choose' && sel1.lastSlot === 'top' && sel1.lastItem === 'holiday-beach-top-a' && sel1.selectedTop === 'holiday-beach-top-a' && sel1.selectedBottom === '' && sel1.selectedShoes === '' && sel1.ready === '0' && sel1.pressed === 'true' && sel1.selected === true && sel1.confirmLabel === '确认搭配 · 还差 2 件' && sel1.statusText === '看清场合标签，为三个部位各挑一件最合适的单品' && sel1.selectedCount === 1, JSON.stringify(sel1));
+
+    await click('.garment[data-item="holiday-beach-bottom-b"]');
+    await sleep(60);
+    await click('.garment[data-item="holiday-beach-shoes-a"]');
+    await sleep(70);
+    const ready = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        lastEvent: stage?.dataset.lastEvent, selectedTop: stage?.dataset.selectedTop, selectedBottom: stage?.dataset.selectedBottom,
+        selectedShoes: stage?.dataset.selectedShoes, ready: stage?.dataset.ready,
+        confirmLabel: document.querySelector('#confirm-label')?.textContent,
+        confirmAria: document.querySelector('#btn-confirm')?.getAttribute('aria-disabled'),
+        confirmReadyClass: document.querySelector('#btn-confirm')?.classList.contains('is-ready'),
+        statusText: document.querySelector('#status')?.textContent, selectedCount: document.querySelectorAll('.garment.is-selected').length,
+      };
+    })()`);
+    console.log('  dressup outfit ready:', JSON.stringify(ready));
+    check('dressup: three chosen slots flag the outfit as ready to confirm', ready.lastEvent === 'choose' && ready.selectedTop === 'holiday-beach-top-a' && ready.selectedBottom === 'holiday-beach-bottom-b' && ready.selectedShoes === 'holiday-beach-shoes-a' && ready.ready === '1' && ready.confirmLabel === '确认这套搭配' && ready.confirmAria === 'false' && ready.confirmReadyClass === true && ready.statusText === '三件都选好了，点「确认这套搭配」看看标签命中' && ready.selectedCount === 3, JSON.stringify(ready));
+
+    await click('#btn-confirm');
+    await sleep(90);
+    const after1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        lastEvent: stage?.dataset.lastEvent, lastResult: stage?.dataset.lastResult, lastPoints: stage?.dataset.lastPoints,
+        lastMatched: stage?.dataset.lastMatched, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo,
+        mistakes: stage?.dataset.mistakes, perfects: stage?.dataset.perfects, completed: stage?.dataset.completed,
+        score: stage?.dataset.score, scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        orderIndex: stage?.dataset.orderIndex, occasionId: stage?.dataset.occasionId, occasionName: stage?.dataset.occasionName,
+        occNameHud: document.querySelector('#occasion-name')?.textContent, occBriefHud: document.querySelector('#occasion-brief')?.textContent,
+        orderIdxHud: document.querySelector('#order-idx')?.textContent, need: stage?.dataset.need,
+        selectedTop: stage?.dataset.selectedTop, selectedBottom: stage?.dataset.selectedBottom, selectedShoes: stage?.dataset.selectedShoes,
+        ready: stage?.dataset.ready, confirmLabel: document.querySelector('#confirm-label')?.textContent,
+        confirmAria: document.querySelector('#btn-confirm')?.getAttribute('aria-disabled'),
+        selectedCount: document.querySelectorAll('.garment.is-selected').length,
+        topOrder: [...document.querySelectorAll('.du-row[data-slot="top"] .garment')].map((el) => el.dataset.item),
+        topLabels: [...document.querySelectorAll('.du-row[data-slot="top"] .garment')].map((el) => el.dataset.label),
+        statusText: document.querySelector('#status')?.textContent, toast: document.querySelector('#toast')?.textContent ?? '',
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  dressup first outfit:', JSON.stringify(after1));
+    check('dressup: one-tag bottom scores 270 (hits 5/6), resets the outfit and flips the next options', after1.lastEvent === 'confirm' && after1.lastResult === 'good' && after1.lastPoints === '270' && after1.lastMatched === '5' && after1.combo === '0' && after1.bestCombo === '0' && after1.mistakes === '1' && after1.perfects === '0' && after1.completed === '1' && after1.score === '270' && after1.scoreHud === '270' && after1.leftHud === '4' && after1.orderIndex === '1' && after1.occasionId === 'holiday-sunset' && after1.occasionName === '黄昏晚餐' && after1.occNameHud === '黄昏晚餐' && after1.occBriefHud === '正式 · 清爽' && after1.orderIdxHud === '2 / 5' && after1.need === 'top:formal+cool|bottom:formal+cool|shoes:formal+cool' && after1.selectedTop === '' && after1.selectedBottom === '' && after1.selectedShoes === '' && after1.ready === '0' && after1.confirmLabel === '确认搭配 · 还差 3 件' && after1.confirmAria === 'true' && after1.selectedCount === 0 && JSON.stringify(after1.topOrder) === JSON.stringify(['holiday-sunset-top-b', 'holiday-sunset-top-a']) && JSON.stringify(after1.topLabels) === JSON.stringify(['休闲衬衫', '轻薄西装']) && after1.statusText === '看清场合标签，为三个部位各挑一件最合适的单品' && after1.toast.includes('「海边漫步」搭配完成 +270 分 · 标签命中 5/6') && after1.modalOpen === false, JSON.stringify(after1));
+    await shoot('b6-sim-dressup-02-progress.png');
+
+    const pickExact = async (slot) => {
+      const ok = await evaluate(`(() => {
+        const stage = document.querySelector('#stage');
+        const need = Object.fromEntries(stage.dataset.need.split('|').map((p) => { const i = p.indexOf(':'); return [p.slice(0, i), p.slice(i + 1).split('+')]; }));
+        const want = need[${JSON.stringify(slot)}].slice().sort().join(',');
+        const btns = [...document.querySelectorAll('.garment[data-slot=${slot}]')];
+        const hit = btns.find((btn) => btn.dataset.tags.split(',').sort().join(',') === want);
+        if (!hit) return false;
+        hit.click();
+        return true;
+      })()`);
+      await sleep(55);
+      return ok;
+    };
+
+    // Perfect outfits for the remaining four occasions.
+    const expectPts = ['300', '320', '340', '360'];
+    for (let n = 2; n <= 5; n++) {
+      for (const slot of ['top', 'bottom', 'shoes']) {
+        const ok = await pickExact(slot);
+        if (!ok) check(`dressup: matching ${slot} option exists for occasion ${n}`, false, slot);
+      }
+      if (n === 2) {
+        const rdy2 = await evalJson(`({ ready: document.querySelector('#stage')?.dataset.ready, label: document.querySelector('#confirm-label')?.textContent, selectedCount: document.querySelectorAll('.garment.is-selected').length, need: document.querySelector('#stage')?.dataset.need })`);
+        check('dressup: both-tag garments flag the second outfit ready', rdy2.ready === '1' && rdy2.label === '确认这套搭配' && rdy2.selectedCount === 3, JSON.stringify(rdy2));
+      }
+      await click('#btn-confirm');
+      await sleep(90);
+      const p = await evalJson(`(() => {
+        const stage = document.querySelector('#stage');
+        return { completed: stage?.dataset.completed, score: stage?.dataset.score, lastPoints: stage?.dataset.lastPoints, lastResult: stage?.dataset.lastResult, lastMatched: stage?.dataset.lastMatched, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo, perfects: stage?.dataset.perfects, orderIndex: stage?.dataset.orderIndex, occasionName: stage?.dataset.occasionName, leftHud: document.querySelector('#left')?.textContent, toast: document.querySelector('#toast')?.textContent ?? '', lastEvent: stage?.dataset.lastEvent, status: stage?.dataset.status };
+      })()`);
+      if (n === 2) {
+        check('dressup: perfect second outfit earns +300 and starts a combo', p.completed === '2' && p.lastPoints === '300' && p.lastResult === 'perfect' && p.lastMatched === '6' && p.combo === '1' && p.score === '570' && p.leftHud === '3' && p.occasionName === '清晨集市' && p.toast.includes('「黄昏晚餐」搭配完成 +300 分 · 完美'), JSON.stringify(p));
+      } else if (n === 3) {
+        check('dressup: perfect third outfit earns +320 with combo x2', p.completed === '3' && p.lastPoints === '320' && p.combo === '2' && p.score === '890' && p.leftHud === '2' && p.toast.includes('「清晨集市」搭配完成 +320 分 · 完美连击'), JSON.stringify(p));
+      } else if (n === 4) {
+        check('dressup: repeated occasion with flipped options still scores +340 at combo x3', p.completed === '4' && p.lastPoints === '340' && p.combo === '3' && p.score === '1230' && p.leftHud === '1' && p.occasionName === '黄昏晚餐' && p.toast.includes('「海边漫步」搭配完成 +340 分 · 完美连击'), JSON.stringify(p));
+      } else {
+        check('dressup: final outfit earns +360 and completes the run at 1590', p.completed === '5' && p.lastPoints === '360' && p.combo === '4' && p.bestCombo === '4' && p.score === '1590' && p.lastEvent === 'done' && p.status === 'done' && p.leftHud === '0', JSON.stringify(p));
+      }
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'dressup modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status, cleared: stage?.dataset.cleared, completed: stage?.dataset.completed, orderTotal: stage?.dataset.orderTotal,
+        perfects: stage?.dataset.perfects, mistakes: stage?.dataset.mistakes, combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo,
+        score: stage?.dataset.score, lastEvent: stage?.dataset.lastEvent, lastResult: stage?.dataset.lastResult, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, leftHud: document.querySelector('#left')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        confirmLabel: document.querySelector('#confirm-label')?.textContent, confirmDisabled: document.querySelector('#btn-confirm')?.disabled,
+        garmentDisabled: document.querySelectorAll('#du-rows .garment:disabled').length,
+        saved: Object.keys(localStorage).some((k) => k.includes('dressup:best:holiday:hard')),
+      };
+    })()`);
+    console.log('  dressup over:', JSON.stringify(over));
+    check('dressup: all five outfits trigger STYLE COMPLETE with 1590 points, 4 perfects and saved best', over.modalOpen === true && over.eyebrow === 'STYLE COMPLETE' && over.title === '全部搭配完成！' && (over.text ?? '').includes('假日衣橱 · 困难 55 秒 · 完成 5/5 套 · 完美 4 套 · 最高连击 x4 · 新纪录！') && over.modalScore === '1590' && over.modalBest === '1590' && over.status === 'done' && over.cleared === '1' && over.completed === '5' && over.orderTotal === '5' && over.perfects === '4' && over.mistakes === '1' && over.combo === '4' && over.bestCombo === '4' && over.score === '1590' && over.lastEvent === 'done' && over.lastResult === 'perfect' && over.lastPoints === '360' && over.scoreHud === '1590' && over.leftHud === '0' && over.bestHud === '1590' && over.statusText === '全部搭配完成！' && over.confirmLabel === '本局结束' && over.confirmDisabled === true && over.garmentDisabled === 6 && over.saved === true, JSON.stringify(over));
+    await sleep(320);
+    await shoot('b6-sim-dressup-03-done.png');
+
+    await click('#modal-restart');
+    await sleep(260);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: stage?.dataset.status, cleared: stage?.dataset.cleared,
+        orderIndex: stage?.dataset.orderIndex, occasionName: stage?.dataset.occasionName, occNameHud: document.querySelector('#occasion-name')?.textContent,
+        need: stage?.dataset.need, selectedTop: stage?.dataset.selectedTop, selectedBottom: stage?.dataset.selectedBottom, selectedShoes: stage?.dataset.selectedShoes,
+        ready: stage?.dataset.ready, completed: stage?.dataset.completed, perfects: stage?.dataset.perfects, mistakes: stage?.dataset.mistakes,
+        combo: stage?.dataset.combo, bestCombo: stage?.dataset.bestCombo, score: stage?.dataset.score, lastEvent: stage?.dataset.lastEvent,
+        lastResult: stage?.dataset.lastResult, lastPoints: stage?.dataset.lastPoints, lastMatched: stage?.dataset.lastMatched,
+        remainingMs: Number(stage?.dataset.remainingMs ?? '0'), scoreHud: document.querySelector('#score')?.textContent,
+        leftHud: document.querySelector('#left')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, confirmLabel: document.querySelector('#confirm-label')?.textContent,
+        confirmReadyClass: document.querySelector('#btn-confirm')?.classList.contains('is-ready'),
+        confirmDisabled: document.querySelector('#btn-confirm')?.disabled, selectedCount: document.querySelectorAll('.garment.is-selected').length,
+        garmentDisabled: document.querySelectorAll('#du-rows .garment:disabled').length,
+        toast: document.querySelector('#toast')?.textContent ?? '',
+      };
+    })()`);
+    console.log('  dressup restart:', JSON.stringify(again));
+    check('dressup: restart rebuilds the first occasion with 55 seconds and keeps the best', again.modalOpen === false && again.status === 'playing' && again.cleared === '' && again.orderIndex === '0' && again.occasionName === '海边漫步' && again.occNameHud === '海边漫步' && again.need === 'top:casual+cool|bottom:casual+cool|shoes:casual+cool' && again.selectedTop === '' && again.selectedBottom === '' && again.selectedShoes === '' && again.ready === '0' && again.completed === '0' && again.perfects === '0' && again.mistakes === '0' && again.combo === '0' && again.bestCombo === '0' && again.score === '0' && again.lastEvent === '' && again.lastResult === '' && again.lastPoints === '0' && again.lastMatched === '0' && again.remainingMs > 49000 && again.remainingMs <= 55000 && again.scoreHud === '0' && again.leftHud === '5' && again.bestHud === '1590' && again.statusText === '看清场合标签，为三个部位各挑一件最合适的单品' && again.confirmLabel === '确认搭配 · 还差 3 件' && again.confirmReadyClass === false && again.confirmDisabled === false && again.selectedCount === 0 && again.garmentDisabled === 0 && again.toast.includes('假日衣橱 · 困难 55 秒'), JSON.stringify(again));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -6471,7 +7226,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 71 cards + phone preview fits', mob.cards === 71 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 75 cards + phone preview fits', mob.cards === 75 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

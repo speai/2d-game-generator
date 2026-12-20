@@ -1,0 +1,404 @@
+/* 修补小屋 — pick a tool, then press and hold the matching repair spot */
+
+.gfix .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gfix .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.fx-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fx-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 1.6dvh, 12px);
+  min-height: 0;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fx-scene {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 150px;
+  max-height: 520px;
+  border-radius: var(--radius-md, 16px);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface-3) 60%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--border, rgba(127, 127, 127, 0.2)), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.fx-art {
+  position: absolute;
+  inset: 0;
+}
+
+.fx-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fx-art .a-wall {
+  fill: color-mix(in srgb, var(--surface-3) 55%, var(--surface));
+}
+
+.fx-art .a-cab {
+  fill: color-mix(in srgb, var(--surface-3) 82%, var(--surface));
+}
+
+.fx-art .a-top {
+  fill: color-mix(in srgb, var(--accent) 24%, var(--surface));
+}
+
+.fx-art .a-door {
+  fill: color-mix(in srgb, var(--surface) 72%, var(--surface-3));
+  stroke: color-mix(in srgb, var(--text-dim) 26%, transparent);
+  stroke-width: 2;
+}
+
+.fx-art .a-knob {
+  fill: var(--accent);
+  opacity: 0.8;
+}
+
+.fx-art .a-basin {
+  fill: color-mix(in srgb, var(--text-dim) 20%, var(--surface));
+}
+
+.fx-art .a-basin-in {
+  fill: color-mix(in srgb, var(--surface-3) 60%, var(--surface));
+}
+
+.fx-art .a-metal {
+  stroke: color-mix(in srgb, var(--text-dim) 62%, var(--surface));
+}
+
+.fx-art .a-metal-fill {
+  fill: color-mix(in srgb, var(--text-dim) 32%, var(--surface));
+}
+
+.fx-art .a-line {
+  stroke: color-mix(in srgb, var(--text-dim) 22%, transparent);
+  fill: none;
+}
+
+.fx-art .a-soft {
+  fill: color-mix(in srgb, var(--surface) 70%, var(--surface-3));
+}
+
+.fx-art .a-accent {
+  fill: color-mix(in srgb, var(--accent) 42%, var(--surface));
+}
+
+.fx-art .a-glass {
+  fill: color-mix(in srgb, #60a5fa 24%, var(--surface));
+}
+
+.fx-art .a-glint {
+  stroke: color-mix(in srgb, #ffffff 65%, transparent);
+  fill: none;
+}
+
+.fx-art .a-leaf {
+  fill: color-mix(in srgb, #22c55e 46%, var(--surface));
+}
+
+.fx-spots {
+  position: absolute;
+  inset: 0;
+}
+
+.fx-spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 11vw, 46px);
+  height: clamp(38px, 11vw, 46px);
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 46%, var(--surface-3));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent));
+  color: var(--accent-strong);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 110ms ease, opacity 160ms ease, border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+  --p: 0;
+}
+
+.fx-spot__ico {
+  display: grid;
+  place-items: center;
+  transition: opacity 140ms ease;
+}
+
+.fx-spot__ico svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+}
+
+.fx-spot__bar {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-spot__bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+}
+
+.fx-spot:hover:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.05);
+  border-color: var(--accent);
+}
+
+.fx-spot:active:not(:disabled) {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.fx-spot.is-working {
+  transform: translate(-50%, -50%) scale(1.06);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent), 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.fx-spot.is-working .fx-spot__bar {
+  opacity: 1;
+}
+
+.fx-spot.is-done {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  color: var(--accent-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  cursor: default;
+}
+
+.fx-spot.is-done::before {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--accent-strong);
+}
+
+.fx-spot.is-done .fx-spot__ico {
+  opacity: 0;
+}
+
+.fx-spot.is-done .fx-spot__bar {
+  opacity: 0;
+}
+
+.fx-spot:disabled {
+  pointer-events: none;
+}
+
+.fx-spot.is-shake .fx-spot__ico {
+  animation: fx-shake 240ms ease;
+}
+
+.fx-spot.is-flash {
+  animation: fx-flash 320ms ease;
+}
+
+.fx-float {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--accent-strong);
+  text-shadow: 0 1px 0 var(--surface), 0 0 6px var(--surface);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: fx-float 760ms ease-out forwards;
+  z-index: 3;
+}
+
+.fx-tools {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.6vw, 10px);
+}
+
+.fx-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: clamp(44px, 6.2dvh, 52px);
+  padding: 0 6px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 24%, var(--surface-3));
+  border-radius: var(--radius-md, 14px);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(13px, 3.7vw, 16px);
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 100ms ease, border-color 120ms ease, background 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.fx-tool svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--accent-strong);
+}
+
+.fx-tool:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.fx-tool:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.fx-tool.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 26%, var(--surface));
+  box-shadow: 0 0 0 2px var(--accent), 0 4px 12px color-mix(in srgb, var(--accent) 32%, transparent);
+  transform: translateY(-1px);
+}
+
+.fx-tool:disabled {
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.fx-tool.is-selected:disabled {
+  opacity: 1;
+}
+
+@keyframes fx-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes fx-flash {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+@keyframes fx-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -2px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -22px) scale(1);
+  }
+}
+
+@media (max-height: 720px) and (orientation: portrait) {
+  .fx-wrap {
+    gap: 8px;
+  }
+  .fx-tool {
+    min-height: 42px;
+    font-size: 13px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 520px) {
+  .fx-wrap {
+    width: min(100%, 100%);
+    gap: 6px;
+  }
+  .fx-spot {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .fx-spot__ico svg {
+    width: 20px;
+    height: 20px;
+  }
+  .fx-spot.is-done::before {
+    font-size: 17px;
+  }
+  .fx-tools {
+    gap: 5px;
+  }
+  .fx-tool {
+    min-height: 38px;
+    padding: 0 2px;
+    gap: 3px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+  .fx-tool svg {
+    width: 16px;
+    height: 16px;
+  }
+}
