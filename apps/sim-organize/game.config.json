@@ -1,0 +1,20 @@
+{
+  "id": "sim-organize",
+  "name": "收纳整理",
+  "tagline": "选中物品 · 放进对应的收纳格",
+  "description": "书桌、厨房、衣柜三个原创场景：先点一件物品，再点它该去的收纳格。放对连击加分，放错扣分又扣时间，限时内把台面收干净。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "scene": "desk",
+    "difficulty": "casual"
+  }
+}

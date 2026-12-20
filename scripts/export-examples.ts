@@ -17,6 +17,10 @@ const RUNTIMES_DIR = join(ROOT, 'apps/studio/public/runtimes');
 // 运行时输出文件名与模板 ID 不同的映射（其余同名）。
 const RUNTIME_FILE: Record<string, string> = {
   'gadget-spot': 'spot-diff.js',
+  'grid-color': 'color.js',
+  'gadget-scratch': 'scratch.js',
+  'gadget-fidget': 'fidget.js',
+  'sim-organize': 'organize.js',
 };
 
 const ids = TEMPLATES.map((t) => t.id).sort((a, b) => b.length - a.length);

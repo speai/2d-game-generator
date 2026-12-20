@@ -5,9 +5,43 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（87 个）未开始；`@games/platform` 已通过平台桥接入全部 63 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（83 个）未开始；`@games/platform` 已通过平台桥接入全部 67 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.20.0] - 2026-12-20
+
+阶段 F 批次十（涂绘与桌面解压）：新增零运行时依赖画布笔触/遮罩/区域填充共用层 `@games/brush`，4 个零第三方依赖内核 `@games/kernel-color / kernel-scratch / kernel-fidget / kernel-organize`，以及 4 个原创移动端模板 `grid-color`（数字填色）、`gadget-scratch`（涂抹修复）、`gadget-fidget`（捏泡泡）、`sim-organize`（收纳整理），模板 **63 → 67**、`VirtualStage` 场景类模板 18 → **21**。全部像素图案（小花 / 小猫 / 帆船）、三幅场景（星空小屋 / 海边灯塔 / 花园秋千）、三种材质贴片（气泡膜 / 云朵泡 / 泡沫粒）、收纳格与图标为代码绘制或原创几何 SVG，物品只用通用中文名词，无第三方图片/品牌/字体/音频/远程素材；四个英文通用名 `Color by Number / Scratch Reveal / Bubble Press / Tidy Bins`。批次指南见 `docs/27-阶段F批次十与数字填色涂抹修复捏泡泡收纳整理模板指南.md`。
+
+### 新增
+
+- **共用交互层 `@games/brush`（10 条单测，零运行时依赖）**：`createMask / resetMask / maskReveal / maskCount / maskCoverage`（Uint8 网格遮罩、按半径圆形笔刷显影与覆盖率）、`sampleStroke / strokeReveal`（折线笔触采样与连续显影）、`cellIndexAt / floodFill`（单格索引与同值泛洪填充）、`labelRegions / regionCells`（10×10 图案连通区域切分，供数字填色按同号连通块整块填色）。
+- **4 个内核（39 条单测）**：
+  - `@games/kernel-color`（11）：三幅 10×10 原创像素图 `flower`（4 区 46 格）/ `cat`（6 区 59 格）/ `sailboat`（5 区 49 格），两套 5 色色板 `fresh`（清新）/ `warm`（暖阳）；命令选择颜色并点击格子，正确填满所在连通区域每组 +10，错色扣 `min(4, score)` 且计入失误；完成发 `done`；确定性状态机可重放。
+  - `@games/kernel-scratch`（10）：24×32 = **768** 遮罩格，笔刷半径 30，目标覆盖率 **0.82**；`scrub(x, y)` 连续显影并统计笔触次数，达到目标即 `cleared`，记录 `elapsedMs` 与最快用时；提供 `coverage / isCleared / reset` 与三幅原创场景配置。
+  - `@games/kernel-fidget`（8）：材质基础分 `bubble 10 / cloud 14 / foam 8`，尺寸 `small 5×7（35 颗）/ large 7×9（63 颗）`；连续点按间隔 ≤ **900ms** 保持连击，倍率 `min(3, 1 + floor((combo - 1) / 5) × 0.5)`，单颗得分 `round(base × mult)`；整张按破发 `done` 并结算最高连击与总分（云朵泡大张全连理论分 **2296**）。
+  - `@games/kernel-organize`（10）：三场景 `desk`（书桌文具：书写/本册/工具）、`kitchen`（厨房餐台：餐具/食材/清洁）、`wardrobe`（衣柜收纳：上衣/下装/配饰），每类 4 件、每场景 12 件（ID `${scene}-1..12`，每类连续；`organizeSeedOrder` 确定性打乱上架顺序）；`casual` 每类 3 件共 9 件 / 60 秒，`challenge` 12 件 / 45 秒；选物品再选收纳格，放对 `100 + min(200, floor(combo / 3) × 50)`，放错 -20 分并 -3000ms、断连且保持选中；全部归位或倒计时结束发 `done`。
+- **4 个新模板（`apps/`，4235–4238）**：
+  - `grid-color`（4235，runtime `color.js`，`GameColorRuntime`）：Canvas 2D + `VirtualStage(contain)` 360×520，10×10 棋盘（逻辑 x=10 / y=50 / cell=34）与 5 格色板；选中数字高亮全部可填格、同号连通块整块填满、错色飘字扣分、计时/进度/最佳 HUD；dataset 暴露 `status / pattern / palette / selected / filled / total / mistakes / score / elapsedMs / lastResult / lastZone / lastNumber / completed`；键盘 1–5 选色、`R` 重开；弹窗 `PICTURE DONE` /「画作完成！」，最佳 `color:best:<pattern>:<palette>`。
+  - `gadget-scratch`（4236，`scratch.js`，`GameScratchRuntime`）：Canvas 2D + `VirtualStage(contain)` 360×520，三幅原创程序绘制场景（`starry` 星空小屋 / `coast` 海边灯塔 / `garden` 花园秋千），雾层 + 高光点缀，`pointerdown/move/up/cancel` 连续涂抹；实时进度环与目标提示，达 82% 后雾层渐隐并弹出 `SCENE RESTORED` /「画面修复完成！」，记录本次用时与最快纪录；dataset 暴露 `status / scene / percent / target / revealed / total / strokes / elapsedMs / cleared / lastAdded / bestMs`；最佳 `scratch:best:<scene>`。
+  - `gadget-fidget`（4237，`fidget.js`，`GameFidgetRuntime`）：Canvas 2D + `VirtualStage(contain)` 360×520，三种材质贴片（气泡膜高光气泡 / 云朵轮廓 / 泡沫颗粒）与小/大两张网格；命中半径 `cell × 0.5`，连击倒计时环、倍率标签与每颗 `+分` 飘字；HUD 得分/剩余/连击/最佳；dataset 暴露 `status / material / size / cols / rows / popped / total / remaining / score / combo / bestCombo / multiplier / lastIndex / lastPoints / elapsedMs / comboLeftMs / cleared`；弹窗 `ALL POPPED` /「整张捏完啦！」，最佳 `fidget:best:<material>:<size>`。
+  - `sim-organize`（4238，`organize.js`，`GameOrganizeRuntime`）：纯 DOM/CSS 原创图形，`#stage` 内 `#shelf`（3 列物品卡）与 `#bins`（三个彩色收纳格 + 计数），状态提示与 `#toast` 反馈；dataset 暴露 `status / scene / difficulty / score / correct / total / mistakes / combo / bestCombo / remainingMs / selected / cleared / lastResult / lastItem / lastBin`；弹窗 `ALL TIDY` /「全部收纳完成！」（全对 12 件理论分 2300）或 `TIME UP` /「时间到！」；最佳 `organize:best:<scene>:<difficulty>`。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `grid-color / gadget-scratch / gadget-fidget / sim-organize`（全部归 `casual`，casual 11→15，总数 `merge 2 / arcade 19 / puzzle 22 / board 6 / quiz 3 / casual 15 / all 67`），通用 glyph 61→65（末四位 `色涂捏收`），新增选项键 `pattern / palette / scene / difficulty / material / size` 及对应英文标签；英文模板名 `Color by Number / Scratch Reveal / Bubble Press / Tidy Bins` 与关键词全部描述性通用词，运行时文件名为 `color.js / scratch.js / fidget.js / organize.js`，内部模板 ID 保持 `grid-color / gadget-scratch / gadget-fidget / sim-organize`；根 `package.json` 版本升至 `0.20.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/adapt-smoke.mjs`（4 项 `#stage` + 3 个 360×520 `VSTAGE_SPECS`）、`scripts/e2e-studio.mjs`（Phase A 63→67、FLOW 末尾 4 项、Phase B 4 段离线实玩与截图、分享卡数 67）同步接入。
+- **合规与数据**：`docs/data/games-catalog.mjs` 既有 4 条占位行（`C1-14 grid-color` 数字填色、`C9-08 sim-organize` 收纳整理、`C15-08 gadget-fidget` 捏泡泡、`C15-09 gadget-scratch` 涂抹修复）原位改为已交付并重跑 `npm run catalog`（P0 **67** / P2 **83** / P3 23 / grades S18 / A118 / B36 / C1 / rows 173 / cfg **571** / looks **3,426** / variants **204**）；`docs/19 §5.7`、`docs/20 §6.6` 补记批次十命名规避（避开在售填色/刮刮乐/解压玩具/收纳游戏名）、原创像素图/场景/材质/物品名素材准入与未新增第三方依赖；`npm run compliance` 通过（1325 文本 / 67 examples / 115 依赖，0 命中 / 0 警告，MIT×107 / BSD-3-Clause×3 / ISC×3 / Apache-2.0×2）。
+- **示例与截图**：`examples/` 新增 4 份（`grid-color-sakura-cat-warm.html` 71.1KB、`gadget-scratch-midnight-coast.html` 80.7KB、`gadget-fidget-noir-cloud-large.html` 72KB、`sim-organize-mint-kitchen-challenge.html` 66.9KB），`npm run examples` 重导出 67/67（合计 5.05MB）；`docs/screenshots/` 新增 `exported-grid-color.png`、`exported-gadget-scratch.png`、`exported-gadget-fidget.png`、`exported-sim-organize.png`（780×1688）与 `studio-04-templates-67.png`（1440×900，共 89 张）。
+
+### 修复
+
+- **`sim-organize` 三处真实缺陷**：① rAF 帧回调未自我调度导致倒计时不走——在 `frame()` 开头补 `requestAnimationFrame(frame)`；② 刷新纪录更新 `best` 后未刷新 HUD，导致全对结算时 `#best` 仍为 0——补 `render()`；③ 结算弹窗打开时清掉残留的「放错啦」toast，避免遮挡结果信息。
+- **`i18n` 文案超长**：`gadget-scratch` 英文 tagline 初版 33 字符超过 32 字符上限，改为 `Scrub frost to reveal a scene`，`i18n.test.ts` 3/3 通过。
+- **示例导出运行时映射**：`scripts/export-examples.ts` 的 `RUNTIME_FILE` 缺失 4 个新模板到 `color.js / scratch.js / fidget.js / organize.js` 的映射，导致首轮重导出报「缺少运行时」，补齐后 67/67 成功。
+- **e2e 新模板断言与稳定性**：`sim-organize` 物品为确定性打乱顺序，开局断言由固定前 4 项改为全部 12 项集合比较；`gadget-scratch` `total` 按实际 768 断言、蛇形涂抹改为 `revealed` 落在 82%–100%；`grid-color` 错色飘字后等待 850ms 再截中段图，完成弹窗截图前统一 `sleep(320)` 等入场动画；`sim-organize` 截图避开开场 toast 并改名「薄荷厨房」防止顶栏截断；同时加固既有脚本的高负载偶发：`openGame` 首次 `file://` 冷启动超时自动重导航一次、`rhythm-piano` 自动驾驶改用 `setTimeout` 精确对点、`idle-miner` 矿石断言放宽被动产出范围、`grid-color`/`gadget-scratch` 开局计时接受 `0:00/0:01`。
+- **文档口径**：`docs/27` 中 `sim-organize` 示例名统一为「薄荷厨房」（与 FLOW 及导出示例一致）；`docs/20` 批次十舞台尺寸笔误 `300×520` 更正为 `360×520`。
+
+### 变更
+
+- `docs/01`–`03`、`04`、`05`、`07`、`08`、`09`、`10`、`11`、`19`、`20` 同步 0.20.0 基线；新增 `docs/27-阶段F批次十与数字填色涂抹修复捏泡泡收纳整理模板指南.md`。
+- **验证**：`npm run typecheck` 0 错误；`npm test` **98 文件 1011/1011**；`npm run build` 通过（67 runtime 合计 5039.9KB + 67 app + Studio）；`npm run compliance` PASS；`npm run e2e:studio` **1340/1340**（0 失败）；`ONLY_GAME=grid-color,gadget-scratch,gadget-fidget,sim-organize node scripts/adapt-smoke.mjs` **172 runs / 0 flagged**；`npm run adapt:smoke` **2892 runs / 0 flagged**（matrix 1541 / safe 201 / rotate 134 / dpr 134 / resize 134 / stress 201 / modal 201 / touch 4 / theme 67 / sound 67 / a11y 67 / zoom 134 / studio 7）；`npm run budget` 0 fail / 3 warn；`npm run build:pages` 71 文件 5.10MB；`npm run examples` 67/67。
 
 ## [0.19.0] - 2026-12-19
 

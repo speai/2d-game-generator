@@ -78,6 +78,10 @@ const TEMPLATES = [
   { app: 'apps/casual-skip', out: 'apps/studio/public/runtimes/casual-skip.js' },
   { app: 'apps/sim-fishing', out: 'apps/studio/public/runtimes/sim-fishing.js' },
   { app: 'apps/rhythm-piano', out: 'apps/studio/public/runtimes/rhythm-piano.js' },
+  { app: 'apps/grid-color', out: 'apps/studio/public/runtimes/color.js' },
+  { app: 'apps/gadget-scratch', out: 'apps/studio/public/runtimes/scratch.js' },
+  { app: 'apps/gadget-fidget', out: 'apps/studio/public/runtimes/fidget.js' },
+  { app: 'apps/sim-organize', out: 'apps/studio/public/runtimes/organize.js' },
 ];
 
 const viteBin = [

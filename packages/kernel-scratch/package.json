@@ -1,0 +1,12 @@
+{
+  "name": "@games/kernel-scratch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@games/brush": "*"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

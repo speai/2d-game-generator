@@ -1,0 +1,19 @@
+{
+  "id": "gadget-scratch",
+  "name": "涂抹修复",
+  "tagline": "按住涂抹 · 擦开雾气露出画面",
+  "description": "按住屏幕来回涂抹，擦开覆盖在画面上的雾气，擦开八成以上就修复完成。星空小屋、海边灯塔、花园秋千三幅原创新画面。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "scene": "starry"
+  }
+}

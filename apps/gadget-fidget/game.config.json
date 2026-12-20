@@ -1,0 +1,20 @@
+{
+  "id": "gadget-fidget",
+  "name": "捏泡泡",
+  "tagline": "一格格按下去 · 连点叠倍率",
+  "description": "把一整张泡泡格逐一按破：一秒内连续点按不断连击，每五连击提高半倍得分。气泡膜、云朵泡、泡沫粒三种材质，大小两张。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "material": "bubble",
+    "size": "small"
+  }
+}

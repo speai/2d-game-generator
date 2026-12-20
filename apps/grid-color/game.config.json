@@ -1,0 +1,20 @@
+{
+  "id": "grid-color",
+  "name": "数字填色",
+  "tagline": "按数字填色 · 点亮像素小画",
+  "description": "选一种颜色，点一下写着相同数字的连通格子，整块填满；小花、小猫、帆船三张原创像素图和两套色板，填错会扣分。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pattern": "flower",
+    "palette": "fresh"
+  }
+}

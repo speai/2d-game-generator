@@ -96,7 +96,11 @@ export type TemplateId =
   | 'casual-flip'
   | 'casual-skip'
   | 'sim-fishing'
-  | 'rhythm-piano';
+  | 'rhythm-piano'
+  | 'grid-color'
+  | 'gadget-scratch'
+  | 'gadget-fidget'
+  | 'sim-organize';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -174,6 +178,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'casual-skip': 'arcade',
   'sim-fishing': 'casual',
   'rhythm-piano': 'arcade',
+  'grid-color': 'casual',
+  'gadget-scratch': 'casual',
+  'gadget-fidget': 'casual',
+  'sim-organize': 'casual',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -241,6 +249,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'casual-skip': ['打水漂', '水漂', '石子', '水面', '连跳', '时机', '抛力', 'skip'],
   'sim-fishing': ['垂钓', '钓鱼', '鱼竿', '收线', '张力', '鱼图鉴', '淡水鱼', 'fishing'],
   'rhythm-piano': ['节拍', '琴键', '音游', '四轨', '音符', '五声音阶', '连击', 'rhythm'],
+  'grid-color': ['数字填色', '填色', '涂色', '像素', '数字', '色板', 'color'],
+  'gadget-scratch': ['涂抹修复', '涂抹', '擦雾', '刮开', '雾气', '修复', 'scratch'],
+  'gadget-fidget': ['捏泡泡', '捏泡', '解压', '连击', '气泡膜', 'fidget', 'bubble'],
+  'sim-organize': ['收纳整理', '收纳', '整理', '分类', '归位', 'tidy', 'organize'],
 };
 
 export interface ChoiceSpec {
@@ -2703,6 +2715,145 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ track: a.track, speed: a.speed }),
+  },
+  {
+    id: 'grid-color',
+    runtime: 'color.js',
+    name: '数字填色',
+    badge: '填色内核',
+    kernel: 'kernel-color',
+    summary: '选一种颜色，点一下写着相同数字的连通格子，整块一起填满。小花、小猫、帆船三张原创像素图和两套五色色板，填对得分，填错扣分。',
+    features: ['三张原创 10×10 像素图 · 清新 / 暖阳两套色板', '同号连通区域一次填满 · 选中色高亮全部可填格', '计时与失误统计 · 每组 10 分、填错扣 4 分 · 最佳得分'],
+    defName: '数字填色',
+    defTagline: '选色点格 · 点亮像素小画',
+    defDescription: '选一种颜色，点一下写着相同数字的连通格子，整块一起填满。三张原创像素图与两套色板，填对得分，填错扣分。',
+    glyph: '色',
+    toneA: '#e0f2fe',
+    toneB: '#0284c7',
+    options: [
+      {
+        key: 'pattern',
+        label: '图案',
+        default: 'flower',
+        choices: [
+          { value: 'flower', label: '小花', note: '五瓣花朵 · 柔和对称' },
+          { value: 'cat', label: '小猫', note: '歪头小猫 · 圆脸胡须' },
+          { value: 'sailboat', label: '帆船', note: '海面帆船 · 三角风帆' },
+        ],
+      },
+      {
+        key: 'palette',
+        label: '色板',
+        default: 'fresh',
+        choices: [
+          { value: 'fresh', label: '清新', note: '冰蓝 · 嫩绿 · 淡黄' },
+          { value: 'warm', label: '暖阳', note: '橘粉 · 暖黄 · 砖红' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pattern: a.pattern, palette: a.palette }),
+  },
+  {
+    id: 'gadget-scratch',
+    runtime: 'scratch.js',
+    name: '涂抹修复',
+    badge: '涂抹内核',
+    kernel: 'kernel-scratch',
+    summary: '按住屏幕来回涂抹，擦开盖在画面上的雾气，擦开八成以上就修复完成。星空小屋、海边灯塔、花园秋千三幅原创程序绘制小景，记录最快用时。',
+    features: ['三幅原创程序绘制场景 · 每幅都是手写几何图形', '按住拖动连续擦除 · 24×32 遮罩实时统计覆盖率', '擦开 82% 即完成 · 雾层渐隐展示全图 · 最快用时记录'],
+    defName: '涂抹修复',
+    defTagline: '擦开雾气 · 露出小景',
+    defDescription: '按住屏幕来回涂抹，擦开盖在画面上的雾气，擦开八成以上即修复完成。三幅原创小景与最快用时记录。',
+    glyph: '涂',
+    toneA: '#cffafe',
+    toneB: '#0e7490',
+    options: [
+      {
+        key: 'scene',
+        label: '场景',
+        default: 'starry',
+        choices: [
+          { value: 'starry', label: '星空小屋', note: '夜色山坡上的暖灯小屋' },
+          { value: 'coast', label: '海边灯塔', note: '金色黄昏与旋转光束' },
+          { value: 'garden', label: '花园秋千', note: '大树下轻轻摆动的秋千' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ scene: a.scene }),
+  },
+  {
+    id: 'gadget-fidget',
+    runtime: 'fidget.js',
+    name: '捏泡泡',
+    badge: '按压内核',
+    kernel: 'kernel-fidget',
+    summary: '把一整张泡泡格逐一按破：两次点按间隔不超过 0.9 秒就能保持连击，每五连击再加半倍得分，最高三倍。气泡膜、云朵泡、泡沫粒三种材质，大小两张。',
+    features: ['三种材质 · 气泡膜 / 云朵泡 / 泡沫粒各有基础分', '5×7 小张 35 颗 · 7×9 大张 63 颗', '0.9 秒连击窗口 · 每 5 连击倍率 +0.5（上限 3 倍）· 最佳得分'],
+    defName: '捏泡泡',
+    defTagline: '一格格按下去 · 连点叠倍率',
+    defDescription: '把一整张泡泡格逐一按破，一秒内连续点按叠连击倍率。三种材质、大小两张，最佳得分等你刷新。',
+    glyph: '捏',
+    toneA: '#fce7f3',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'material',
+        label: '材质',
+        default: 'bubble',
+        choices: [
+          { value: 'bubble', label: '气泡膜', note: '基础 10 分 · 经典圆泡' },
+          { value: 'cloud', label: '云朵泡', note: '基础 14 分 · 软乎乎云团' },
+          { value: 'foam', label: '泡沫粒', note: '基础 8 分 · 多孔小颗粒' },
+        ],
+      },
+      {
+        key: 'size',
+        label: '尺寸',
+        default: 'small',
+        choices: [
+          { value: 'small', label: '小张', note: '5×7 · 35 颗' },
+          { value: 'large', label: '大张', note: '7×9 · 63 颗' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ material: a.material, size: a.size }),
+  },
+  {
+    id: 'sim-organize',
+    runtime: 'organize.js',
+    name: '收纳整理',
+    badge: '整理内核',
+    kernel: 'kernel-organize',
+    summary: '书桌、厨房、衣柜三个场景：先点一件物品，再点它该去的收纳格。放对 +100 分并累积连击，放错 -20 分又 -3 秒，限时内把台面收干净。',
+    features: ['三个原创场景 · 每个场景三类收纳格、十二件物品', '标准 60 秒（9 件）· 挑战 45 秒（12 件）', '每 3 连击加分 · 放错扣分并扣 3 秒 · 最佳得分与新纪录'],
+    defName: '收纳整理',
+    defTagline: '选中物品 · 放进对应收纳格',
+    defDescription: '先点一件物品，再点它该去的收纳格。书桌、厨房、衣柜三个场景，放对连击加分，放错扣分又扣时间。',
+    glyph: '收',
+    toneA: '#fef3c7',
+    toneB: '#b45309',
+    options: [
+      {
+        key: 'scene',
+        label: '场景',
+        default: 'desk',
+        choices: [
+          { value: 'desk', label: '书桌', note: '书写 / 本册 / 工具' },
+          { value: 'kitchen', label: '厨房', note: '餐具 / 食材 / 清洁' },
+          { value: 'wardrobe', label: '衣柜', note: '上衣 / 下装 / 配饰' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'casual',
+        choices: [
+          { value: 'casual', label: '标准 60 秒', note: '每类 3 件 · 共 9 件' },
+          { value: 'challenge', label: '挑战 45 秒', note: '每类 4 件 · 共 12 件' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ scene: a.scene, difficulty: a.difficulty }),
   },
 ];
 

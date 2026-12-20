@@ -82,6 +82,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'casual-skip': { name: 'Stone Skipper', tagline: 'Time the throw, keep it skipping', description: 'Time your throw, then tap when the stone touches water to keep it skipping for combos.' },
   'sim-fishing': { name: 'Pond Fishing', tagline: 'Cast, hook, keep the tension', description: 'Pick water and rod, time the cast, hook the bite and ease the line to land 12 species.' },
   'rhythm-piano': { name: 'Beat Keys', tagline: 'Tap falling notes on the beat', description: 'Hit falling notes across four lanes on original pentatonic tunes in three speeds.' },
+  'grid-color': { name: 'Color by Number', tagline: 'Pick a hue, fill matching cells', description: 'Pick a color and tap matching numbered regions to fill original pixel pictures.' },
+  'gadget-scratch': { name: 'Scratch Reveal', tagline: 'Scrub frost to reveal a scene', description: 'Hold and scrub to clear the frost and uncover three original scenes drawn in code.' },
+  'gadget-fidget': { name: 'Bubble Press', tagline: 'Press every bubble for combos', description: 'Press every bubble on a sheet; chained taps build combos up to triple points.' },
+  'sim-organize': { name: 'Tidy Bins', tagline: 'Pick an item, tap its bin', description: 'Pick each item and drop it into the right bin before time runs out in three scenes.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -154,6 +158,9 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   water: 'Water',
   rod: 'Rod',
   track: 'Track',
+  pattern: 'Picture',
+  palette: 'Palette',
+  material: 'Material',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -283,6 +290,23 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   晨光: 'Dawn',
   星夜: 'Starlight',
   清风: 'Breeze',
+  小花: 'Flower',
+  小猫: 'Cat',
+  帆船: 'Sailboat',
+  清新: 'Fresh',
+  暖阳: 'Warm',
+  星空小屋: 'Starry Cottage',
+  海边灯塔: 'Seaside Lighthouse',
+  花园秋千: 'Garden Swing',
+  气泡膜: 'Bubble sheet',
+  云朵泡: 'Cloud puffs',
+  泡沫粒: 'Foam beads',
+  小张: 'Small sheet',
+  大张: 'Large sheet',
+  厨房: 'Kitchen',
+  衣柜: 'Wardrobe',
+  '标准 60 秒': '60s standard',
+  '挑战 45 秒': '45s challenge',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

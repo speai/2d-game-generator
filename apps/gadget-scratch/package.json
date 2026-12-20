@@ -1,0 +1,20 @@
+{
+  "name": "@games/gadget-scratch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4236 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/kernel-scratch": "*",
+    "@games/render": "*",
+    "@games/ui": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

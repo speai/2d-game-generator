@@ -1,0 +1,291 @@
+/* 收纳整理 — pick an item, then tap its bin */
+
+.gorg .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gorg .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.og-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.og-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 1.6dvh, 14px);
+  min-height: 0;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.og-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.6vw, 10px);
+  padding: clamp(8px, 2vw, 12px);
+  border-radius: var(--radius-md, 16px);
+  background: color-mix(in srgb, var(--surface-3) 60%, var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.oitem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: clamp(46px, 6.6dvh, 58px);
+  padding: 0 6px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 20%, var(--surface-3));
+  border-radius: var(--radius-sm, 12px);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(14px, 4vw, 17px);
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 100ms ease, border-color 120ms ease, background 120ms ease, opacity 160ms ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.oitem:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.oitem:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.oitem.is-selected {
+  background: color-mix(in srgb, var(--accent) 26%, var(--surface));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 4px 12px color-mix(in srgb, var(--accent) 32%, transparent);
+  transform: translateY(-2px);
+}
+
+.oitem.is-placed {
+  opacity: 0.42;
+  border-style: dashed;
+  border-color: var(--surface-3);
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+.oitem.is-placed .oitem__label {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.oitem:disabled {
+  pointer-events: none;
+}
+
+.oitem.is-pop {
+  animation: og-pop 240ms ease;
+}
+
+.oitem.is-shake,
+.obin.is-shake {
+  animation: og-shake 240ms ease;
+}
+
+.og-bins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.8vw, 10px);
+}
+
+.obin {
+  --bin: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: clamp(76px, 10dvh, 96px);
+  padding: 10px 6px 8px;
+  border: 2px solid color-mix(in srgb, var(--bin) 46%, var(--surface-3));
+  border-radius: calc(var(--radius-md, 16px) + 2px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bin) 18%, var(--surface)) 0%,
+    color-mix(in srgb, var(--bin) 10%, var(--surface)) 100%
+  );
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 110ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.obin::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: -2px;
+  height: 5px;
+  border-radius: 0 0 5px 5px;
+  background: var(--bin);
+}
+
+.obin.is-ready {
+  border-color: var(--bin);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bin) 26%, transparent), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.obin:hover {
+  transform: translateY(-1px);
+}
+
+.obin:active {
+  transform: scale(0.97);
+}
+
+.obin__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bin);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bin) 22%, transparent);
+}
+
+.obin__name {
+  font-size: clamp(15px, 4.2vw, 18px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.obin__count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.obin.is-bump {
+  animation: og-bump 260ms ease;
+}
+
+.og-float {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--accent-strong);
+  text-shadow: 0 1px 0 var(--surface), 0 0 6px var(--surface);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: og-float 700ms ease-out forwards;
+  z-index: 2;
+}
+
+@keyframes og-pop {
+  0% {
+    transform: scale(1.08);
+  }
+  50% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes og-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes og-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes og-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -2px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -22px) scale(1);
+  }
+}
+
+@media (max-height: 720px) and (orientation: portrait) {
+  .og-wrap {
+    gap: 8px;
+  }
+  .oitem {
+    min-height: 42px;
+  }
+  .obin {
+    min-height: 70px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .og-wrap {
+    width: min(100%, 560px);
+    gap: 8px;
+  }
+  .oitem {
+    min-height: 38px;
+    font-size: 14px;
+  }
+  .obin {
+    min-height: 58px;
+  }
+  .og-shelf {
+    padding: 6px 8px;
+  }
+}
