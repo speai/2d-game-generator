@@ -1,0 +1,20 @@
+{
+  "id": "grid-hex-block",
+  "name": "六边形拼盘",
+  "tagline": "六向拼块填满轴向直线 · 连消拿高分",
+  "description": "在尖顶六边形棋盘上放置多连六边形拼块：每轮给出 3 块，选中拼块后点按高亮锚点放入。填满任意一条完整轴向直线（三个方向）即可消除，连续消除叠加倍率；半径 3（37 格）与半径 4（61 格）两种棋盘、基础与完整两套形状包可选，直到没有拼块可放为止。",
+  "defaultTheme": "ember",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 3,
+    "shapes": "basic"
+  }
+}

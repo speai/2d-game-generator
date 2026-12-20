@@ -1,0 +1,20 @@
+{
+  "id": "grid-loop",
+  "name": "数字搭桥",
+  "tagline": "数字岛之间按需搭桥 · 全部连成一片",
+  "description": "在数字岛之间搭 0 到 2 座桥：每座岛上的桥数必须正好等于数字，桥只能横竖相连且不能交叉，最后让所有岛连成一片。6×6 与 7×7 两种棋盘、入门/标准/挑战三档难度可选，每档内置多道唯一解原创小盘面。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 6,
+    "difficulty": "normal"
+  }
+}

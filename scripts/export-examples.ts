@@ -33,6 +33,10 @@ const RUNTIME_FILE: Record<string, string> = {
   'grid-triple': 'triple.js',
   'grid-lines': 'lines.js',
   'merge-orders': 'orders.js',
+  'grid-hex-block': 'hexblock.js',
+  'grid-tangram': 'tangram.js',
+  'grid-dots': 'dots.js',
+  'grid-loop': 'loop.js',
 };
 
 const ids = TEMPLATES.map((t) => t.id).sort((a, b) => b.length - a.length);

@@ -149,6 +149,10 @@ const GAMES = [
   ['grid-triple', 'grid-triple', '#stage'],
   ['grid-lines', 'grid-lines', '#stage'],
   ['merge-orders', 'merge-orders', '#stage'],
+  ['grid-hex-block', 'grid-hex-block', '#stage'],
+  ['grid-tangram', 'grid-tangram', '#stage'],
+  ['grid-dots', 'grid-dots', '#stage'],
+  ['grid-loop', 'grid-loop', '#stage'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
@@ -246,7 +250,7 @@ const send = (method, params = {}) => new Promise((resolveSend) => {
 });
 const evaluate = async (expression) => {
   const res = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-  if (res.result?.exceptionDetails) throw new Error(`eval: ${res.result.exceptionDetails.text}`);
+  if (res.result?.exceptionDetails) throw new Error(`eval: ${res.result.exceptionDetails.text} ${res.result.exceptionDetails.exception?.description ?? ''}`);
   return res.result?.result?.value;
 };
 const evalJson = async (expr) => JSON.parse(await evaluate(`JSON.stringify(${expr})`));
@@ -325,9 +329,10 @@ async function measure(game, safe = null) {
     const hint = document.querySelector('.hint');
     const vis = (el) => { if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
     const all = [...document.querySelectorAll('button, .btn, .icon-btn, [role="button"], .seg__item, [data-dir], .numpad__key, .qz-opt, .tray__slot, .card, .scell, .mcell')].filter((el) => vis(el) && !el.closest('.modal:not(.is-open)'));
-    const small = all.filter((el) => { const r = el.getBoundingClientRect(); return r.width < 36 || r.height < 36; }).map((el) => { const r = el.getBoundingClientRect(); return { id: el.id || el.className.split(' ').slice(0,2).join('.'), w: Math.round(r.width), h: Math.round(r.height) }; });
-    const outside = all.filter((el) => { const r = el.getBoundingClientRect(); return r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1; }).map((el) => el.id || el.className.split(' ').slice(0,2).join('.'));
-    const label = (el) => el.id || (typeof el.className === 'string' ? el.className.split(' ').slice(0, 2).join('.') : el.tagName.toLowerCase());
+    const cn = (el) => { const c = el.className; return typeof c === 'string' ? c : el.getAttribute('class') ?? ''; };
+    const small = all.filter((el) => { const r = el.getBoundingClientRect(); return r.width < 36 || r.height < 36; }).map((el) => { const r = el.getBoundingClientRect(); return { id: el.id || cn(el).split(' ').slice(0,2).join('.'), w: Math.round(r.width), h: Math.round(r.height) }; });
+    const outside = all.filter((el) => { const r = el.getBoundingClientRect(); return r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1; }).map((el) => el.id || cn(el).split(' ').slice(0,2).join('.'));
+    const label = (el) => el.id || (cn(el).split(' ').slice(0, 2).join('.') || el.tagName.toLowerCase());
     const overlaps = [];
     for (let i = 0; i < all.length; i++) {
       for (let j = i + 1; j < all.length; j++) {
@@ -340,7 +345,7 @@ async function measure(game, safe = null) {
       }
     }
     const safeL = ${s.left}, safeT = ${s.top}, safeR = vw - ${s.right}, safeB = vh - ${s.bottom};
-    const outsideSafe = ${safe ? 'true' : 'false'} ? all.filter((el) => { const r = el.getBoundingClientRect(); return r.left < safeL - 1 || r.right > safeR + 1 || r.top < safeT - 1 || r.bottom > safeB + 1; }).map((el) => el.id || el.className.split(' ').slice(0,2).join('.')) : [];
+    const outsideSafe = ${safe ? 'true' : 'false'} ? all.filter((el) => { const r = el.getBoundingClientRect(); return r.left < safeL - 1 || r.right > safeR + 1 || r.top < safeT - 1 || r.bottom > safeB + 1; }).map((el) => el.id || cn(el).split(' ').slice(0,2).join('.')) : [];
     const csHtml = getComputedStyle(doc), csBody = getComputedStyle(document.body);
     const metaV = document.querySelector('meta[name="viewport"]')?.getAttribute('content') ?? '';
     const ctxEv = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });

@@ -94,6 +94,10 @@ const TEMPLATES = [
   { app: 'apps/grid-triple', out: 'apps/studio/public/runtimes/triple.js' },
   { app: 'apps/grid-lines', out: 'apps/studio/public/runtimes/lines.js' },
   { app: 'apps/merge-orders', out: 'apps/studio/public/runtimes/orders.js' },
+  { app: 'apps/grid-hex-block', out: 'apps/studio/public/runtimes/hexblock.js' },
+  { app: 'apps/grid-tangram', out: 'apps/studio/public/runtimes/tangram.js' },
+  { app: 'apps/grid-dots', out: 'apps/studio/public/runtimes/dots.js' },
+  { app: 'apps/grid-loop', out: 'apps/studio/public/runtimes/loop.js' },
 ];
 
 const viteBin = [

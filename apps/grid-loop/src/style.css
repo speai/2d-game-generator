@@ -1,0 +1,201 @@
+/* 数字搭桥 — 数字岛 + SVG 桥 */
+
+.glp .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.glp .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.glp-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glp-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1.4dvh, 12px);
+  min-height: 0;
+  width: 100%;
+}
+
+.glp-board {
+  --n: 6;
+  position: relative;
+  width: min(100%, 396px, calc(100dvh - 292px));
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg, 20px);
+  background:
+    radial-gradient(circle at 26% 20%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    color-mix(in srgb, var(--surface-3) 76%, var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--shadow-2), 0 0 0 1px var(--border);
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.glp-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.glp-bridge {
+  stroke: var(--accent);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 0.8px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.glp-bridge--double {
+  stroke: var(--accent-strong);
+  stroke-width: 0.9;
+}
+
+.glp-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 36%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 36%, transparent) 1px, transparent 1px);
+  background-size: calc(100% / var(--n)) calc(100% / var(--n));
+}
+
+.glp-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.glp-island {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 66%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--surface));
+  border-radius: 34%;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--surface) 92%, #fff), var(--surface));
+  color: var(--text);
+  font-family: var(--font-num);
+  font-size: clamp(15px, 4.4vw, 23px);
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 70%, transparent), 0 5px 12px rgba(0, 0, 0, 0.22);
+  transition: transform 110ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.glp-island:active {
+  transform: scale(0.93);
+}
+
+.glp-island:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+  z-index: 3;
+}
+
+.glp-island.is-satisfied {
+  background: linear-gradient(155deg, var(--accent), var(--accent-strong));
+  border-color: color-mix(in srgb, #fff 55%, var(--accent));
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.glp-island.is-selected {
+  transform: scale(1.08);
+  border-color: #fff;
+  box-shadow: 0 0 0 2.5px var(--accent-strong), 0 0 0 6px color-mix(in srgb, var(--accent) 34%, transparent), 0 5px 14px rgba(0, 0, 0, 0.28);
+  z-index: 4;
+}
+
+.glp-island.is-shake {
+  animation: glp-shake 240ms ease;
+}
+
+@keyframes glp-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.glp-actions {
+  display: flex;
+  gap: 10px;
+  width: min(100%, 396px);
+}
+
+.glp-action {
+  flex: 1;
+  min-height: 42px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.glp-legend {
+  margin: 0;
+  width: min(100%, 396px);
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .glp-status,
+  .glp-legend {
+    display: none;
+  }
+
+  .glp-wrap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .glp-board {
+    width: min(50vw, calc(100dvh - 168px));
+  }
+
+  .glp-actions {
+    flex-direction: column;
+    width: min(26vw, 128px);
+  }
+}

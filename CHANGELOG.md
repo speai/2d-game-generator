@@ -5,9 +5,26 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（71 个）未开始；`@games/platform` 已通过平台桥接入全部 79 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（67 个）未开始；`@games/platform` 已通过平台桥接入全部 83 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.24.0] - 2026-12-20
+
+阶段 F 批次十四（几何拼图/连线）：新增零运行时依赖 2D 几何、正交网格与六向轴向坐标共用层 `@games/space`，4 个零第三方运行时依赖内核 `@games/kernel-hex-block / kernel-tangram / kernel-dots / kernel-loop`，以及 4 个原创模板 `grid-hex-block`（六边形拼盘）、`grid-tangram`（七巧板拼图）、`grid-dots`（划线消除）、`grid-loop`（数字搭桥），模板 **79 → 83**。全部棋盘、拼块、剪影、圆点、小岛、桥线与图标为项目内原创内联 SVG / DOM / CSS，无第三方图片/品牌/字体/音频/远程素材；四个中文名为通用玩法描述词，英文通用名 `Hex Block / Tangram Puzzle / Dots & Lines / Bridge Islands`（`Tangram` 为传统七巧板通用英文名）。批次指南见 `docs/31-阶段F批次十四与六边形拼盘七巧板拼图划线消除数字搭桥模板指南.md`。
+
+### 新增
+
+- **共用层 `@games/space`**：零依赖纯函数（11 单测）：`Point / OrthoPos / Hex / Bounds / EPS / TAU`、`rotatePoint / translatePoint / flipPoint / boundsOf / polygonArea / polygonCentroid / pointOnSegment / pointInPolygon`、SAT 凸多边形重叠 `polygonsOverlapSAT`（仅共边或共顶点不算重叠）、`polygonEquals`、`orthoNeighbors`、`segmentsCross`、六向坐标 `HEX_DIRS / hexKey / hexFromKey / hexDistance / hexNeighbors / hexToPixel / hexRound / pixelToHex / hexInRadius`。
+- **4 个内核**：`@games/kernel-hex-block`（11 单测，半径 3/4 尖顶六边形 37/61 格、三轴完整直线 21/27 条、`dot/duo/line3/bend3` 与 `full` 追加 `rhomb4/zig4/fork4`、三块队列、颜色 uid、消除 `格数×10×chain + (线数−1)×50`、连击与无合法锚点结束）、`@games/kernel-tangram`（9 单测，4×4 标准七巧剖分、工作区 10×11 托盘、三套原创剪影 `square/triangle/slant`、`guide on/off`、吸附 0.55、旋转 45°/翻转、质心 + `polygonEquals` 吸附锁定、`hint` 放置下一块、`score=max(100,700−hints×100)`）、`@games/kernel-dots`（10 单测，5/6 棋盘 3/4 对 × 3/4/5 步、种子蛇形哈密顿路径切段铺满、起笔扣 1 步、每对 `100+len×10`、全连通铺满加 `movesLeft×50`、`hint` 暴露设计路径不扣步）、`@games/kernel-loop`（8 单测，12 道手盘面、6/7 棋盘 × 入门/标准/挑战各 2 题、对齐岛 0→1→2→0 循环、禁超数与交叉、全满足且全连通获胜、`hint` 校准首个非解边、`score=max(200,1000−hints×100)`）。
+- **4 个模板**：`apps/grid-hex-block`（4251，`hexblock.js` 66.3KB，纯 DOM + 内联 SVG 棋盘与拼块剪影）、`apps/grid-tangram`（4252，`tangram.js` 66.6KB，纯 SVG 拼块；块 `role="img"` + `tabindex="0"` + 状态 `aria-label`，键盘选择/旋转/翻转/方向键微调）、`apps/grid-dots`（4253，`dots.js` 66.1KB，纯 DOM 6×6 圆点与一笔路径）、`apps/grid-loop`（4254，`loop.js` 65.5KB，纯 DOM 小岛与桥线）；统一共享壳、`SaveStore`、`AudioDirector`、`DialogController`、`GameChrome`、`hapticCue`、`aria-live`、`prefers-reduced-motion`；最佳槽 `hex:best:<size>:<shapes>` / `tangram:best:<shape>:<guide>` / `dots:best:<size>:<moves>` / `loop:best:<size>:<difficulty>`。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `grid-hex-block / grid-tangram / grid-dots / grid-loop`（四者归 `puzzle`，分类计数 `merge 3 / arcade 23 / puzzle 29 / board 6 / quiz 3 / casual 19 / all 83`），通用 glyph 77→81（末四位 `六巧点桥`），新增选项键 `shapes / shape / guides / moves` 与 4 条英文文案；根 `package.json` 版本升至 `0.24.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/export-examples.ts`、`scripts/adapt-smoke.mjs`（4 项 `#stage`；`measure()` 兼容 SVG `className` 为 `SVGAnimatedString` 并输出 `exceptionDetails`）、`scripts/e2e-studio.mjs`（Phase A 79→83 计数与 glyph、FLOW 末尾 4 项、Phase B 4 段离线实玩与截图）同步接入；`scripts/check-budgets.mjs` runtime 总硬上限 6MB→7MB；`docs/data/games-catalog.mjs` 4 条占位行（C1-12/C1-18/C2-07/C3-03）原位改已交付并刷新（P0 83 / P2 67 / P3 23 / P0 83 模板 676 组规则配置 / 4,056 种「配置×皮肤」成品 / 243 套题材包）。
+- **适配修复**：七巧板 SVG 拼块 `role="button"`→`role="img"`（保留键盘与可访问标签，去 `aria-pressed`），消除相邻拼块 bbox 被误判控件重叠与 `basicOk:false`；七巧板、六边形拼盘短横屏左右并排与 2×2/单列紧凑操作区，消除 480×320 越界控件；划线消除 `data-owner` 选择器与数字搭桥 CSS 网格线修正；定向 adapt 首轮 172 runs / 40 flagged → **172 runs 0 flagged**。
+- **示例、截图与文档**：全量重导出 83 份示例（新增 `grid-hex-block-ember-full-4.html`、`grid-tangram-sakura-triangle-off.html`、`grid-dots-mint-6x6-5.html`、`grid-loop-midnight-7x7-hard.html`）；新增 4 张导出实玩截图 + `studio-04-templates-83.png`（共 109 张）；新增 `docs/31`，并将 `docs/01`–`03`、`05`–`08`、`10`、`11`、`19 §5.11`、`20 §6.10`、`README` 同步 0.24.0 基线与版权命名合规补记。
+
+### 验证（自动化门禁）
+
+- `npm run typecheck` 通过；`npm test` **118 文件 1255/1255**（新增 5 文件 49 条）；`npm run build` 通过（83 runtime + 83 app + Studio）；`npm run compliance` PASS（1609 文本文件 / 83 examples / 115 外部依赖，0 命中 0 警告）；`npm run budget` 0 fail / 3 warn（Studio gzip 70.7KB / raw 210.2KB；83 runtime 合计 6161.3KB，总量硬上限 7MB；83 示例全部 ≤700KB）；`npm run build:pages` 通过（`dist-pages/` 87 文件 6.22 MB）；`npm run catalog` 无漂移；定向 adapt 172 runs 0 flagged；全量 `npm run adapt:smoke` 3580 runs 0 flagged；`npm run e2e:studio` 1691/1691。验收以无头 Chromium 自动化门禁为准；APK/iOS 原生构建、CNIPA 官方检索与阶段 G 生态仍为后续项。
 
 ## [0.23.0] - 2026-12-20
 

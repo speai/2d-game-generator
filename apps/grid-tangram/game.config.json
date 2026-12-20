@@ -1,0 +1,20 @@
+{
+  "id": "grid-tangram",
+  "name": "七巧板拼图",
+  "tagline": "拖拽旋转七块板 · 拼出剪影轮廓",
+  "description": "七块经典几何板：两块大三角、一块中三角、两块小三角、一块正方形与一块平行四边形。拖拽移动、点按旋转 45° 或翻转，把七块板全部吸附进剪影；经典方阵、大三角与斜方板三套轮廓，可选是否显示内部拼缝导引。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "shape": "square",
+    "guide": "on"
+  }
+}

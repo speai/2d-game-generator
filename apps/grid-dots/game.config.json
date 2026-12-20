@@ -1,0 +1,20 @@
+{
+  "id": "grid-dots",
+  "name": "划线消除",
+  "tagline": "一笔连起同色圆点 · 铺满棋盘过关",
+  "description": "每对同色圆点只有一条通路：从圆点起笔，一笔连到另一个同色圆点，把路径铺满整个棋盘。5×5 与 6×6 两种棋盘、三档步数余量可选；在步数用完前连通全部同色点并填满所有格子即可过关。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 5,
+    "moves": 4
+  }
+}

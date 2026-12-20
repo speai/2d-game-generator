@@ -112,7 +112,11 @@ export type TemplateId =
   | 'grid-columns'
   | 'grid-triple'
   | 'grid-lines'
-  | 'merge-orders';
+  | 'merge-orders'
+  | 'grid-hex-block'
+  | 'grid-tangram'
+  | 'grid-dots'
+  | 'grid-loop';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -206,6 +210,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'grid-triple': 'puzzle',
   'grid-lines': 'puzzle',
   'merge-orders': 'merge',
+  'grid-hex-block': 'puzzle',
+  'grid-tangram': 'puzzle',
+  'grid-dots': 'puzzle',
+  'grid-loop': 'puzzle',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -289,6 +297,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'grid-triple': ['三合一消除', '三合一', '合成', '合成消除', '连组', '腾格子', 'triple'],
   'grid-lines': ['连线方块', '连线', '五连', '五子', '落子', '填满', 'lines'],
   'merge-orders': ['合成订单', '订单', '合并数字', '限时', '翻倍', '倒计时', 'orders'],
+  'grid-hex-block': ['六边形拼盘', '六边形', '拼盘', '轴向直线', '消除', '连击', 'hexblock', 'hex'],
+  'grid-tangram': ['七巧板拼图', '七巧板', '拼图', '剪影', '旋转', '翻转', 'tangram'],
+  'grid-dots': ['划线消除', '连线', '同色', '铺满', '路径', '一笔画', 'dots'],
+  'grid-loop': ['数字搭桥', '搭桥', '数桥', '小岛', '桥', '逻辑', 'loop'],
 };
 
 export interface ChoiceSpec {
@@ -3337,6 +3349,153 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ orders: Number(a.orders), board: Number(a.board) }),
+  },
+  {
+    id: 'grid-hex-block',
+    runtime: 'hexblock.js',
+    name: '六边形拼盘',
+    badge: '六角内核',
+    kernel: 'kernel-hex-block',
+    summary: '在尖顶六边形棋盘上放置多连六边形拼块：每轮三块，选中后点按高亮锚点放入。填满任意一条完整轴向直线即可消除，连续消除叠加倍率，直到没有拼块可放。',
+    features: ['尖顶六边形棋盘 · 三个方向完整轴向直线消除', '半径 3（37 格）/ 半径 4（61 格）两种棋盘 × 基础 / 完整两套形状包', '三块队列 · 合法锚点高亮 · 连续消除连击倍率 · 无处可放结束'],
+    defName: '六边形拼盘',
+    defTagline: '六向拼块 · 填满轴向直线消除',
+    defDescription: '在尖顶六边形棋盘上放置多连六边形拼块：填满任意一条完整轴向直线即可消除，连续消除叠加倍率，直到没有拼块可放。',
+    glyph: '六',
+    toneA: '#ffedd5',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘',
+        default: '3',
+        choices: [
+          { value: '3', label: '半径 3', note: '37 格 · 紧凑六边形' },
+          { value: '4', label: '半径 4', note: '61 格 · 宽敞六边形' },
+        ],
+      },
+      {
+        key: 'shapes',
+        label: '形状包',
+        default: 'basic',
+        choices: [
+          { value: 'basic', label: '基础形状包', note: '单格 / 连二 / 直三 / 弯三' },
+          { value: 'full', label: '完整形状包', note: '追加菱四 / 折四 / 叉四' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), shapes: a.shapes }),
+  },
+  {
+    id: 'grid-tangram',
+    runtime: 'tangram.js',
+    name: '七巧板拼图',
+    badge: '七巧内核',
+    kernel: 'kernel-tangram',
+    summary: '拖拽、旋转与翻转七块几何板，把七块板全部吸附进剪影轮廓。经典方阵、大三角与斜方板三套原创轮廓，可选是否显示内部分割导引。',
+    features: ['七块几何板 · 拖拽移动 / 旋转 45° / 翻转 / 自动吸附', '三套原创剪影：经典方阵 / 大三角 / 斜方板', '可开关分割导引 · 提示逐块放好 · 最少提示拿满分'],
+    defName: '七巧板拼图',
+    defTagline: '旋转翻转七块板 · 拼出剪影',
+    defDescription: '拖拽、旋转与翻转七块几何板，把七块板全部吸附进剪影轮廓；经典方阵、大三角与斜方板三套轮廓，可选是否显示分割导引。',
+    glyph: '巧',
+    toneA: '#fce7f3',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'shape',
+        label: '剪影',
+        default: 'square',
+        choices: [
+          { value: 'square', label: '经典方阵', note: '大块留白 · 适合熟悉七块比例' },
+          { value: 'triangle', label: '大三角', note: '斜边拼接 · 需要翻转平行四边形' },
+          { value: 'slant', label: '斜方板', note: '倾斜轮廓 · 考验小三角定位' },
+        ],
+      },
+      {
+        key: 'guides',
+        label: '分割导引',
+        default: 'on',
+        choices: [
+          { value: 'on', label: '显示分割线', note: '剪影内标出每块板的目标位置' },
+          { value: 'off', label: '仅外轮廓', note: '只保留剪影外框 · 更有挑战' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ shape: a.shape, guide: a.guides }),
+  },
+  {
+    id: 'grid-dots',
+    runtime: 'dots.js',
+    name: '划线消除',
+    badge: '划点内核',
+    kernel: 'kernel-dots',
+    summary: '从同色圆点起笔，逐格连线到另一颗同色圆点，每条线都会占满经过的格子。所有同色对连通且棋盘铺满即过关，步数耗尽前完成挑战。',
+    features: ['点按或拖拽逐格连线 · 同色两端闭合即占格', '5×5（3 对）/ 6×6（4 对）棋盘 × 3 / 4 / 5 步步数上限', '提示高亮下一对设计路径 · 全部连通且铺满即过关'],
+    defName: '划线消除',
+    defTagline: '同色圆点相连 · 铺满整盘',
+    defDescription: '从同色圆点起笔逐格连线到另一颗同色圆点，每条线占满经过的格子；所有同色对连通且棋盘铺满即过关。',
+    glyph: '点',
+    toneA: '#ccfbf1',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘',
+        default: '5',
+        choices: [
+          { value: '5', label: '5×5 棋盘', note: '3 对同色圆点 · 25 格' },
+          { value: '6', label: '6×6 棋盘', note: '4 对同色圆点 · 36 格' },
+        ],
+      },
+      {
+        key: 'moves',
+        label: '步数',
+        default: '4',
+        choices: [
+          { value: '3', label: '3 步', note: '每笔扣 1 步 · 刚好够 3 对 · 紧' },
+          { value: '4', label: '4 步', note: '每笔扣 1 步 · 标准容错' },
+          { value: '5', label: '5 步', note: '每笔扣 1 步 · 更宽裕' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), moves: Number(a.moves) }),
+  },
+  {
+    id: 'grid-loop',
+    runtime: 'loop.js',
+    name: '数字搭桥',
+    badge: '搭桥内核',
+    kernel: 'kernel-loop',
+    summary: '在数字小岛之间搭桥：每座岛上的数字代表它需要的桥数，点选两座同行或同列对齐的小岛可循环切换 0 / 1 / 2 座桥。全部小岛满足数字且彼此连通即过关。',
+    features: ['点选对齐小岛 · 循环切换 0 / 1 / 2 座桥 · 禁止交叉', '6×6 / 7×7 棋盘 × 入门 / 标准 / 挑战三档 · 内置 12 道手盘面', '每档多道唯一解盘面 · 提示逐桥校准 · 新题切换'],
+    defName: '数字搭桥',
+    defTagline: '满足小岛数字 · 桥连全图',
+    defDescription: '在数字小岛之间搭桥：点选同行或同列对齐的小岛，循环切换 0 / 1 / 2 座桥；全部小岛满足数字且彼此连通即过关。',
+    glyph: '桥',
+    toneA: '#dbeafe',
+    toneB: '#1d4ed8',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘',
+        default: '6',
+        choices: [
+          { value: '6', label: '6×6 小岛', note: '盘面紧凑 · 适合快速一局' },
+          { value: '7', label: '7×7 小岛', note: '空间更宽 · 桥路更长' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '入门', note: '小岛较少 · 双桥更容易看出' },
+          { value: 'normal', label: '标准', note: '均衡盘面 · 标准挑战' },
+          { value: 'hard', label: '挑战', note: '更多小岛与桥数 · 需要排除推理' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), difficulty: a.difficulty }),
   },
 ];
 

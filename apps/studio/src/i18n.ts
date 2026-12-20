@@ -98,6 +98,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'grid-triple': { name: 'Triple Merge', tagline: 'Merge three alike, clear space', description: 'Tap three connected items to merge them into the next tier before moves run out.' },
   'grid-lines': { name: 'Line Five', tagline: 'Drop pieces, line up five', description: 'Drop coloured pieces to line up five in any direction; combos boost score.' },
   'merge-orders': { name: 'Merge Orders', tagline: 'Merge numbers, fill timed orders', description: 'Merge adjacent equal numbers to reach each timed order before the clock runs out.' },
+  'grid-hex-block': { name: 'Hex Block', tagline: 'Fill hex lines, chain clears', description: 'Place hex pieces; fill any full axis line to clear and chain bonuses for a high score.' },
+  'grid-tangram': { name: 'Tangram Puzzle', tagline: 'Rotate and flip seven pieces', description: 'Drag, rotate and flip seven shapes into a silhouette; three outlines with optional guides.' },
+  'grid-dots': { name: 'Dots & Lines', tagline: 'Connect pairs, fill every cell', description: 'Connect same-colour dots cell by cell to fill the whole board before moves run out.' },
+  'grid-loop': { name: 'Bridge Islands', tagline: 'Link every island with bridges', description: 'Tap aligned islands to add one or two bridges; satisfy every number and connect them all.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -176,6 +180,8 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   plane: 'Aircraft',
   wind: 'Wind',
   orders: 'Orders',
+  shape: 'Silhouette',
+  guides: 'Pattern guide',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -342,6 +348,23 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   都市衣橱: 'City Wardrobe',
   校园衣橱: 'Campus Wardrobe',
   假日衣橱: 'Holiday Wardrobe',
+  '半径 3': 'Radius 3',
+  '半径 4': 'Radius 4',
+  基础形状包: 'Basic pack',
+  完整形状包: 'Full pack',
+  经典方阵: 'Classic square',
+  大三角: 'Big triangle',
+  斜方板: 'Slant board',
+  显示分割线: 'Show guides',
+  仅外轮廓: 'Outline only',
+  '5×5 棋盘': '5x5 board',
+  '6×6 棋盘': '6x6 board',
+  '3 步': '3 moves',
+  '4 步': '4 moves',
+  '5 步': '5 moves',
+  '6×6 小岛': '6x6 isles',
+  '7×7 小岛': '7x7 isles',
+  挑战: 'Challenge',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

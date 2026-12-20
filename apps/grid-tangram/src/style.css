@@ -1,0 +1,214 @@
+/* 七巧板拼图 — SVG 工作区 + 七块彩色板 */
+
+.gtg .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gtg .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.gtg-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gtg-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2dvh, 10px);
+  min-height: 0;
+  width: 100%;
+}
+
+.gtg-board-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.gtg-svg {
+  display: block;
+  width: min(100%, 390px, calc((100dvh - 300px) * 10 / 11));
+  aspect-ratio: 10 / 11;
+  border-radius: var(--radius-lg, 20px);
+  background:
+    radial-gradient(circle at 72% 12%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 50%),
+    color-mix(in srgb, var(--surface-3) 62%, var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gtg-silhouette {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke: color-mix(in srgb, var(--accent-strong) 62%, transparent);
+  stroke-width: 0.09;
+  stroke-dasharray: 0.22 0.14;
+  stroke-linejoin: round;
+}
+
+.gtg-guides {
+  pointer-events: none;
+}
+
+.gtg-guide {
+  fill: color-mix(in srgb, var(--accent) 7%, transparent);
+  stroke: color-mix(in srgb, var(--accent-strong) 34%, transparent);
+  stroke-width: 0.045;
+  stroke-dasharray: 0.12 0.1;
+  stroke-linejoin: round;
+}
+
+.gtg-tray-line {
+  stroke: color-mix(in srgb, var(--border) 75%, transparent);
+  stroke-width: 0.045;
+  stroke-dasharray: 0.14 0.16;
+}
+
+.gtg-tray-label {
+  fill: color-mix(in srgb, var(--text-dim) 76%, transparent);
+  font-size: 0.3px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.gtg-piece {
+  cursor: grab;
+  outline: none;
+  transition: filter 120ms ease;
+}
+
+.gtg-piece[data-locked="1"] {
+  cursor: default;
+  pointer-events: none;
+}
+
+.gtg-piece__shape {
+  stroke: rgba(255, 255, 255, 0.76);
+  stroke-width: 0.07;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0.07px 0.12px rgba(0, 0, 0, 0.34));
+  transition: stroke 120ms ease, stroke-width 120ms ease, filter 120ms ease;
+}
+
+.gtg-piece:active .gtg-piece__shape {
+  cursor: grabbing;
+}
+
+.gtg-piece:focus-visible .gtg-piece__shape {
+  stroke: var(--accent-strong);
+  stroke-width: 0.14;
+}
+
+.gtg-piece.is-selected .gtg-piece__shape {
+  stroke: #fff;
+  stroke-width: 0.15;
+  filter: drop-shadow(0 0 0.18px color-mix(in srgb, var(--accent-strong) 85%, transparent)) drop-shadow(0 0.14px 0.2px rgba(0, 0, 0, 0.36));
+}
+
+.gtg-piece.is-locked .gtg-piece__shape {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 0.05;
+  filter: none;
+}
+
+.gtg-piece--L1 .gtg-piece__shape {
+  fill: #fb7185;
+}
+
+.gtg-piece--L2 .gtg-piece__shape {
+  fill: #f59e0b;
+}
+
+.gtg-piece--M .gtg-piece__shape {
+  fill: #34d399;
+}
+
+.gtg-piece--Q .gtg-piece__shape {
+  fill: #60a5fa;
+}
+
+.gtg-piece--S1 .gtg-piece__shape {
+  fill: #a78bfa;
+}
+
+.gtg-piece--S2 .gtg-piece__shape {
+  fill: #f472b6;
+}
+
+.gtg-piece--P .gtg-piece__shape {
+  fill: #22d3ee;
+}
+
+.gtg-actions {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  gap: 7px;
+  width: min(100%, 390px);
+}
+
+.gtg-action {
+  min-height: 42px;
+  padding: 7px 4px;
+  font-size: clamp(12px, 3.3vw, 14px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gtg-legend {
+  margin: 0;
+  width: min(100%, 390px);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .gtg-status,
+  .gtg-legend {
+    display: none;
+  }
+
+  .gtg-wrap {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gtg-board-wrap {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .gtg-svg {
+    width: min(45vw, calc((100dvh - 150px) * 10 / 11));
+  }
+
+  .gtg-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: min(34vw, 172px);
+  }
+
+  .gtg-action {
+    min-height: 38px;
+    padding: 5px 3px;
+    font-size: 12px;
+  }
+}

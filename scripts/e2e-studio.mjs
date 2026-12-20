@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 79 template cards, category filter, search, share-link encode/restore,
-//          then walk 79 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 83 template cards, category filter, search, share-link encode/restore,
+//          then walk 83 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -1090,6 +1090,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'ember',
     name: '炉火订单',
   },
+  {
+    id: 'grid-hex-block',
+    chip: '六边形拼盘',
+    defCfg: '"game":{"size":3,"shapes":"basic"}',
+    tweaks: [
+      ['size', '4'],
+      ['shapes', 'full'],
+    ],
+    cfg: '"game":{"size":4,"shapes":"full"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '熔炉六角',
+  },
+  {
+    id: 'grid-tangram',
+    chip: '七巧板拼图',
+    defCfg: '"game":{"shape":"square","guide":"on"}',
+    tweaks: [
+      ['shape', 'triangle'],
+      ['guides', 'off'],
+    ],
+    cfg: '"game":{"shape":"triangle","guide":"off"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱落巧板',
+  },
+  {
+    id: 'grid-dots',
+    chip: '划线消除',
+    defCfg: '"game":{"size":5,"moves":4}',
+    tweaks: [
+      ['size', '6'],
+      ['moves', '5'],
+    ],
+    cfg: '"game":{"size":6,"moves":5}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷划点',
+  },
+  {
+    id: 'grid-loop',
+    chip: '数字搭桥',
+    defCfg: '"game":{"size":6,"difficulty":"normal"}',
+    tweaks: [
+      ['size', '7'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"size":7,"difficulty":"hard"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜数桥',
+  },
 ];
 
 async function main() {
@@ -1196,7 +1248,7 @@ async function main() {
     await sleep(150);
   };
   const click = (selector) =>
-    evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.click(); return true; })()`);
+    evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; if (typeof el.click === 'function') { el.click(); } else { el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); } return true; })()`);
   const key = (k) =>
     evaluate(`window.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(k)}, bubbles: true, cancelable: true })); true`);
   const setInput = (selector, value) =>
@@ -1245,12 +1297,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders'];
-  check('79 template cards online', init.tplCards === 79, String(init.tplCards));
-  check('template ids include all 79', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop'];
+  check('83 template cards online', init.tplCards === 83, String(init.tplCards));
+  check('template ids include all 83', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('77 generic art tiles with glyphs', init.genericArt === 77 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单', JSON.stringify(init.glyphs));
+  check('81 generic art tiles with glyphs', init.genericArt === 81 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1317,7 +1369,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 25, board: 6, quiz: 3, casual: 19, all: 79 };
+  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 29, board: 6, quiz: 3, casual: 19, all: 83 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1328,7 +1380,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (3/23/25/6/3/19/79)', catsOk);
+  check('picker: each category filters to the right templates (3/23/29/6/3/19/83)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1349,7 +1401,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 79 cards', (await countCards()) === 79);
+  check('picker: clearing search restores 83 cards', (await countCards()) === 83);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1486,7 +1538,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 79,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 83,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -3176,12 +3228,14 @@ async function main() {
     await sleep(100);
     const sel = await evalJson(`({ pressed: document.querySelector('#crop-pumpkin')?.getAttribute('aria-pressed'), label: document.querySelector('#crop-pumpkin')?.textContent })`);
     check('farm: pumpkin crop selected with autumn reward label', sel.pressed === 'true' && (sel.label ?? '').includes('30'), JSON.stringify(sel));
-    const beforePlant = Number(await evaluate(`document.querySelector('#coins')?.textContent ?? '0'`));
-    await click('#plots .plot[data-i="0"]');
-    await sleep(150);
-    const p1 = await evalJson(`({ coins: Number(document.querySelector('#coins')?.textContent), growing: document.querySelectorAll('#plots .plot.is-growing').length })`);
-    const plantDelta = beforePlant - p1.coins;
-    check('farm: planting pumpkin spends 9 coins and starts growth', plantDelta >= 9 && plantDelta < 11 && p1.growing === 1, JSON.stringify({ beforePlant, ...p1 }));
+    const p1 = await evalJson(`(() => {
+      const before = Number(document.querySelector('#coins')?.textContent ?? '0');
+      document.querySelector('#plots .plot[data-i="0"]')?.click();
+      const coins = Number(document.querySelector('#coins')?.textContent ?? '0');
+      return { before, coins, growing: document.querySelectorAll('#plots .plot.is-growing').length };
+    })()`);
+    const plantDelta = p1.before - p1.coins;
+    check('farm: planting pumpkin spends 9 coins and starts growth', plantDelta === 9 && p1.growing === 1, JSON.stringify({ beforePlant: p1.before, coins: p1.coins, growing: p1.growing }));
     await sleep(5100);
     const ripe = await evalJson(`({ ripe: document.querySelectorAll('#plots .plot.is-ripe').length, coins: Number(document.querySelector('#coins')?.textContent) })`);
     check('farm: autumn pumpkin ripens in ~4.9s and stand earns coins', ripe.ripe === 1 && ripe.coins > 3, JSON.stringify(ripe));
@@ -7511,8 +7565,12 @@ async function main() {
     console.log('  grid-triple first merge:', JSON.stringify({ first, m1 }));
     const m1MergedTier = first.tier < 5 ? first.tier + 1 : 0;
     const m1Names = ['', '嫩芽', '花苞', '花朵', '果实', '星辉'];
-    const m1Occupied = m1.status === 'playing' ? 49 - first.count + (m1MergedTier > 0 ? 1 : 0) + 1 : 51 - first.count;
-    check('grid-triple: tapping a group clears its cells, places the next tier at the tap cell, spawns one bud and scores', m1.moves === '1' && m1.movesLeft === '15' && m1.lastEvent === 'merged' && m1.lastTier === first.tier && m1.lastMergedTier === m1MergedTier && m1.lastCount === first.count && m1.lastCells.split(';').length === first.count && m1.lastPoints > 0 && m1.score === m1.lastPoints && m1.scoreHud === String(m1.score) && m1.movesHud === '15' && m1.atTier === m1MergedTier && m1.filled === m1Occupied && m1.empty === 49 - m1Occupied && m1.bestTier >= Math.max(1, first.tier) && m1.statusText === '合成「' + m1Names[m1MergedTier] + '」' + first.count + ' 合 1 · +' + m1.lastPoints + ' 分', JSON.stringify({ first, m1, m1Occupied }));
+    const m1Occupied = m1.status === 'playing' ? 49 - first.count + (m1MergedTier > 0 ? 1 : 0) + 1 : 49 - first.count + (m1MergedTier > 0 ? 1 : 0);
+    const m1BaseOk = m1.moves === '1' && m1.movesLeft === '15' && m1.lastTier === first.tier && m1.lastMergedTier === m1MergedTier && m1.lastCount === first.count && m1.lastCells.split(';').length === first.count && m1.lastPoints > 0 && m1.score === m1.lastPoints && m1.scoreHud === String(m1.score) && m1.movesHud === '15' && m1.atTier === m1MergedTier && m1.filled === m1Occupied && m1.empty === 49 - m1Occupied && m1.bestTier >= Math.max(1, first.tier);
+    const m1ModeOk = m1.status === 'playing'
+      ? m1.lastEvent === 'merged' && m1.statusText === '合成「' + m1Names[m1MergedTier] + '」' + first.count + ' 合 1 · +' + m1.lastPoints + ' 分'
+      : m1.status === 'done' && m1.won === '1' && m1.lastEvent === 'won' && m1.statusText === '目标达成！得分 ' + m1.score;
+    check('grid-triple: tapping a group clears its cells, places the next tier at the tap cell, spawns one bud and scores', m1BaseOk && m1ModeOk, JSON.stringify({ first, m1, m1Occupied }));
     await shoot('b6-grid-triple-02-merged.png');
 
     // greedy best-group solver plays the rest of the 16 moves synchronously
@@ -7949,6 +8007,443 @@ async function main() {
     await shoot('b6-merge-orders-05-restart.png');
   }
 
+  // ---------- 78. grid-hex-block ----------
+  {
+    const f = exp['grid-hex-block'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-hex-block');
+    const pieceSizes = { dot: 1, duo: 2, line3: 3, bend3: 3, rhomb4: 4, zig4: 4, fork4: 4 };
+    const pieceNames = { dot: '单格', duo: '连二', line3: '直三', bend3: '弯三', rhomb4: '菱四', zig4: '折四', fork4: '叉四' };
+    const b = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const cells = [...document.querySelectorAll('#hex-svg .ghb-cell')];
+      const tray = [...document.querySelectorAll('#tray .ghb-piece')];
+      return {
+        status: s?.dataset.status, size: s?.dataset.size, radius: s?.dataset.radius, cells: s?.dataset.cells, shapes: s?.dataset.shapes,
+        score: s?.dataset.score, lines: s?.dataset.lines, cleared: s?.dataset.cleared, placements: s?.dataset.placements,
+        chain: s?.dataset.chain, bestChain: s?.dataset.bestChain, hints: s?.dataset.hints, best: s?.dataset.best,
+        selected: s?.dataset.selected, occupied: s?.dataset.occupied, queue: s?.dataset.queue, queueColors: s?.dataset.queueColors,
+        anchors: s?.dataset.anchors, done: s?.dataset.done, over: s?.dataset.over, endedReason: s?.dataset.endedReason,
+        lastEvent: s?.dataset.lastEvent, lastPoints: s?.dataset.lastPoints, lastLines: s?.dataset.lastLines,
+        lastCells: s?.dataset.lastCells, lastPiece: s?.dataset.lastPiece, lastAnchor: s?.dataset.lastAnchor, lastVia: s?.dataset.lastVia,
+        scoreHud: document.querySelector('#score')?.textContent, linesHud: document.querySelector('#lines')?.textContent,
+        chainHud: document.querySelector('#chain')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        cellCount: cells.length, emptyCells: cells.filter((c) => c.dataset.color === '0').length,
+        anchorHighlights: cells.filter((c) => c.dataset.anchor === '1').length,
+        trayCount: tray.length, traySelected: tray.filter((t) => t.classList.contains('is-selected')).length,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  grid-hex-block boot:', JSON.stringify(b));
+    const bootShapes = (b.queue ?? '').split(',').filter(Boolean);
+    check('grid-hex-block: ember/radius 4/full boots an empty 61-cell board with a 3-piece queue and zero stats', b.status === 'playing' && b.size === '4' && b.radius === '4' && b.cells === '61' && b.shapes === 'full' && b.score === '0' && b.lines === '0' && b.cleared === '0' && b.placements === '0' && b.chain === '0' && b.bestChain === '0' && b.hints === '0' && b.best === '0' && b.selected === '-1' && b.occupied === '0' && bootShapes.length === 3 && bootShapes.every((s) => pieceSizes[s] > 0) && (b.queueColors ?? '').split(',').length === 3 && b.anchors === '' && b.done === '0' && b.over === '0' && b.endedReason === '' && b.lastEvent === '' && b.lastPoints === '0' && b.lastLines === '0' && b.lastCells === '' && b.lastPiece === '' && b.lastAnchor === '' && b.lastVia === '' && b.scoreHud === '0' && b.linesHud === '0' && b.chainHud === 'x0' && b.bestHud === '0' && b.statusText === '从下方选择一块拼块，再点按棋盘上的高亮锚点' && b.cellCount === 61 && b.emptyCells === 61 && b.anchorHighlights === 0 && b.trayCount === 3 && b.traySelected === 0 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b6-grid-hex-block-01.png');
+
+    // tapping a cell before choosing a piece only prompts; nothing is placed
+    await click('#hex-svg .ghb-cell');
+    await sleep(60);
+    const noSel = await evalJson(`({ statusText: document.querySelector('#status')?.textContent, lastEvent: document.querySelector('#stage')?.dataset.lastEvent, occupied: document.querySelector('#stage')?.dataset.occupied })`);
+    check('grid-hex-block: tapping the board before selecting a piece only prompts and leaves the board empty', noSel.statusText === '先在下方点选一块拼块，再点棋盘高亮锚点' && noSel.lastEvent === '' && noSel.occupied === '0', JSON.stringify(noSel));
+
+    // select first piece → anchors highlight → invalid cell blocked → valid anchor places
+    const queue0 = bootShapes;
+    await click('#tray .ghb-piece[data-index="0"]');
+    await sleep(70);
+    const sel = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const tray = [...document.querySelectorAll('#tray .ghb-piece')];
+      return {
+        selected: s?.dataset.selected, lastEvent: s?.dataset.lastEvent, anchors: s?.dataset.anchors,
+        anchorHighlights: document.querySelectorAll('#hex-svg .ghb-cell.is-anchor').length,
+        traySelected: tray.filter((t) => t.classList.contains('is-selected')).length,
+        trayPressed: tray[0]?.getAttribute('aria-pressed'), trayAria: tray[0]?.getAttribute('aria-label'),
+        statusText: document.querySelector('#status')?.textContent,
+      };
+    })()`);
+    console.log('  grid-hex-block select:', JSON.stringify({ ...sel, anchors: (sel.anchors ?? '').split(';').slice(0, 4) }));
+    const anchorList = (sel.anchors ?? '').split(';').filter(Boolean);
+    check('grid-hex-block: selecting a piece highlights every legal anchor and explains the next tap', sel.selected === '0' && sel.lastEvent === 'select' && anchorList.length > 0 && sel.anchorHighlights === anchorList.length && sel.traySelected === 1 && sel.trayPressed === 'true' && (sel.trayAria ?? '').includes('已选中') && sel.statusText === '已选中「' + pieceNames[queue0[0]] + '」，点按棋盘高亮锚点放入', JSON.stringify(sel));
+
+    await click('#hex-svg .ghb-cell[data-anchor="0"][data-color="0"]');
+    await sleep(70);
+    const blocked = await evalJson(`(() => { const s = document.querySelector('#stage'); return { lastEvent: s?.dataset.lastEvent, occupied: s?.dataset.occupied, selected: s?.dataset.selected, lastPoints: s?.dataset.lastPoints, statusText: document.querySelector('#status')?.textContent }; })()`);
+    check('grid-hex-block: tapping a non-anchor cell is rejected without spending the piece', blocked.lastEvent === 'blocked' && blocked.occupied === '0' && blocked.selected === '0' && blocked.lastPoints === '0' && blocked.statusText === '这个位置放不下，换一个高亮锚点试试', JSON.stringify(blocked));
+
+    const anchorPicked = await evalJson(`(() => { const el = document.querySelector('#hex-svg .ghb-cell.is-anchor'); return el ? [Number(el.dataset.q), Number(el.dataset.r)] : null; })()`);
+    await click(`#hex-svg .ghb-cell[data-q="${anchorPicked[0]}"][data-r="${anchorPicked[1]}"]`);
+    await sleep(90);
+    const placed = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const tray = [...document.querySelectorAll('#tray .ghb-piece')];
+      return {
+        selected: s?.dataset.selected, lastEvent: s?.dataset.lastEvent, placements: s?.dataset.placements, occupied: s?.dataset.occupied,
+        lastPiece: s?.dataset.lastPiece, lastAnchor: s?.dataset.lastAnchor, lastVia: s?.dataset.lastVia,
+        lastPoints: s?.dataset.lastPoints, lastLines: s?.dataset.lastLines, lastCells: s?.dataset.lastCells,
+        anchors: s?.dataset.anchors, anchorHighlights: document.querySelectorAll('#hex-svg .ghb-cell.is-anchor').length,
+        traySelected: tray.filter((t) => t.classList.contains('is-selected')).length, trayCount: tray.length,
+        filled: document.querySelectorAll('#hex-svg .ghb-cell.is-filled').length,
+        score: s?.dataset.score, scoreHud: document.querySelector('#score')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+      };
+    })()`);
+    console.log('  grid-hex-block first place:', JSON.stringify(placed));
+    const firstSize = pieceSizes[queue0[0]];
+    check('grid-hex-block: tapping a highlighted anchor places the piece, fills its cells and clears the selection', placed.selected === '-1' && placed.lastEvent === 'place' && placed.placements === '1' && placed.occupied === String(firstSize) && placed.filled === firstSize && placed.lastPiece === queue0[0] && placed.lastAnchor === anchorPicked.join(',') && placed.lastVia === 'tap' && placed.lastPoints === '0' && placed.lastLines === '0' && (placed.lastCells ?? '').split(';').length === firstSize && placed.anchors === '' && placed.anchorHighlights === 0 && placed.traySelected === 0 && placed.trayCount === 3 && placed.score === '0' && placed.scoreHud === '0' && placed.statusText === '已放置「' + pieceNames[queue0[0]] + '」 · 得分 0', JSON.stringify(placed));
+    await shoot('b6-grid-hex-block-02-placed.png');
+
+    // hint autoplay until no queue piece fits anywhere
+    let hintClicks = 0;
+    for (let i = 0; i < 500; i++) {
+      const st = await evaluate(`document.querySelector('#stage')?.dataset.status`);
+      if (st === 'done') break;
+      await click('#btn-hint');
+      hintClicks++;
+      await sleep(22);
+    }
+    check('grid-hex-block: repeated hints keep placing pieces until the board is full', hintClicks > 0, String(hintClicks));
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'grid-hex-block modal');
+    const over = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const tray = [...document.querySelectorAll('#tray .ghb-piece')];
+      return {
+        status: s?.dataset.status, done: s?.dataset.done, over: s?.dataset.over, endedReason: s?.dataset.endedReason,
+        lastEvent: s?.dataset.lastEvent, placements: Number(s?.dataset.placements ?? '0'), lines: Number(s?.dataset.lines ?? '0'),
+        hints: Number(s?.dataset.hints ?? '0'), score: Number(s?.dataset.score ?? '0'), best: Number(s?.dataset.best ?? '0'),
+        occupied: Number(s?.dataset.occupied ?? '0'), chain: Number(s?.dataset.chain ?? '0'), bestChain: Number(s?.dataset.bestChain ?? '0'),
+        scoreHud: document.querySelector('#score')?.textContent, linesHud: document.querySelector('#lines')?.textContent,
+        chainHud: document.querySelector('#chain')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        trayCount: tray.length, disabledTray: tray.filter((t) => t.disabled).length, traySelected: tray.filter((t) => t.classList.contains('is-selected')).length,
+        saved: Object.keys(localStorage).some((k) => k.includes('hex:best:4:full')),
+      };
+    })()`);
+    console.log('  grid-hex-block over:', JSON.stringify({ ...over, hintClicks }));
+    const hexRecord = over.score > 0;
+    const hexTextRe = new RegExp('^半径 4 棋盘（61 格） · 完整形状包 · 落子 ' + over.placements + ' 次 · 消除 ' + over.lines + ' 条线 · 最高连击 x' + over.bestChain + (hexRecord ? ' · 新纪录！' : '') + '$');
+    check('grid-hex-block: filled board ends the run, shows BOARD FULL with saved best and disables the tray', over.status === 'done' && over.done === '1' && over.over === '1' && over.endedReason === 'full' && over.lastEvent === 'over' && over.placements === over.hints + 1 && over.placements === hintClicks + 1 && over.modalOpen === true && over.eyebrow === 'BOARD FULL' && over.title === '拼盘结束！' && hexTextRe.test(over.text ?? '') && over.modalScore === String(over.score) && over.modalBest === String(over.best) && over.scoreHud === String(over.score) && over.linesHud === String(over.lines) && over.chainHud === 'x' + over.chain && over.bestHud === String(over.best) && over.statusText === '拼盘结束 · 得分 ' + over.score && over.trayCount === 3 && over.disabledTray === 3 && over.traySelected === 0 && (hexRecord ? over.best === over.score && over.best > 0 && over.saved === true : over.best === 0 && over.saved === false), JSON.stringify(over));
+    await shoot('b6-grid-hex-block-03-over.png');
+
+    await click('#modal-restart');
+    await sleep(160);
+    const again = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const tray = [...document.querySelectorAll('#tray .ghb-piece')];
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: s?.dataset.status, score: s?.dataset.score, lines: s?.dataset.lines,
+        placements: s?.dataset.placements, hints: s?.dataset.hints, occupied: s?.dataset.occupied, selected: s?.dataset.selected,
+        best: s?.dataset.best, lastEvent: s?.dataset.lastEvent, cellCount: document.querySelectorAll('#hex-svg .ghb-cell').length,
+        emptyCells: document.querySelectorAll('#hex-svg .ghb-cell[data-color="0"]').length, trayCount: tray.length,
+        enabledTray: tray.filter((t) => !t.disabled).length, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+      };
+    })()`);
+    console.log('  grid-hex-block restart:', JSON.stringify(again));
+    check('grid-hex-block: modal restart clears the 61-cell board, refills the queue and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.score === '0' && again.lines === '0' && again.placements === '0' && again.hints === '0' && again.occupied === '0' && again.selected === '-1' && again.best === String(over.best) && again.lastEvent === '' && again.cellCount === 61 && again.emptyCells === 61 && again.trayCount === 3 && again.enabledTray === 3 && again.bestHud === String(over.best) && again.statusText === '从下方选择一块拼块，再点按棋盘上的高亮锚点', JSON.stringify(again));
+  }
+
+  // ---------- 79. grid-tangram ----------
+  {
+    const f = exp['grid-tangram'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-tangram');
+    const pieceSegs = (s) => Object.fromEntries((s ?? '').split('|').filter(Boolean).map((pair) => { const [id, rest] = pair.split('@'); const [x, y, rot, flip] = rest.split(',').map(Number); return [id, { x, y, rot, flip }]; }));
+    const b = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const pieces = [...document.querySelectorAll('#board .gtg-piece')];
+      return {
+        status: s?.dataset.status, shape: s?.dataset.shape, guide: s?.dataset.guide, placed: s?.dataset.placed, total: s?.dataset.total,
+        hints: s?.dataset.hints, score: s?.dataset.score, best: s?.dataset.best, selected: s?.dataset.selected, locked: s?.dataset.locked,
+        done: s?.dataset.done, won: s?.dataset.won, lastEvent: s?.dataset.lastEvent, lastPiece: s?.dataset.lastPiece,
+        lastVia: s?.dataset.lastVia, piecePos: s?.dataset.piecePos,
+        placedHud: document.querySelector('#placed')?.textContent, hintsHud: document.querySelector('#hints')?.textContent,
+        scoreHud: document.querySelector('#score')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        pieceCount: pieces.length, lockedCount: pieces.filter((p) => p.dataset.locked === '1').length,
+        selectedCount: pieces.filter((p) => p.dataset.selected === '1').length,
+        silhouettePoints: document.querySelector('#silhouette')?.getAttribute('points') ?? '',
+        guideCount: document.querySelectorAll('#guides .gtg-guide').length,
+        rotBtn: document.querySelector('#btn-rotate')?.textContent, flipBtn: document.querySelector('#btn-flip')?.textContent,
+        hintBtn: document.querySelector('#btn-hint')?.textContent, resetBtn: document.querySelector('#btn-reset')?.textContent,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  grid-tangram boot:', JSON.stringify({ ...b, piecePos: b.piecePos.slice(0, 90), silhouettePoints: b.silhouettePoints.slice(0, 40) }));
+    const bootPos = pieceSegs(b.piecePos);
+    check('grid-tangram: sakura/triangle/outline-only boots 7 movable pieces, silhouette hull and empty guides', b.status === 'playing' && b.shape === 'triangle' && b.guide === 'off' && b.placed === '0' && b.total === '7' && b.hints === '0' && b.score === '0' && b.best === '0' && b.selected === 'L1' && b.locked === '' && b.done === '0' && b.won === '0' && b.lastEvent === '' && b.lastPiece === '' && b.lastVia === '' && b.placedHud === '0/7' && b.hintsHud === '0' && b.scoreHud === '0' && b.bestHud === '0' && b.statusText === '拖动拼块到上方剪影内，用旋转 / 翻转调整方向' && b.pieceCount === 7 && b.lockedCount === 0 && b.selectedCount === 1 && b.silhouettePoints.split(' ').length >= 3 && b.guideCount === 0 && b.rotBtn === '旋转 45°' && b.flipBtn === '翻转' && b.hintBtn === '提示' && b.resetBtn === '重来' && b.modalOpen === false && b.piecePos.split('|').length === 7 && bootPos.L1?.rot === 0 && bootPos.L1?.flip === 0 && bootPos.P?.rot === 0, JSON.stringify(b));
+    await shoot('b6-grid-tangram-01.png');
+
+    await click('#btn-rotate');
+    await sleep(70);
+    const rot = await evalJson(`(() => { const s = document.querySelector('#stage'); const g = document.querySelector('.gtg-piece[data-piece="L1"]'); return { selected: s?.dataset.selected, lastEvent: s?.dataset.lastEvent, lastPiece: s?.dataset.lastPiece, piecePos: s?.dataset.piecePos, rot: g?.dataset.rot, flip: g?.dataset.flip, aria: g?.getAttribute('aria-label'), statusText: document.querySelector('#status')?.textContent }; })()`);
+    check('grid-tangram: rotate button turns the selected piece 45 degrees and announces its heading', rot.selected === 'L1' && rot.lastEvent === 'rotate' && rot.lastPiece === 'L1' && rot.rot === '45' && rot.flip === '0' && pieceSegs(rot.piecePos).L1.rot === 45 && (rot.aria ?? '').includes('旋转 45 度') && rot.statusText === '已旋转「大三角 A」 · 当前朝向 45°', JSON.stringify(rot));
+
+    await click('#btn-flip');
+    await sleep(70);
+    const flip = await evalJson(`(() => { const s = document.querySelector('#stage'); const g = document.querySelector('.gtg-piece[data-piece="L1"]'); return { lastEvent: s?.dataset.lastEvent, lastPiece: s?.dataset.lastPiece, piecePos: s?.dataset.piecePos, rot: g?.dataset.rot, flip: g?.dataset.flip, aria: g?.getAttribute('aria-label'), statusText: document.querySelector('#status')?.textContent }; })()`);
+    check('grid-tangram: flip button mirrors the selected piece and updates its accessible label', flip.lastEvent === 'flip' && flip.lastPiece === 'L1' && flip.rot === '45' && flip.flip === '1' && pieceSegs(flip.piecePos).L1.flip === 1 && (flip.aria ?? '').includes('已翻转') && flip.statusText === '已翻转「大三角 A」', JSON.stringify(flip));
+
+    const drag = await evaluate(`(() => {
+      const board = document.querySelector('#board');
+      const poly = document.querySelector('.gtg-piece[data-piece="L1"] .gtg-piece__shape');
+      const before = document.querySelector('#stage').dataset.piecePos;
+      const r = poly.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const fire = (el, type, x, y) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', button: 0 }));
+      fire(poly, 'pointerdown', cx, cy);
+      fire(board, 'pointermove', cx, cy - 46);
+      fire(board, 'pointerup', cx, cy - 46);
+      return { before, after: document.querySelector('#stage').dataset.piecePos, lastEvent: document.querySelector('#stage').dataset.lastEvent, statusText: document.querySelector('#status').textContent, selected: document.querySelector('#stage').dataset.selected };
+    })()`);
+    const dragBefore = pieceSegs(drag.before).L1;
+    const dragAfter = pieceSegs(drag.after).L1;
+    check('grid-tangram: pointer drag moves the selected piece and dropping far from the target reports a miss', dragBefore && dragAfter && Math.abs(dragAfter.y - dragBefore.y) > 0.5 && drag.lastEvent === 'drop' && drag.selected === 'L1' && drag.statusText === '再靠近剪影里的目标位置一点，方向一致会自动吸附', JSON.stringify({ before: dragBefore, after: dragAfter, lastEvent: drag.lastEvent }));
+    await shoot('b6-grid-tangram-02-adjusted.png');
+
+    for (let i = 0; i < 7; i++) {
+      await click('#btn-hint');
+      await sleep(95);
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'grid-tangram modal');
+    const over = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const pieces = [...document.querySelectorAll('#board .gtg-piece')];
+      return {
+        status: s?.dataset.status, done: s?.dataset.done, won: s?.dataset.won, placed: s?.dataset.placed, hints: s?.dataset.hints,
+        score: s?.dataset.score, best: s?.dataset.best, selected: s?.dataset.selected, locked: s?.dataset.locked, lastEvent: s?.dataset.lastEvent,
+        placedHud: document.querySelector('#placed')?.textContent, hintsHud: document.querySelector('#hints')?.textContent,
+        scoreHud: document.querySelector('#score')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        lockedCount: pieces.filter((p) => p.dataset.locked === '1').length,
+        lockedTabIndex: pieces.filter((p) => p.dataset.locked === '1' && p.getAttribute('tabindex') === '-1').length,
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('tangram:best:triangle:off')),
+      };
+    })()`);
+    console.log('  grid-tangram over:', JSON.stringify(over));
+    check('grid-tangram: seven hints lock every piece and show SHAPE COMPLETE with score 100 and saved best', over.status === 'done' && over.done === '1' && over.won === '1' && over.placed === '7' && over.hints === '7' && over.score === '100' && over.best === '100' && over.selected === '' && over.locked === 'L1,L2,M,Q,S1,S2,P' && over.lastEvent === 'win' && over.placedHud === '7/7' && over.hintsHud === '7' && over.scoreHud === '100' && over.bestHud === '100' && over.statusText === '拼图完成！得分 100' && over.lockedCount === 7 && over.lockedTabIndex === 7 && over.modalOpen === true && over.eyebrow === 'SHAPE COMPLETE' && over.title === '拼图完成！' && over.text === '大三角 · 已放置 7/7 块 · 提示 7 次 · 仅外轮廓 · 新纪录！' && over.modalScore === '100' && over.modalBest === '100' && over.saved === true, JSON.stringify(over));
+    await shoot('b6-grid-tangram-03-done.png');
+
+    await click('#modal-restart');
+    await sleep(160);
+    const again = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const pieces = [...document.querySelectorAll('#board .gtg-piece')];
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: s?.dataset.status, shape: s?.dataset.shape, guide: s?.dataset.guide,
+        placed: s?.dataset.placed, hints: s?.dataset.hints, score: s?.dataset.score, best: s?.dataset.best, selected: s?.dataset.selected,
+        locked: s?.dataset.locked, lastEvent: s?.dataset.lastEvent, pieceCount: pieces.length,
+        lockedCount: pieces.filter((p) => p.dataset.locked === '1').length, guideCount: document.querySelectorAll('#guides .gtg-guide').length,
+        placedHud: document.querySelector('#placed')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+      };
+    })()`);
+    console.log('  grid-tangram restart:', JSON.stringify(again));
+    check('grid-tangram: modal restart returns all 7 pieces to the tray and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.shape === 'triangle' && again.guide === 'off' && again.placed === '0' && again.hints === '0' && again.score === '0' && again.best === '100' && again.selected === 'L1' && again.locked === '' && again.lastEvent === '' && again.pieceCount === 7 && again.lockedCount === 0 && again.guideCount === 0 && again.placedHud === '0/7' && again.bestHud === '100' && again.statusText === '拖动拼块到上方剪影内，用旋转 / 翻转调整方向', JSON.stringify(again));
+    await shoot('b6-grid-tangram-04-restart.png');
+  }
+
+  // ---------- 80. grid-dots ----------
+  {
+    const f = exp['grid-dots'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-dots');
+    const colorNames = ['', '珊瑚', '琥珀', '翡翠', '湖蓝'];
+    const dotSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const cells = [...document.querySelectorAll('#board .gd-cell')];
+      return {
+        status: s?.dataset.status, size: s?.dataset.size, moves: s?.dataset.moves, maxMoves: s?.dataset.maxMoves,
+        movesLeft: s?.dataset.movesLeft, movesUsed: s?.dataset.movesUsed, pairsTotal: s?.dataset.pairsTotal, pairsDone: s?.dataset.pairsDone,
+        filled: s?.dataset.filled, score: s?.dataset.score, hints: s?.dataset.hints, best: s?.dataset.best, done: s?.dataset.done,
+        won: s?.dataset.won, activeColor: s?.dataset.activeColor, activeLen: s?.dataset.activeLen, activeCells: s?.dataset.activeCells,
+        doneColors: s?.dataset.doneColors, hintColor: s?.dataset.hintColor, hintCells: s?.dataset.hintCells, lastEvent: s?.dataset.lastEvent,
+        lastColor: s?.dataset.lastColor, lastFilled: s?.dataset.lastFilled, lastScore: s?.dataset.lastScore,
+        pairsHud: document.querySelector('#pairs')?.textContent, movesHud: document.querySelector('#moves')?.textContent,
+        scoreHud: document.querySelector('#score')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        cellCount: cells.length, emptyCells: cells.filter((c) => c.dataset.owner === '0').length,
+        dotCells: cells.filter((c) => c.dataset.dot !== '0').length,
+        hintHighlights: cells.filter((c) => c.dataset.hint === '1').length,
+        ownedCells: cells.filter((c) => c.dataset.owner !== '0').length,
+        cols: getComputedStyle(document.querySelector('#board')).gridTemplateColumns.split(' ').length,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    const b = await dotSnap();
+    console.log('  grid-dots boot:', JSON.stringify(b));
+    check('grid-dots: mint/6x6/5 moves boots with 4 dot pairs, 6 allowed starts, 36 empty cells and zero stats', b.status === 'playing' && b.size === '6' && b.moves === '5' && b.maxMoves === '6' && b.movesLeft === '6' && b.movesUsed === '0' && b.pairsTotal === '4' && b.pairsDone === '0' && b.filled === '0' && b.score === '0' && b.hints === '0' && b.best === '0' && b.done === '0' && b.won === '0' && b.activeColor === '0' && b.activeLen === '0' && b.activeCells === '' && b.doneColors === '' && b.hintColor === '0' && b.hintCells === '' && b.lastEvent === '' && b.lastColor === '0' && b.lastFilled === '0' && b.lastScore === '0' && b.pairsHud === '0/4' && b.movesHud === '6' && b.scoreHud === '0' && b.bestHud === '0' && b.statusText === '从圆点起笔，连接同色圆点并铺满棋盘' && b.cellCount === 36 && b.emptyCells === 36 && b.dotCells === 8 && b.hintHighlights === 0 && b.cols === 6 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b6-grid-dots-01.png');
+
+    const playHintPath = (path) => evaluate(`(() => { const path = ${JSON.stringify(path)}.split(';').filter(Boolean); for (const key of path) { const [r, c] = key.split(','); const el = document.querySelector('#board .gd-cell[data-r="' + r + '"][data-c="' + c + '"]'); if (!el) return false; el.click(); } return true; })()`);
+
+    await click('#btn-hint');
+    await sleep(80);
+    const h1 = await dotSnap();
+    const path1 = (h1.hintCells ?? '').split(';').filter(Boolean);
+    check('grid-dots: hint highlights a complete reference path without spending a move', h1.hints === '1' && h1.hintCells.length > 0 && path1.length >= 2 && h1.hintHighlights === path1.length && Number(h1.hintColor) >= 1 && Number(h1.hintColor) <= 4 && h1.movesLeft === '6' && h1.movesUsed === '0' && h1.activeColor === '0' && h1.lastEvent === 'hint' && h1.statusText === '提示：沿高亮格连通「' + colorNames[Number(h1.hintColor)] + '」', JSON.stringify(h1));
+
+    await playHintPath(h1.hintCells);
+    await sleep(90);
+    const p1 = await dotSnap();
+    const p1Score = 100 + path1.length * 10;
+    console.log('  grid-dots first pair:', JSON.stringify({ ...p1, pathLen: path1.length }));
+    check('grid-dots: clicking every highlighted cell links the first pair, fills its path and scores', p1.pairsDone === '1' && p1.filled === String(path1.length) && p1.ownedCells === path1.length && p1.movesLeft === '5' && p1.movesUsed === '1' && p1.activeColor === '0' && p1.activeLen === '0' && p1.activeCells === '' && p1.lastEvent === 'complete' && p1.lastColor === h1.hintColor && p1.lastFilled === String(path1.length) && p1.lastScore === String(p1Score) && p1.score === String(p1Score) && p1.scoreHud === String(p1Score) && p1.pairsHud === '1/4' && p1.movesHud === '5' && p1.doneColors === h1.hintColor && p1.hintHighlights === 0 && p1.statusText === '连通「' + colorNames[Number(h1.hintColor)] + '」路径 · +' + p1Score + ' 分', JSON.stringify(p1));
+    await shoot('b6-grid-dots-02-linked.png');
+
+    let donePairs = 1;
+    let totalLen = path1.length;
+    for (let guard = 0; guard < 6 && donePairs < 4; guard++) {
+      await click('#btn-hint');
+      await sleep(55);
+      const hs = await dotSnap();
+      const path = (hs.hintCells ?? '').split(';').filter(Boolean);
+      check('grid-dots: hint exposes the next pair path while playing (pair ' + (donePairs + 1) + ')', path.length >= 2 && hs.hintColor !== '0' && hs.hintHighlights === path.length, JSON.stringify({ donePairs, hintColor: hs.hintColor, hintCells: hs.hintCells }));
+      await playHintPath(hs.hintCells);
+      await sleep(75);
+      donePairs++;
+      totalLen += path.length;
+      const st = await dotSnap();
+      if (st.pairsDone !== String(donePairs)) {
+        check('grid-dots: pair ' + donePairs + ' completed through its hint path', false, JSON.stringify(st));
+        break;
+      }
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'grid-dots modal');
+    const over = await dotSnap();
+    const extra = await evalJson(`(() => ({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      lockedCells: document.querySelectorAll('#board .gd-cell.is-locked').length,
+      saved: Object.keys(localStorage).some((k) => k.includes('dots:best:6:5')),
+    }))()`);
+    const dotsOver = { ...over, ...extra };
+    console.log('  grid-dots over:', JSON.stringify({ ...dotsOver, totalLen }));
+    const expDotsScore = 4 * 100 + totalLen * 10 + Math.max(0, 6 - 4) * 50;
+    check('grid-dots: all four pairs linked fill 36 cells, add the leftover-move bonus and show ALL LINKED with saved best', dotsOver.status === 'done' && dotsOver.done === '1' && dotsOver.won === '1' && dotsOver.pairsDone === '4' && dotsOver.filled === '36' && dotsOver.ownedCells === 36 && totalLen === 36 && dotsOver.movesLeft === '2' && dotsOver.movesUsed === '4' && dotsOver.hints === '4' && dotsOver.score === String(expDotsScore) && dotsOver.score === '860' && dotsOver.best === '860' && dotsOver.lastEvent === 'win' && dotsOver.activeColor === '0' && dotsOver.doneColors === '1,2,3,4' && dotsOver.pairsHud === '4/4' && dotsOver.movesHud === '2' && dotsOver.scoreHud === '860' && dotsOver.bestHud === '860' && dotsOver.statusText === '全部连通！得分 860' && dotsOver.modalOpen === true && dotsOver.eyebrow === 'ALL LINKED' && dotsOver.title === '全部连通！' && dotsOver.text === '6×6 棋盘 · 连通 4/4 对 · 已填 36/36 格 · 起笔 4/6 次 · 新纪录！' && dotsOver.modalScore === '860' && dotsOver.modalBest === '860' && dotsOver.lockedCells === 36 && dotsOver.saved === true, JSON.stringify(dotsOver));
+    await shoot('b6-grid-dots-03-won.png');
+
+    await click('#modal-restart');
+    await sleep(160);
+    const again = await dotSnap();
+    console.log('  grid-dots restart:', JSON.stringify(again));
+    check('grid-dots: modal restart deals a fresh 6x6 board with 6 allowed starts and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.size === '6' && again.movesLeft === '6' && again.movesUsed === '0' && again.pairsDone === '0' && again.filled === '0' && again.ownedCells === 0 && again.emptyCells === 36 && again.dotCells === 8 && again.hints === '0' && again.score === '0' && again.best === '860' && again.done === '0' && again.won === '0' && again.lastEvent === '' && again.lastColor === '0' && again.lastFilled === '0' && again.lastScore === '0' && again.doneColors === '' && again.hintCells === '' && again.hintColor === '0' && again.activeColor === '0' && again.pairsHud === '0/4' && again.movesHud === '6' && again.scoreHud === '0' && again.bestHud === '860' && again.statusText === '从圆点起笔，连接同色圆点并铺满棋盘', JSON.stringify(again));
+    await shoot('b6-grid-dots-04-restart.png');
+  }
+
+  // ---------- 81. grid-loop ----------
+  {
+    const f = exp['grid-loop'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-loop');
+    const loopSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const islands = [...document.querySelectorAll('#board .glp-island')];
+      const lines = [...document.querySelectorAll('#board .glp-bridge')];
+      return {
+        status: s?.dataset.status, size: s?.dataset.size, difficulty: s?.dataset.difficulty, puzzleIndex: s?.dataset.puzzleIndex,
+        islands: s?.dataset.islands, bridgesTotal: s?.dataset.bridgesTotal, bridgesPlaced: s?.dataset.bridgesPlaced,
+        remaining: s?.dataset.remaining, satisfied: s?.dataset.satisfied, linked: s?.dataset.linked, selected: s?.dataset.selected,
+        hints: s?.dataset.hints, score: s?.dataset.score, best: s?.dataset.best, done: s?.dataset.done, won: s?.dataset.won,
+        bridges: s?.dataset.bridges, lastEvent: s?.dataset.lastEvent, lastEdge: s?.dataset.lastEdge, lastCount: s?.dataset.lastCount,
+        lastVia: s?.dataset.lastVia,
+        remainingHud: document.querySelector('#remaining')?.textContent, linkedHud: document.querySelector('#linked')?.textContent,
+        hintsHud: document.querySelector('#hints')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        islandCount: islands.length, selectedIslands: islands.filter((b) => b.dataset.selected === '1').length,
+        satisfiedIslands: islands.filter((b) => b.dataset.satisfied === '1').length,
+        bridgeLines: lines.length, bridgeCountSum: [...lines.reduce((m, l) => { m.set((l.dataset.a ?? '') + '-' + (l.dataset.b ?? ''), Number(l.dataset.count ?? '0')); return m; }, new Map()).values()].reduce((a, n) => a + n, 0),
+        gridCols: getComputedStyle(document.querySelector('.glp-grid')).gridTemplateColumns.split(' ').length,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    const b = await loopSnap();
+    console.log('  grid-loop boot:', JSON.stringify(b));
+    const bootIslands = Number(b.islands);
+    const bootTotal = Number(b.bridgesTotal);
+    check('grid-loop: midnight/7x7/hard boots a unique-solution puzzle with zero bridges and zero stats', b.status === 'playing' && b.size === '7' && b.difficulty === 'hard' && (b.puzzleIndex === '1' || b.puzzleIndex === '0') && bootIslands >= 6 && bootTotal >= 6 && b.bridgesPlaced === '0' && b.remaining === String(bootTotal) && b.satisfied === '0' && b.linked === '1' && b.selected === '' && b.hints === '0' && b.score === '0' && b.best === '0' && b.done === '0' && b.won === '0' && b.bridges === '' && b.lastEvent === '' && b.lastEdge === '-1' && b.lastCount === '0' && b.lastVia === '' && b.remainingHud === String(bootTotal) && b.linkedHud === '1/' + bootIslands && b.hintsHud === '0' && b.bestHud === '0' && b.statusText === '点选两座同行或同列的小岛，在它们之间搭桥' && b.islandCount === bootIslands && b.selectedIslands === 0 && b.satisfiedIslands === 0 && b.bridgeLines === 0 && b.bridgeCountSum === 0 && b.gridCols === 7 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b6-grid-loop-01.png');
+
+    const isl0 = await evalJson(`(() => { const el = document.querySelector('#board .glp-island[data-island="0"]'); const r = el.getBoundingClientRect(); return { need: el.dataset.need, w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), y: Math.round(r.y) }; })()`);
+    check('grid-loop: island buttons have a readable touch target inside the 7x7 grid', Number(isl0.need) >= 1 && isl0.w >= 22 && isl0.h >= 22 && isl0.w <= 60, JSON.stringify(isl0));
+    await click('#board .glp-island[data-island="0"]');
+    await sleep(70);
+    const sel = await loopSnap();
+    const selAria = await evaluate(`document.querySelector('#board .glp-island[data-island="0"]')?.getAttribute('aria-label')`);
+    check('grid-loop: tapping an island selects it and names its number in the prompt', sel.selected === '0' && sel.lastEvent === 'select' && sel.selectedIslands === 1 && sel.statusText === '已选中数字 ' + isl0.need + ' 的小岛，再点同一行或同一列的小岛搭桥' && (selAria ?? '').includes('已选中'), JSON.stringify({ selected: sel.selected, statusText: sel.statusText, selAria }));
+    await click('#board .glp-island[data-island="0"]');
+    await sleep(70);
+    const desel = await loopSnap();
+    check('grid-loop: tapping the selected island again clears the selection', desel.selected === '' && desel.lastEvent === 'deselect' && desel.selectedIslands === 0 && desel.statusText === '已取消选中', JSON.stringify({ selected: desel.selected, lastEvent: desel.lastEvent, statusText: desel.statusText }));
+
+    // manual bridge on an aligned pair
+    const aligned = await evalJson(`(() => {
+      const els = [...document.querySelectorAll('#board .glp-island')].map((el) => ({ i: Number(el.dataset.island), r: Number(el.dataset.r), c: Number(el.dataset.c), need: Number(el.dataset.need) }));
+      for (let a = 0; a < els.length; a++) for (let b = a + 1; b < els.length; b++) if (els[a].r === els[b].r || els[a].c === els[b].c) return [els[a], els[b]];
+      return null;
+    })()`);
+    check('grid-loop: two aligned islands exist for a manual bridge', Array.isArray(aligned) && aligned.length === 2, JSON.stringify(aligned));
+    await click(`#board .glp-island[data-island="${aligned[0].i}"]`);
+    await sleep(55);
+    await click(`#board .glp-island[data-island="${aligned[1].i}"]`);
+    await sleep(80);
+    const one = await loopSnap();
+    console.log('  grid-loop first bridge:', JSON.stringify({ ...one, lastEvent: one.lastEvent }));
+    check('grid-loop: tapping two aligned islands adds one bridge and updates remaining count', one.bridgesPlaced === '1' && one.remaining === String(bootTotal - 1) && one.remainingHud === String(bootTotal - 1) && one.bridgeLines === 1 && one.bridgeCountSum === 1 && one.lastEvent === 'bridge' && one.lastCount === '1' && one.lastVia === 'tap' && Number(one.lastEdge) >= 0 && one.selected === '' && one.statusText === '搭起 1 座桥 · 再点一次这对小岛可加为双桥', JSON.stringify({ bridgesPlaced: one.bridgesPlaced, remaining: one.remaining, lastEvent: one.lastEvent, statusText: one.statusText }));
+    await shoot('b6-grid-loop-02-bridge.png');
+
+    await click('#btn-reset');
+    await sleep(100);
+    const reset = await loopSnap();
+    check('grid-loop: reset restores the same puzzle and clears bridges, hints and score', reset.status === 'playing' && reset.size === '7' && reset.difficulty === 'hard' && reset.puzzleIndex === b.puzzleIndex && reset.islands === b.islands && reset.bridgesTotal === b.bridgesTotal && reset.bridgesPlaced === '0' && reset.remaining === b.bridgesTotal && reset.satisfied === '0' && reset.linked === '1' && reset.hints === '0' && reset.score === '0' && reset.lastEvent === 'reset' && reset.bridgeLines === 0 && reset.statusText === '已重开本题 · 点选两座同行或同列的小岛', JSON.stringify({ puzzleIndex: reset.puzzleIndex, bridgesPlaced: reset.bridgesPlaced, lastEvent: reset.lastEvent, statusText: reset.statusText }));
+
+    let hintClicks = 0;
+    for (let guard = 0; guard < 300; guard++) {
+      const st = await evaluate(`document.querySelector('#stage')?.dataset.status`);
+      if (st === 'done') break;
+      await click('#btn-hint');
+      hintClicks++;
+      await sleep(22);
+    }
+    check('grid-loop: repeated hints calibrate edges until the puzzle is solved', hintClicks > 0, String(hintClicks));
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'grid-loop modal');
+    const over = await loopSnap();
+    const extra = await evalJson(`(() => ({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      lineCounts: [...document.querySelectorAll('#board .glp-bridge')].map((l) => Number(l.dataset.count)),
+      saved: Object.keys(localStorage).some((k) => k.includes('loop:best:7:hard')),
+    }))()`);
+    const loopOver = { ...over, ...extra };
+    console.log('  grid-loop over:', JSON.stringify({ ...loopOver, lineCounts: loopOver.lineCounts.join(','), hintClicks }));
+    const expLoopScore = Math.max(200, 1000 - Number(loopOver.hints) * 100);
+    const expLoopText = '7×7 棋盘 · 挑战难度 · ' + loopOver.islands + ' 座小岛 · ' + loopOver.bridgesTotal + ' 座桥 · 提示 ' + loopOver.hints + ' 次 · 第 ' + (Number(loopOver.puzzleIndex) + 1) + ' 题 · 新纪录！';
+    check('grid-loop: solved puzzle shows ALL LINKED with exact bridge counts, score formula and saved best', loopOver.status === 'done' && loopOver.done === '1' && loopOver.won === '1' && loopOver.bridgesPlaced === loopOver.bridgesTotal && loopOver.remaining === '0' && loopOver.remainingHud === '0' && loopOver.satisfied === loopOver.islands && loopOver.linked === loopOver.islands && loopOver.satisfiedIslands === Number(loopOver.islands) && loopOver.linkedHud === loopOver.islands + '/' + loopOver.islands && loopOver.selected === '' && loopOver.hints === String(hintClicks) && loopOver.hintsHud === loopOver.hints && loopOver.score === String(expLoopScore) && loopOver.best === String(expLoopScore) && loopOver.score > 0 && loopOver.done === '1' && loopOver.lastEvent === 'win' && loopOver.lastVia === 'hint' && loopOver.bridgeLines === Number(loopOver.bridgesTotal) && loopOver.bridgeCountSum === Number(loopOver.bridgesTotal) && loopOver.lineCounts.filter((c) => c === 1 || c === 2).length === loopOver.lineCounts.length && loopOver.statusText === '全部连通！得分 ' + expLoopScore && loopOver.modalOpen === true && loopOver.eyebrow === 'ALL LINKED' && loopOver.title === '全部连通！' && loopOver.text === expLoopText && loopOver.modalScore === String(expLoopScore) && loopOver.modalBest === String(expLoopScore) && loopOver.bestHud === String(expLoopScore) && loopOver.saved === true, JSON.stringify(loopOver));
+    await shoot('b6-grid-loop-03-won.png');
+
+    await click('#modal-restart');
+    await sleep(170);
+    const again = await loopSnap();
+    console.log('  grid-loop restart:', JSON.stringify({ ...again, bridges: again.bridges }));
+    check('grid-loop: modal next-puzzle deals a fresh 7x7 hard board and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.size === '7' && again.difficulty === 'hard' && again.bridgesPlaced === '0' && again.remaining === again.bridgesTotal && Number(again.bridgesTotal) >= 6 && again.satisfied === '0' && again.linked === '1' && again.selected === '' && again.hints === '0' && again.score === '0' && again.best === String(expLoopScore) && again.lastEvent === '' && again.lastVia === '' && again.bridges === '' && again.bridgeLines === 0 && again.satisfiedIslands === 0 && again.islandCount === Number(again.islands) && Number(again.islands) >= 6 && again.remainingHud === again.bridgesTotal && again.linkedHud === '1/' + again.islands && again.bestHud === String(expLoopScore) && again.statusText === '点选两座同行或同列的小岛，在它们之间搭桥', JSON.stringify(again));
+    await shoot('b6-grid-loop-04-restart.png');
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -7975,7 +8470,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 79 cards + phone preview fits', mob.cards === 79 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 83 cards + phone preview fits', mob.cards === 83 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);
