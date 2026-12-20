@@ -94,6 +94,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'sim-fix': { name: 'Repair Room', tagline: 'Pick a tool, hold to repair', description: 'Pick the right tool, press and hold each spot to fix the room in time.' },
   'sim-flower': { name: 'Bouquet Studio', tagline: 'Tap the next flower in order', description: 'Read each bouquet order and tap its flowers in sequence; perfect bouquets build combos.' },
   'sim-dressup': { name: 'Wardrobe Match', tagline: 'Match tags, dress the mannequin', description: 'Read the tags and pick matching tops, bottoms and shoes for the mannequin.' },
+  'grid-columns': { name: 'Gem Columns', tagline: 'Drop gem trios, match three', description: 'Slide and rotate gem trios to match three in a row or column; chains boost score.' },
+  'grid-triple': { name: 'Triple Merge', tagline: 'Merge three alike, clear space', description: 'Tap three connected items to merge them into the next tier before moves run out.' },
+  'grid-lines': { name: 'Line Five', tagline: 'Drop pieces, line up five', description: 'Drop coloured pieces to line up five in any direction; combos boost score.' },
+  'merge-orders': { name: 'Merge Orders', tagline: 'Merge numbers, fill timed orders', description: 'Merge adjacent equal numbers to reach each timed order before the clock runs out.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -171,6 +175,7 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   material: 'Material',
   plane: 'Aircraft',
   wind: 'Wind',
+  orders: 'Orders',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */

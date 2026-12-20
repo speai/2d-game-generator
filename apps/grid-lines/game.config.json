@@ -1,0 +1,20 @@
+{
+  "id": "grid-lines",
+  "name": "连线方块",
+  "tagline": "落子成五连 · 满盘前清场",
+  "description": "8×8 或 9×9 棋盘的连线消除：每回合落下一颗当前颜色的方块，横、竖或斜线任意方向连成 5 颗及以上即整线消除，连续回合消除还会叠加连击倍率。闯关模式完成 3 条连线即过关，无尽模式坚持到棋盘填满。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 9,
+    "mode": "level"
+  }
+}

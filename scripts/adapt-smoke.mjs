@@ -145,6 +145,10 @@ const GAMES = [
   ['sim-fix', 'sim-fix', '#stage'],
   ['sim-flower', 'sim-flower', '#stage'],
   ['sim-dressup', 'sim-dressup', '#stage'],
+  ['grid-columns', 'grid-columns', '#stage'],
+  ['grid-triple', 'grid-triple', '#stage'],
+  ['grid-lines', 'grid-lines', '#stage'],
+  ['merge-orders', 'merge-orders', '#stage'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
@@ -419,6 +423,7 @@ const VSTAGE_SPECS = new Map([
   ['arcade-gravity', { w: 360, h: 520 }],
   ['arcade-glider', { w: 360, h: 520 }],
   ['arcade-tower', { w: 360, h: 520 }],
+  ['grid-columns', { w: 360, h: 520 }],
 ]);
 const VSTAGE_GAMES = new Set(VSTAGE_SPECS.keys());
 

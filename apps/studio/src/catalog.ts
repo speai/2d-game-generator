@@ -108,7 +108,11 @@ export type TemplateId =
   | 'sim-cook'
   | 'sim-fix'
   | 'sim-flower'
-  | 'sim-dressup';
+  | 'sim-dressup'
+  | 'grid-columns'
+  | 'grid-triple'
+  | 'grid-lines'
+  | 'merge-orders';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -198,6 +202,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'sim-fix': 'casual',
   'sim-flower': 'casual',
   'sim-dressup': 'casual',
+  'grid-columns': 'puzzle',
+  'grid-triple': 'puzzle',
+  'grid-lines': 'puzzle',
+  'merge-orders': 'merge',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -277,6 +285,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'sim-fix': ['修补小屋', '修补', '修理', '工具', '按住', '维修', 'fix', 'repair'],
   'sim-flower': ['花束工坊', '花束', '插花', '花材', '顺序', '花园', 'flower', 'bouquet'],
   'sim-dressup': ['衣橱搭配', '衣橱', '搭配', '穿搭', '纸娃娃', '标签', 'dressup', 'wardrobe'],
+  'grid-columns': ['宝石方阵', '方阵', '竖条', '下落', '宝石', '三连', '消除', 'columns'],
+  'grid-triple': ['三合一消除', '三合一', '合成', '合成消除', '连组', '腾格子', 'triple'],
+  'grid-lines': ['连线方块', '连线', '五连', '五子', '落子', '填满', 'lines'],
+  'merge-orders': ['合成订单', '订单', '合并数字', '限时', '翻倍', '倒计时', 'orders'],
 };
 
 export interface ChoiceSpec {
@@ -3178,6 +3190,153 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ scene: a.scene, difficulty: a.difficulty }),
+  },
+  {
+    id: 'grid-columns',
+    runtime: 'columns.js',
+    name: '宝石方阵',
+    badge: '方阵内核',
+    kernel: 'kernel-columns',
+    summary: '三颗一组的竖条从顶部落下，左右移动并旋转颜色，让横竖同色三连消除。三档速度、三到五种宝石颜色，连锁消除时倍率翻倍。',
+    features: ['左右移动 · 旋转三色竖条 · 硬降落位', '三档速度（悠闲 / 标准 / 疾速）× 三到五种宝石颜色', '横竖三连消除 · 连锁倍率翻倍 · 每 8 线加速升级 · 原创 Canvas 宝石与落点虚影'],
+    defName: '宝石方阵',
+    defTagline: '三色竖条下落 · 横竖三连消除',
+    defDescription: '三颗一组的竖条从顶部落下，左右移动并旋转颜色，让横竖同色三连消除。三档速度、三到五种宝石颜色，连锁消除时倍率翻倍。',
+    glyph: '阵',
+    toneA: '#dbeafe',
+    toneB: '#1d4ed8',
+    options: [
+      {
+        key: 'difficulty',
+        label: '速度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '悠闲', note: '760ms 起步 · 逐级加速' },
+          { value: 'normal', label: '标准', note: '620ms 起步 · 逐级加速' },
+          { value: 'hard', label: '疾速', note: '500ms 起步 · 逐级加速' },
+        ],
+      },
+      {
+        key: 'colors',
+        label: '颜色',
+        default: '4',
+        choices: [
+          { value: '3', label: '三色', note: '红 / 黄 / 绿 · 容易连成三连' },
+          { value: '4', label: '四色', note: '红 / 黄 / 绿 / 蓝 · 节奏均衡' },
+          { value: '5', label: '五色', note: '再加紫 · 更有挑战' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, colors: Number(a.colors) }),
+  },
+  {
+    id: 'grid-triple',
+    runtime: 'triple.js',
+    name: '三合一消除',
+    badge: '三合内核',
+    kernel: 'kernel-triple',
+    summary: '点按三个及以上四邻接的同类物品，把它们合成为高一阶的新物品并腾出棋盘空间。五阶物品与 6×6 / 7×7 两种棋盘、两档目标分数，步数用完前达成目标即过关。',
+    features: ['点按 3 个及以上相连的同类物品合成高一阶', '五阶物品（嫩芽 → 花苞 → 花朵 → 果实 → 星辉）· 每次合并补入 1 个嫩芽', '6×6 / 7×7 棋盘 × 600 / 1000 目标 · 无可连组合自动整理 · 步数用完结束'],
+    defName: '三合一消除',
+    defTagline: '同物三连合成 · 腾出棋盘空间',
+    defDescription: '点按三个及以上四邻接的同类物品，把它们合成为高一阶的新物品并腾出棋盘空间。五阶物品、两种棋盘与两档目标分数。',
+    glyph: '三',
+    toneA: '#dcfce7',
+    toneB: '#15803d',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘',
+        default: '6',
+        choices: [
+          { value: '6', label: '小巧棋盘', note: '6×6 · 12 步' },
+          { value: '7', label: '宽敞棋盘', note: '7×7 · 16 步' },
+        ],
+      },
+      {
+        key: 'goal',
+        label: '目标',
+        default: '600',
+        choices: [
+          { value: '600', label: '轻松目标', note: '600 分 · 适合熟悉规则' },
+          { value: '1000', label: '挑战目标', note: '1000 分 · 需要多攒高阶合成' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), goal: Number(a.goal) }),
+  },
+  {
+    id: 'grid-lines',
+    runtime: 'lines.js',
+    name: '连线方块',
+    badge: '连线内核',
+    kernel: 'kernel-lines',
+    summary: '四色方块轮流落下，点按空格落子；横、竖或两条斜线任一方向连成五颗即消除，连续回合消除触发连击倍率。闯关模式满 3 线过关，无尽模式棋盘填满结束。',
+    features: ['点按空格落子 · 横竖斜五连消除', '8×8 / 9×9 两种棋盘 × 闯关 / 无尽两种模式', '连击倍率翻倍 · 四色袋抽保证均匀 · 下一颗预告 · 原创矢量色块'],
+    defName: '连线方块',
+    defTagline: '落子成五连 · 满盘前清场',
+    defDescription: '四色方块轮流落下，点按空格落子；横、竖或斜线连成五颗即消除，连续回合消除触发连击倍率。闯关满 3 线过关，无尽模式棋盘填满结束。',
+    glyph: '线',
+    toneA: '#ccfbf1',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'size',
+        label: '棋盘',
+        default: '9',
+        choices: [
+          { value: '8', label: '8×8 紧凑棋盘', note: '节奏更快 · 容易填满' },
+          { value: '9', label: '9×9 经典棋盘', note: '空间更宽裕 · 适合连锁规划' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'level',
+        choices: [
+          { value: 'level', label: '闯关', note: '累计消除 3 线即过关' },
+          { value: 'endless', label: '无尽', note: '棋盘填满才结束 · 挑战高分' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ size: Number(a.size), mode: a.mode }),
+  },
+  {
+    id: 'merge-orders',
+    runtime: 'orders.js',
+    name: '合成订单',
+    badge: '订单内核',
+    kernel: 'kernel-merge-orders',
+    summary: '点选数字块，再点相邻的相同数字合并翻倍；合成出当前订单数字（或更大）即自动交付并消耗方块。3 到 5 份订单依次升级，每份订单都有独立倒计时。',
+    features: ['相邻同数合并翻倍 · 达到订单数字自动交付', '3 / 4 / 5 份订单（8 → 16 → 32 → 64 → 128）× 4×4 / 5×5 棋盘', '每份订单独立倒计时 · 无可合并自动整理 · 超时或死局结束 · 原创暖色数字块'],
+    defName: '合成订单',
+    defTagline: '合并数字 · 限时交付订单',
+    defDescription: '点选数字块，再点相邻的相同数字合并翻倍；合成出当前订单数字或更大即自动交付。3 到 5 份订单依次升级，每份订单都有独立倒计时。',
+    glyph: '单',
+    toneA: '#fef3c7',
+    toneB: '#b45309',
+    options: [
+      {
+        key: 'orders',
+        label: '订单',
+        default: '3',
+        choices: [
+          { value: '3', label: '3 份订单', note: '8 → 16 → 32' },
+          { value: '4', label: '4 份订单', note: '8 → 16 → 32 → 64' },
+          { value: '5', label: '5 份订单', note: '8 → 16 → 32 → 64 → 128' },
+        ],
+      },
+      {
+        key: 'board',
+        label: '棋盘',
+        default: '4',
+        choices: [
+          { value: '4', label: '4×4 棋盘', note: '12 块起步 · 4 空格' },
+          { value: '5', label: '5×5 棋盘', note: '19 块起步 · 6 空格' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ orders: Number(a.orders), board: Number(a.board) }),
   },
 ];
 

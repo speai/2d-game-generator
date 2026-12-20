@@ -29,6 +29,10 @@ const RUNTIME_FILE: Record<string, string> = {
   'sim-fix': 'fix.js',
   'sim-flower': 'flower.js',
   'sim-dressup': 'dressup.js',
+  'grid-columns': 'columns.js',
+  'grid-triple': 'triple.js',
+  'grid-lines': 'lines.js',
+  'merge-orders': 'orders.js',
 };
 
 const ids = TEMPLATES.map((t) => t.id).sort((a, b) => b.length - a.length);

@@ -1,0 +1,20 @@
+{
+  "id": "grid-triple",
+  "name": "三合一消除",
+  "tagline": "同物三连合成 · 腾出棋盘空间",
+  "description": "满盘开局的三合一小游戏：点按 3 个及以上四邻接的同类物品，合成高一阶的新物品；每次合成都只补入 1 个嫩芽，棋盘空间会逐步腾出。在限定步数内达成目标分即可过关，6×6 与 7×7 两种棋盘、600 与 1000 两档目标可选。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "size": 6,
+    "goal": 600
+  }
+}

@@ -1,0 +1,130 @@
+/* 宝石方阵 — 360×520 Canvas falling-columns stage with a 4-key control pad */
+
+.gcolumns .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gcolumns .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.gc-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gc-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.4dvh, 12px);
+  min-height: 0;
+  width: 100%;
+}
+
+.gc-stage {
+  position: relative;
+  width: min(100%, 360px, calc((100dvh - 268px) * 360 / 520));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg, 20px);
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gc-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gc-pad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1.6vw, 10px);
+  width: min(100%, 360px);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gc-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: clamp(42px, 6dvh, 50px);
+  padding: 0 4px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 22%, var(--surface-3));
+  border-radius: var(--radius-md, 14px);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(12px, 3.2vw, 14px);
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 80ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.gc-key svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.gc-key:active {
+  transform: scale(0.96);
+}
+
+.gc-key--primary {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 26%, var(--surface));
+  color: var(--accent-strong);
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .gc-status {
+    display: none;
+  }
+
+  .gc-wrap {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .gc-stage {
+    width: min(42vw, calc((100dvh - 172px) * 360 / 520));
+  }
+
+  .gc-pad {
+    width: auto;
+    grid-template-columns: repeat(2, minmax(66px, 1fr));
+    gap: 6px;
+  }
+
+  .gc-key {
+    min-height: clamp(38px, 11dvh, 46px);
+    padding: 0 10px;
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#f7edd8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="8" y="12" width="48" height="42" rx="9" fill="url(#card)" stroke="#e2c48b" stroke-width="1.8"/>
+  <rect x="14" y="18" width="16" height="16" rx="4" fill="#fbbf24"/>
+  <rect x="34" y="18" width="16" height="16" rx="4" fill="#fbbf24"/>
+  <path d="M30 26h4" stroke="#92400e" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="22" y="36" width="20" height="12" rx="4" fill="#ef4444"/>
+  <text x="32" y="45.6" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="9.5" fill="#fff">16</text>
+  <path d="M20 26h4M20 30h4M40 26h4M40 30h4" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

@@ -90,6 +90,10 @@ const TEMPLATES = [
   { app: 'apps/sim-fix', out: 'apps/studio/public/runtimes/fix.js' },
   { app: 'apps/sim-flower', out: 'apps/studio/public/runtimes/flower.js' },
   { app: 'apps/sim-dressup', out: 'apps/studio/public/runtimes/dressup.js' },
+  { app: 'apps/grid-columns', out: 'apps/studio/public/runtimes/columns.js' },
+  { app: 'apps/grid-triple', out: 'apps/studio/public/runtimes/triple.js' },
+  { app: 'apps/grid-lines', out: 'apps/studio/public/runtimes/lines.js' },
+  { app: 'apps/merge-orders', out: 'apps/studio/public/runtimes/orders.js' },
 ];
 
 const viteBin = [

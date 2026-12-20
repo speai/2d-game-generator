@@ -5,9 +5,25 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（75 个）未开始；`@games/platform` 已通过平台桥接入全部 75 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（71 个）未开始；`@games/platform` 已通过平台桥接入全部 79 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.23.0] - 2026-12-20
+
+阶段 F 批次十三（匹配/合成/下落）：新增零运行时依赖匹配原语底座 `@games/match`，4 个零第三方运行时依赖内核 `@games/kernel-columns / kernel-triple / kernel-lines / kernel-merge-orders`，以及 4 个原创模板 `grid-columns`（宝石方阵）、`grid-triple`（三合一消除）、`grid-lines`（连线方块）、`merge-orders`（合成订单），模板 **75 → 79**。全部宝石、五阶樱花物品、四色方块、数字块、订单票据与图标为项目内原创程序化 Canvas/DOM/CSS/SVG，无第三方图片/品牌/字体/音频/远程素材；四个英文通用名 `Gem Columns / Triple Merge / Line Five / Merge Orders`。批次指南见 `docs/30-阶段F批次十三与宝石方阵三合一消除连线方块合成订单模板指南.md`。
+
+### 新增
+
+- **共用层 `@games/match`**：零依赖纯函数（16 单测）：`makeGrid / cloneGrid / inGrid / areAdjacent / swapCells`、`lineRun / RUN_DIRS / findRuns / uniqueCells`（四方向直线连消并集去重）、`connectedGroup / findGroups`（同值连通块）、`applyGravity / refill / collapseAndRefill`（逐列压实与补充）、`pickWeighted`、`shuffledBag`（种子化袋抽不碰 `Math.random`）。
+- **4 个内核**：`@games/kernel-columns`（15 单测，12×6 棋盘、3 颗竖条、颜色 3/4/5、基础下落 760/620/500ms 每级 ×0.92、`cycle` 三色轮转、三连消除每颗 20 分、连锁与升级、`tickColumns` 自动下落与锁定、`gameOver`）、`@games/kernel-triple`（14 单测，6/7 棋盘 × 12/16 步、目标 600/1000、初始约 66/28/6% 一至三阶且必有可合成组、五阶物品、`tripleMergePoints(count,tier)`、最高阶绽放、空位补入与自动重排、步数耗尽/目标达成）、`@games/kernel-lines`（16 单测，8×8/9×9 × 闯关/无尽、四色袋抽、四方向五连并集消除、`颗数×10×chain` 连击倍率、闯关 3 线获胜、棋盘满结束）、`@games/kernel-merge-orders`（17 单测，订单序列 8/16/32/64/128 × 3/4/5 份 × 4×4/5×5 棋盘、基础 30 秒逐单 +12 秒、相邻同数合并翻倍与选/取消/改选、达标交付 `target×3` 奖励、最后一张直接获胜不补位、82%/18% 补 2/4、死局洗牌与真死局、倒计时归零；`maxTile` 改为历史最大值不回退，单测新增 1 条锁定）。
+- **4 个模板**：`apps/grid-columns`（4247，`columns.js` 72.3KB，Canvas 2D 宝石 + `VirtualStage` 360×520 + 四控制按钮与键盘）、`apps/grid-triple`（4248，`triple.js` 63.4KB，纯 DOM 五阶樱花物品）、`apps/grid-lines`（4249，`lines.js` 63.1KB，纯 DOM 四色圆角方块）、`apps/merge-orders`（4250，`orders.js` 72.1KB，Pure DOM 暖色票据与数字块 + 倒计时）；统一共享壳、`SaveStore`、`AudioDirector`、`DialogController`、`GameChrome`、`hapticCue`、`aria-live`、`prefers-reduced-motion`、`GameLoop`；结束时 HUD 倒计时统一归零 `0:00`；最佳分 `columns/triple/lines/orders:best:<config>`。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `grid-columns / grid-triple / grid-lines / merge-orders`（前三个归 `puzzle`、`merge-orders` 归 `merge`，分类计数 `merge 3 / arcade 23 / puzzle 25 / board 6 / quiz 3 / casual 19 / all 79`），通用 glyph 73→77（末四位 `阵三线单`），新增选项键 `difficulty / colors / size / goal / mode / orders / board` 与 4 条英文模板文案；根 `package.json` 版本升至 `0.23.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/export-examples.ts`、`scripts/adapt-smoke.mjs`（4 项 `#stage` + `grid-columns` VirtualStage 360×520 探针）、`scripts/e2e-studio.mjs`（Phase A 75→79 计数与 glyph、FLOW 末尾 4 项、Phase B 4 段离线实玩与截图）同步接入；`docs/data/games-catalog.mjs` 4 条占位行（C2-06/C3-04/C3-05/C7-05）原位改已交付并刷新（P0 79 / P2 71 / P3 23 / P0 79 模板 654 组规则配置 / 3,924 种「配置×皮肤」成品 / 236 套题材包）。
+- **示例、截图与文档**：全量重导出 79 份示例（新增 `grid-columns-midnight-hard-3.html`、`grid-triple-sakura-spacious-1000.html`、`grid-lines-mint-endless-8.html`、`merge-orders-ember-5-orders.html`）；新增 4 张导出实玩截图 + `studio-04-templates-79.png`（共 104 张）；新增 `docs/30`，并将 `docs/01`–`03`、`05`–`08`、`10`、`11`、`19`、`20`、`README` 同步 0.23.0 基线。
+
+### 验证（自动化门禁）
+
+- `npm run typecheck` 通过；`npm test` **113 文件 1206/1206**（新增 5 文件 78 条）；`npm run build` 通过（79 runtime + 79 app + Studio）；`npm run compliance` PASS（1538 文本文件 / 79 examples / 115 外部依赖）；`npm run budget` 0 fail / 3 warn（Studio gzip 68.4KB / raw 203.3KB；79 runtime 合计 5896.8KB，总量硬上限 6MB；79 示例全部 ≤700KB）；`npm run build:pages` 83 文件 5.96MB；`npm run catalog` 无漂移；定向 adapt 172 runs 0 flagged；全量 `npm run adapt:smoke` 3408 runs 0 flagged；`npm run e2e:studio` 1603 passed / 0 failed。验收以无头 Chromium 自动化门禁为准；APK/iOS 原生构建、CNIPA 官方检索与阶段 G 生态仍为后续项。
 
 ## [0.22.0] - 2026-12-20
 

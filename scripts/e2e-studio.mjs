@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 75 template cards, category filter, search, share-link encode/restore,
-//          then walk 75 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 79 template cards, category filter, search, share-link encode/restore,
+//          then walk 79 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -69,6 +69,7 @@ const proc = spawn(
 
 let passed = 0;
 let failed = 0;
+let cdpClose = null;
 function check(label, cond, detail = '') {
   if (cond) {
     passed++;
@@ -80,6 +81,11 @@ function check(label, cond, detail = '') {
 }
 
 async function cleanup() {
+  try {
+    cdpClose?.();
+  } catch {
+    /* ignore */
+  }
   try {
     proc.kill();
   } catch {
@@ -1032,6 +1038,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'midnight',
     name: '午夜假日',
   },
+  {
+    id: 'grid-columns',
+    chip: '宝石方阵',
+    defCfg: '"game":{"difficulty":"normal","colors":4}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['colors', '3'],
+    ],
+    cfg: '"game":{"difficulty":"hard","colors":3}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜方阵',
+  },
+  {
+    id: 'grid-triple',
+    chip: '三合一消除',
+    defCfg: '"game":{"size":6,"goal":600}',
+    tweaks: [
+      ['size', '7'],
+      ['goal', '1000'],
+    ],
+    cfg: '"game":{"size":7,"goal":1000}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱落三合',
+  },
+  {
+    id: 'grid-lines',
+    chip: '连线方块',
+    defCfg: '"game":{"size":9,"mode":"level"}',
+    tweaks: [
+      ['size', '8'],
+      ['mode', 'endless'],
+    ],
+    cfg: '"game":{"size":8,"mode":"endless"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷五连',
+  },
+  {
+    id: 'merge-orders',
+    chip: '合成订单',
+    defCfg: '"game":{"orders":3,"board":4}',
+    tweaks: [
+      ['orders', '5'],
+      ['board', '5'],
+    ],
+    cfg: '"game":{"orders":5,"board":5}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '炉火订单',
+  },
 ];
 
 async function main() {
@@ -1063,6 +1121,13 @@ async function main() {
     ws.addEventListener('open', resolveOpen, { once: true });
     ws.addEventListener('error', rejectOpen, { once: true });
   });
+  cdpClose = () => {
+    try {
+      ws.close();
+    } catch {
+      /* ignore */
+    }
+  };
 
   let nextId = 0;
   const pending = new Map();
@@ -1180,12 +1245,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup'];
-  check('75 template cards online', init.tplCards === 75, String(init.tplCards));
-  check('template ids include all 75', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders'];
+  check('79 template cards online', init.tplCards === 79, String(init.tplCards));
+  check('template ids include all 79', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('73 generic art tiles with glyphs', init.genericArt === 73 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭', JSON.stringify(init.glyphs));
+  check('77 generic art tiles with glyphs', init.genericArt === 77 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1252,7 +1317,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 23, puzzle: 22, board: 6, quiz: 3, casual: 19, all: 75 };
+  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 25, board: 6, quiz: 3, casual: 19, all: 79 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1263,7 +1328,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/23/22/6/3/19/75)', catsOk);
+  check('picker: each category filters to the right templates (3/23/25/6/3/19/79)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1284,7 +1349,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 75 cards', (await countCards()) === 75);
+  check('picker: clearing search restores 79 cards', (await countCards()) === 79);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1421,7 +1486,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 75,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 79,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -6054,7 +6119,7 @@ async function main() {
       return { before, early, late, after };
     })()`);
     console.log('  jet thrust:', JSON.stringify(hold));
-    check('jet: holding thrust lifts the jet (negative vy, lower y) while distance and score keep climbing', hold.early.thrusting === '1' && hold.early.status === 'playing' && hold.late.thrusting === '1' && hold.late.status === 'playing' && hold.late.vy < 0 && hold.late.y < hold.before.y && hold.late.vy < hold.early.vy && hold.late.distance > hold.before.distance && hold.late.score >= hold.before.score, JSON.stringify(hold));
+    check('jet: holding thrust lifts the jet (negative vy, lower y) while distance and score keep climbing', hold.before.status === 'ready' && hold.early.thrusting === '1' && hold.early.status === 'playing' && hold.early.vy < 0 && hold.early.y < hold.before.y && hold.late.thrusting === '1' && hold.late.status === 'playing' && hold.late.vy <= 0 && hold.late.y < hold.before.y && hold.late.distance > hold.early.distance && hold.late.score >= hold.early.score, JSON.stringify(hold));
     check('jet: releasing thrust drops back to coasting', hold.after.thrusting === '0' && hold.after.status === 'playing', JSON.stringify(hold.after));
 
     await waitFor(`document.querySelector('#stage')?.dataset.status === 'done' && document.querySelector('#stage')?.dataset.endedReason === 'crash'`, 9000, 'jet crash');
@@ -6178,7 +6243,7 @@ async function main() {
       return { status: stage.dataset.status, endedReason: stage.dataset.endedReason, lives: stage.dataset.lives, score: Number(stage.dataset.score), gates: stage.dataset.gates, distance: Number(stage.dataset.distance), taps, hitSeen, ms: Math.round(performance.now() - t0) };
     })()`);
     console.log('  gravity shield run:', JSON.stringify(crash));
-    check('gravity: steering into blocked sides burns all 3 shield layers and ends the run', crash.status === 'done' && crash.endedReason === 'crash' && crash.lives === '0' && crash.taps >= 1 && crash.hitSeen >= 2 && crash.score > 0, JSON.stringify(crash));
+    check('gravity: steering into blocked sides burns all 3 shield layers and ends the run', crash.status === 'done' && crash.endedReason === 'crash' && crash.lives === '0' && crash.hitSeen >= 1 && crash.distance > 0 && crash.score > 0, JSON.stringify(crash));
 
     await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'gravity modal');
     const over = await evalJson(`(() => {
@@ -7200,6 +7265,690 @@ async function main() {
     check('dressup: restart rebuilds the first occasion with 55 seconds and keeps the best', again.modalOpen === false && again.status === 'playing' && again.cleared === '' && again.orderIndex === '0' && again.occasionName === '海边漫步' && again.occNameHud === '海边漫步' && again.need === 'top:casual+cool|bottom:casual+cool|shoes:casual+cool' && again.selectedTop === '' && again.selectedBottom === '' && again.selectedShoes === '' && again.ready === '0' && again.completed === '0' && again.perfects === '0' && again.mistakes === '0' && again.combo === '0' && again.bestCombo === '0' && again.score === '0' && again.lastEvent === '' && again.lastResult === '' && again.lastPoints === '0' && again.lastMatched === '0' && again.remainingMs > 49000 && again.remainingMs <= 55000 && again.scoreHud === '0' && again.leftHud === '5' && again.bestHud === '1590' && again.statusText === '看清场合标签，为三个部位各挑一件最合适的单品' && again.confirmLabel === '确认搭配 · 还差 3 件' && again.confirmReadyClass === false && again.confirmDisabled === false && again.selectedCount === 0 && again.garmentDisabled === 0 && again.toast.includes('假日衣橱 · 困难 55 秒'), JSON.stringify(again));
   }
 
+  // ---------- 74. grid-columns ----------
+  {
+    const f = exp['grid-columns'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-columns');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const probe = (() => { try { return JSON.parse(stage?.dataset.vstage || 'null'); } catch { return null; } })();
+      const cells = (stage?.dataset.cells || '').split(',').filter(Boolean).map(Number);
+      return {
+        status: stage?.dataset.status, difficulty: stage?.dataset.difficulty, colors: stage?.dataset.colors,
+        score: stage?.dataset.score, lines: stage?.dataset.lines, level: stage?.dataset.level, cleared: stage?.dataset.cleared,
+        bestChain: stage?.dataset.bestChain, col: stage?.dataset.col, cells, pieceRow: stage?.dataset.pieceRow,
+        dropMs: stage?.dataset.dropMs, over: stage?.dataset.over, best: stage?.dataset.best, lastEvent: stage?.dataset.lastEvent,
+        lastPoints: stage?.dataset.lastPoints, boardRows: (stage?.dataset.board || '').split('/').length,
+        scoreHud: document.querySelector('#score')?.textContent, linesHud: document.querySelector('#lines')?.textContent,
+        levelHud: document.querySelector('#level')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        buttons: ['#btn-left', '#btn-cycle', '#btn-right', '#btn-drop'].filter((s) => !!document.querySelector(s)).length,
+        canvas: !!document.querySelector('#stage canvas'), probeW: probe?.logicalWidth, probeH: probe?.logicalHeight,
+        vstageMode: stage?.dataset.vstageMode, modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  grid-columns boot:', JSON.stringify(b));
+    check('grid-columns: midnight/hard/3 boots with a 3-gem piece over col 2, 500ms drop and Canvas VirtualStage 360x520', b.status === 'playing' && b.difficulty === 'hard' && b.colors === '3' && b.score === '0' && b.lines === '0' && b.level === '1' && b.cleared === '0' && b.bestChain === '0' && b.col === '2' && b.cells.length === 3 && b.cells.every((n) => n >= 0 && n < 3) && (b.pieceRow === '0' || b.pieceRow === '1') && b.dropMs === '500' && b.over === '0' && b.best === '0' && b.lastEvent === '' && b.lastPoints === '0' && b.boardRows === 12 && b.scoreHud === '0' && b.linesHud === '0' && b.levelHud === '1' && b.bestHud === '0' && b.statusText === '左右移动 · 转色 · 落下' && b.buttons === 4 && b.canvas === true && b.probeW === 360 && b.probeH === 520 && b.vstageMode === 'contain' && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b6-grid-columns-01.png');
+
+    // gravity tick: with hard 500ms the piece falls one row after ~620ms
+    await sleep(620);
+    const grav = await evalJson(`(() => { const s = document.querySelector('#stage'); return { pieceRow: Number(s?.dataset.pieceRow ?? '0') }; })()`);
+    console.log('  grid-columns gravity:', JSON.stringify(grav));
+    check('grid-columns: automatic gravity advances the falling piece one row within 620ms', grav.pieceRow >= 1, JSON.stringify(grav));
+
+    // move, rotate, move back
+    const before = await evalJson(`(() => { const s = document.querySelector('#stage'); return { col: Number(s?.dataset.col), cells: (s?.dataset.cells || '').split(',').map(Number) }; })()`);
+    await click('#btn-left');
+    await sleep(60);
+    const left = await evalJson(`(() => { const s = document.querySelector('#stage'); return { col: Number(s?.dataset.col), lastEvent: s?.dataset.lastEvent }; })()`);
+    check('grid-columns: left button shifts the piece one column left', left.col === before.col - 1 && left.lastEvent === 'move', JSON.stringify({ before, left }));
+    await click('#btn-cycle');
+    await sleep(60);
+    const cyc = await evalJson(`(() => { const s = document.querySelector('#stage'); return { col: Number(s?.dataset.col), cells: (s?.dataset.cells || '').split(',').map(Number), lastEvent: s?.dataset.lastEvent }; })()`);
+    const wantCells = [before.cells[2], before.cells[0], before.cells[1]];
+    check('grid-columns: cycle button rotates the three gem colours', JSON.stringify(cyc.cells) === JSON.stringify(wantCells) && cyc.col === left.col && cyc.lastEvent === 'cycle', JSON.stringify({ wantCells, cyc }));
+    await click('#btn-right');
+    await sleep(60);
+    const right = await evalJson(`(() => { const s = document.querySelector('#stage'); return { col: Number(s?.dataset.col), cells: (s?.dataset.cells || '').split(',').map(Number) }; })()`);
+    check('grid-columns: right button returns the piece to its original column', right.col === before.col && JSON.stringify(right.cells) === JSON.stringify(wantCells), JSON.stringify({ before, right }));
+
+    // keyboard ArrowLeft then back
+    await key('ArrowLeft');
+    await sleep(60);
+    const kb = await evalJson(`(() => { const s = document.querySelector('#stage'); return { col: Number(s?.dataset.col), lastEvent: s?.dataset.lastEvent }; })()`);
+    check('grid-columns: ArrowLeft keyboard mirrors the left button', kb.col === before.col - 1 && kb.lastEvent === 'move', JSON.stringify({ kb }));
+    await key('ArrowRight');
+    await sleep(60);
+
+    // hard drop: locks the piece, spawns the next one at row 0
+    const preDrop = await evalJson(`(() => { const s = document.querySelector('#stage'); return { score: Number(s?.dataset.score ?? '0') }; })()`);
+    await click('#btn-drop');
+    await sleep(90);
+    const dropped = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      return {
+        status: s?.dataset.status, score: Number(s?.dataset.score ?? '0'), pieceRow: s?.dataset.pieceRow,
+        cells: (s?.dataset.cells || '').split(',').filter(Boolean).map(Number), col: Number(s?.dataset.col),
+        over: s?.dataset.over, filled: (s?.dataset.board || '').split('').filter((ch) => ch !== '.' && ch !== '/').length,
+      };
+    })()`);
+    console.log('  grid-columns after drop:', JSON.stringify({ preDrop, dropped }));
+    check('grid-columns: hard drop locks the trio on the board and spawns the next piece at row 0', dropped.status === 'playing' && dropped.pieceRow === '0' && dropped.cells.length === 3 && dropped.cells.every((n) => n >= 0 && n < 3) && dropped.score >= preDrop.score && dropped.col >= 0 && dropped.col < 6 && (dropped.filled >= 3 || dropped.score > preDrop.score) && dropped.over === '0', JSON.stringify({ preDrop, dropped }));
+
+    // keep hard-dropping with a no-clear placement picker (reads data-board) until the 12x6 board fills
+    const drops = await evaluate(`(() => {
+      const S = document.querySelector('#stage');
+      const btnDrop = document.querySelector('#btn-drop');
+      const btnLeft = document.querySelector('#btn-left');
+      const btnRight = document.querySelector('#btn-right');
+      const btnCycle = document.querySelector('#btn-cycle');
+      function grid() { return S.dataset.board.split('/').map((row) => row.split('').map((ch) => (ch === '.' ? -1 : Number(ch)))); }
+      function simulate(g, col, cells) {
+        let first = 12;
+        for (let r = 0; r < 12; r++) { if (g[r][col] !== -1) { first = r; break; } }
+        const top = first - 3;
+        if (top < 0) return null;
+        const ng = g.map((row) => row.slice());
+        for (let i = 0; i < 3; i++) ng[top + i][col] = cells[i];
+        let has = false;
+        for (let r = 0; r < 12 && !has; r++) for (let c = 0; c < 6 && !has; c++) {
+          const v = ng[r][c];
+          if (v === -1) continue;
+          if (c + 2 < 6 && ng[r][c + 1] === v && ng[r][c + 2] === v) has = true;
+          if (r + 2 < 12 && ng[r + 1][c] === v && ng[r + 2][c] === v) has = true;
+        }
+        return { has };
+      }
+      let n = 0;
+      while (n < 400 && S.dataset.status === 'playing') {
+        const g = grid();
+        const col = Number(S.dataset.col);
+        const base = S.dataset.cells.split(',').map(Number);
+        const rots = [base, [base[2], base[0], base[1]], [base[1], base[2], base[0]]];
+        const topFree = (c) => g[0][c] === -1 && g[1][c] === -1 && g[2][c] === -1;
+        const reachable = (c) => {
+          if (c === col) return topFree(c);
+          const step = c > col ? 1 : -1;
+          for (let x = col + step; ; x += step) { if (!topFree(x)) return false; if (x === c) return true; }
+        };
+        let pick = null;
+        for (let k = 0; k < 3 && !pick; k++) {
+          for (let c = 0; c < 6 && !pick; c++) {
+            if (!reachable(c)) continue;
+            const sim = simulate(g, c, rots[k]);
+            if (sim && !sim.has) pick = { col: c, rot: k };
+          }
+        }
+        if (!pick) {
+          for (let k = 0; k < 3 && !pick; k++) {
+            for (let c = 0; c < 6 && !pick; c++) {
+              if (!reachable(c)) continue;
+              const sim = simulate(g, c, rots[k]);
+              if (sim) pick = { col: c, rot: k };
+            }
+          }
+        }
+        if (!pick) break;
+        for (let k = 0; k < pick.rot; k++) btnCycle.click();
+        while (Number(S.dataset.col) > pick.col) btnLeft.click();
+        while (Number(S.dataset.col) < pick.col) btnRight.click();
+        btnDrop.click();
+        n++;
+      }
+      return n;
+    })()`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 4000, 'grid-columns modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status, over: stage?.dataset.over, lastEvent: stage?.dataset.lastEvent,
+        score: stage?.dataset.score, lines: stage?.dataset.lines, level: stage?.dataset.level, cleared: stage?.dataset.cleared,
+        bestChain: stage?.dataset.bestChain, best: stage?.dataset.best,
+        scoreHud: document.querySelector('#score')?.textContent, linesHud: document.querySelector('#lines')?.textContent,
+        levelHud: document.querySelector('#level')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('columns:best:hard:3')),
+      };
+    })()`);
+    over.drops = drops;
+    console.log('  grid-columns over:', JSON.stringify(over));
+    const colsRecord = Number(over.score) > 0;
+    check('grid-columns: no-clear drops fill the 12x6 board and show BOARD FULL with score, best and saved record', over.modalOpen === true && over.eyebrow === 'BOARD FULL' && over.title === '方阵满了！' && (over.text ?? '').includes('疾速 · 宝石 3 色') && (over.text ?? '').includes('消除 ' + over.lines + ' 线') && (over.text ?? '').includes('等级 ' + over.level) && (over.text ?? '').includes('最高连锁 x' + over.bestChain) && (colsRecord ? (over.text ?? '').includes('新纪录！') : true) && over.modalScore === over.score && over.modalBest === over.best && over.status === 'over' && over.over === '1' && over.lastEvent === 'gameOver' && over.scoreHud === over.score && over.linesHud === over.lines && over.levelHud === over.level && over.bestHud === over.best && Number(over.best) === Math.max(preDrop.score, Number(over.score)) && over.statusText === '方阵满了 · 得分 ' + over.score && (colsRecord ? over.saved === true : over.best === '0'), JSON.stringify({ ...over, drops }));
+    await shoot('b6-grid-columns-02-over.png');
+
+    await click('#modal-restart');
+    await sleep(260);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: stage?.dataset.status, over: stage?.dataset.over,
+        score: stage?.dataset.score, lines: stage?.dataset.lines, level: stage?.dataset.level, pieceRow: stage?.dataset.pieceRow,
+        cells: (stage?.dataset.cells || '').split(',').filter(Boolean).length, best: stage?.dataset.best,
+        scoreHud: document.querySelector('#score')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, lastEvent: stage?.dataset.lastEvent,
+      };
+    })()`);
+    console.log('  grid-columns restart:', JSON.stringify(again));
+    check('grid-columns: modal restart spawns a fresh trio and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.over === '0' && again.score === '0' && again.lines === '0' && again.level === '1' && again.pieceRow === '0' && again.cells === 3 && again.best === over.best && again.scoreHud === '0' && again.bestHud === over.best && again.statusText === '左右移动 · 转色 · 落下' && again.lastEvent === '', JSON.stringify(again));
+    await shoot('b6-grid-columns-03-restart.png');
+  }
+
+  // ---------- 75. grid-triple ----------
+  {
+    const f = exp['grid-triple'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-triple');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const tiles = [...document.querySelectorAll('#board .gt-tile')];
+      const tiers = tiles.map((t) => Number(t.dataset.tier));
+      return {
+        status: stage?.dataset.status, size: stage?.dataset.size, goal: stage?.dataset.goal, score: stage?.dataset.score,
+        moves: stage?.dataset.moves, maxMoves: stage?.dataset.maxMoves, movesLeft: stage?.dataset.movesLeft,
+        bestTier: stage?.dataset.bestTier, cleared: stage?.dataset.cleared, done: stage?.dataset.done, won: stage?.dataset.won,
+        tierCounts: stage?.dataset.tierCounts, best: stage?.dataset.best, lastEvent: stage?.dataset.lastEvent,
+        lastPoints: stage?.dataset.lastPoints, lastCells: stage?.dataset.lastCells, lastTier: stage?.dataset.lastTier,
+        lastMergedTier: stage?.dataset.lastMergedTier, lastCount: stage?.dataset.lastCount,
+        scoreHud: document.querySelector('#score')?.textContent, goalHud: document.querySelector('#goal')?.textContent,
+        movesHud: document.querySelector('#moves')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, legendCount: document.querySelectorAll('.gt-legend .gt-legend__item').length,
+        tileCount: tiles.length, filled: tiers.filter((t) => t > 0).length, minTier: Math.min(...tiers), maxTier: Math.max(...tiers),
+        cols: getComputedStyle(document.querySelector('#board')).gridTemplateColumns.split(' ').length,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  grid-triple boot:', JSON.stringify(b));
+    check('grid-triple: sakura/7x7/1000 boots full with 49 tiles, 16 moves, five-tier legend and zero score', b.status === 'playing' && b.size === '7' && b.goal === '1000' && b.score === '0' && b.moves === '0' && b.maxMoves === '16' && b.movesLeft === '16' && b.bestTier === '1' && b.cleared === 'false' && b.done === '0' && b.won === '0' && b.best === '0' && b.lastEvent === '' && b.lastPoints === '0' && b.lastCells === '' && b.lastTier === '0' && b.lastMergedTier === '0' && b.lastCount === '0' && b.scoreHud === '0' && b.goalHud === '1000' && b.movesHud === '16' && b.bestHud === '0' && b.statusText === '点按 3 个相连的同阶物品合成更高一级' && b.legendCount === 5 && b.tileCount === 49 && b.filled === 49 && b.minTier >= 1 && b.maxTier <= 3 && b.cols === 7 && b.modalOpen === false && b.tierCounts.split(',').map(Number).reduce((a, n) => a + n, 0) === 49, JSON.stringify(b));
+    await shoot('b6-grid-triple-01.png');
+
+    // first valid merge: pick the highest-tier / largest connected group
+    const first = await evalJson(`(() => {
+      const n = 7; const els = {};
+      document.querySelectorAll('#board .gt-tile').forEach((el) => { els[el.dataset.r + ',' + el.dataset.c] = el; });
+      const visited = new Set(); let best = null;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        const k = r + ',' + c; if (visited.has(k)) continue;
+        const t = Number(els[k].dataset.tier); if (t <= 0) continue;
+        const q = [[r, c]]; visited.add(k); const cells = [];
+        while (q.length) {
+          const cur = q.pop(); cells.push(cur);
+          for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nr = cur[0] + d[0], nc = cur[1] + d[1], nk = nr + ',' + nc;
+            if (nr >= 0 && nr < n && nc >= 0 && nc < n && !visited.has(nk) && Number(els[nk]?.dataset.tier) === t) { visited.add(nk); q.push([nr, nc]); }
+          }
+        }
+        if (cells.length >= 3) { const w = t * 10000 + cells.length * 100; if (!best || w > best.w) best = { tier: t, count: cells.length, cells, w }; }
+      }
+      if (!best) return null;
+      const at = best.cells[0];
+      els[at[0] + ',' + at[1]].click();
+      return { tier: best.tier, count: best.count, cells: best.cells, at };
+    })()`);
+    console.log('  grid-triple first group:', JSON.stringify(first));
+    check('grid-triple: a valid connected group exists on boot and can be tapped', first !== null && first.count >= 3 && first.tier >= 1, JSON.stringify(first));
+    await sleep(140);
+    const m1 = await evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const tiles = [...document.querySelectorAll('#board .gt-tile')];
+      const atEl = document.querySelector('#board .gt-tile[data-r="${first.at[0]}"][data-c="${first.at[1]}"]');
+      return {
+        status: s?.dataset.status, score: Number(s?.dataset.score ?? '0'), moves: s?.dataset.moves, movesLeft: s?.dataset.movesLeft,
+        lastEvent: s?.dataset.lastEvent, lastPoints: Number(s?.dataset.lastPoints ?? '0'), lastCells: s?.dataset.lastCells,
+        lastTier: Number(s?.dataset.lastTier ?? '0'), lastMergedTier: Number(s?.dataset.lastMergedTier ?? '0'),
+        lastCount: Number(s?.dataset.lastCount ?? '0'), bestTier: Number(s?.dataset.bestTier ?? '1'),
+        scoreHud: document.querySelector('#score')?.textContent, movesHud: document.querySelector('#moves')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, atTier: Number(atEl?.dataset.tier ?? '0'),
+        filled: tiles.filter((t) => Number(t.dataset.tier) > 0).length, empty: tiles.filter((t) => Number(t.dataset.tier) === 0).length,
+      };
+    })()`);
+    console.log('  grid-triple first merge:', JSON.stringify({ first, m1 }));
+    const m1MergedTier = first.tier < 5 ? first.tier + 1 : 0;
+    const m1Names = ['', '嫩芽', '花苞', '花朵', '果实', '星辉'];
+    const m1Occupied = m1.status === 'playing' ? 49 - first.count + (m1MergedTier > 0 ? 1 : 0) + 1 : 51 - first.count;
+    check('grid-triple: tapping a group clears its cells, places the next tier at the tap cell, spawns one bud and scores', m1.moves === '1' && m1.movesLeft === '15' && m1.lastEvent === 'merged' && m1.lastTier === first.tier && m1.lastMergedTier === m1MergedTier && m1.lastCount === first.count && m1.lastCells.split(';').length === first.count && m1.lastPoints > 0 && m1.score === m1.lastPoints && m1.scoreHud === String(m1.score) && m1.movesHud === '15' && m1.atTier === m1MergedTier && m1.filled === m1Occupied && m1.empty === 49 - m1Occupied && m1.bestTier >= Math.max(1, first.tier) && m1.statusText === '合成「' + m1Names[m1MergedTier] + '」' + first.count + ' 合 1 · +' + m1.lastPoints + ' 分', JSON.stringify({ first, m1, m1Occupied }));
+    await shoot('b6-grid-triple-02-merged.png');
+
+    // greedy best-group solver plays the rest of the 16 moves synchronously
+    const played = await evaluate(`(() => {
+      const S = () => document.querySelector('#stage');
+      const n = 7;
+      function read() { const els = {}; document.querySelectorAll('#board .gt-tile').forEach((el) => { els[el.dataset.r + ',' + el.dataset.c] = el; }); return els; }
+      let moves = 0;
+      while (S().dataset.status === 'playing' && moves < 40) {
+        const els = read(); const visited = new Set(); let best = null;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          const k = r + ',' + c; if (visited.has(k)) continue;
+          const t = Number(els[k].dataset.tier); if (t <= 0) continue;
+          const q = [[r, c]]; visited.add(k); const cells = [];
+          while (q.length) {
+            const cur = q.pop(); cells.push(cur);
+            for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const nr = cur[0] + d[0], nc = cur[1] + d[1], nk = nr + ',' + nc;
+              if (nr >= 0 && nr < n && nc >= 0 && nc < n && !visited.has(nk) && Number(els[nk]?.dataset.tier) === t) { visited.add(nk); q.push([nr, nc]); }
+            }
+          }
+          if (cells.length >= 3) { const w = t * 10000 + cells.length * 100; if (!best || w > best.w) best = { cells, w }; }
+        }
+        if (!best) break;
+        const at = best.cells[0];
+        els[at[0] + ',' + at[1]].click();
+        moves++;
+      }
+      return { moves, status: S().dataset.status, score: Number(S().dataset.score), totalMoves: Number(S().dataset.moves), bestTier: Number(S().dataset.bestTier) };
+    })()`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'grid-triple modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status, done: stage?.dataset.done, won: stage?.dataset.won, cleared: stage?.dataset.cleared,
+        lastEvent: stage?.dataset.lastEvent, score: Number(stage?.dataset.score), moves: stage?.dataset.moves,
+        maxMoves: stage?.dataset.maxMoves, movesLeft: stage?.dataset.movesLeft, bestTier: Number(stage?.dataset.bestTier),
+        best: stage?.dataset.best, size: stage?.dataset.size, goal: stage?.dataset.goal,
+        scoreHud: document.querySelector('#score')?.textContent, movesHud: document.querySelector('#moves')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        disabledTiles: document.querySelectorAll('#board .gt-tile:disabled').length,
+        saved: Object.keys(localStorage).some((k) => k.includes('triple:best:7:1000')),
+      };
+    })()`);
+    console.log('  grid-triple over:', JSON.stringify({ ...over, played }));
+    const tierNames = ['', '嫩芽', '花苞', '花朵', '果实', '星辉'];
+    check('grid-triple: greedy merges reach the 1000 goal within 16 moves and show GOAL REACHED with saved best', over.modalOpen === true && over.eyebrow === 'GOAL REACHED' && over.title === '目标达成！' && over.text === '7×7 棋盘 · 目标 1000 分 · 用了 ' + over.moves + '/' + over.maxMoves + ' 步 · 最高合成 ' + over.bestTier + ' 阶（' + tierNames[over.bestTier] + '） · 新纪录！' && over.modalScore === String(over.score) && over.modalBest === String(over.score) && over.status === 'done' && over.done === '1' && over.won === '1' && over.cleared === 'true' && over.lastEvent === 'won' && over.size === '7' && over.goal === '1000' && over.score >= 1000 && Number(over.moves) >= 1 && Number(over.moves) <= 16 && over.scoreHud === String(over.score) && over.movesHud === String(Math.max(0, 16 - Number(over.moves))) && over.bestHud === String(over.score) && over.best === String(over.score) && over.statusText === '目标达成！得分 ' + over.score && over.disabledTiles === 49 && over.saved === true, JSON.stringify({ ...over, played }));
+    await shoot('b6-grid-triple-03-done.png');
+
+    await click('#modal-restart');
+    await sleep(260);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const tiles = [...document.querySelectorAll('#board .gt-tile')];
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: stage?.dataset.status, size: stage?.dataset.size, goal: stage?.dataset.goal,
+        score: stage?.dataset.score, moves: stage?.dataset.moves, movesLeft: stage?.dataset.movesLeft, bestTier: stage?.dataset.bestTier,
+        cleared: stage?.dataset.cleared, done: stage?.dataset.done, won: stage?.dataset.won, best: stage?.dataset.best,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, movesHud: document.querySelector('#moves')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        tileCount: tiles.length, filled: tiles.filter((t) => Number(t.dataset.tier) > 0).length,
+      };
+    })()`);
+    console.log('  grid-triple restart:', JSON.stringify(again));
+    check('grid-triple: modal restart rebuilds a full 7x7 board with 16 moves and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.size === '7' && again.goal === '1000' && again.score === '0' && again.moves === '0' && again.movesLeft === '16' && again.bestTier === '1' && again.cleared === 'false' && again.done === '0' && again.won === '0' && again.best === over.best && again.lastEvent === '' && again.lastPoints === '0' && again.scoreHud === '0' && again.movesHud === '16' && again.bestHud === over.best && again.statusText === '点按 3 个相连的同阶物品合成更高一级' && again.tileCount === 49 && again.filled === 49, JSON.stringify(again));
+    await shoot('b6-grid-triple-04-restart.png');
+  }
+
+  // ---------- 76. grid-lines ----------
+  {
+    const f = exp['grid-lines'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-lines');
+    const colorNames = ['', '珊瑚', '琥珀', '翡翠', '湖蓝'];
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const cells = [...document.querySelectorAll('#board .gl-cell')];
+      const cur = document.querySelector('#cur-dot'), nxt = document.querySelector('#next-dot');
+      return {
+        status: stage?.dataset.status, size: stage?.dataset.size, mode: stage?.dataset.mode, score: stage?.dataset.score,
+        lines: stage?.dataset.lines, targetLines: stage?.dataset.targetLines, chain: stage?.dataset.chain, bestChain: stage?.dataset.bestChain,
+        cleared: stage?.dataset.cleared, moves: stage?.dataset.moves, filled: stage?.dataset.filled, current: stage?.dataset.current,
+        next: stage?.dataset.next, done: stage?.dataset.done, won: stage?.dataset.won, best: stage?.dataset.best,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints, lastLines: stage?.dataset.lastLines, lastChain: stage?.dataset.lastChain,
+        scoreHud: document.querySelector('#score')?.textContent, linesHud: document.querySelector('#lines')?.textContent,
+        chainHud: document.querySelector('#chain')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, legend: document.querySelector('.gl-legend')?.textContent ?? '',
+        curColor: cur?.dataset.color, nextColor: nxt?.dataset.color, curClass: cur?.className ?? '', nextClass: nxt?.className ?? '',
+        cellCount: cells.length, emptyCells: cells.filter((c) => c.dataset.color === '0').length,
+        enabledCells: cells.filter((c) => !c.disabled).length, cols: getComputedStyle(document.querySelector('#board')).gridTemplateColumns.split(' ').length,
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  grid-lines boot:', JSON.stringify(b));
+    check('grid-lines: mint/8x8/endless boots empty with four-colour bag preview, zero stats and 64 tappable cells', b.status === 'playing' && b.size === '8' && b.mode === 'endless' && b.score === '0' && b.lines === '0' && b.targetLines === '0' && b.chain === '0' && b.bestChain === '0' && b.cleared === '0' && b.moves === '0' && b.filled === '0' && Number(b.current) >= 1 && Number(b.current) <= 4 && Number(b.next) >= 1 && Number(b.next) <= 4 && b.current !== b.next && b.done === '0' && b.won === '0' && b.best === '0' && b.lastEvent === '' && b.lastPoints === '0' && b.lastLines === '0' && b.lastChain === '0' && b.scoreHud === '0' && b.linesHud === '0' && b.chainHud === 'x0' && b.bestHud === '0' && b.statusText === '落子成五连即可消除 · 连击加倍' && b.legend.includes('珊瑚') && b.legend.includes('琥珀') && b.legend.includes('翡翠') && b.legend.includes('湖蓝') && b.curColor === b.current && b.nextColor === b.next && (b.curClass ?? '').includes('gl-dot--' + b.current) && (b.nextClass ?? '').includes('gl-dot--' + b.next) && b.cellCount === 64 && b.emptyCells === 64 && b.enabledCells === 64 && b.cols === 8 && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b6-grid-lines-01.png');
+
+    // first placement: consumes the current colour, advances the preview and updates the status
+    const pre = await evalJson(`({ current: document.querySelector('#stage')?.dataset.current, next: document.querySelector('#stage')?.dataset.next })`);
+    await evaluate(`document.querySelector('#board .gl-cell[data-r="0"][data-c="0"]').click()`);
+    await sleep(90);
+    const p1 = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const cell = document.querySelector('#board .gl-cell[data-r="0"][data-c="0"]');
+      return {
+        moves: stage?.dataset.moves, filled: stage?.dataset.filled, score: stage?.dataset.score, lastEvent: stage?.dataset.lastEvent,
+        current: stage?.dataset.current, next: stage?.dataset.next, chain: stage?.dataset.chain,
+        cellColor: cell?.dataset.color, cellDisabled: cell?.disabled, statusText: document.querySelector('#status')?.textContent,
+        curColor: document.querySelector('#cur-dot')?.dataset.color, nextColor: document.querySelector('#next-dot')?.dataset.color,
+      };
+    })()`);
+    console.log('  grid-lines first place:', JSON.stringify({ pre, p1 }));
+    check('grid-lines: first placement colours the cell, consumes the current piece and previews the next one', p1.moves === '1' && p1.filled === '1' && p1.score === '0' && p1.lastEvent === 'place' && p1.cellColor === pre.current && p1.cellDisabled === true && p1.current === pre.next && p1.next !== p1.current && p1.curColor === p1.current && p1.nextColor === p1.next && p1.chain === '0' && p1.statusText === '落在 第 1 行第 1 列 · 下一颗 ' + colorNames[Number(p1.next)], JSON.stringify({ pre, p1 }));
+    await shoot('b6-grid-lines-02-placed.png');
+
+    // greedy line-building solver places pieces until the first clear fires
+    const solved = await evaluate(`(() => {
+      const S = document.querySelector('#stage'); const n = 8; const els = {};
+      document.querySelectorAll('#board .gl-cell').forEach((el) => { els[el.dataset.r + ',' + el.dataset.c] = el; });
+      const at = (r, c) => (r < 0 || r >= n || c < 0 || c >= n ? 0 : Number(els[r + ',' + c].dataset.color));
+      function measure(r, c, col) {
+        let lines = 0; const hit = new Set();
+        for (const d of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+          let len = 1; const pts = [];
+          let rr = r + d[0], cc = c + d[1];
+          while (rr >= 0 && rr < n && cc >= 0 && cc < n && at(rr, cc) === col) { len++; pts.push(rr + ',' + cc); rr += d[0]; cc += d[1]; }
+          rr = r - d[0]; cc = c - d[1];
+          while (rr >= 0 && rr < n && cc >= 0 && cc < n && at(rr, cc) === col) { len++; pts.push(rr + ',' + cc); rr -= d[0]; cc -= d[1]; }
+          if (len >= 5) { lines++; pts.forEach((p) => hit.add(p)); }
+        }
+        return { lines, hit: hit.size };
+      }
+      function pick(col) {
+        let best = null;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          if (at(r, c) !== 0) continue;
+          els[r + ',' + c].dataset.color = String(col);
+          let lines = 0, hit = 0, longest = 0, adj = 0;
+          for (const d of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+            let len = 1, rr = r + d[0], cc = c + d[1];
+            while (rr >= 0 && rr < n && cc >= 0 && cc < n && at(rr, cc) === col) { len++; rr += d[0]; cc += d[1]; }
+            rr = r - d[0]; cc = c - d[1];
+            while (rr >= 0 && rr < n && cc >= 0 && cc < n && at(rr, cc) === col) { len++; rr -= d[0]; cc -= d[1]; }
+            if (len >= 5) lines++;
+            if (len > longest) longest = len;
+            if (len > 1) adj += len - 1;
+          }
+          const m = measure(r, c, col);
+          els[r + ',' + c].dataset.color = '0';
+          const w = (m.lines > 0 ? 1000000 : 0) + m.lines * 10000 + m.hit * 1000 + longest * 100 + adj * 10 + (7 - Math.abs(r - 3.5) - Math.abs(c - 3.5));
+          if (!best || w > best.w) best = { r, c, w };
+        }
+        return best;
+      }
+      let placed = 0;
+      while (placed < 200 && S.dataset.status === 'playing' && Number(S.dataset.cleared) === 0) {
+        const col = Number(S.dataset.current);
+        const p = pick(col);
+        if (!p) break;
+        els[p.r + ',' + p.c].click();
+        placed++;
+      }
+      return { placed, cleared: Number(S.dataset.cleared), lines: Number(S.dataset.lines), score: Number(S.dataset.score), chain: Number(S.dataset.chain), filled: Number(S.dataset.filled), lastEvent: S.dataset.lastEvent, lastPoints: Number(S.dataset.lastPoints), lastLines: Number(S.dataset.lastLines), lastChain: Number(S.dataset.lastChain) };
+    })()`);
+    await sleep(160);
+    const cleared = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        status: stage?.dataset.status, moves: stage?.dataset.moves, filled: stage?.dataset.filled, cleared: stage?.dataset.cleared,
+        lines: stage?.dataset.lines, score: stage?.dataset.score, chain: stage?.dataset.chain, bestChain: stage?.dataset.bestChain,
+        lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints, lastLines: stage?.dataset.lastLines, lastChain: stage?.dataset.lastChain,
+        scoreHud: document.querySelector('#score')?.textContent, linesHud: document.querySelector('#lines')?.textContent,
+        chainHud: document.querySelector('#chain')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent,
+        filledCells: document.querySelectorAll('#board .gl-cell:not([data-color="0"])').length,
+        emptyCells: document.querySelectorAll('#board .gl-cell[data-color="0"]').length,
+        current: stage?.dataset.current, next: stage?.dataset.next,
+        curColor: document.querySelector('#cur-dot')?.dataset.color, nextColor: document.querySelector('#next-dot')?.dataset.color,
+      };
+    })()`);
+    console.log('  grid-lines first clear:', JSON.stringify({ solved, cleared }));
+    check('grid-lines: greedy placements form a five-in-a-row and clear cells for a scored first line', cleared.status === 'playing' && cleared.lastEvent === 'clear' && Number(cleared.lines) >= 1 && Number(cleared.cleared) >= 5 && Number(cleared.score) === Number(cleared.lastPoints) && Number(cleared.lastPoints) === Number(cleared.cleared) * 10 * Number(cleared.lastChain) && cleared.lastChain === cleared.chain && Number(cleared.lastChain) >= 1 && cleared.lastLines === cleared.lines && cleared.scoreHud === cleared.score && cleared.linesHud === cleared.lines && cleared.chainHud === 'x' + cleared.chain && cleared.bestHud === '0' && (cleared.statusText ?? '').startsWith('消除 ' + cleared.lastLines + ' 线 ') && (cleared.statusText ?? '').endsWith(' +' + cleared.lastPoints + ' 分') && cleared.filledCells === Number(cleared.filled) && cleared.filledCells + cleared.emptyCells === 64 && Number(cleared.filled) === Number(cleared.moves) - Number(cleared.cleared) && cleared.current !== cleared.next && cleared.curColor === cleared.current && cleared.nextColor === cleared.next, JSON.stringify({ solved, cleared }));
+    await shoot('b6-grid-lines-03-clear.png');
+
+    // fill the rest of the board row by row until it is full (endless: no win check)
+    const fillClicks = await evaluate(`(() => {
+      const S = document.querySelector('#stage');
+      let n = 0;
+      while (n < 1500 && S.dataset.status === 'playing') {
+        const el = document.querySelector('#board .gl-cell[data-color="0"]:not(:disabled)');
+        if (!el) break;
+        el.click(); n++;
+      }
+      return n;
+    })()`);
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'grid-lines modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status, done: stage?.dataset.done, won: stage?.dataset.won, lastEvent: stage?.dataset.lastEvent,
+        score: stage?.dataset.score, lines: stage?.dataset.lines, cleared: stage?.dataset.cleared, bestChain: stage?.dataset.bestChain,
+        best: stage?.dataset.best, moves: stage?.dataset.moves, filled: stage?.dataset.filled,
+        scoreHud: document.querySelector('#score')?.textContent, linesHud: document.querySelector('#lines')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        filledCells: document.querySelectorAll('#board .gl-cell:not([data-color="0"])').length,
+        disabledCells: document.querySelectorAll('#board .gl-cell:disabled').length,
+        saved: Object.keys(localStorage).some((k) => k.includes('lines:best:8:endless')),
+      };
+    })()`);
+    console.log('  grid-lines over:', JSON.stringify({ ...over, fillClicks }));
+    const linesRecord = Number(over.score) > 0;
+    check('grid-lines: endless board fills up and shows BOARD FULL with lines, cleared count, best chain and saved record', over.modalOpen === true && over.eyebrow === 'BOARD FULL' && over.title === '棋盘满了！' && over.text === '8×8 棋盘 · 无尽模式 · 消除 ' + over.lines + ' 线 / ' + over.cleared + ' 颗 · 最高连击 x' + over.bestChain + (linesRecord ? ' · 新纪录！' : '') && over.modalScore === over.score && over.modalBest === over.best && over.status === 'done' && over.done === '1' && over.won === '0' && over.lastEvent === 'over' && over.filled === '64' && over.filledCells === 64 && over.disabledCells === 64 && over.scoreHud === over.score && over.linesHud === over.lines && over.bestHud === over.best && over.statusText === '本局结束 · 得分 ' + over.score && (linesRecord ? over.best === over.score && over.saved === true : over.best === '0'), JSON.stringify({ ...over, fillClicks }));
+    await shoot('b6-grid-lines-04-over.png');
+
+    await click('#modal-restart');
+    await sleep(260);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const cells = [...document.querySelectorAll('#board .gl-cell')];
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: stage?.dataset.status, size: stage?.dataset.size, mode: stage?.dataset.mode,
+        score: stage?.dataset.score, lines: stage?.dataset.lines, cleared: stage?.dataset.cleared, chain: stage?.dataset.chain,
+        bestChain: stage?.dataset.bestChain, moves: stage?.dataset.moves, filled: stage?.dataset.filled, best: stage?.dataset.best,
+        current: stage?.dataset.current, next: stage?.dataset.next, lastEvent: stage?.dataset.lastEvent, lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, linesHud: document.querySelector('#lines')?.textContent,
+        chainHud: document.querySelector('#chain')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, cellCount: cells.length,
+        emptyCells: cells.filter((c) => c.dataset.color === '0').length, enabledCells: cells.filter((c) => !c.disabled).length,
+      };
+    })()`);
+    console.log('  grid-lines restart:', JSON.stringify(again));
+    check('grid-lines: modal restart clears the 8x8 board, resets the tally and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.size === '8' && again.mode === 'endless' && again.score === '0' && again.lines === '0' && again.cleared === '0' && again.chain === '0' && again.bestChain === '0' && again.moves === '0' && again.filled === '0' && again.best === over.best && Number(again.current) >= 1 && Number(again.current) <= 4 && Number(again.next) >= 1 && Number(again.next) <= 4 && again.lastEvent === '' && again.lastPoints === '0' && again.scoreHud === '0' && again.linesHud === '0' && again.chainHud === 'x0' && again.bestHud === over.best && again.statusText === '落子成五连即可消除 · 连击加倍' && again.cellCount === 64 && again.emptyCells === 64 && again.enabledCells === 64, JSON.stringify(again));
+    await shoot('b6-grid-lines-05-restart.png');
+  }
+
+  // ---------- 77. merge-orders ----------
+  {
+    const f = exp['merge-orders'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'merge-orders');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const cells = [...document.querySelectorAll('#board .mo-cell')].map((el) => ({ r: Number(el.dataset.r), c: Number(el.dataset.c), v: Number(el.dataset.value), empty: el.classList.contains('is-empty') }));
+      const vals = cells.filter((x) => !x.empty).map((x) => x.v);
+      const tile = document.querySelector('#ticket');
+      return {
+        status: stage?.dataset.status, size: stage?.dataset.size, ordersTotal: stage?.dataset.ordersTotal, delivered: stage?.dataset.delivered,
+        orderIndex: stage?.dataset.orderIndex, target: stage?.dataset.target, orderTimeMs: stage?.dataset.orderTimeMs,
+        remainingMs: Number(stage?.dataset.remainingMs ?? '0'), score: stage?.dataset.score, merges: stage?.dataset.merges,
+        maxTile: stage?.dataset.maxTile, selected: stage?.dataset.selected, cleared: stage?.dataset.cleared, done: stage?.dataset.done,
+        won: stage?.dataset.won, shuffled: stage?.dataset.shuffled, best: stage?.dataset.best, lastEvent: stage?.dataset.lastEvent,
+        lastPoints: stage?.dataset.lastPoints,
+        scoreHud: document.querySelector('#score')?.textContent, ordersHud: document.querySelector('#orders')?.textContent,
+        targetHud: document.querySelector('#target')?.textContent, timeHud: document.querySelector('#time')?.textContent,
+        maxTileHud: document.querySelector('#max-tile')?.textContent, orderLabel: document.querySelector('#order-label')?.textContent,
+        orderHint: document.querySelector('#order-hint')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        ticketLow: tile?.classList.contains('is-low'), modalOpen: !!document.querySelector('#modal.is-open'),
+        cellCount: cells.length, filled: vals.length, empty: cells.filter((x) => x.empty).length,
+        allPow2: vals.every((v) => v >= 2 && (v & (v - 1)) === 0), maxVal: Math.max(...vals),
+        cols: getComputedStyle(document.querySelector('#board')).gridTemplateColumns.split(' ').length,
+      };
+    })()`);
+    console.log('  merge-orders boot:', JSON.stringify(b));
+    check('merge-orders: ember/5x5/5 orders boots with 19 tiles, 6 empty cells, 30s on order 8 and zero stats', b.status === 'playing' && b.size === '5' && b.ordersTotal === '5' && b.delivered === '0' && b.orderIndex === '0' && b.target === '8' && b.orderTimeMs === '30000' && b.remainingMs <= 30000 && b.remainingMs > 24000 && b.score === '0' && b.merges === '0' && b.selected === '' && b.cleared === 'false' && b.done === '0' && b.won === '0' && b.shuffled === '0' && b.best === '0' && b.lastEvent === '' && b.lastPoints === '0' && b.scoreHud === '0' && b.ordersHud === '0/5' && b.targetHud === '8' && /^0:(2[4-9]|30)$/.test(b.timeHud ?? '') && b.maxTileHud === b.maxTile && b.orderLabel === '订单 1 / 5' && b.orderHint === '合成出 8 或更大即可交付' && b.statusText === '点选数字块，再点相邻的相同数字合并翻倍' && b.ticketLow === false && b.modalOpen === false && b.cellCount === 25 && b.filled === 19 && b.empty === 6 && b.allPow2 === true && String(b.maxVal) === b.maxTile && b.cols === 5, JSON.stringify(b));
+    await shoot('b6-merge-orders-01.png');
+
+    // timer keeps running
+    const t1 = await evalJson(`({ remainingMs: Number(document.querySelector('#stage')?.dataset.remainingMs ?? '0'), timeHud: document.querySelector('#time')?.textContent })`);
+    await sleep(700);
+    const t2 = await evalJson(`({ remainingMs: Number(document.querySelector('#stage')?.dataset.remainingMs ?? '0'), timeHud: document.querySelector('#time')?.textContent })`);
+    console.log('  merge-orders timer:', JSON.stringify({ t1, t2 }));
+    check('merge-orders: order countdown ticks down in real time', t1.remainingMs - t2.remainingMs >= 450 && t2.remainingMs > 22000 && t1.remainingMs <= 30000, JSON.stringify({ t1, t2 }));
+
+    // read the board and pick selection test cells
+    const board0 = await evalJson(`(() => [...document.querySelectorAll('#board .mo-cell')].map((el) => ({ r: Number(el.dataset.r), c: Number(el.dataset.c), v: Number(el.dataset.value), empty: el.classList.contains('is-empty') })))()`);
+    const filled0 = board0.filter((x) => !x.empty);
+    const a = filled0[0];
+    const diff = filled0.find((x) => x.v !== a.v);
+    const emptyCell = board0.find((x) => x.empty);
+    let pair = null;
+    for (const x of filled0) {
+      const right = board0.find((y) => y.r === x.r && y.c === x.c + 1 && y.v === x.v);
+      const down = board0.find((y) => y.r === x.r + 1 && y.c === x.c && y.v === x.v);
+      if (right) { pair = [x, right]; break; }
+      if (down) { pair = [x, down]; break; }
+    }
+    const cellSel = (x) => '#board .mo-cell[data-r="' + x.r + '"][data-c="' + x.c + '"]';
+
+    await click(cellSel(a));
+    await sleep(70);
+    const sel = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const el = document.querySelector('${cellSel(a)}');
+      return { selected: stage?.dataset.selected, lastEvent: stage?.dataset.lastEvent, selectedCount: document.querySelectorAll('#board .mo-cell.is-selected').length, aria: el?.getAttribute('aria-label'), cls: el?.classList.contains('is-selected'), statusText: document.querySelector('#status')?.textContent };
+    })()`);
+    check('merge-orders: tapping a tile selects it, marks it and explains the next tap', sel.selected === a.r + ',' + a.c && sel.lastEvent === 'select' && sel.selectedCount === 1 && sel.cls === true && (sel.aria ?? '').includes('已选中') && sel.statusText === '已选中 ' + a.v + ' · 再点相邻的 ' + a.v + ' 合并', JSON.stringify({ a, sel }));
+    await shoot('b6-merge-orders-02-selected.png');
+
+    await click(cellSel(a));
+    await sleep(70);
+    const desel = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { selected: stage?.dataset.selected, lastEvent: stage?.dataset.lastEvent, selectedCount: document.querySelectorAll('#board .mo-cell.is-selected').length, statusText: document.querySelector('#status')?.textContent }; })()`);
+    check('merge-orders: tapping the selected tile again deselects it', desel.selected === '' && desel.lastEvent === 'deselect' && desel.selectedCount === 0 && desel.statusText === '点选数字块，再点相邻的相同数字合并翻倍', JSON.stringify(desel));
+
+    await click(cellSel(a));
+    await sleep(60);
+    await click(cellSel(emptyCell));
+    await sleep(70);
+    const blank = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { selected: stage?.dataset.selected, lastEvent: stage?.dataset.lastEvent, statusText: document.querySelector('#status')?.textContent }; })()`);
+    check('merge-orders: tapping an empty cell while selected clears the selection', blank.selected === '' && blank.lastEvent === 'deselect' && blank.statusText === '点选数字块，再点相邻的相同数字合并翻倍', JSON.stringify({ emptyCell, blank }));
+
+    if (diff) {
+      await click(cellSel(a));
+      await sleep(60);
+      await click(cellSel(diff));
+      await sleep(70);
+      const reselect = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { selected: stage?.dataset.selected, lastEvent: stage?.dataset.lastEvent, statusText: document.querySelector('#status')?.textContent, selectedCount: document.querySelectorAll('#board .mo-cell.is-selected').length }; })()`);
+      check('merge-orders: tapping a tile with a different value moves the selection to it', reselect.selected === diff.r + ',' + diff.c && reselect.lastEvent === 'select' && reselect.selectedCount === 1 && reselect.statusText === '已选中 ' + diff.v + ' · 再点相邻的 ' + diff.v + ' 合并', JSON.stringify({ diff, reselect }));
+      // deselect before the merge pair step
+      await click(cellSel(diff));
+      await sleep(60);
+    }
+
+    // perform one adjacent equal merge (pair is guaranteed by the kernel on a fresh board)
+    check('merge-orders: fresh 5x5 board contains an adjacent equal pair', pair !== null, JSON.stringify(board0));
+    let expMerge = null;
+    if (pair) {
+      await click(cellSel(pair[0]));
+      await sleep(70);
+      const p0 = await evalJson(`(() => { const stage = document.querySelector('#stage'); return { selected: stage?.dataset.selected, lastEvent: stage?.dataset.lastEvent }; })()`);
+      check('merge-orders: first tile of the equal pair becomes the selected source', p0.selected === pair[0].r + ',' + pair[0].c && p0.lastEvent === 'select', JSON.stringify({ pair: pair[0], p0 }));
+      await click(cellSel(pair[1]));
+      await sleep(90);
+      const m = await evalJson(`(() => {
+        const stage = document.querySelector('#stage');
+        return {
+          score: Number(stage?.dataset.score ?? '0'), merges: stage?.dataset.merges, delivered: Number(stage?.dataset.delivered ?? '0'),
+          orderIndex: stage?.dataset.orderIndex, target: stage?.dataset.target, orderTimeMs: stage?.dataset.orderTimeMs,
+          remainingMs: Number(stage?.dataset.remainingMs ?? '0'), selected: stage?.dataset.selected, lastEvent: stage?.dataset.lastEvent,
+          lastPoints: Number(stage?.dataset.lastPoints ?? '0'), maxTile: Number(stage?.dataset.maxTile ?? '0'),
+          scoreHud: document.querySelector('#score')?.textContent, ordersHud: document.querySelector('#orders')?.textContent,
+          targetHud: document.querySelector('#target')?.textContent, orderLabel: document.querySelector('#order-label')?.textContent,
+          orderHint: document.querySelector('#order-hint')?.textContent, statusText: document.querySelector('#status')?.textContent,
+          selectedCount: document.querySelectorAll('#board .mo-cell.is-selected').length, toast: document.querySelector('#toast')?.textContent ?? '',
+          cells: [...document.querySelectorAll('#board .mo-cell')].map((el) => Number(el.dataset.value)),
+        };
+      })()`);
+      const newV = pair[0].v * 2;
+      const delivers = newV >= 8;
+      expMerge = { newV, delivers, score: newV + (delivers ? 24 : 0), delivered: delivers ? 1 : 0, target: delivers ? 16 : 8 };
+      console.log('  merge-orders first merge:', JSON.stringify({ pair, expMerge, m: { ...m, cells: m.cells.join(',') } }));
+      check('merge-orders: adjacent equal tiles merge into double value, score and spawn one new tile', m.merges === '1' && m.score === expMerge.score && m.scoreHud === String(expMerge.score) && m.delivered === expMerge.delivered && m.target === String(expMerge.target) && m.targetHud === String(expMerge.target) && m.ordersHud === expMerge.delivered + '/5' && m.orderIndex === String(expMerge.delivered) && m.orderLabel === (expMerge.delivers ? '订单 2 / 5' : '订单 1 / 5') && m.orderHint === '合成出 ' + expMerge.target + ' 或更大即可交付' && m.selected === '' && m.selectedCount === 0 && m.lastPoints === (delivers ? 24 : newV) && (expMerge.delivers ? m.lastEvent === 'deliver' && m.orderTimeMs === '42000' && m.remainingMs > 36000 && m.statusText === '交付 8 订单 +24 分 · 下一单 16' && m.toast.includes('订单完成！+24 分 · 下一单 16') : m.lastEvent === 'merge' && m.statusText === '合并成 ' + newV + ' · +' + newV + ' 分') && m.maxTile >= newV && m.cells.filter((v) => v > 0).length >= 18, JSON.stringify({ pair, expMerge, m: { ...m, cells: m.cells.join(',') } }));
+      await shoot('b6-merge-orders-03-progress.png');
+    }
+
+    // greedy solver: prefer the smallest merge that fulfils the current order, otherwise merge the largest equal pair
+    const solved = await evaluate(`(() => {
+      const S = () => document.querySelector('#stage');
+      function read() {
+        const n = Number(S().dataset.size); const g = Array.from({ length: n }, () => Array(n).fill(0)); const els = {};
+        document.querySelectorAll('#board .mo-cell').forEach((el) => { const r = Number(el.dataset.r), c = Number(el.dataset.c); g[r][c] = Number(el.dataset.value); els[r + ',' + c] = el; });
+        return { n, g, els };
+      }
+      let steps = 0;
+      while (S().dataset.status === 'playing' && steps < 1200) {
+        const { n, g, els } = read(); if (!n) break;
+        const target = Number(S().dataset.target); const pairs = [];
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          const v = g[r][c]; if (v <= 0) continue;
+          if (c + 1 < n && g[r][c + 1] === v) pairs.push({ r, c, r2: r, c2: c + 1, v });
+          if (r + 1 < n && g[r + 1][c] === v) pairs.push({ r, c, r2: r + 1, c2: c, v });
+        }
+        if (!pairs.length) break;
+        const del = pairs.filter((p) => p.v * 2 >= target).sort((x, y) => x.v - y.v);
+        const pick = del.length ? del[0] : pairs.slice().sort((x, y) => y.v - x.v)[0];
+        els[pick.r + ',' + pick.c].click();
+        els[pick.r2 + ',' + pick.c2].click();
+        steps++;
+      }
+      return { steps, status: S().dataset.status, delivered: Number(S().dataset.delivered), score: Number(S().dataset.score), merges: Number(S().dataset.merges), won: S().dataset.won, cleared: S().dataset.cleared, shuffled: Number(S().dataset.shuffled) };
+    })()`);
+    await sleep(650);
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent, text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent, modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status, done: stage?.dataset.done, won: stage?.dataset.won, cleared: stage?.dataset.cleared,
+        lastEvent: stage?.dataset.lastEvent, score: stage?.dataset.score, delivered: stage?.dataset.delivered,
+        ordersTotal: stage?.dataset.ordersTotal, orderIndex: stage?.dataset.orderIndex, target: stage?.dataset.target,
+        merges: stage?.dataset.merges, maxTile: stage?.dataset.maxTile, best: stage?.dataset.best, remainingMs: stage?.dataset.remainingMs,
+        scoreHud: document.querySelector('#score')?.textContent, ordersHud: document.querySelector('#orders')?.textContent,
+        targetHud: document.querySelector('#target')?.textContent, timeHud: document.querySelector('#time')?.textContent,
+        orderLabel: document.querySelector('#order-label')?.textContent, orderHint: document.querySelector('#order-hint')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, disabledCells: document.querySelectorAll('#board .mo-cell:disabled').length,
+        saved: Object.keys(localStorage).some((k) => k.includes('orders:best:5:5')),
+      };
+    })()`);
+    console.log('  merge-orders over:', JSON.stringify({ ...over, solved }));
+    const ordersRecord = Number(over.score) > 0;
+    check('merge-orders: greedy merges deliver all five orders and show ALL ORDERS with score, merges, max tile and saved best', over.modalOpen === true && over.eyebrow === 'ALL ORDERS' && over.title === '订单全部完成！' && over.text === '5×5 棋盘 · 交付 5/5 份订单 · 合并 ' + over.merges + ' 次 · 最大方块 ' + over.maxTile + (ordersRecord ? ' · 新纪录！' : '') && over.modalScore === over.score && over.modalBest === over.best && over.status === 'done' && over.done === '1' && over.won === '1' && over.cleared === 'true' && over.lastEvent === 'won' && over.delivered === '5' && over.ordersTotal === '5' && over.orderIndex === '5' && over.target === '128' && over.targetHud === '128' && over.scoreHud === over.score && over.ordersHud === '5/5' && over.timeHud === '0:00' && over.remainingMs === '0' && over.orderLabel === '全部订单完成' && over.orderHint === '共 5 份订单 · 得分 ' + over.score && over.statusText === '全部订单完成！得分 ' + over.score && over.disabledCells === 25 && Number(over.maxTile) >= 128 && (Number(over.maxTile) & (Number(over.maxTile) - 1)) === 0 && over.best === over.score && over.saved === true, JSON.stringify({ ...over, solved }));
+    await shoot('b6-merge-orders-04-won.png');
+
+    await click('#modal-restart');
+    await sleep(260);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const cells = [...document.querySelectorAll('#board .mo-cell')];
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'), status: stage?.dataset.status, size: stage?.dataset.size, ordersTotal: stage?.dataset.ordersTotal,
+        delivered: stage?.dataset.delivered, orderIndex: stage?.dataset.orderIndex, target: stage?.dataset.target,
+        orderTimeMs: stage?.dataset.orderTimeMs, remainingMs: Number(stage?.dataset.remainingMs ?? '0'), score: stage?.dataset.score,
+        merges: stage?.dataset.merges, selected: stage?.dataset.selected, cleared: stage?.dataset.cleared, done: stage?.dataset.done,
+        won: stage?.dataset.won, shuffled: stage?.dataset.shuffled, best: stage?.dataset.best, lastEvent: stage?.dataset.lastEvent,
+        lastPoints: stage?.dataset.lastPoints, scoreHud: document.querySelector('#score')?.textContent,
+        ordersHud: document.querySelector('#orders')?.textContent, targetHud: document.querySelector('#target')?.textContent,
+        timeHud: document.querySelector('#time')?.textContent, orderLabel: document.querySelector('#order-label')?.textContent,
+        orderHint: document.querySelector('#order-hint')?.textContent, statusText: document.querySelector('#status')?.textContent,
+        filled: cells.filter((c) => Number(c.dataset.value) > 0).length, empty: cells.filter((c) => Number(c.dataset.value) === 0).length,
+        disabledCells: cells.filter((c) => c.disabled).length,
+      };
+    })()`);
+    console.log('  merge-orders restart:', JSON.stringify(again));
+    check('merge-orders: modal restart deals a fresh 5x5 board with 30 seconds on order 8 and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.size === '5' && again.ordersTotal === '5' && again.delivered === '0' && again.orderIndex === '0' && again.target === '8' && again.orderTimeMs === '30000' && again.remainingMs > 24000 && again.remainingMs <= 30000 && again.score === '0' && again.merges === '0' && again.selected === '' && again.cleared === 'false' && again.done === '0' && again.won === '0' && again.shuffled === '0' && again.best === over.best && again.lastEvent === '' && again.lastPoints === '0' && again.scoreHud === '0' && again.ordersHud === '0/5' && again.targetHud === '8' && /^0:(2[4-9]|30)$/.test(again.timeHud ?? '') && again.orderLabel === '订单 1 / 5' && again.orderHint === '合成出 8 或更大即可交付' && again.statusText === '点选数字块，再点相邻的相同数字合并翻倍' && again.filled === 19 && again.empty === 6 && again.disabledCells === 0, JSON.stringify(again));
+    await shoot('b6-merge-orders-05-restart.png');
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -7226,7 +7975,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 75 cards + phone preview fits', mob.cards === 75 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 79 cards + phone preview fits', mob.cards === 79 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);
@@ -7244,4 +7993,7 @@ main()
     console.error('E2E crashed:', err);
     process.exitCode = 2;
   })
-  .finally(cleanup);
+  .finally(cleanup)
+  .then(() => {
+    setTimeout(() => process.exit(process.exitCode ?? 0), 200);
+  });

@@ -1,0 +1,20 @@
+{
+  "id": "grid-columns",
+  "name": "宝石方阵",
+  "tagline": "三色竖条下落 · 横竖三连消除",
+  "description": "6 列 × 12 行的宝石方阵：左右移动三色竖条、循环转色、快速落下。横竖 3 个以上同色宝石连成一线即消除，下落连锁还能叠加倍率；支持悠闲、标准、疾速三档与 3–5 种宝石颜色。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "colors": 4
+  }
+}

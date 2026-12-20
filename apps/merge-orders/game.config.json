@@ -1,0 +1,20 @@
+{
+  "id": "merge-orders",
+  "name": "合成订单",
+  "tagline": "合并数字 · 限时交付订单",
+  "description": "在 4×4 或 5×5 棋盘上点选数字块，再点相邻的相同数字合并翻倍；每次合并出的数字若达到当前订单目标，就会自动交付并消耗方块。每份订单都有倒计时，依次交付 3、4 或 5 份订单即可过关，超过目标的高数字也能交付但只按当前订单计分。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "orders": 3,
+    "board": 4
+  }
+}
