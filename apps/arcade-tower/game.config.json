@@ -1,0 +1,20 @@
+{
+  "id": "arcade-tower",
+  "name": "平衡塔",
+  "tagline": "看准时机落块 · 叠高还要稳住重心",
+  "description": "看准吊车滑块的时机松手落块，让方块稳稳叠高，同时留意整座塔的重心——偏得太远就会倾倒。轻松、标准、大师三档摆速，标准与严格两种判定。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "mode": "standard"
+  }
+}

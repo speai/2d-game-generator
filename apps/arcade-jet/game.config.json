@@ -1,0 +1,20 @@
+{
+  "id": "arcade-jet",
+  "name": "喷气飞行",
+  "tagline": "按住上升 · 松开下降 · 穿门吃金币",
+  "description": "按住屏幕喷气上升，松开让重力下坠，穿过水晶障碍门并收集缺口中央的金币。舒缓、标准、疾速三档速度，无尽与 45 秒冲刺两种模式。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "speed": "normal",
+    "mode": "endless"
+  }
+}

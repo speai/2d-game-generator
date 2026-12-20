@@ -86,6 +86,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'gadget-scratch': { name: 'Scratch Reveal', tagline: 'Scrub frost to reveal a scene', description: 'Hold and scrub to clear the frost and uncover three original scenes drawn in code.' },
   'gadget-fidget': { name: 'Bubble Press', tagline: 'Press every bubble for combos', description: 'Press every bubble on a sheet; chained taps build combos up to triple points.' },
   'sim-organize': { name: 'Tidy Bins', tagline: 'Pick an item, tap its bin', description: 'Pick each item and drop it into the right bin before time runs out in three scenes.' },
+  'arcade-jet': { name: 'Jet Flight', tagline: 'Hold to rise, release to dive', description: 'Hold to thrust, release to dive through gaps, grab coins and chase your best.' },
+  'arcade-gravity': { name: 'Gravity Flip', tagline: 'Tap to flip and pass the gates', description: 'Tap to flip gravity and pass each gate; three speeds, classic or shield mode.' },
+  'arcade-glider': { name: 'Paper Glider', tagline: 'Hold for lift, glide far ahead', description: 'Hold for lift and ride shifting winds to glide far; three craft, two wind levels.' },
+  'arcade-tower': { name: 'Balance Tower', tagline: 'Time the crane, keep balance', description: 'Drop blocks when the crane lines up; stack ten layers while keeping the tower balanced.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -161,6 +165,8 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   pattern: 'Picture',
   palette: 'Palette',
   material: 'Material',
+  plane: 'Aircraft',
+  wind: 'Wind',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -307,6 +313,14 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   衣柜: 'Wardrobe',
   '标准 60 秒': '60s standard',
   '挑战 45 秒': '45s challenge',
+  '冲刺 45 秒': '45s sprint',
+  '经典 1 命': 'Classic (1 life)',
+  '护盾 3 命': 'Shield (3 lives)',
+  纸飞机: 'Paper plane',
+  滑翔翼: 'Hang glider',
+  尖翼机: 'Dart plane',
+  微风: 'Light breeze',
+  阵风: 'Gusty wind',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

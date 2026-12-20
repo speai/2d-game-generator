@@ -1,0 +1,20 @@
+{
+  "id": "arcade-gravity",
+  "name": "重力翻转",
+  "tagline": "点按翻转重力 · 上下穿越障碍门",
+  "description": "点按屏幕切换重力方向，让光球在上壁与下壁之间往返，穿过只留一侧开口的障碍门。舒缓、标准、疾速三档速度，经典一命与三重护盾两种模式。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "speed": "normal",
+    "mode": "classic"
+  }
+}

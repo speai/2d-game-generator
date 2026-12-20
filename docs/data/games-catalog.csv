@@ -31,7 +31,7 @@
 方块下落与拼放,C3-04,grid-columns,宝石方阵,三色下落块左右换位，横竖配对消除,无尽 · 关卡,G → grid-columns,现有底座,难度 3 × 颜色 3,9,A,M,P2,2
 方块下落与拼放,C3-05,grid-lines,连线方块,五子连线消珠，棋盘满了结束,关卡 · 无尽,G → grid-lines,现有底座,尺寸 2 × 模式 2,4,B,S,P2,2
 方块下落与拼放,C3-06,arcade-stack,堆叠大师,时机点击叠方块，越叠越窄，完美对齐加分,无尽 · 高分,A → arcade-stack,,难度 3 × 方块样式 2,6,A,S,P0,3
-方块下落与拼放,C3-07,arcade-tower,平衡塔,时机落块保持塔身平衡，越叠越高,无尽 · 高分,P / A → arcade-tower,物理内核,难度 3 × 模式 2,6,A,S,P2,2
+方块下落与拼放,C3-07,arcade-tower,平衡塔,吊车往返滑块，时机落块叠高并保持重心平衡，落空或倾覆即结束,无尽 · 高分,A → arcade-tower,,难度 3 × 模式 2,6,A,—,P0,2
 物理弹射与解谜,C4-01,physics-fruit-merge,水果罐罐,点击投放圆体，同类碰撞合成更大水果，越线判负,无尽 · 高分,P（圆体+合成表）→ physics-fruit-merge,,水果阶数 2 × 初始线高 3 × 重力 2,12,S,—,P0,4
 物理弹射与解谜,C4-02,physics-pin,拔针解谜,拔插销让小球避开障碍落到目标槽,关卡制,P → physics-pin,物理内核 P · 关卡框架,关卡包 3 × 槽位 2,6,A,M,P2,3
 物理弹射与解谜,C4-03,physics-slingshot,弹弓抛射,拖拽蓄力抛射，击中目标/建筑,关卡制,P → physics-slingshot,,章节 3 × 难度 2,6,A,M,P0,4
@@ -52,8 +52,8 @@
 街机动作与反应,C5-08,arcade-platformer,平台跳跃,跑跳平台，踩敌，收集，到达终点,关卡制,A → arcade-platformer,@games/kit · 关卡框架,关卡 3 × 角色 2,6,A,M,P2,3
 街机动作与反应,C5-09,arcade-twin-stick,双摇杆射击,左摇杆移动，右摇杆瞄准射击，清房,关卡 · 无尽,A → arcade-twin-stick,@games/kit · 关卡框架,武器 3 × 难度 3,9,A,M,P2,3
 街机动作与反应,C5-10,arcade-grow,大鱼吃小鱼,吃小的变大，躲大的，限时成长,无尽 · 限时,A → arcade-grow,@games/kit,时长 2 × 难度 3,6,A,M,P2,3
-街机动作与反应,C5-11,arcade-jet,喷气飞行,按住上升松开下降，穿障碍吃金币,无尽 · 高分,A → arcade-jet,现有底座,速度 3 × 模式 2,6,A,S,P2,3
-街机动作与反应,C5-12,arcade-gravity,重力翻转,点击翻转重力，上下穿越障碍门,无尽 · 高分,A → arcade-gravity,现有底座,速度 3 × 模式 2,6,A,S,P2,2
+街机动作与反应,C5-11,arcade-jet,喷气飞行,按住喷气上升、松开下落，穿水晶门缺口并吃金币，无尽或 45 秒冲刺,无尽 · 限时,A → arcade-jet,,速度 3 × 模式 2,6,A,—,P0,3
+街机动作与反应,C5-12,arcade-gravity,重力翻转,点击翻转重力，上下通道切换穿过障碍门，经典一命或三重护盾,无尽 · 高分,A → arcade-gravity,,速度 3 × 模式 2,6,A,—,P0,2
 街机动作与反应,C5-13,arcade-pinball,弹珠台,挡板弹射，撞击轨道得分，多球,单局 · 高分,P → arcade-pinball,物理内核 P,台面 2 × 难度 3,6,A,M,P2,2
 街机动作与反应,C5-14,arcade-duo,双人同屏对战,同屏双人：坦克/弹球/顶球，本地双输入,同屏双人,A + Duo → arcade-duo,双输入映射,玩法 3 × 局时 2,6,A,M,P2,3
 街机动作与反应,C5-15,arcade-boxer,节奏出拳/反应拳击,看提示左右闪避与出拳，反应与节奏判定,无尽 · 限时,A / R → arcade-boxer,音频时钟（可选）,难度 3 × 时长 2,6,A,S,P2,2
@@ -162,7 +162,7 @@
 超休闲、解压与节奏,C15-09,gadget-scratch,涂抹修复,手指涂抹擦去雾气，逐步还原三幅原创场景，越快越好,解压 · 涂抹,Canvas → gadget-scratch,,场景 3,9,A,S,P0,3
 超休闲、解压与节奏,C15-10,grid-sort,分类大师,拖拽物品按颜色/形状分类，限时,休闲,G → grid-sort,现有底座,规则 3 × 速度 2,6,B,S,P2,2
 超休闲、解压与节奏,C15-11,casual-skip,打水漂,两段时机：抛石入水，触水瞬间再点按连跳，累计最远距离与连击,时机 · 高分,P → casual-skip,,力度 3 × 模式 2,6,B,S,P0,2
-超休闲、解压与节奏,C15-12,arcade-glider,纸飞机滑翔,按住控制升力，滑得越远越好,无尽 · 高分,A → arcade-glider,现有底座,飞机 3 × 风 2,6,A,S,P2,3
+超休闲、解压与节奏,C15-12,arcade-glider,纸飞机滑翔,按住控制升力，乘起伏气流穿过金环，纸飞机 / 滑翔翼 / 尖翼机三机型,无尽 · 高分,A → arcade-glider,,飞机 3 × 风 2,6,A,—,P0,3
 超休闲、解压与节奏,C15-13,gadget-fluid,流体解压,触摸流沙/水波，实时流体反馈,休闲,专用（WebGL shader）→ gadget-fluid,渲染扩展（shader）,样式 3,3,B,M,P3,2
 超休闲、解压与节奏,C15-14,rhythm-step,节奏跳舞机,按方向序列跟节奏踩点,关卡制,R → rhythm-step,音频时钟 · 谱面包,曲目 3 × 难度 3,9,A,M,P3,2
 Roguelike、地牢与混合,C16-01,roguelike-grid,回合地牢,格子移动、回合制、随机地牢、装备,局内 Roguelike,G + 生成器 → roguelike-grid,,职业 3 × 楼层 3,9,A,M,P0,3

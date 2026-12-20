@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 67 template cards, category filter, search, share-link encode/restore,
-//          then walk 67 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 71 template cards, category filter, search, share-link encode/restore,
+//          then walk 71 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -928,6 +928,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'mint',
     name: '薄荷厨房',
   },
+  {
+    id: 'arcade-jet',
+    chip: '喷气飞行',
+    defCfg: '"game":{"speed":"normal","mode":"endless"}',
+    tweaks: [
+      ['speed', 'fast'],
+      ['mode', 'sprint'],
+    ],
+    cfg: '"game":{"speed":"fast","mode":"sprint"}',
+    skin: 'noir',
+    theme: 'noir',
+    name: '暗夜疾风',
+  },
+  {
+    id: 'arcade-gravity',
+    chip: '重力翻转',
+    defCfg: '"game":{"speed":"normal","mode":"classic"}',
+    tweaks: [
+      ['speed', 'fast'],
+      ['mode', 'shield'],
+    ],
+    cfg: '"game":{"speed":"fast","mode":"shield"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜护盾',
+  },
+  {
+    id: 'arcade-glider',
+    chip: '纸飞机滑翔',
+    defCfg: '"game":{"plane":"paper","wind":"calm"}',
+    tweaks: [
+      ['plane', 'kite'],
+      ['wind', 'breeze'],
+    ],
+    cfg: '"game":{"plane":"kite","wind":"breeze"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱风滑翔',
+  },
+  {
+    id: 'arcade-tower',
+    chip: '平衡塔',
+    defCfg: '"game":{"difficulty":"normal","mode":"standard"}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['mode', 'strict'],
+    ],
+    cfg: '"game":{"difficulty":"hard","mode":"strict"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '炉火高塔',
+  },
 ];
 
 async function main() {
@@ -1076,12 +1128,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize'];
-  check('67 template cards online', init.tplCards === 67, String(init.tplCards));
-  check('template ids include all 67', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower'];
+  check('71 template cards online', init.tplCards === 71, String(init.tplCards));
+  check('template ids include all 71', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('65 generic art tiles with glyphs', init.genericArt === 65 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收', JSON.stringify(init.glyphs));
+  check('69 generic art tiles with glyphs', init.genericArt === 69 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1148,7 +1200,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 2, arcade: 19, puzzle: 22, board: 6, quiz: 3, casual: 15, all: 67 };
+  const CAT_WANT = { merge: 2, arcade: 23, puzzle: 22, board: 6, quiz: 3, casual: 15, all: 71 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1159,7 +1211,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (2/19/22/6/3/15/67)', catsOk);
+  check('picker: each category filters to the right templates (2/23/22/6/3/15/71)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1180,7 +1232,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 67 cards', (await countCards()) === 67);
+  check('picker: clearing search restores 71 cards', (await countCards()) === 71);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1317,7 +1369,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 67,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 71,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -5889,6 +5941,510 @@ async function main() {
     check('organize: restart rebuilds 12 fresh items, resets the 45s clock and keeps the best score', again.modalOpen === false && again.status === 'playing' && again.cleared === '' && again.correct === '0' && again.mistakes === '0' && again.score === '0' && again.selected === '' && again.remainingMs > 39000 && again.remainingMs <= 45000 && again.scoreHud === '0' && again.leftHud === '12' && again.best === '2300' && again.statusText === '先点一件物品，再点对应的收纳格' && again.itemCount === 12 && again.disabledCount === 0 && JSON.stringify(again.binCounts) === JSON.stringify(['0/4', '0/4', '0/4']), JSON.stringify(again));
   }
 
+  // ---------- 66. arcade-jet ----------
+  {
+    const f = exp['arcade-jet'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'jet');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        status: stage?.dataset.status ?? null,
+        speed: stage?.dataset.speed ?? null,
+        mode: stage?.dataset.mode ?? null,
+        y: Number(stage?.dataset.y ?? '0'),
+        distance: Number(stage?.dataset.distance ?? '0'),
+        thrusting: stage?.dataset.thrusting ?? null,
+        gates: stage?.dataset.gates ?? null,
+        coins: stage?.dataset.coins ?? null,
+        score: stage?.dataset.score ?? null,
+        endedReason: stage?.dataset.endedReason ?? null,
+        nextGateIn: Number(stage?.dataset.nextGateIn ?? '0'),
+        scoreHud: document.querySelector('#score')?.textContent,
+        distHud: document.querySelector('#dist')?.textContent,
+        coinHud: document.querySelector('#coins')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        vstageMode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  jet boot:', JSON.stringify(b));
+    check('jet: fast/sprint boots ready on a 360x520 stage and waits for the first press', b.status === 'ready' && b.speed === 'fast' && b.mode === 'sprint' && b.thrusting === '0' && b.gates === '0' && b.coins === '0' && b.score === '0' && b.endedReason === '' && Math.abs(b.y - 262) < 0.5 && b.distance === 0 && b.scoreHud === '0' && b.distHud === '0m' && b.coinHud === '0' && b.bestHud === '0' && b.tip === '按住开始 · 松开下落 · 穿过缺口吃金币' && b.vstageMode === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+
+    const hold = await evaluate(`(async () => {
+      const stage = document.querySelector('#stage');
+      const read = () => ({ status: stage.dataset.status, thrusting: stage.dataset.thrusting, y: Number(stage.dataset.y), vy: Number(stage.dataset.vy), distance: Number(stage.dataset.distance), score: Number(stage.dataset.score), tip: document.querySelector('#aim-tip')?.textContent });
+      const before = read();
+      stage.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 31, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 }));
+      await new Promise((r) => setTimeout(r, 60));
+      const early = read();
+      await new Promise((r) => setTimeout(r, 600));
+      const late = read();
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 31, pointerType: 'touch', isPrimary: true, button: 0 }));
+      await new Promise((r) => setTimeout(r, 90));
+      const after = read();
+      return { before, early, late, after };
+    })()`);
+    console.log('  jet thrust:', JSON.stringify(hold));
+    check('jet: holding thrust lifts the jet (negative vy, lower y) while distance and score keep climbing', hold.early.thrusting === '1' && hold.early.status === 'playing' && hold.late.thrusting === '1' && hold.late.status === 'playing' && hold.late.vy < 0 && hold.late.y < hold.before.y && hold.late.vy < hold.early.vy && hold.late.distance > hold.before.distance && hold.late.score >= hold.before.score, JSON.stringify(hold));
+    check('jet: releasing thrust drops back to coasting', hold.after.thrusting === '0' && hold.after.status === 'playing', JSON.stringify(hold.after));
+
+    await waitFor(`document.querySelector('#stage')?.dataset.status === 'done' && document.querySelector('#stage')?.dataset.endedReason === 'crash'`, 9000, 'jet crash');
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'jet modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status,
+        endedReason: stage?.dataset.endedReason,
+        score: Number(stage?.dataset.score ?? '0'),
+        distance: Number(stage?.dataset.distance ?? '0'),
+        coins: stage?.dataset.coins,
+        gates: stage?.dataset.gates,
+        best: stage?.dataset.best,
+        scoreHud: document.querySelector('#score')?.textContent,
+        distHud: document.querySelector('#dist')?.textContent,
+        coinHud: document.querySelector('#coins')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('jet:best:fast:sprint')),
+      };
+    })()`);
+    console.log('  jet over:', JSON.stringify(over));
+    check('jet: crash ends the sprint run with FLIGHT OVER summary, score from distance and a saved best', over.modalOpen === true && over.eyebrow === 'FLIGHT OVER' && over.title === '迫降了！' && (over.text ?? '').includes('疾速 · 冲刺 45 秒 · 穿过 ') && (over.text ?? '').includes(' 道门 · 金币 ') && (over.text ?? '').includes(' 枚 · 飞行 ') && (over.text ?? '').includes('新纪录！') && over.status === 'done' && over.endedReason === 'crash' && over.score > 0 && over.score === Math.floor(over.distance / 10) + Number(over.gates) * 15 + Number(over.coins) * 25 && over.modalScore === String(over.score) && over.modalBest === String(over.score) && over.best === String(over.score) && over.scoreHud === String(over.score) && over.distHud === Math.floor(over.distance / 10) + 'm' && over.coinHud === over.coins && over.bestHud === String(over.score) && over.tip === '迫降了，按 R 或点重新开始' && over.saved === true, JSON.stringify(over));
+    await sleep(320);
+    await shoot('b5-arcade-jet-02-crash.png');
+
+    await click('#modal-restart');
+    await sleep(300);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        status: stage?.dataset.status,
+        speed: stage?.dataset.speed,
+        mode: stage?.dataset.mode,
+        distance: Number(stage?.dataset.distance ?? '0'),
+        gates: stage?.dataset.gates,
+        coins: stage?.dataset.coins,
+        score: stage?.dataset.score,
+        scoreHud: document.querySelector('#score')?.textContent,
+        coinHud: document.querySelector('#coins')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('jet:best:fast:sprint')),
+      };
+    })()`);
+    console.log('  jet restart:', JSON.stringify(again));
+    check('jet: restart relaunches a fresh fast/sprint run in ready state and keeps the best score', again.modalOpen === false && again.status === 'ready' && again.speed === 'fast' && again.mode === 'sprint' && again.gates === '0' && again.coins === '0' && again.score === '0' && again.distance === 0 && again.scoreHud === '0' && again.coinHud === '0' && again.bestHud === over.modalBest && again.tip === '按住开始 · 松开下落 · 穿过缺口吃金币' && again.saved === true, JSON.stringify(again));
+    await shoot('b5-arcade-jet-01.png');
+  }
+
+  // ---------- 67. arcade-gravity ----------
+  {
+    const f = exp['arcade-gravity'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'gravity');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        status: stage?.dataset.status ?? null,
+        speed: stage?.dataset.speed ?? null,
+        mode: stage?.dataset.mode ?? null,
+        y: Number(stage?.dataset.y ?? '0'),
+        dir: stage?.dataset.dir ?? null,
+        lives: stage?.dataset.lives ?? null,
+        gates: stage?.dataset.gates ?? null,
+        score: stage?.dataset.score ?? null,
+        nextGateSide: stage?.dataset.nextGateSide ?? null,
+        scoreHud: document.querySelector('#score')?.textContent,
+        gatesHud: document.querySelector('#gates')?.textContent,
+        livesHud: document.querySelector('#lives')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        vstageMode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  gravity boot:', JSON.stringify(b));
+    check('gravity: fast/shield boots ready with 3 lives on a 360x520 stage and waits for the first flip', b.status === 'ready' && b.speed === 'fast' && b.mode === 'shield' && Math.abs(b.y - 126) < 0.5 && b.dir === '1' && b.lives === '3' && b.gates === '0' && b.score === '0' && b.nextGateSide === '' && b.scoreHud === '0' && b.gatesHud === '0' && b.livesHud === '3' && b.bestHud === '0' && b.tip === '点按开始 · 翻转重力穿门' && b.vstageMode === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+
+    await key(' ');
+    await sleep(80);
+    const flipKey = await evalJson(`({ dir: document.querySelector('#stage')?.dataset.dir, status: document.querySelector('#stage')?.dataset.status, tip: document.querySelector('#aim-tip')?.textContent })`);
+    check('gravity: space flips gravity upward and updates the direction tip', flipKey.dir === '-1' && flipKey.status === 'playing' && flipKey.tip === '重力向上 · 点按翻到下壁', JSON.stringify(flipKey));
+    await evaluate(`(() => { const el = document.querySelector('#stage'); el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 32, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 })); return true; })()`);
+    await sleep(80);
+    const flipTap = await evalJson(`({ dir: document.querySelector('#stage')?.dataset.dir, status: document.querySelector('#stage')?.dataset.status, tip: document.querySelector('#aim-tip')?.textContent })`);
+    check('gravity: a tap flips gravity back down', flipTap.dir === '1' && flipTap.status === 'playing' && flipTap.tip === '重力向下 · 点按翻到上壁', JSON.stringify(flipTap));
+
+    const crash = await evaluate(`(async () => {
+      const stage = document.querySelector('#stage');
+      const tap = () => stage.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 32, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 }));
+      const t0 = performance.now();
+      let taps = 0, hitSeen = 0, minLives = 3;
+      while (performance.now() - t0 < 16000) {
+        if (stage.dataset.status === 'done') break;
+        const lives = Number(stage.dataset.lives);
+        if (lives < minLives) { hitSeen += 1; minLives = lives; }
+        const side = stage.dataset.nextGateSide;
+        const inD = Number(stage.dataset.nextGateIn);
+        const dir = Number(stage.dataset.dir);
+        if (side && inD > 0 && inD < 190) {
+          const want = side === 'top' ? 1 : -1;
+          if (dir !== want) { tap(); taps += 1; }
+        }
+        await new Promise((r) => setTimeout(r, 25));
+      }
+      return { status: stage.dataset.status, endedReason: stage.dataset.endedReason, lives: stage.dataset.lives, score: Number(stage.dataset.score), gates: stage.dataset.gates, distance: Number(stage.dataset.distance), taps, hitSeen, ms: Math.round(performance.now() - t0) };
+    })()`);
+    console.log('  gravity shield run:', JSON.stringify(crash));
+    check('gravity: steering into blocked sides burns all 3 shield layers and ends the run', crash.status === 'done' && crash.endedReason === 'crash' && crash.lives === '0' && crash.taps >= 1 && crash.hitSeen >= 2 && crash.score > 0, JSON.stringify(crash));
+
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'gravity modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status,
+        endedReason: stage?.dataset.endedReason,
+        lives: stage?.dataset.lives,
+        gates: stage?.dataset.gates,
+        score: stage?.dataset.score,
+        distance: stage?.dataset.distance,
+        best: stage?.dataset.best,
+        scoreHud: document.querySelector('#score')?.textContent,
+        gatesHud: document.querySelector('#gates')?.textContent,
+        livesHud: document.querySelector('#lives')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('gravity:best:fast:shield')),
+      };
+    })()`);
+    console.log('  gravity over:', JSON.stringify(over));
+    check('gravity: final hit shows CORRIDOR ENDED with shield run summary and saves the best', over.modalOpen === true && over.eyebrow === 'CORRIDOR ENDED' && over.title === '撞墙了！' && (over.text ?? '').includes('疾速 · 三重护盾 · 穿过 ') && (over.text ?? '').includes(' 道门 · 飞行 ') && (over.text ?? '').includes(' 米 · 用时 ') && (over.text ?? '').includes('新纪录！') && over.status === 'done' && over.endedReason === 'crash' && over.lives === '0' && over.score === String(Math.floor(Number(over.distance) / 10) + Number(over.gates) * 12) && over.modalScore === over.score && over.modalBest === over.score && over.best === over.score && over.scoreHud === over.score && over.gatesHud === over.gates && over.livesHud === '0' && over.bestHud === over.score && over.tip === '撞墙了，按 R 或点重新开始' && over.saved === true, JSON.stringify(over));
+    await sleep(320);
+    await shoot('b5-arcade-gravity-02-crash.png');
+
+    await click('#modal-restart');
+    await sleep(300);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        status: stage?.dataset.status,
+        speed: stage?.dataset.speed,
+        mode: stage?.dataset.mode,
+        lives: stage?.dataset.lives,
+        gates: stage?.dataset.gates,
+        score: stage?.dataset.score,
+        dir: stage?.dataset.dir,
+        y: Number(stage?.dataset.y ?? '0'),
+        scoreHud: document.querySelector('#score')?.textContent,
+        gatesHud: document.querySelector('#gates')?.textContent,
+        livesHud: document.querySelector('#lives')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('gravity:best:fast:shield')),
+      };
+    })()`);
+    console.log('  gravity restart:', JSON.stringify(again));
+    check('gravity: restart refills 3 shields in ready state, resets score and keeps the best', again.modalOpen === false && again.status === 'ready' && again.speed === 'fast' && again.mode === 'shield' && again.lives === '3' && again.gates === '0' && again.score === '0' && again.dir === '1' && Math.abs(again.y - 126) < 0.5 && again.scoreHud === '0' && again.gatesHud === '0' && again.livesHud === '3' && again.bestHud === over.modalBest && again.tip === '点按开始 · 翻转重力穿门' && again.saved === true, JSON.stringify(again));
+    await shoot('b5-arcade-gravity-01.png');
+  }
+
+  // ---------- 68. arcade-glider ----------
+  {
+    const f = exp['arcade-glider'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'glider');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        status: stage?.dataset.status ?? null,
+        plane: stage?.dataset.plane ?? null,
+        wind: stage?.dataset.wind ?? null,
+        y: Number(stage?.dataset.y ?? '0'),
+        lifting: stage?.dataset.lifting ?? null,
+        distance: Number(stage?.dataset.distance ?? '0'),
+        rings: stage?.dataset.rings ?? null,
+        score: Number(stage?.dataset.score ?? '0'),
+        windY: Number(stage?.dataset.windY ?? '0'),
+        windNorm: Number(stage?.dataset.windNorm ?? '0'),
+        nextRingIn: Number(stage?.dataset.nextRingIn ?? '0'),
+        scoreHud: document.querySelector('#score')?.textContent,
+        distHud: document.querySelector('#dist')?.textContent,
+        ringsHud: document.querySelector('#rings')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        vstageMode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  glider boot:', JSON.stringify(b));
+    check('glider: kite/breeze boots ready on a 360x520 stage with wind, zero distance and no lift yet', b.status === 'ready' && b.plane === 'kite' && b.wind === 'breeze' && Math.abs(b.y - 176) < 0.5 && b.lifting === '0' && b.distance === 0 && b.rings === '0' && b.score === 0 && b.windNorm >= -1 && b.windNorm <= 1 && Math.abs(b.windY + b.windNorm * 150) <= 0.2 && b.nextRingIn === -1 && b.scoreHud === '0' && b.distHud === '0m' && b.ringsHud === '0' && b.bestHud === '0' && b.tip === '按住开始 · 松开滑翔 · 穿光环飞得更远' && b.vstageMode === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+
+    const flight = await evaluate(`(async () => {
+      const stage = document.querySelector('#stage');
+      const read = () => ({ status: stage.dataset.status, lifting: stage.dataset.lifting, y: Number(stage.dataset.y), vy: Number(stage.dataset.vy), distance: Number(stage.dataset.distance), rings: Number(stage.dataset.rings), score: Number(stage.dataset.score), nextRingIn: Number(stage.dataset.nextRingIn), tip: document.querySelector('#aim-tip')?.textContent });
+      const before = read();
+      stage.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 33, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 }));
+      await new Promise((r) => setTimeout(r, 130));
+      const early = read();
+      await new Promise((r) => setTimeout(r, 1400));
+      const mid = read();
+      await new Promise((r) => setTimeout(r, 1100));
+      const late = read();
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 33, pointerType: 'touch', isPrimary: true, button: 0 }));
+      await new Promise((r) => setTimeout(r, 100));
+      const after = read();
+      return { before, early, mid, late, after };
+    })()`);
+    console.log('  glider hold:', JSON.stringify(flight));
+    check('glider: holding lift climbs the kite to the ceiling clamp while distance keeps growing', flight.early.lifting === '1' && flight.early.tip === '升力托举中 · 松开缓缓滑翔' && flight.early.status === 'playing' && flight.mid.lifting === '1' && flight.mid.y < flight.early.y && flight.mid.vy <= 0 && flight.late.status === 'playing' && flight.late.lifting === '1' && flight.late.y <= 75 && flight.late.vy <= 1 && flight.late.distance > flight.mid.distance && flight.late.distance > flight.before.distance + 220, JSON.stringify(flight));
+    check('glider: releasing lift returns to gliding (lifting=0) with default tip', flight.after.lifting === '0' && flight.after.status === 'playing' && flight.after.tip === '按住升力 · 松手滑翔 · 穿光环飞得更远', JSON.stringify(flight.after));
+
+    await waitFor(`document.querySelector('#stage')?.dataset.status === 'done' && document.querySelector('#stage')?.dataset.endedReason === 'landed'`, 7000, 'glider landed');
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'glider modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status,
+        endedReason: stage?.dataset.endedReason,
+        distance: Number(stage?.dataset.distance ?? '0'),
+        rings: stage?.dataset.rings,
+        score: stage?.dataset.score,
+        best: stage?.dataset.best,
+        scoreHud: document.querySelector('#score')?.textContent,
+        distHud: document.querySelector('#dist')?.textContent,
+        ringsHud: document.querySelector('#rings')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('glider:best:kite:breeze')),
+      };
+    })()`);
+    console.log('  glider over:', JSON.stringify(over));
+    check('glider: landing shows GLIDE OVER with kite/breeze summary and saves the best', over.modalOpen === true && over.eyebrow === 'GLIDE OVER' && over.title === '平稳落地！' && (over.text ?? '').includes('滑翔翼 · 阵风 · 滑翔 ') && (over.text ?? '').includes(' 米 · 光环 ') && (over.text ?? '').includes(' 枚 · 用时 ') && (over.text ?? '').includes('新纪录！') && over.status === 'done' && over.endedReason === 'landed' && over.score === String(Math.floor(over.distance / 10) + Number(over.rings) * 30) && over.modalScore === over.score && over.modalBest === over.score && over.best === over.score && over.scoreHud === over.score && over.distHud === Math.floor(over.distance / 10) + 'm' && over.ringsHud === over.rings && over.bestHud === over.score && over.tip === '平稳落地，按 R 或点重新开始' && over.saved === true, JSON.stringify(over));
+    await sleep(320);
+    await shoot('b5-arcade-glider-02-landed.png');
+
+    await click('#modal-restart');
+    await sleep(300);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        status: stage?.dataset.status,
+        plane: stage?.dataset.plane,
+        wind: stage?.dataset.wind,
+        distance: Number(stage?.dataset.distance ?? '0'),
+        lifting: stage?.dataset.lifting,
+        rings: stage?.dataset.rings,
+        ringsHud: document.querySelector('#rings')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('glider:best:kite:breeze')),
+      };
+    })()`);
+    console.log('  glider restart:', JSON.stringify(again));
+    check('glider: restart launches a fresh ready kite/breeze glide and keeps the best', again.modalOpen === false && again.status === 'ready' && again.plane === 'kite' && again.wind === 'breeze' && again.distance === 0 && again.lifting === '0' && again.rings === '0' && again.ringsHud === '0' && again.bestHud === over.modalBest && again.tip === '按住开始 · 松开滑翔 · 穿光环飞得更远' && again.saved === true, JSON.stringify(again));
+    await shoot('b5-arcade-glider-01.png');
+  }
+
+  // ---------- 69. arcade-tower ----------
+  {
+    const f = exp['arcade-tower'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'tower');
+    const b = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      let probe = null;
+      try { probe = JSON.parse(stage?.dataset.vstage ?? 'null'); } catch {}
+      return {
+        status: stage?.dataset.status ?? null,
+        difficulty: stage?.dataset.difficulty ?? null,
+        mode: stage?.dataset.mode ?? null,
+        phase: stage?.dataset.phase ?? null,
+        height: stage?.dataset.height ?? null,
+        score: stage?.dataset.score ?? null,
+        combo: stage?.dataset.combo ?? null,
+        bestCombo: stage?.dataset.bestCombo ?? null,
+        lean: stage?.dataset.lean ?? null,
+        maxLean: stage?.dataset.maxLean ?? null,
+        perfectWindow: stage?.dataset.perfectWindow ?? null,
+        overlapMin: stage?.dataset.overlapMin ?? null,
+        topX: stage?.dataset.topX ?? null,
+        craneX: Number(stage?.dataset.craneX ?? '0'),
+        craneDir: stage?.dataset.craneDir ?? null,
+        lastPerfect: stage?.dataset.lastPerfect ?? null,
+        lastPoints: stage?.dataset.lastPoints ?? null,
+        endedReason: stage?.dataset.endedReason ?? null,
+        canDrop: stage?.dataset.canDrop ?? null,
+        scoreHud: document.querySelector('#score')?.textContent,
+        heightHud: document.querySelector('#height')?.textContent,
+        comboHud: document.querySelector('#combo')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        vstageMode: stage?.dataset.vstageMode ?? null,
+        lw: probe?.logicalWidth ?? null,
+        lh: probe?.logicalHeight ?? null,
+        canvas: !!document.querySelector('#canvas'),
+        modalOpen: !!document.querySelector('#modal.is-open'),
+      };
+    })()`);
+    console.log('  tower boot:', JSON.stringify(b));
+    check('tower: hard/strict boots on a 360x520 stage with crane aiming and 41 lean / 28 overlap / 3 perfect tuning', b.status === 'playing' && b.difficulty === 'hard' && b.mode === 'strict' && b.phase === 'aim' && b.height === '0' && b.score === '0' && b.combo === '0' && b.bestCombo === '0' && b.lean === '0.00' && b.maxLean === '41' && b.perfectWindow === '3' && b.overlapMin === '28' && b.topX === '180.0' && b.craneX >= 58 && b.craneX <= 302 && (b.craneDir === '1' || b.craneDir === '-1') && b.lastPerfect === '0' && b.lastPoints === '0' && b.endedReason === '' && b.canDrop === '1' && b.scoreHud === '0' && b.heightHud === '0/10' && b.comboHud === 'x0' && b.bestHud === '0' && b.tip === '看准吊车滑到塔顶正上方，点按或按空格落块' && b.vstageMode === 'contain' && b.lw === 360 && b.lh === 520 && b.canvas && b.modalOpen === false, JSON.stringify(b));
+    await shoot('b5-arcade-tower-01.png');
+
+    const d1 = await evaluate(`(async () => {
+      const stage = document.querySelector('#stage');
+      const tap = () => stage.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 34, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 }));
+      const t0 = performance.now();
+      while (performance.now() - t0 < 5000) {
+        if (stage.dataset.status !== 'playing') return { ok: false, why: 'ended', endedReason: stage.dataset.endedReason };
+        if (Number(stage.dataset.height) >= 1 && stage.dataset.phase === 'aim') {
+          return { ok: true, height: stage.dataset.height, score: Number(stage.dataset.score), combo: Number(stage.dataset.combo), bestCombo: Number(stage.dataset.bestCombo), lean: Number(stage.dataset.lean), lastDx: Number(stage.dataset.lastDx), lastPerfect: stage.dataset.lastPerfect, lastPoints: Number(stage.dataset.lastPoints), topX: Number(stage.dataset.topX), phase: stage.dataset.phase, comboHud: document.querySelector('#combo')?.textContent, scoreHud: document.querySelector('#score')?.textContent, heightHud: document.querySelector('#height')?.textContent, modalOpen: !!document.querySelector('#modal.is-open'), ms: Math.round(performance.now() - t0) };
+        }
+        if (stage.dataset.canDrop === '1' && stage.dataset.phase === 'aim') {
+          const dx = Number(stage.dataset.craneX) - Number(stage.dataset.topX);
+          if (Math.abs(dx) <= 4) tap();
+        }
+        await new Promise((r) => requestAnimationFrame(r));
+      }
+      return { ok: false, why: 'timeout', phase: stage.dataset.phase, height: stage.dataset.height };
+    })()`);
+    console.log('  tower first drop:', JSON.stringify(d1));
+    check('tower: first timed drop lands inside the strict overlap window and scores with combo/lean readouts', d1.ok === true && d1.height === '1' && Math.abs(d1.lastDx) <= 8 && d1.score >= 15 && d1.score === d1.lastPoints && d1.combo === (d1.lastPerfect === '1' ? 1 : 0) && d1.bestCombo === d1.combo && d1.comboHud === 'x' + d1.combo && d1.scoreHud === String(d1.score) && d1.heightHud === '1/10' && Math.abs(d1.lean) < 8 && d1.phase === 'aim' && d1.modalOpen === false, JSON.stringify(d1));
+
+    const d2 = await evaluate(`(async () => {
+      const stage = document.querySelector('#stage');
+      const tap = () => stage.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 35, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 }));
+      const t0 = performance.now();
+      while (performance.now() - t0 < 5000) {
+        if (stage.dataset.status !== 'playing') return { ok: false, why: 'ended', endedReason: stage.dataset.endedReason };
+        if (Number(stage.dataset.height) >= 2 && stage.dataset.phase === 'aim') {
+          return { ok: true, height: stage.dataset.height, score: Number(stage.dataset.score), combo: Number(stage.dataset.combo), bestCombo: Number(stage.dataset.bestCombo), lean: Number(stage.dataset.lean), lastDx: Number(stage.dataset.lastDx), lastPerfect: stage.dataset.lastPerfect, lastPoints: Number(stage.dataset.lastPoints), topX: Number(stage.dataset.topX), phase: stage.dataset.phase, scoreHud: document.querySelector('#score')?.textContent, heightHud: document.querySelector('#height')?.textContent, modalOpen: !!document.querySelector('#modal.is-open'), ms: Math.round(performance.now() - t0) };
+        }
+        if (stage.dataset.canDrop === '1' && stage.dataset.phase === 'aim') {
+          const dx = Number(stage.dataset.craneX) - Number(stage.dataset.topX);
+          if (Math.abs(dx) <= 4) tap();
+        }
+        await new Promise((r) => requestAnimationFrame(r));
+      }
+      return { ok: false, why: 'timeout', phase: stage.dataset.phase, height: stage.dataset.height };
+    })()`);
+    console.log('  tower second drop:', JSON.stringify(d2));
+    check('tower: second timed drop stacks to 2/10 and raises the score while keeping the tower stable', d2.ok === true && d2.height === '2' && Math.abs(d2.lastDx) <= 8 && d2.score > d1.score && d2.score === d1.score + d2.lastPoints && d2.combo === (d2.lastPerfect === '1' ? d1.combo + 1 : 0) && d2.bestCombo === Math.max(d1.bestCombo, d2.combo) && d2.bestCombo >= 1 && d2.scoreHud === String(d2.score) && d2.heightHud === '2/10' && Math.abs(d2.lean) < 14 && d2.phase === 'aim' && d2.modalOpen === false, JSON.stringify(d2));
+    await shoot('b5-arcade-tower-02-stacked.png');
+
+    const missDrop = await evaluate(`(async () => {
+      const stage = document.querySelector('#stage');
+      const tap = () => stage.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 36, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 }));
+      const t0 = performance.now();
+      let dropped = false, dropDx = 0;
+      while (performance.now() - t0 < 5000) {
+        if (stage.dataset.status !== 'playing') break;
+        if (!dropped && stage.dataset.phase === 'aim' && stage.dataset.canDrop === '1') {
+          const dx = Number(stage.dataset.craneX) - Number(stage.dataset.topX);
+          if (Math.abs(dx) >= 90) { dropDx = dx; tap(); dropped = true; }
+        }
+        await new Promise((r) => requestAnimationFrame(r));
+      }
+      return { dropped, dropDx, status: stage.dataset.status, endedReason: stage.dataset.endedReason, height: stage.dataset.height, score: Number(stage.dataset.score), phase: stage.dataset.phase };
+    })()`);
+    console.log('  tower miss drop:', JSON.stringify(missDrop));
+    check('tower: dropping far from the stack misses the overlap window and ends the round', missDrop.dropped === true && Math.abs(missDrop.dropDx) >= 90 && missDrop.status === 'done' && missDrop.endedReason === 'miss' && missDrop.height === '2' && missDrop.score === d2.score && missDrop.phase === 'done', JSON.stringify(missDrop));
+
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 5000, 'tower modal');
+    const over = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+        title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent,
+        modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        status: stage?.dataset.status,
+        endedReason: stage?.dataset.endedReason,
+        height: stage?.dataset.height,
+        score: stage?.dataset.score,
+        best: stage?.dataset.best,
+        scoreHud: document.querySelector('#score')?.textContent,
+        heightHud: document.querySelector('#height')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('tower:best:hard:strict')),
+      };
+    })()`);
+    console.log('  tower over:', JSON.stringify(over));
+    check('tower: miss shows TOWER TOPPLED summary with layer count, best score saved', over.modalOpen === true && over.eyebrow === 'TOWER TOPPLED' && over.title === '塔倒了！' && (over.text ?? '').includes('大师 · 严格 · 叠到 2 层 · 方块落空') && (over.text ?? '').includes('用时 ') && (over.text ?? '').includes('新纪录！') && over.status === 'done' && over.endedReason === 'miss' && over.height === '2' && over.score === String(d2.score) && over.modalScore === over.score && over.modalBest === over.score && over.best === over.score && over.scoreHud === over.score && over.heightHud === '2/10' && over.bestHud === over.score && over.tip === '方块落空了 · 看准再松手，按 R 重开' && over.saved === true, JSON.stringify(over));
+    await sleep(320);
+    await shoot('b5-arcade-tower-03-miss.png');
+
+    await click('#modal-restart');
+    await sleep(300);
+    const again = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      return {
+        modalOpen: !!document.querySelector('#modal.is-open'),
+        status: stage?.dataset.status,
+        difficulty: stage?.dataset.difficulty,
+        mode: stage?.dataset.mode,
+        phase: stage?.dataset.phase,
+        height: stage?.dataset.height,
+        score: stage?.dataset.score,
+        combo: stage?.dataset.combo,
+        bestCombo: stage?.dataset.bestCombo,
+        lean: stage?.dataset.lean,
+        scoreHud: document.querySelector('#score')?.textContent,
+        heightHud: document.querySelector('#height')?.textContent,
+        comboHud: document.querySelector('#combo')?.textContent,
+        bestHud: document.querySelector('#best')?.textContent,
+        tip: document.querySelector('#aim-tip')?.textContent,
+        saved: Object.keys(localStorage).some((k) => k.includes('tower:best:hard:strict')),
+      };
+    })()`);
+    console.log('  tower restart:', JSON.stringify(again));
+    check('tower: restart rebuilds an empty hard/strict tower and keeps the best', again.modalOpen === false && again.status === 'playing' && again.difficulty === 'hard' && again.mode === 'strict' && again.phase === 'aim' && again.height === '0' && again.score === '0' && again.combo === '0' && again.bestCombo === '0' && again.lean === '0.00' && again.scoreHud === '0' && again.heightHud === '0/10' && again.comboHud === 'x0' && again.bestHud === over.modalBest && again.tip === '看准吊车滑到塔顶正上方，点按或按空格落块' && again.saved === true, JSON.stringify(again));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -5915,7 +6471,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 67 cards + phone preview fits', mob.cards === 67 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 71 cards + phone preview fits', mob.cards === 71 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

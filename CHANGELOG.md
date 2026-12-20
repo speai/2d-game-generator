@@ -5,9 +5,40 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（83 个）未开始；`@games/platform` 已通过平台桥接入全部 67 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（79 个）未开始；`@games/platform` 已通过平台桥接入全部 71 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.21.0] - 2026-12-20
+
+阶段 F 批次十一（飞行与平衡）：新增零运行时依赖实时运动底座 `@games/motion`，4 个零第三方依赖内核 `@games/kernel-jet / kernel-gravity / kernel-glider / kernel-tower`，以及 4 个原创移动端 Canvas 2D 模板 `arcade-jet`（喷气飞行）、`arcade-gravity`（重力翻转）、`arcade-glider`（纸飞机滑翔）、`arcade-tower`（平衡塔），模板 **67 → 71**、`VirtualStage` 场景类模板 21 → **25**。全部天空、水晶柱、光球、飞行器、金环、木箱、吊车、金币与图标为代码绘制或原创几何 SVG，无第三方图片/品牌/字体/音频/远程素材；四个英文通用名 `Jet Flight / Gravity Flip / Paper Glider / Balance Tower`。批次指南见 `docs/28-阶段F批次十一与喷气飞行重力翻转纸飞机滑翔平衡塔模板指南.md`。
+
+### 新增
+
+- **共用交互层 `@games/motion`（12 条单测，零运行时依赖）**：`clamp / clamp01 / approach`、`stepBodyY`（无阻力欧拉积分 / 带阻力闭式解，帧率无关，可选限速）、`stepPingPong`（三角波往返与越界折叠）、`overlap1D`、`weightedCenter`、`windAt`、`gapWindow`。
+- **4 个内核（41 条单测）**：
+  - `@games/kernel-jet`（10）：场地 56–468、玩家 `x=88 / r=13`、门宽 18；速度 `slow/normal/fast`（scroll 112/132/156、gap 170/152/136、spacing 1750/1550/1350ms、maxShift 126/138/150、gravity 620/680/740、thrust 1240/1320/1420）；模式 `endless / sprint`（冲刺 `JET_SPRINT_MS=45000`）；计分 `floor(distance/10) + gateCount×15 + coins×25`；缺口中心金币判定 `|gapCenter−y| ≤ 24 && |x−88| ≤ 17`；撞柱结束发 `done`。
+  - `@games/kernel-gravity`（10）：场地 56–468、玩家 `x=86 / r=12`、门宽 18、`ACCEL=1500 / MAX_SPEED=460`；速度 `slow/normal/fast`（scroll 118/142/168、gap 204/186/168、spacing 1620/1420/1220ms）；模式 `classic`（经典一命）/ `shield`（三重护盾 3 命）；首门 `side:'top'`；点按翻转重力、护盾命中扣命直至 0；计分 `floor(distance/10) + gateCount×12`。
+  - `@games/kernel-glider`（9）：机型 `paper`（136/470/1010/0.22/maxFall 240）/ `kite`（108/320/790/0.45/190）/ `dart`（170/560/1120/0.16/290）；风 `calm`（strength 36）/ `breeze`（strength 150、forwardFactor 0.07）；场地 50–470、`START_Y=176`、`RING_R=38`、环距 280+rand×170；穿环满分 30；触底 `y ≥ 457` 结束 `landed`；`gliderWind` 叠加垂直加速度与顺风加速。
+  - `@games/kernel-tower`（12）：基座 `x=180 / y=468 / w=176 / h=40`、木块 72×34、吊车 `x 58–302`、十层封顶；难度 `easy/normal/hard`（speed 136/176/218、perfectWindow 10/7/5、maxLean 70/60/50、overlapMin 16/20/24）；模式 `standard / strict`（strict speed ×1.06、perfectWindow −2 最低 3、maxLean ×0.82、overlapMin +4、scoreMult 1.5）；完美连击加分 `30 + min(20, streak×4)`，普通 10；`lean` 按木块宽度加权重心 ×1.8 实时计算；落空 / 倾覆 / 十层封顶（+100）结束。
+- **4 个新模板（`apps/`，4239–4242，VirtualStage 360×520 + Canvas 2D 原创程序化视觉）**：
+  - `arcade-jet`（4239，`jet.js` 75.1KB，`GameJetRuntime`）：按住舞台喷气上升、松开下落，穿水晶柱缺口吃金币；三档航速 × 无尽/冲刺 45 秒；HUD 得分/距离/金币/最佳；dataset 暴露 `status / speed / mode / y / vy / thrusting / distance / gates / coins / score / elapsedMs / best / endedReason / nextGateIn / nextGapMin / nextGapMax`；弹窗 `FLIGHT OVER` /「迫降了！」或 `SPRINT COMPLETE` /「冲刺完成！」；最佳 `jet:best:<speed>:<mode>`；`R` 重开；**含 `ready` 待发态**（首次按住才起步）。
+  - `arcade-gravity`（4240，`gravity.js` 71.5KB，`GameGravityRuntime`）：点按翻转重力穿过带箭头端帽的门柱；三档速度 × 经典 1 命/护盾 3 命；HUD 得分/穿门/命数/最佳；dataset 暴露 `status / speed / mode / y / vy / dir / distance / gates / lives / score / elapsedMs / best / endedReason / nextGateIn / nextGateSide / nextGateEdge`；弹窗 `CORRIDOR ENDED` /「撞墙了！」；最佳 `gravity:best:<speed>:<mode>`；`R` 重开；**含 `ready` 待发态**（首次点按/空格同时起步并翻转一次）。
+  - `arcade-glider`（4241，`glider.js` 73.5KB，`GameGliderRuntime`）：按住升力、松开滑翔，在起伏气流中穿金环飞远；三种机型 × 微风/阵风；HUD 得分/距离/金环/最佳；dataset 暴露 `status / plane / wind / y / vy / lifting / distance / rings / score / elapsedMs / best / endedReason / windY / windNorm / nextRingIn`；落地弹窗 `GLIDE OVER` /「平稳落地！」；最佳 `glider:best:<plane>:<wind>`；`R` 重开；**含 `ready` 待发态**（首次按住才起步）。
+  - `arcade-tower`（4242，`tower.js` 75.3KB，`GameTowerRuntime`）：吊车往返摆动，点按落块叠高并实时显示重心刻度；三档摆速 × 标准/严格判定；HUD 得分/层数/连击/最佳；dataset 暴露 `status / difficulty / mode / phase / height / score / combo / bestCombo / lean / maxLean / perfectWindow / overlapMin / craneX / craneDir / topX / lastDx / lastPerfect / lastPoints / elapsedMs / best / endedReason / canDrop`；封顶 `TOWER CROWNED` /「封顶成功！」，落空/倾覆 `TOWER TOPPLED` /「塔倒了！」；最佳 `tower:best:<difficulty>:<mode>`；`R` 重开。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `arcade-jet / arcade-gravity / arcade-glider / arcade-tower`（4 者归 `arcade`，arcade 19→23，总数 `merge 2 / arcade 23 / puzzle 22 / board 6 / quiz 3 / casual 15 / all 71`），通用 glyph 65→69（末四位 `喷重纸衡`），新增选项键 `plane / wind` 及 8 个选项值英文标签；英文模板名 `Jet Flight / Gravity Flip / Paper Glider / Balance Tower` 与关键词全部描述性通用词；根 `package.json` 版本升至 `0.21.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/export-examples.ts`、`scripts/adapt-smoke.mjs`（4 项 `#stage` + 4 个 360×520 `VSTAGE_SPECS`）、`scripts/e2e-studio.mjs`（顶部注释/Phase A 67→71、FLOW 末尾 4 项、Phase B 4 段离线实玩与截图）同步接入。
+- **合规与数据**：`docs/data/games-catalog.mjs` 四行（`C3-07 arcade-tower` 平衡塔、`C5-11 arcade-jet` 喷气飞行、`C5-12 arcade-gravity` 重力翻转、`C15-12 arcade-glider` 纸飞机滑翔）原位改为已交付并重跑 `npm run catalog`（P0 **71** / P2 **79** / P3 23 / grades S18 / A118 / B36 / C1 / rows 173 / cfg **595** / looks **3,570** / variants **214**）；`docs/19 §5.8`、`docs/20 §6.7` 补记批次十一命名规避、原创程序化视觉与未新增第三方依赖；`npm run compliance` 通过（1396 文本文件 / 71 examples / 115 外部依赖（MIT×107 / BSD-3-Clause×3 / ISC×3 / Apache-2.0×2），0 命中 0 警告）。
+- **示例与截图**：`examples/` 新增 4 份（`arcade-jet-noir-fast-sprint.html` 77.1KB、`arcade-gravity-midnight-fast-shield.html` 73.5KB、`arcade-glider-sakura-kite-breeze.html` 75.6KB、`arcade-tower-ember-hard-strict.html` 77.4KB，即 73.5–77.4KB），`npm run examples` 重导出 71/71（合计 5.35MB）；`docs/screenshots/` 新增 `exported-arcade-jet.png`、`exported-arcade-gravity.png`、`exported-arcade-glider.png`、`exported-arcade-tower.png`（780×1688）与 `studio-04-templates-71.png`（1440×900，共 94 张）。
+
+### 修复
+
+- 首轮全量 `e2e:studio` 1413 passed / 5 failed 暴露的问题：① 喷气飞行与重力翻转在页面加载后未及操作即下落，导致开局与重开的 0 分/待发断言失败、首屏手感不佳——为喷气飞行 / 重力翻转 / 纸飞机滑翔三个实时下落模板新增 **`ready` 待发态**（显示操作提示，首次有效输入才起步并施加对应动作，重开回到待发态）；② 平衡塔第二块落入非完美但合法的判定窗口时，e2e 旧断言误要求连击必然递增，改为按真实完美判定公式校验 `combo === (lastPerfect === '1' ? 前值 + 1 : 0)` 与 `bestCombo >= 1`；③ e2e 新模板待发态断言按真实 dataset 字段校正（`score` 为字符串、待发态尚未生成下一门/下一环故 `nextGateSide === ''`、`nextRingIn === -1`）。
+
+### 变更
+
+- `scripts/check-budgets.mjs` 的 runtime 总硬上限由 5MB 调整为 6MB（71 个 runtime 合计 5335KB，平均约 75.1KB；单包 700KB 上限、Studio 200KB 上限与 2.5MB 建议线不变，脚本注释说明来源）。
+- `docs/01`–`03`、`04`、`05`、`06`、`07`、`08`、`09`、`10`、`11`、`19`、`20` 同步 0.21.0 基线；新增 `docs/28-阶段F批次十一与喷气飞行重力翻转纸飞机滑翔平衡塔模板指南.md`。
+- **验证**：`npm run typecheck` 通过（0 错误）；`npm test` **103 文件 1064/1064 通过**；`npm run build` 通过（71 runtime 合计 5335.3KB + 71 app + Studio）；`npm run compliance` PASS（1396 文本 / 71 examples / 115 外部依赖）；`npm run budget` **0 fail / 3 warn**（Studio gzip 64.8KB / raw 189.8KB；71 runtime 5335.3KB ≤ 6MB 硬上限；3 warn 为 `2048.js` 627.2KB、runtimes 总量超 2560KB 建议线、示例 `2048-midnight-4096.html` 629.1KB/TTI 1055ms）；`npm run build:pages` 75 文件 5.40MB；`npm run examples` 71/71（5.35MB）；`npm run catalog` 无漂移；定向 `ONLY_GAME=arcade-jet,arcade-gravity,arcade-glider,arcade-tower node scripts/adapt-smoke.mjs` **172 runs / 0 flagged**；全量 `npm run adapt:smoke` **3064 次运行 / 0 flagged**；`npm run e2e:studio` **1418/1418 passed，0 failed**（第三轮全量；首轮 5 项失败均已真实修复）。全部为无头 Chromium 自动化门禁，无真机验收项。
 
 ## [0.20.0] - 2026-12-20
 

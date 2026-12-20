@@ -1,0 +1,20 @@
+{
+  "id": "arcade-glider",
+  "name": "纸飞机滑翔",
+  "tagline": "按住控制升力 · 滑得越远越好",
+  "description": "按住屏幕抬起机头，松开让纸飞机缓缓滑翔，穿过空中的光环并借助风势飞得更远。纸飞机、滑翔翼、尖翼机三种机型，微风与阵风两种天气。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "plane": "paper",
+    "wind": "calm"
+  }
+}

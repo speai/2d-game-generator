@@ -82,6 +82,10 @@ const TEMPLATES = [
   { app: 'apps/gadget-scratch', out: 'apps/studio/public/runtimes/scratch.js' },
   { app: 'apps/gadget-fidget', out: 'apps/studio/public/runtimes/fidget.js' },
   { app: 'apps/sim-organize', out: 'apps/studio/public/runtimes/organize.js' },
+  { app: 'apps/arcade-jet', out: 'apps/studio/public/runtimes/jet.js' },
+  { app: 'apps/arcade-gravity', out: 'apps/studio/public/runtimes/gravity.js' },
+  { app: 'apps/arcade-glider', out: 'apps/studio/public/runtimes/glider.js' },
+  { app: 'apps/arcade-tower', out: 'apps/studio/public/runtimes/tower.js' },
 ];
 
 const viteBin = [

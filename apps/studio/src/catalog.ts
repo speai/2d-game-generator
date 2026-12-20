@@ -100,7 +100,11 @@ export type TemplateId =
   | 'grid-color'
   | 'gadget-scratch'
   | 'gadget-fidget'
-  | 'sim-organize';
+  | 'sim-organize'
+  | 'arcade-jet'
+  | 'arcade-gravity'
+  | 'arcade-glider'
+  | 'arcade-tower';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -182,6 +186,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'gadget-scratch': 'casual',
   'gadget-fidget': 'casual',
   'sim-organize': 'casual',
+  'arcade-jet': 'arcade',
+  'arcade-gravity': 'arcade',
+  'arcade-glider': 'arcade',
+  'arcade-tower': 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -253,6 +261,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'gadget-scratch': ['涂抹修复', '涂抹', '擦雾', '刮开', '雾气', '修复', 'scratch'],
   'gadget-fidget': ['捏泡泡', '捏泡', '解压', '连击', '气泡膜', 'fidget', 'bubble'],
   'sim-organize': ['收纳整理', '收纳', '整理', '分类', '归位', 'tidy', 'organize'],
+  'arcade-jet': ['喷气飞行', '喷气机', '飞行', '穿门', '金币', 'jet', 'arcade'],
+  'arcade-gravity': ['重力翻转', '重力', '翻转', '光球', '障碍门', 'gravity', 'arcade'],
+  'arcade-glider': ['纸飞机滑翔', '纸飞机', '滑翔', '滑翔翼', '气流', 'glider', 'arcade'],
+  'arcade-tower': ['平衡塔', '平衡', '叠塔', '吊车', '重心', '落块', 'tower', 'balance'],
 };
 
 export interface ChoiceSpec {
@@ -2854,6 +2866,154 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ scene: a.scene, difficulty: a.difficulty }),
+  },
+  {
+    id: 'arcade-jet',
+    runtime: 'jet.js',
+    name: '喷气飞行',
+    badge: '飞行内核',
+    kernel: 'kernel-jet',
+    summary: '按住屏幕喷气上升、松开下落，穿过水晶柱缺口并顺路吃金币。三档航速与无尽、冲刺两种模式，越飞越熟。',
+    features: ['按住上升 / 松开下降 · 空格与方向键同效', '三档航速（舒缓 / 标准 / 疾速）× 无尽 / 冲刺 45 秒', '缺口金币 · 原创喷气机与分层天空 · 最佳得分'],
+    defName: '喷气飞行',
+    defTagline: '按住上升 · 松开下降 · 穿门吃金币',
+    defDescription: '按住喷气上升、松开下落，穿过水晶柱缺口并收集金币。舒缓、标准、疾速三档航速，无尽或冲刺模式。',
+    glyph: '喷',
+    toneA: '#dbeafe',
+    toneB: '#2563eb',
+    options: [
+      {
+        key: 'speed',
+        label: '航速',
+        default: 'normal',
+        choices: [
+          { value: 'slow', label: '舒缓', note: '门更宽 · 来门更慢' },
+          { value: 'normal', label: '标准', note: '标准门距与缺口' },
+          { value: 'fast', label: '疾速', note: '门更窄 · 节奏更快' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'endless',
+        choices: [
+          { value: 'endless', label: '无尽模式', note: '飞到迫降为止' },
+          { value: 'sprint', label: '冲刺 45 秒', note: '限时冲分 · 完赛结算' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ speed: a.speed, mode: a.mode }),
+  },
+  {
+    id: 'arcade-gravity',
+    runtime: 'gravity.js',
+    name: '重力翻转',
+    badge: '重力内核',
+    kernel: 'kernel-gravity',
+    summary: '点按翻转重力，让光球在上下通道间切换，穿过与开口方向一致的障碍门。三档速度与经典、护盾两种模式。',
+    features: ['点按 / 空格 / 上下键翻转重力', '三档速度（舒缓 / 标准 / 疾速）× 经典 1 命 / 护盾 3 命', '原创重力光球 · 方向箭头端帽 · 最佳得分'],
+    defName: '重力翻转',
+    defTagline: '点按翻转重力 · 上下穿越障碍门',
+    defDescription: '点按翻转重力，让光球在上下通道间切换并穿过障碍门。经典 1 命或护盾 3 命，三档速度由缓到疾。',
+    glyph: '重',
+    toneA: '#ede9fe',
+    toneB: '#6d28d9',
+    options: [
+      {
+        key: 'speed',
+        label: '速度',
+        default: 'normal',
+        choices: [
+          { value: 'slow', label: '舒缓', note: '门更疏 · 滚动更慢' },
+          { value: 'normal', label: '标准', note: '标准航速与门距' },
+          { value: 'fast', label: '疾速', note: '高速滚动 · 紧凑门距' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '经典 1 命', note: '撞墙即结束' },
+          { value: 'shield', label: '护盾 3 命', note: '三次机会 · 撞击消耗护盾' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ speed: a.speed, mode: a.mode }),
+  },
+  {
+    id: 'arcade-glider',
+    runtime: 'glider.js',
+    name: '纸飞机滑翔',
+    badge: '滑翔内核',
+    kernel: 'kernel-glider',
+    summary: '按住控制升力、乘着气流起伏，让纸飞机滑得越远越好，并穿过金环加分。三种机型与微风、阵风两种气流。',
+    features: ['按住升力 · 松开滑翔 · 顶部不会坠机', '三种机型（纸飞机 / 滑翔翼 / 尖翼机）× 微风 / 阵风', '随高度起伏的垂直气流 · 金环加分 · 最佳得分'],
+    defName: '纸飞机滑翔',
+    defTagline: '按住控制升力 · 滑得越远越好',
+    defDescription: '按住控制升力，在起伏气流中让纸飞机滑得尽量远并穿过金环。纸飞机、滑翔翼、尖翼机三种机型，微风或阵风。',
+    glyph: '纸',
+    toneA: '#dcfce7',
+    toneB: '#15803d',
+    options: [
+      {
+        key: 'plane',
+        label: '机型',
+        default: 'paper',
+        choices: [
+          { value: 'paper', label: '纸飞机', note: '均衡好控 · 升力 1010' },
+          { value: 'kite', label: '滑翔翼', note: '速度慢 · 下坠缓和' },
+          { value: 'dart', label: '尖翼机', note: '速度快 · 升力强' },
+        ],
+      },
+      {
+        key: 'wind',
+        label: '气流',
+        default: 'calm',
+        choices: [
+          { value: 'calm', label: '微风', note: '气流轻微起伏' },
+          { value: 'breeze', label: '阵风', note: '气流强劲 · 顺风加速' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ plane: a.plane, wind: a.wind }),
+  },
+  {
+    id: 'arcade-tower',
+    runtime: 'tower.js',
+    name: '平衡塔',
+    badge: '平衡内核',
+    kernel: 'kernel-tower',
+    summary: '看准吊车滑块滑到塔顶正上方时落块，叠得越准连击越高；但重心偏出刻度整座塔就会倒。三档摆速与两种判定。',
+    features: ['点按 / 空格松手落块 · 吊车往返摆动', '三档摆速（轻松 / 标准 / 大师）× 标准 / 严格判定', '原创木箱与吊车 · 重心刻度实时提示 · 十层封顶'],
+    defName: '平衡塔',
+    defTagline: '看准时机落块 · 叠高还要稳住重心',
+    defDescription: '看准吊车滑块的时机松手落块，叠高十层并稳住重心。轻松、标准、大师三档摆速，标准与严格两种判定。',
+    glyph: '衡',
+    toneA: '#fef3c7',
+    toneB: '#b45309',
+    options: [
+      {
+        key: 'difficulty',
+        label: '摆速',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '摆速 136 · 容错更宽' },
+          { value: 'normal', label: '标准', note: '摆速 176 · 标准判定' },
+          { value: 'hard', label: '大师', note: '摆速 218 · 严苛重心' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '判定',
+        default: 'standard',
+        choices: [
+          { value: 'standard', label: '标准', note: '标准摆速与得分' },
+          { value: 'strict', label: '严格', note: '摆速更快 · 得分 ×1.5' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, mode: a.mode }),
   },
 ];
 

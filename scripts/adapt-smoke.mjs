@@ -137,6 +137,10 @@ const GAMES = [
   ['gadget-scratch', 'gadget-scratch', '#stage'],
   ['gadget-fidget', 'gadget-fidget', '#stage'],
   ['sim-organize', 'sim-organize', '#stage'],
+  ['arcade-jet', 'arcade-jet', '#stage'],
+  ['arcade-gravity', 'arcade-gravity', '#stage'],
+  ['arcade-glider', 'arcade-glider', '#stage'],
+  ['arcade-tower', 'arcade-tower', '#stage'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
@@ -407,6 +411,10 @@ const VSTAGE_SPECS = new Map([
   ['grid-color', { w: 360, h: 520 }],
   ['gadget-scratch', { w: 360, h: 520 }],
   ['gadget-fidget', { w: 360, h: 520 }],
+  ['arcade-jet', { w: 360, h: 520 }],
+  ['arcade-gravity', { w: 360, h: 520 }],
+  ['arcade-glider', { w: 360, h: 520 }],
+  ['arcade-tower', { w: 360, h: 520 }],
 ]);
 const VSTAGE_GAMES = new Set(VSTAGE_SPECS.keys());
 
