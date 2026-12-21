@@ -407,35 +407,35 @@ apps/arcade-jet / arcade-gravity / arcade-glider / arcade-tower   0.21.0 新增�
 apps/sim-cook / sim-fix / sim-flower / sim-dressup   0.22.0 新增阶段 F 第十二批模板（4243–4246；纯 DOM + 原创程序化 SVG 场景/工具/花朵/人偶与单品，共享 @games/interact，英文通用名 Kitchen Steps / Repair Room / Bouquet Studio / Wardrobe Match）
 apps/grid-columns / grid-triple / grid-lines / merge-orders   0.23.0 新增阶段 F 第十三批模板（4247–4250；宝石方阵为 Canvas 2D + VirtualStage 360×520，其余为纯 DOM/CSS 原创几何块，共享 @games/match，英文通用名 Gem Columns / Triple Merge / Line Five / Merge Orders）
 apps/studio             L3 网页游戏生成器：catalog（模板/分类/关键词/皮肤清单）+ compose（单文件 HTML 组装）+ zip/pwa（PWA 安装套件打包）+ main（交互/搜索/分类/分享链接/PWA 导出）
-  └─ public/runtimes/   构建产物：79 个 <name>.js（由 npm run build:runtimes 生成，已 gitignore）
+  └─ public/runtimes/   构建产物：91 个 <name>.js（由 npm run build:runtimes 生成，已 gitignore）
 scripts/build-runtimes.mjs  把各模板打成单文件 IIFE 运行时
 scripts/mobile-smoke.mjs    手机视口冒烟测试（CDP 驱动无头 Edge/Chrome，输出截图与 JSON 结果）
-scripts/adapt-smoke.mjs     全屏与多屏适配审计（79 模板 × 43 + Studio 7 + 触摸 4 = 3408 次运行：矩阵/安全区/旋转/DPR/动态高度/长内容/弹窗/触摸/皮肤/声音/无障碍/缩放/逻辑视口；壳层契约/VirtualStage 探针/重叠/报错/静音状态/Modal 焦点与播报/切后台暂停检查；失败退出码 1）
-scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，1603 项检查：79 模板/7 分类搜索/分享链接/Studio 2.0 主色·图标·二维码·配置恢复·中英切换/PWA 套件/数独每日一题/每日挑战切换/79 个导出成品离线实玩）
+scripts/adapt-smoke.mjs     全屏与多屏适配审计（91 模板 + Studio 共 3924 次运行 0 flagged：矩阵/安全区/旋转/DPR/动态高度/长内容/弹窗/触摸/皮肤/声音/无障碍/缩放/逻辑视口；壳层契约/VirtualStage 探针/重叠/报错/静音状态/Modal 焦点与播报/切后台暂停检查；失败退出码 1）
+scripts/e2e-studio.mjs      生成器端到端测试（preview + 无头浏览器，1920 项检查：91 模板/7 分类搜索/分享链接/Studio 2.0 主色·图标·二维码·配置恢复·中英切换/PWA 套件/数独每日一题/每日挑战切换/91 个导出成品离线实玩）
 scripts/rebrand.mjs         白标改名 CLI
 scripts/create-game.mjs     模板工厂 CLI：克隆 app / 写配置 / 占位图标 / 自动登记 build-runtimes·catalog·adapt-smoke·root build
-scripts/check-budgets.mjs   包体与首屏预算门禁（Studio JS+CSS gzip ≤200KB、runtime ≤700KB/总 ≤6MB、示例 ≤700KB、估算 TTI）
+scripts/check-budgets.mjs   包体与首屏预算门禁（Studio JS+CSS gzip ≤200KB、runtime ≤700KB/总 ≤7MB、示例 ≤700KB、估算 TTI）
 scripts/check-compliance.mjs 自动合规门禁（npm run compliance，CI）：历史标识/禁用关键词/远程素材/@font-face/未登记素材/examples 自包含/依赖许可/合规文档
 scripts/export-examples.ts  用当前 Studio 合成器与最新运行时重导出全部 examples/*.html（npm run examples）
 scripts/build-pages.mjs     构建 dist-pages/ 在线 Demo（Studio + 按需 runtimes）
 scripts/native-prepare.mjs  Capacitor 壳打包脚本（0.8.0）：app dist/单文件 HTML → www + 注入 bridge + 写 Capacitor 配置 + 同步 Android 屏幕方向与原创品牌图标（0.12.1）
 scripts/generate-native-icons.ps1  0.12.1 原创四格 Android 图标/启动图/自适应矢量生成脚本（npm run native:icons）
 platforms/capacitor         Capacitor 8.7.1 原生发布壳（独立工程，不加入 workspaces；bridge/native-bridge.js + 原创 SVG 母版与 resources/android 覆盖层 + README；android/ios/www 不提交）
-examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 79 个）
-docs/                       总体计划与核心原则、游戏基座完善计划、屏幕适配契约（唯一正式适配标准）、音频与手感契约（唯一正式音频/无障碍标准）、架构与核心边界、AI 交接文档、品类总表、生成器指南、平台适配与原生发布指南（docs/12）、小游戏可行性报告（docs/13）、阶段 F 批次一与云能力指南（docs/14）、隐私政策模板（docs/15）、阶段 F 批次二与共用框架指南（docs/16）、阶段 F 批次三与体育节奏模板指南（docs/17）、平台适配层接入与底座加固指南（docs/18）、版权与知识产权合规审查报告（docs/19）、内容合规与素材准入规范（docs/20）、阶段 F 批次四与分支叙事模板指南（docs/21）、阶段 F 批次五与棋盘寻路模板指南（docs/22）、阶段 F 批次六与网格桌游模板指南（docs/23）、阶段 F 批次七与下落消除叠塔模板指南（docs/24）、阶段 F 批次八与体育精准弹射模板指南（docs/25）、阶段 F 批次九与时机节奏模板指南（docs/26）、阶段 F 批次十与数字填色涂抹修复捏泡泡收纳整理模板指南（docs/27）、阶段 F 批次十一与喷气飞行重力翻转纸飞机滑翔平衡塔模板指南（docs/28）、全量清单与数据、截图
-.github/workflows/ci.yml    CI：typecheck · test · compliance 合规门禁 · build · budget 预算门禁 · adapt:smoke（79 模板 + Studio 多维度审计）· catalog 无漂移校验
+examples/                   生成器导出的示例成品（单文件 HTML，双击即玩，共 91 个）
+docs/                       总体计划与核心原则、游戏基座完善计划、屏幕适配契约（唯一正式适配标准）、音频与手感契约（唯一正式音频/无障碍标准）、架构与核心边界、AI 交接文档、品类总表、生成器指南、平台适配与原生发布指南（docs/12）、小游戏可行性报告（docs/13）、阶段 F 批次一与云能力指南（docs/14）、隐私政策模板（docs/15）、阶段 F 批次二与共用框架指南（docs/16）、阶段 F 批次三与体育节奏模板指南（docs/17）、平台适配层接入与底座加固指南（docs/18）、版权与知识产权合规审查报告（docs/19）、内容合规与素材准入规范（docs/20）、阶段 F 批次四与分支叙事模板指南（docs/21）、阶段 F 批次五与棋盘寻路模板指南（docs/22）、阶段 F 批次六与网格桌游模板指南（docs/23）、阶段 F 批次七与下落消除叠塔模板指南（docs/24）、阶段 F 批次八与体育精准弹射模板指南（docs/25）、阶段 F 批次九与时机节奏模板指南（docs/26）、阶段 F 批次十与数字填色涂抹修复捏泡泡收纳整理模板指南（docs/27）、阶段 F 批次十一与喷气飞行重力翻转纸飞机滑翔平衡塔模板指南（docs/28）、阶段 F 批次十二至十六模板指南（docs/29–docs/33）、全量清单与数据、截图
+.github/workflows/ci.yml    CI：typecheck · test · compliance 合规门禁 · build · budget 预算门禁 · adapt:smoke（91 模板 + Studio 多维度审计）· catalog 无漂移校验
 .github/workflows/deploy-pages.yml  GitHub Pages 自动部署（npm run build:pages → dist-pages）
 LICENSE / THIRD_PARTY_NOTICES.md / CONTRIBUTING.md   开源许可（MIT）、第三方组件与参考声明、贡献指南
 ```
 
 ## 文档
 
-- [**新 AI 交接手册（0.23.0）**：先读这一篇——当前状态、硬约束、仓库地图、命令与基线、下一阶段开工步骤、避雷与用户协作约定](docs/11-新AI交接手册.md)
-- [**项目总结报告（截至 0.21.0）**：完整交付总览、原始要求落地对应、架构决定、适配/音频证据、版本演进、产能路线与真机观察边界](docs/10-项目总结报告.md)
+- [**新 AI 交接手册（0.26.0）**：先读这一篇——当前状态、硬约束、仓库地图、命令与基线、下一阶段开工步骤、避雷与用户协作约定](docs/11-新AI交接手册.md)
+- [**项目总结报告（截至 0.26.0）**：完整交付总览、原始要求落地对应、架构决定、版本演进、适配/音频/合规证据、产能路线与自动化覆盖边界](docs/10-项目总结报告.md)
 - [总体计划（v3 · 屏幕体验第一优先）：屏幕适配五条硬规则与当前基线、白标路径、品类内核选型、全品类覆盖策略与边界、P0/P1/P2 路线图、开源治理](docs/01-总体计划.md)
-- [**屏幕适配契约（v1 · 0.4.0；0.5.0 增补）**：唯一正式适配标准——23 视口档位、10 项全屏壳层契约、四层响应式与核心区宽高双约束、`VirtualStage` 三模式/公式/接入约定/审计探针、Studio 适配、触控与缩放、613 次审计通过线、真机回归清单](docs/08-屏幕适配契约.md)
-- [**音频与手感契约（v1 · 0.5.0）**：唯一正式音频/手感/无障碍标准——`@games/audio` 分层与 `AudioDirector` API、`AudioDriver` 接口、默认 38 个 cue 与 `calm`/`pulse` BGM、不炸耳四道约束、切后台生命周期、reduced-motion/`Haptics` 九种语义与降级、Modal 焦点与 `#live-region`、14 模板接入清单、613 次审计口径、新模板接入清单、真机观察边界](docs/09-音频与手感契约.md)
-- [游戏基座完善计划（v3）：阶段 A 屏幕适配 2.0（0.4.0）、阶段 B 音频/手感（0.5.0）、阶段 C P1 11 模板（0.6.0/0.6.1）、阶段 D 生成器 2.0 / create-game（0.7.0）、阶段 E 平台适配壳（0.8.0）、阶段 F 第一批与可选云内核（0.9.0）已完成 → 后续为阶段 F 持续批次与人工真机/原生构建；含每阶段交付、验收门槛、1.0 标准、风险与执行顺序](docs/07-游戏基座完善计划.md)
+- [**屏幕适配契约（v1 · 0.4.0；0.5.0 增补）**：唯一正式适配标准——23 视口档位、10 项全屏壳层契约、四层响应式与核心区宽高双约束、`VirtualStage` 三模式/公式/接入约定/审计探针、Studio 适配、触控与缩放、无头 Chromium 自动化门禁与覆盖边界](docs/08-屏幕适配契约.md)
+- [**音频与手感契约（v1 · 0.5.0）**：唯一正式音频/手感/无障碍标准——`@games/audio` 分层与 `AudioDirector` API、`AudioDriver` 接口、默认 38 个 cue 与 `calm`/`pulse` BGM、不炸耳四道约束、切后台生命周期、reduced-motion/`Haptics` 九种语义与降级、Modal 焦点与 `#live-region`、模板接入清单与自动审计口径](docs/09-音频与手感契约.md)
+- [游戏基座完善计划（v3）：阶段 A 屏幕适配 2.0（0.4.0）、阶段 B 音频/手感（0.5.0）、阶段 C P1 11 模板（0.6.0/0.6.1）、阶段 D 生成器 2.0 / create-game（0.7.0）、阶段 E 平台适配壳（0.8.0）、阶段 F 批次一至十六（0.9.0 → 0.26.0，91 模板）已完成 → 后续为阶段 F 剩余 P2 批次与原生构建；含每阶段交付、验收门槛、1.0 标准、风险与执行顺序](docs/07-游戏基座完善计划.md)
 - [阶段 F 批次一与云能力指南（0.9.0）：`@games/physics`、4 个新内核/模板、`@games/cloud` API 与离线优先同步契约、验证基线与未完成边界](docs/14-阶段F批次一与云能力指南.md)
 - [平台适配层接入与底座加固指南（0.12.0）：`@games/ui` 平台桥 API、全部模板存档/触感/状态栏/生命周期接线、Web 存储驱动修复与验证基线](docs/18-平台适配层接入与底座加固指南.md)
 - [**版权与知识产权合规审查报告（0.12.1）**：评估基准、角色识别、名称/图片/依赖许可风险清单与整改、法律依据核验、上线决策与残余风险](docs/19-版权与知识产权合规审查报告.md)
@@ -443,13 +443,16 @@ LICENSE / THIRD_PARTY_NOTICES.md / CONTRIBUTING.md   开源许可（MIT）、第
 - [**阶段 F 批次四与分支叙事模板指南（0.13.0）**：`@games/narrative` 数据图 API、4 个原创内核与模板（分支故事 / 聊天谜案 / 找不同 / 云朵咖啡）、Studio 43 卡登记、时钟与首屏修复、验证基线与如实边界](docs/21-阶段F批次四与分支叙事模板指南.md)
 - [**阶段 F 批次五与棋盘寻路模板指南（0.15.0）**：`@games/board` API、黑白棋 / 海战棋 / 迷宫穿行 / 孔明棋 4 个内核与模板、Studio 47 卡登记、海战棋结算修复、验证基线与如实边界](docs/22-阶段F批次五与棋盘寻路模板指南.md)
 - [**阶段 F 批次六与网格桌游模板指南（0.16.0）**：`@games/grid-ui` 交互层与 4 模板回迁、一笔画 / 激光反射 / 方格跳棋 / 快艇骰子 4 个内核与模板、Studio 51 卡登记、棋盘布局与超矮横屏修复、合规命名与验证基线](docs/23-阶段F批次六与网格桌游模板指南.md)
-- [**阶段 F 批次七与下落消除叠塔模板指南（0.17.0）**：方块消行 / 箭头消消 / 同色点消 / 堆叠大师 4 个内核与模板、`grid-tetris` 改名 `grid-fall` 的商标合规调整、Studio 55 卡登记、验证基线与如实边界](docs/24-阶段F批次七与下落消除叠塔模板指南.md)
+- [**阶段 F 批次七与下落消除叠塔模板指南（0.17.0）**：方块消行 / 箭头消消 / 同色点消 / 堆叠大师 4 个内核与模板、`grid-tetris` 改名 `grid-fall` 的商标合规调整、Studio 55 卡登记、验证基线与如实边界](docs/24-阶段F批次七与方块箭头点消叠塔模板指南.md)
 - [**阶段 F 批次八与台球迷你高尔夫点球飞镖模板指南（0.18.0）**：`@games/aim` 共用瞄准/拖拽/轨迹交互层、台球 / 迷你高尔夫 / 点球射门 / 飞镖挑战 4 个内核与模板、Studio 59 卡登记、版权与命名合规口径、验证基线与如实边界](docs/25-阶段F批次八与台球迷你高尔夫点球飞镖模板指南.md)
 - [**阶段 F 批次九与翻转瓶打水漂垂钓节拍琴键模板指南（0.19.0）**：`@games/timing` 共用时机判定/节奏交互层、翻转瓶 / 打水漂 / 静水垂钓 / 节拍琴键 4 个内核与模板、Studio 63 卡登记、版权与命名合规口径（通用英文名与原创五声曲目）、验证基线与如实边界](docs/26-阶段F批次九与翻转瓶打水漂垂钓节拍琴键模板指南.md)
 - [**阶段 F 批次十与数字填色涂抹修复捏泡泡收纳整理模板指南（0.20.0）**：`@games/brush` 共用画布笔触/遮罩/区域填充层、数字填色 / 涂抹修复 / 捏泡泡 / 收纳整理 4 个内核与模板、Studio 67 卡登记、版权与命名合规口径（通用英文名与原创像素图/场景/材质）、验证基线与如实边界](docs/27-阶段F批次十与数字填色涂抹修复捏泡泡收纳整理模板指南.md)
 - [**阶段 F 批次十三与宝石方阵三合一消除连线方块合成订单模板指南（0.23.0）**：`@games/match` 共用匹配/合并/下落层、宝石方阵 / 三合一消除 / 连线方块 / 合成订单 4 个内核与模板、Studio 79 卡登记、版权与命名合规口径（通用英文名与原创 Canvas/DOM 视觉）、验证基线与如实边界](docs/30-阶段F批次十三与宝石方阵三合一消除连线方块合成订单模板指南.md)
 - [**阶段 F 批次十二与下厨时刻修补小屋花束工坊衣橱搭配模板指南（0.22.0）**：`@games/interact` 共用互动手势/命中/标签匹配/连击层、下厨时刻 / 修补小屋 / 花束工坊 / 衣橱搭配 4 个内核与模板、Studio 75 卡登记、版权与命名合规口径（通用英文名与原创程序化 SVG）、验证基线与如实边界](docs/29-阶段F批次十二与下厨时刻修补小屋花束工坊衣橱搭配模板指南.md)
 - [**阶段 F 批次十一与喷气飞行重力翻转纸飞机滑翔平衡塔模板指南（0.21.0）**：`@games/motion` 共用实时运动/摆动/风场层、喷气飞行 / 重力翻转 / 纸飞机滑翔 / 平衡塔 4 个内核与模板、`ready` 待发态、Studio 71 卡登记、版权与命名合规口径（通用英文名与原创 Canvas 视觉）、验证基线与如实边界](docs/28-阶段F批次十一与喷气飞行重力翻转纸飞机滑翔平衡塔模板指南.md)
+- [**阶段 F 批次十四与六边形拼盘七巧板拼图划线消除数字搭桥模板指南（0.24.0）**：`@games/space` 共用 2D 几何/网格坐标层、六边形拼盘 / 七巧板拼图 / 划线消除 / 数字搭桥 4 个内核与模板、Studio 83 卡登记、版权与命名合规口径、验证基线与如实边界](docs/31-阶段F批次十四与六边形拼盘七巧板拼图划线消除数字搭桥模板指南.md)
+- [**阶段 F 批次十五与速算闯关24点知识卡片打字练习模板指南（0.25.0）**：`@games/drill` 共用速练原语层、速算闯关 / 24 点 / 知识卡片 / 打字练习 4 个内核与模板、Studio 87 卡登记、版权与命名合规口径、验证基线与如实边界](docs/32-阶段F批次十五与速算闯关24点知识卡片打字练习模板指南.md)
+- [**阶段 F 批次十六与成语接龙找词拼图填字游戏汉字找茬模板指南（0.26.0）**：`@games/lexicon` 共用文字/网格原语层、成语接龙 / 找词拼图 / 填字游戏 / 汉字找茬 4 个内核与模板、Studio 91 卡登记、版权与命名合规口径、验证基线与如实边界](docs/33-阶段F批次十六与成语接龙找词拼图填字游戏汉字找茬模板指南.md)
 - [第三方组件与素材声明：运行时依赖、Capacitor、2048 MIT 参考声明、宽松许可核查与 MIT 全文](THIRD_PARTY_NOTICES.md)
 - [隐私政策模板（云同步可选功能，占位文本）](docs/15-隐私政策模板.md)
 - [全量可做游戏清单与产量质量评估：16 大类 173 个玩法模板明细（玩法/形式/内核/可调参数/质量上限/工作量/优先级/题材包），总量分期估算、S/A/B/C 质量分级、能力补齐清单与分波路线；数据源 `docs/data/games-catalog.mjs`，Excel 版 `docs/data/games-catalog.csv`，`npm run catalog` 刷新](docs/06-全量可做游戏清单与产量质量评估.md)
