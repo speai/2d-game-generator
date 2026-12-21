@@ -1,0 +1,20 @@
+{
+  "id": "quiz-hanzi",
+  "name": "汉字找茬",
+  "tagline": "形近字找不同 + 偏旁组字 · 8 轮闯关",
+  "description": "形近字找不同与偏旁组字两种玩法，三套关卡组合、入门/挑战两种规格。每局 8 轮，从字阵或部件中找出唯一正解，连击加分并可排除干扰项。",
+  "defaultTheme": "noir",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "deck": "similar",
+    "difficulty": "easy"
+  }
+}

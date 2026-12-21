@@ -120,7 +120,11 @@ export type TemplateId =
   | 'quiz-math'
   | 'cards-24'
   | 'quiz-cards'
-  | 'quiz-typing';
+  | 'quiz-typing'
+  | 'quiz-chain'
+  | 'word-search'
+  | 'word-cross'
+  | 'quiz-hanzi';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -222,6 +226,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'cards-24': 'puzzle',
   'quiz-cards': 'quiz',
   'quiz-typing': 'quiz',
+  'quiz-chain': 'quiz',
+  'word-search': 'quiz',
+  'word-cross': 'quiz',
+  'quiz-hanzi': 'quiz',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -313,6 +321,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'cards-24': ['24 点', '算 24', '数字卡', '四则运算', '括号', '算点', 'number24'],
   'quiz-cards': ['知识卡片', '卡片', '闪卡', '翻卡记忆', '选择题', '复习', '记忆'],
   'quiz-typing': ['打字练习', '打字', '输入', '英文', '中文', '手速', 'typing'],
+  'quiz-chain': ['成语接龙', '接龙', '成语', '首尾相接', '词串', 'chain'],
+  'word-search': ['找词拼图', '找词', '拼词', '字格', '连选', '词表', 'wordsearch'],
+  'word-cross': ['填字游戏', '填字', '交叉词', '线索', '字库', 'crossword'],
+  'quiz-hanzi': ['汉字找茬', '汉字', '找茬', '形近字', '偏旁', '组字', 'hanzi'],
 };
 
 export interface ChoiceSpec {
@@ -3656,7 +3668,156 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ lang: a.lang, mode: a.mode }),
-  },];
+  },
+  {
+    id: 'quiz-chain',
+    runtime: 'quiz-chain.js',
+    name: '成语接龙',
+    badge: '成语内核',
+    kernel: 'kernel-quiz-chain',
+    summary: '三套自拟常见成语串，每套 10 条首尾相接。看当前成语，从四个候选中选出能接上末字的下一句；8 步，60/90 秒，连击加分。',
+    features: ['三套原创词串 × 每套 10 条首尾相接', '四选一作答 · 答错排除选项 · 8 步一局', '60 / 90 秒限时 · 连击倍率加分 · 最高分保存'],
+    defName: '成语接龙',
+    defTagline: '首尾相接选成语 · 三套自拟词串 · 限时 8 步',
+    defDescription: '三套自拟常见成语串，每套 10 条首尾相接。看当前成语，从四个候选中选出能接上末字的下一句；8 步，60/90 秒，连击加分。',
+    glyph: '接',
+    toneA: '#fef3c7',
+    toneB: '#b45309',
+    options: [
+      {
+        key: 'deck',
+        label: '词串',
+        default: 'success',
+        choices: [
+          { value: 'success', label: '顺遂', note: '一帆风顺 → 达官贵人 · 10 条' },
+          { value: 'seasons', label: '四时', note: '春暖花开 → 云开日出 · 10 条' },
+          { value: 'harmony', label: '和乐', note: '十全十美 → 业精于勤 · 10 条' },
+        ],
+      },
+      {
+        key: 'time',
+        label: '时限',
+        default: '60',
+        choices: [
+          { value: '60', label: '60 秒', note: '紧凑限时 · 每步约 7 秒' },
+          { value: '90', label: '90 秒', note: '宽裕限时 · 从容思考' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ deck: a.deck, time: Number(a.time) }),
+  },
+  {
+    id: 'word-search',
+    runtime: 'word-search.js',
+    name: '找词拼图',
+    badge: '找词内核',
+    kernel: 'kernel-word-search',
+    summary: '三套原创双字词表，在 8×8 或 10×10 字格中按直线连选相邻格拼出词语，正向反向都算数；8 个词全部找齐即过关，卡住可用提示。',
+    features: ['三套原创双字词表 × 每套 8 词', '横竖斜直线连选 · 正向反向皆可', '8×8 / 10×10 两种字格 · 提示与重置'],
+    defName: '找词拼图',
+    defTagline: '直线连选拼词语 · 三套词表 · 8×8 / 10×10 字格',
+    defDescription: '三套原创双字词表，在 8×8 或 10×10 字格中按直线连选相邻格拼出词语，正向反向都算数；8 个词全部找齐即过关，卡住可用提示。',
+    glyph: '觅',
+    toneA: '#d1fae5',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'deck',
+        label: '词表',
+        default: 'nature',
+        choices: [
+          { value: 'nature', label: '自然风物', note: '春风 明月 青山 绿水 白云…' },
+          { value: 'life', label: '生活器物', note: '清晨 书架 茶香 灯火 纸笔…' },
+          { value: 'animals', label: '动物草木', note: '白兔 黄牛 金鱼 飞鸟 蝴蝶…' },
+        ],
+      },
+      {
+        key: 'size',
+        label: '字格',
+        default: '8',
+        choices: [
+          { value: '8', label: '8 × 8', note: '8 词 · 轻量字格' },
+          { value: '10', label: '10 × 10', note: '8 词 · 更大字格' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ deck: a.deck, size: Number(a.size) }),
+  },
+  {
+    id: 'word-cross',
+    runtime: 'word-cross.js',
+    name: '填字游戏',
+    badge: '填字内核',
+    kernel: 'kernel-word-cross',
+    summary: '三套四乘四迷你填字盘，入门四词、挑战六词。按线索选中词条，从候选字库点选汉字填入；填错自动清空可重试，提示可直接揭示当前词条。',
+    features: ['三套原创 4×4 交叉字盘 · 每套 6 个线索词', '点线索或字格选词 · 候选字库点选填入', '入门预填两词 / 挑战六词全空 · 级联锁定'],
+    defName: '填字游戏',
+    defTagline: '按线索填交叉词 · 三套迷你字盘 · 入门 / 挑战',
+    defDescription: '三套四乘四迷你填字盘，入门四词、挑战六词。按线索选中词条，从候选字库点选汉字填入；填错自动清空可重试，提示可直接揭示当前词条。',
+    glyph: '填',
+    toneA: '#ffedd5',
+    toneB: '#9a3412',
+    options: [
+      {
+        key: 'deck',
+        label: '字盘',
+        default: 'scenery',
+        choices: [
+          { value: 'scenery', label: '自然风物', note: '春风 风雨 雨露 露水 水波 波光' },
+          { value: 'daily', label: '晨间风景', note: '清晨 晨风 风景 景色 色彩 彩霞' },
+          { value: 'animals', label: '动物草木', note: '河马 马蜂 蜂蜜 蜜桃 桃树 树木' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'easy',
+        choices: [
+          { value: 'easy', label: '入门', note: '4 词 · 预填两词' },
+          { value: 'hard', label: '挑战', note: '6 词 · 全空无预填' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ deck: a.deck, difficulty: a.difficulty }),
+  },
+  {
+    id: 'quiz-hanzi',
+    runtime: 'quiz-hanzi.js',
+    name: '汉字找茬',
+    badge: '汉字内核',
+    kernel: 'kernel-quiz-hanzi',
+    summary: '形近字找不同与偏旁组字两种玩法，三套关卡组合、入门/挑战两种规格。每局 8 轮，从字阵或部件中找出唯一正解，连击加分并可排除干扰项。',
+    features: ['形近字找不同 + 偏旁组字 · 8 轮一局', '三套关卡组合 × 两种字阵 / 选项规模', '答错排除错误项 · 提示最多排除两个干扰项'],
+    defName: '汉字找茬',
+    defTagline: '形近字找不同 + 偏旁组字 · 8 轮闯关',
+    defDescription: '形近字找不同与偏旁组字两种玩法，三套关卡组合、入门/挑战两种规格。每局 8 轮，从字阵或部件中找出唯一正解，连击加分并可排除干扰项。',
+    glyph: '字',
+    toneA: '#e0e7ff',
+    toneB: '#4338ca',
+    options: [
+      {
+        key: 'deck',
+        label: '关卡',
+        default: 'similar',
+        choices: [
+          { value: 'similar', label: '形近字', note: '8 轮形近字找不同' },
+          { value: 'radical', label: '偏旁组字', note: '8 轮偏旁加部件组新字' },
+          { value: 'mixed', label: '综合练习', note: '形近字与组字交替 4 轮' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'easy',
+        choices: [
+          { value: 'easy', label: '入门', note: '4×4 字阵 · 四选一' },
+          { value: 'hard', label: '挑战', note: '5×5 字阵 · 四选一' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ deck: a.deck, difficulty: a.difficulty }),
+  },
+];
 
 export interface UpcomingSpec {
   name: string;

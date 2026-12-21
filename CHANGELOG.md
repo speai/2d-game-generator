@@ -5,9 +5,26 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（63 个）未开始；`@games/platform` 已通过平台桥接入全部 87 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（59 个）未开始；`@games/platform` 已通过平台桥接入全部 91 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.26.0] - 2026-12-21
+
+阶段 F 批次十六（文字与词趣）：新增零运行时依赖文字/网格原语共用层 `@games/lexicon`，4 个零第三方运行时依赖内核 `@games/kernel-quiz-chain / kernel-word-search / kernel-word-cross / kernel-quiz-hanzi`，以及 4 个原创模板 `quiz-chain`（成语接龙）、`word-search`（找词拼图）、`word-cross`（填字游戏）、`quiz-hanzi`（汉字找茬），模板 **87 → 91**。全部界面为项目内原创 DOM/CSS 与几何 SVG 图标，成语串、词表、填字线索、形近字对与偏旁组字均为通用常见词或自拟内容，无第三方图片/题库/品牌/字体/音频/远程素材；四个中文名为通用玩法描述词，英文通用名 `Idiom Chain / Word Search / Mini Crossword / Hanzi Spot`（`Word Search`、`Mini Crossword` 为通用玩法品类名称）。批次指南见 `docs/33-阶段F批次十六与成语接龙找词拼图填字游戏汉字找茬模板指南.md`。
+
+### 新增
+
+- **共用层 `@games/lexicon`**：零依赖纯函数（11 单测）：`Cell / Direction / WORD_DIRECTIONS`、`cellKey / parseCells / formatCells / sameCell / lineCells / lineBetween / inGrid`（同行/列/45° 斜线取格）、找词棋盘 `canPlaceWord / writeWord / buildWordSearch`（长词优先、随机合法位置落词、最多 160 次整盘重试、余格用自拟字池填充）、填字棋盘 `crosswordEntryCells / buildCrossword`（越界/交叉冲突抛错）、`uniqueChars / pickDistractors`。
+- **4 个内核**：`@games/kernel-quiz-chain`（9 单测，8 步接龙、三套各 10 条首尾相接串词 `success/seasons/harmony`、每轮唯一以末字开头的四选一、错选排除并清连击、`awardScore(50, streak, {step:0.1, cap:2})`、60/90 秒、`pick/tick/reset`）、`@games/kernel-word-search`（12 单测，8 词字格 `8×8/10×10`、三套 `nature/life/animals` 词表、直线连选正向反向命中、前缀保持/非前缀与不共线记 miss、回退/清空/提示前两格、`awardScore(100, streak, {step:0.1, cap:2})`、`pick/hint/clear/reset`）、`@games/kernel-word-cross`（10 单测，4×4 三套 `scenery/daily/animals` 各 6 词交叉盘、入门 4 词含两格预填 + 2 干扰字 / 挑战 6 词无预填 + 3 干扰字、填错清格保留交叉保护格、级联锁定连续计分、提示揭示不加分清连击、`select/pick/erase/hint/reset`、`awardScore(100, streak, {step:0.1, cap:2})`）、`@games/kernel-quiz-hanzi`（9 单测，8 轮、`similar/radical/mixed` × `easy/hard`、16 组形近字对与 20 组偏旁组字、提示随机排除最多 2 个干扰项、错选排除并清连击、`awardScore(50, streak, {step:0.1, cap:2})`、`pick/hint/reset`）。
+- **4 个模板**：`apps/quiz-chain`（4259，`quiz-chain.js` 64.5KB，纯 DOM 接龙台：词链 `#chain`、四选一 `#choices .qch-opt`、数字键 1–4/R，最佳槽 `quiz-chain:best:<deck>:<time>`）、`apps/word-search`（4260，`word-search.js` 69.5KB，纯 DOM 字格 `#board .ws-cell[data-key]` + 词表 + 提示/清除，最佳槽 `word-search:best:<deck>:<size>`）、`apps/word-cross`（4261，`word-cross.js` 76.2KB，纯 DOM 4×4 棋盘 + 线索卡 `.wc-clue[data-entry]` + 候选字库 `.wc-key[data-char]` + Backspace/H/R 键盘，最佳槽 `word-cross:best:<deck>:<difficulty>`）、`apps/quiz-hanzi`（4262，`quiz-hanzi.js` 67.5KB，纯 DOM 找茬字阵 `#spot-board .hz-cell` + 组字四选一 `#build-options .hz-opt` + 提示排除/1–4/H/R，最佳槽 `quiz-hanzi:best:<deck>:<difficulty>`）；统一共享壳、`SaveStore`、`AudioDirector`、`DialogController`、`GameChrome`、`hapticCue`、`aria-live`、`prefers-reduced-motion`。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `quiz-chain / word-search / word-cross / quiz-hanzi`（四者归 `quiz`，计数 `merge 3 / arcade 23 / puzzle 30 / board 6 / quiz 10 / casual 19 / all 91`），通用 glyph 85→89（末四位 `接觅填字`），新增 `size` 选项键与 4 条英文文案/10 条选项标签（`description ≤ 90`、`tagline ≤ 32` 断言通过）；根 `package.json` 版本升至 `0.26.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/adapt-smoke.mjs`（4 项 `#stage`）、`scripts/e2e-studio.mjs`（Phase A 87→91 计数/glyph/搜索「成语」双命中、FLOW 末尾 4 项、Phase B 4 段离线实玩 86–89）同步接入；`scripts/check-budgets.mjs` 沿用 runtime 总硬上限 7MB；`docs/data/games-catalog.mjs` 4 条占位行（C12-03/C12-06/C12-07/C12-08）原位改已交付并刷新（P0 91 / P2 59 / P3 23 / grades S18 A117 B37 C1 / P0 91 模板 724 组规则配置 / 4,344 种「配置×皮肤」成品 / 263 套题材包 / 全量 173 模板 1,142,472 组合法配置）。
+- **响应式与类型修复**：`word-search` 在 320×568 下工具按钮越界，新增 `max-height:640px` 紧缩规则（卡片/棋盘 `min(100%,224px)`、隐藏次级标签、词条 25px、工具 30px）与 `max-width:300px` 并压低 700px 档棋盘上限；`word-cross` 在 320×568、480×320 与 zoom-150%（260×563）下字库键/工具越界，重写 `max-height:640px` / `max-width:300px` / `max-height:480px and landscape` 规则（横屏隐藏两侧线索列表、保留 2 行截断当前线索、棋盘 `min(34dvh,108px)`、字库 4 列网格与 24px 按键、工具 25px；矮屏纵向棋盘 168px、线索单行、候选字 28px）；删除 `apps/word-cross/src/boot.ts` 未使用的局部变量 `lockedCount`（TS6133）；定向 adapt 首轮 172 runs / 8 flagged → 复测 **172 runs 0 flagged**。
+- **示例、截图与文档**：全量重导出 91 份示例（新增 `quiz-chain-cream-seasons-90.html`、`word-search-mint-life-10.html`、`word-cross-ember-scenery-hard.html`、`quiz-hanzi-noir-mixed-hard.html`）；新增 4 张导出实玩截图 + `studio-04-templates-91.png`（共 119 张）；新增 `docs/33`，并将 `docs/01`–`03`、`05`–`08`、`10`、`11`、`19 §5.13`、`20 §6.12`、`README` 同步 0.26.0 基线与版权命名合规补记。
+
+### 验证（自动化门禁）
+
+- `npm run typecheck` 通过；`npm test` **128 文件 1353/1353**（新增 5 文件 51 条）；`npm run build` 通过（91 运行时合计 6710.3KB + 91 独立 app + Studio；Studio dist `index-CSmZ7P-n.js` 210.7KB + `index-pQrT9kUj.css` 18.6KB，JS+CSS 合计 gzip 74.9KB / raw 223.9KB；新 4 个 runtime：`quiz-chain.js` 64.5KB / `word-search.js` 69.5KB / `word-cross.js` 76.2KB / `quiz-hanzi.js` 67.5KB）；`npm run compliance` PASS（1735 文本文件 / 91 examples / 115 外部依赖（MIT×107 / BSD-3-Clause×3 / ISC×3 / Apache-2.0×2））；`npm run budget` 0 fail / 3 warn（Studio JS+CSS gzip 74.9KB / raw 223.9KB；91 runtimes 合计 6710.3KB；91 示例全部 ≤700KB；warning 为 2048.js 627.2KB、runtimes 总量超 2560KB 建议线与 2048-midnight-4096.html 629.1KB/TTI 1055ms，总量硬上限 7MB）；`npm run build:pages` 通过（`dist-pages/` 95 文件 6.77 MB）；`npm run catalog` 无漂移；全量 `npm run adapt:smoke` 3924 次运行 0 flagged；`npm run e2e:studio` 1920/1920（0 失败）。验收以无头 Chromium 自动化门禁为准；APK/iOS 原生构建、CNIPA 官方检索与阶段 G 生态仍为后续项。
 
 ## [0.25.0] - 2026-12-21
 

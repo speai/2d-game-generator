@@ -106,6 +106,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'cards-24': { name: 'Number 24', tagline: 'Make 24 from four number cards', description: 'Use four number cards and arithmetic to make 24; hints and five guaranteed puzzles.' },
   'quiz-cards': { name: 'Knowledge Cards', tagline: 'Flip, recall, then take the quiz', description: 'Three original eight-card decks: flip-and-recall study plus a four-choice quiz.' },
   'quiz-typing': { name: 'Typing Practice', tagline: 'Type along in English or Chinese', description: 'Type five original prompts in English or Chinese; words, sentences or mixed mode.' },
+  'quiz-chain': { name: 'Idiom Chain', tagline: 'Match endings, chain idioms', description: 'Pick the idiom starting with the last character across 8 steps and three original chains.' },
+  'word-search': { name: 'Word Search', tagline: 'Trace letters, find eight words', description: 'Find eight words by tracing adjacent letters in straight lines across three decks.' },
+  'word-cross': { name: 'Mini Crossword', tagline: 'Read clues, fill crossing words', description: 'Fill a 4x4 mini crossword from clues and letter banks across three decks and two levels.' },
+  'quiz-hanzi': { name: 'Hanzi Spot', tagline: 'Spot odd hanzi, build characters', description: 'Spot the odd character or pick the right part across eight rounds in three original decks.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -384,6 +388,16 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   句子: 'Sentences',
   混合: 'Mixed',
   中文: 'Chinese',
+  顺遂: 'Success',
+  四时: 'Seasons',
+  和乐: 'Harmony',
+  自然风物: 'Nature',
+  生活器物: 'Everyday',
+  动物草木: 'Animals & Plants',
+  晨间风景: 'Morning',
+  形近字: 'Look-alikes',
+  偏旁组字: 'Radicals',
+  综合练习: 'Mixed',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

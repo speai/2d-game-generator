@@ -1,0 +1,20 @@
+{
+  "id": "word-search",
+  "name": "找词拼图",
+  "tagline": "直线连选拼词语 · 三套词表 · 8×8 / 10×10 字格",
+  "description": "三套原创双字词表，在 8×8 或 10×10 字格中按直线连选相邻格拼出词语，正向反向都算数；8 个词全部找齐即过关，卡住可用提示。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "deck": "nature",
+    "size": 8
+  }
+}

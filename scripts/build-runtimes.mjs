@@ -102,6 +102,10 @@ const TEMPLATES = [
   { app: 'apps/cards-24', out: 'apps/studio/public/runtimes/cards-24.js' },
   { app: 'apps/quiz-cards', out: 'apps/studio/public/runtimes/quiz-cards.js' },
   { app: 'apps/quiz-typing', out: 'apps/studio/public/runtimes/quiz-typing.js' },
+  { app: 'apps/quiz-chain', out: 'apps/studio/public/runtimes/quiz-chain.js' },
+  { app: 'apps/word-search', out: 'apps/studio/public/runtimes/word-search.js' },
+  { app: 'apps/word-cross', out: 'apps/studio/public/runtimes/word-cross.js' },
+  { app: 'apps/quiz-hanzi', out: 'apps/studio/public/runtimes/quiz-hanzi.js' },
 ];
 
 const viteBin = [

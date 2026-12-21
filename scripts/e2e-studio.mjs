@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 87 template cards, category filter, search, share-link encode/restore,
-//          then walk 87 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 91 template cards, category filter, search, share-link encode/restore,
+//          then walk 91 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -1193,6 +1193,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     skin: 'midnight',
     theme: 'midnight',
     name: '午夜打字',
+  },
+  {
+    id: 'quiz-chain',
+    chip: '成语接龙',
+    defCfg: '"game":{"deck":"success","time":60}',
+    tweaks: [
+      ['deck', 'seasons'],
+      ['time', '90'],
+    ],
+    cfg: '"game":{"deck":"seasons","time":90}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱花接龙',
+  },
+  {
+    id: 'word-search',
+    chip: '找词拼图',
+    defCfg: '"game":{"deck":"nature","size":8}',
+    tweaks: [
+      ['deck', 'life'],
+      ['size', '10'],
+    ],
+    cfg: '"game":{"deck":"life","size":10}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷找词',
+  },
+  {
+    id: 'word-cross',
+    chip: '填字游戏',
+    defCfg: '"game":{"deck":"scenery","difficulty":"easy"}',
+    tweaks: [
+      ['deck', 'daily'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"deck":"daily","difficulty":"hard"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '炉火填字',
+  },
+  {
+    id: 'quiz-hanzi',
+    chip: '汉字找茬',
+    defCfg: '"game":{"deck":"similar","difficulty":"easy"}',
+    tweaks: [
+      ['deck', 'mixed'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"deck":"mixed","difficulty":"hard"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜找茬',
   },];
 
 async function main() {
@@ -1348,12 +1400,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing'];
-  check('87 template cards online', init.tplCards === 87, String(init.tplCards));
-  check('template ids include all 87', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi'];
+  check('91 template cards online', init.tplCards === 91, String(init.tplCards));
+  check('template ids include all 91', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('85 generic art tiles with glyphs', init.genericArt === 85 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打', JSON.stringify(init.glyphs));
+  check('89 generic art tiles with glyphs', init.genericArt === 89 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1420,7 +1472,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 30, board: 6, quiz: 6, casual: 19, all: 87 };
+  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 30, board: 6, quiz: 10, casual: 19, all: 91 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1431,7 +1483,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (3/23/30/6/6/19/87)', catsOk);
+  check('picker: each category filters to the right templates (3/23/30/6/10/19/91)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1440,7 +1492,7 @@ async function main() {
   await setInput('#tpl-search', '成语');
   await sleep(120);
   let searchInfo = await evalJson(`({ n: document.querySelectorAll('.tpl[data-tpl]').length, ids: [...document.querySelectorAll('.tpl[data-tpl]')].map((e) => e.dataset.tpl), emptyHidden: document.querySelector('#tpl-empty').hidden })`);
-  check('picker: search 成语 → only idiom', searchInfo.n === 1 && searchInfo.ids[0] === 'idiom' && searchInfo.emptyHidden === true, JSON.stringify(searchInfo));
+  check('picker: search 成语 → idiom and quiz-chain', searchInfo.n === 2 && searchInfo.ids.includes('idiom') && searchInfo.ids.includes('quiz-chain') && searchInfo.emptyHidden === true, JSON.stringify(searchInfo));
   await setInput('#tpl-search', '推箱入位');
   await sleep(120);
   searchInfo = await evalJson(`({ n: document.querySelectorAll('.tpl[data-tpl]').length, ids: [...document.querySelectorAll('.tpl[data-tpl]')].map((e) => e.dataset.tpl) })`);
@@ -1452,7 +1504,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 87 cards', (await countCards()) === 87);
+  check('picker: clearing search restores 91 cards', (await countCards()) === 91);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1589,7 +1641,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 87,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 91,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -8963,6 +9015,498 @@ async function main() {
     console.log('  quiz-typing restart:', JSON.stringify({ status: again.status, best: again.best, round: again.round, prompt: (again.prompt ?? '').slice(0, 8) + '…' }));
     check('quiz-typing: modal restart starts a fresh five-sentence run and keeps the best score', again.modalOpen === '0' && again.status === 'playing' && again.lang === 'zh' && again.mode === 'sentences' && again.round === '0' && again.total === '5' && (again.prompt ?? '').length >= 6 && again.chars === Number(again.targetChars) && again.input === '' && again.inputValue === '' && again.typedChars === '0' && again.correctChars === '0' && again.keystrokes === '0' && again.mistakes === '0' && again.skipped === '0' && again.score === '0' && again.scoreHud === '0' && again.totalCorrectChars === '0' && again.totalTargetChars === '0' && again.lastEvent === '' && again.lastLine === '' && again.lastPoints === '0' && again.lastSkipped === '0' && again.bestHud === String(expScore) && again.progressHud === '1/5' && again.roundTag === '第 1/5 句' && again.modeTag === '中文 · 句子' && again.accuracyHud === '100%' && again.statusText === '照着上方文字输入，标点与大小写需一致' && again.feedback === '逐字对照上方文字，输入正确会自动变绿' && again.inputDisabled === false && again.skipDisabled === false && again.correctSpans === 0 && again.wrongSpans === 0, JSON.stringify(again));
   }
+  // ---------- 86. quiz-chain ----------
+  {
+    const f = exp['quiz-chain'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'quiz-chain');
+    const qchSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const optEls = [...document.querySelectorAll('#choices .qch-opt')];
+      return {
+        status: s?.dataset.status, deck: s?.dataset.deck, time: s?.dataset.time, round: s?.dataset.round, total: s?.dataset.total,
+        currentIdiom: s?.dataset.currentIdiom, answerIdiom: s?.dataset.answerIdiom, choicesRaw: s?.dataset.choices,
+        choices: (s?.dataset.choices ?? '').split('|').filter(Boolean), wrongChoices: s?.dataset.wrongChoices,
+        score: s?.dataset.score, streak: s?.dataset.streak, bestStreak: s?.dataset.bestStreak, correct: s?.dataset.correct,
+        wrong: s?.dataset.wrong, lastEvent: s?.dataset.lastEvent, lastPicked: s?.dataset.lastPicked, lastCorrect: s?.dataset.lastCorrect,
+        lastAnswer: s?.dataset.lastAnswer, lastPoints: s?.dataset.lastPoints, endedReason: s?.dataset.endedReason, modalOpen: s?.dataset.modalOpen,
+        timeHud: document.querySelector('#time')?.textContent, scoreHud: document.querySelector('#score')?.textContent,
+        streakHud: document.querySelector('#streak')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, stepCount: document.querySelector('#step-count')?.textContent,
+        deckTag: document.querySelector('#deck-tag')?.textContent, currentText: document.querySelector('#current-idiom')?.textContent,
+        lastChar: document.querySelector('#last-char')?.textContent, feedback: document.querySelector('#feedback')?.textContent,
+        chain: [...document.querySelectorAll('#chain .qch-chain__word')].map((e) => e.textContent).join('→'),
+        opts: optEls.map((e) => ({ index: Number(e.dataset.index), word: e.dataset.word, disabled: e.disabled, wrong: e.classList.contains('is-wrong') })),
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent, title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent, modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+        resetDisabled: document.querySelector('#btn-reset')?.disabled,
+      };
+    })()`);
+    const b = await qchSnap();
+    console.log('  quiz-chain boot:', JSON.stringify({ ...b, choices: b.choices.length }));
+    check('quiz-chain: sakura/seasons/90 boots with matching-char choices', b.status === 'playing' && b.deck === 'seasons' && b.time === '90' && b.round === '0' && b.total === '8' && b.currentIdiom === '春暖花开' && b.answerIdiom === '开天辟地' && b.choices.length === 4 && b.choices.filter((w) => w.startsWith('开')).length === 1 && b.opts.length === 4 && b.opts.every((o) => !o.disabled && !o.wrong) && b.wrongChoices === '' && b.score === '0' && b.bestStreak === '0' && b.correct === '0' && b.wrong === '0' && b.lastEvent === '' && b.modalOpen === '0', JSON.stringify(b));
+    check('quiz-chain: HUD shows deck/time, step 1/8, current idiom and last char', Number(b.timeHud) >= 88 && Number(b.timeHud) <= 90 && b.scoreHud === '0' && b.streakHud === '0' && b.bestHud === '0' && b.stepCount === '第 1/8 步' && b.deckTag === '四时 · 90 秒' && b.currentText === '春暖花开' && b.lastChar === '开' && b.chain === '春暖花开' && b.statusText === '选出能接上末字的成语' && b.feedback === '读一读当前成语的最后一个字，再接下一句' && b.resetDisabled === false, JSON.stringify({ timeHud: b.timeHud, stepCount: b.stepCount, deckTag: b.deckTag, lastChar: b.lastChar, chain: b.chain }));
+    await shoot('b6-quiz-chain-01.png');
+
+    await click('#btn-reset');
+    await sleep(90);
+    const reset = await qchSnap();
+    check('quiz-chain: reset keeps idiom queue, clears progress and restarts timer', reset.status === 'playing' && reset.round === '0' && reset.currentIdiom === '春暖花开' && reset.lastEvent === 'reset' && reset.score === '0' && reset.wrong === '0' && reset.wrongChoices === '' && reset.statusText === '已重开本局' && reset.feedback === '已重开本局' && Number(reset.timeHud) >= 88 && reset.modalOpen === '0', JSON.stringify({ round: reset.round, timeHud: reset.timeHud, lastEvent: reset.lastEvent }));
+
+    const wrongIdx = b.choices.findIndex((w) => w !== b.answerIdiom);
+    const wrongWord = b.choices[wrongIdx];
+    await click(`#choices .qch-opt[data-index="${wrongIdx}"]`);
+    await sleep(70);
+    const wr = await qchSnap();
+    console.log('  quiz-chain wrong pick:', JSON.stringify({ wrongIdx, wrongWord, round: wr.round, wrong: wr.wrong, lastEvent: wr.lastEvent }));
+    check('quiz-chain: a mismatching idiom is excluded and breaks the streak without advancing', wr.round === '0' && wr.score === '0' && wr.streak === '0' && wr.wrong === '1' && wr.correct === '0' && wr.lastEvent === 'wrong' && wr.lastPicked === wrongWord && wr.lastCorrect === '0' && wr.lastAnswer === '开天辟地' && wr.lastPoints === '0' && wr.wrongChoices === String(wrongIdx) && wr.opts[wrongIdx]?.disabled === true && wr.opts[wrongIdx]?.wrong === true && wr.opts.filter((o) => o.disabled).length === 1 && wr.statusText === '这个成语接不上，再想想' && wr.feedback === `✗「${wrongWord}」接不上 · 再选一个` && wr.modalOpen === '0', JSON.stringify(wr));
+    await shoot('b6-quiz-chain-02-wrong.png');
+
+    await click('#choices .qch-opt[data-word="开天辟地"]');
+    await sleep(90);
+    const c1 = await qchSnap();
+    console.log('  quiz-chain step 1 correct:', JSON.stringify({ round: c1.round, score: c1.score, streak: c1.streak, next: c1.answerIdiom }));
+    check('quiz-chain: correct pick scores 50, advances to 开天辟地 and resets wrong options', c1.status === 'playing' && c1.round === '1' && c1.score === '50' && c1.scoreHud === '50' && c1.streak === '1' && c1.streakHud === '1' && c1.bestStreak === '1' && c1.correct === '1' && c1.wrong === '1' && c1.lastEvent === 'correct' && c1.lastPicked === '开天辟地' && c1.lastCorrect === '1' && c1.lastAnswer === '开天辟地' && c1.lastPoints === '50' && c1.wrongChoices === '' && c1.currentIdiom === '开天辟地' && c1.currentText === '开天辟地' && c1.lastChar === '地' && c1.answerIdiom === '地久天长' && c1.stepCount === '第 2/8 步' && c1.chain === '春暖花开→开天辟地' && c1.statusText === '接对了！+50 分' && c1.feedback === '✓ 开天辟地 · +50 分' && c1.choices.length === 4 && c1.choices.filter((w) => w.startsWith('地')).length === 1 && c1.choices.includes('地久天长') && c1.opts.every((o) => !o.disabled && !o.wrong) && c1.modalOpen === '0', JSON.stringify({ round: c1.round, score: c1.score, answerIdiom: c1.answerIdiom, chain: c1.chain }));
+    await shoot('b6-quiz-chain-03-progress.png');
+
+    let expectedScore = 50;
+    let cur = c1;
+    for (let i = 2; i <= 8; i++) {
+      const answer = cur.answerIdiom;
+      const points = Math.round(50 * (1 + (i - 1) * 0.1));
+      const mult = Math.round((1 + (i - 1) * 0.1) * 100) / 100;
+      await click(`#choices .qch-opt[data-word="${answer}"]`);
+      await sleep(70);
+      expectedScore += points;
+      cur = await qchSnap();
+      if (i < 8) {
+        const combo = i >= 2 ? ` · 连击 ${i}` : '';
+        check(`quiz-chain: step ${i} pick ${answer} scores ${points} and advances`, cur.status === 'playing' && cur.round === String(i) && cur.score === String(expectedScore) && cur.scoreHud === String(expectedScore) && cur.streak === String(i) && cur.streakHud === String(i) && cur.bestStreak === String(i) && cur.correct === String(i) && cur.wrong === '1' && cur.lastEvent === 'correct' && cur.lastPicked === answer && cur.lastCorrect === '1' && cur.lastPoints === String(points) && cur.statusText === `接对了！+${points} 分${combo}` && cur.feedback === `✓ ${answer} · +${points} 分 · 连击 ×${mult}` && cur.choices.length === 4 && cur.choices.filter((w) => w.startsWith(Array.from(answer).slice(-1)[0])).length === 1 && cur.modalOpen === '0', JSON.stringify({ i, answer, points, score: cur.score, next: cur.answerIdiom }));
+      }
+    }
+    const over = cur;
+    console.log('  quiz-chain over:', JSON.stringify({ score: over.score, streak: over.streak, title: over.title, text: over.text }));
+    check('quiz-chain: all 8 steps complete with 540 points and CHAIN COMPLETE modal', over.status === 'done' && over.endedReason === 'complete' && over.round === '8' && over.score === '540' && over.scoreHud === '540' && over.bestHud === '540' && over.streak === '8' && over.bestStreak === '8' && over.correct === '8' && over.wrong === '1' && over.lastEvent === 'correct' && over.lastPicked === '壮志凌云' && over.lastCorrect === '1' && over.lastAnswer === '壮志凌云' && over.lastPoints === '85' && over.currentIdiom === '' && over.answerIdiom === '' && over.choices.length === 0 && over.opts.length === 0 && over.stepCount === '第 8/8 步' && over.deckTag === '四时 · 90 秒' && over.statusText === '接龙完成！接对 8/8 步 · 得分 540' && over.feedback === '✓ 壮志凌云 · +85 分 · 连击 ×1.7' && over.modalOpen === '1' && over.eyebrow === 'CHAIN COMPLETE' && over.title === '接龙完成！' && over.text.includes('四时 · 90 秒 · 接对 8/8 步 · 最高连击 ×8 · 用时') && over.text.endsWith('· 新纪录！') && over.modalScore === '540' && over.modalBest === '540' && over.resetDisabled === false, JSON.stringify(over));
+    const savedKeys = await evalJson(`Object.keys(localStorage)`);
+    check('quiz-chain: best score saved under seasons/90', savedKeys.some((k) => k.includes('quiz-chain:best:seasons:90')), JSON.stringify(savedKeys));
+    await shoot('b6-quiz-chain-04-over.png');
+
+    await click('#modal-restart');
+    await sleep(200);
+    const again = await qchSnap();
+    console.log('  quiz-chain restart:', JSON.stringify({ status: again.status, best: again.bestHud, timeHud: again.timeHud }));
+    check('quiz-chain: modal restart starts a fresh 8-step run and keeps best score', again.modalOpen === '0' && again.status === 'playing' && again.deck === 'seasons' && again.time === '90' && again.round === '0' && again.currentIdiom === '春暖花开' && again.answerIdiom === '开天辟地' && again.choices.length === 4 && again.lastEvent === '' && again.score === '0' && again.scoreHud === '0' && again.wrong === '0' && again.correct === '0' && again.streak === '0' && again.bestStreak === '0' && again.bestHud === '540' && again.stepCount === '第 1/8 步' && again.statusText === '选出能接上末字的成语' && again.feedback === '读一读当前成语的最后一个字，再接下一句' && again.opts.every((o) => !o.disabled && !o.wrong), JSON.stringify(again));
+  }
+
+  // ---------- 87. word-search ----------
+  {
+    const f = exp['word-search'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'word-search');
+    const wsSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const cellEls = [...document.querySelectorAll('#board .ws-cell')];
+      const wordEls = [...document.querySelectorAll('#word-list .ws-word')];
+      return {
+        status: s?.dataset.status, deck: s?.dataset.deck, size: s?.dataset.size, total: s?.dataset.total, found: s?.dataset.found,
+        unfound: s?.dataset.unfound, selected: s?.dataset.selected, selectedText: s?.dataset.selectedText, placements: s?.dataset.placements,
+        grid: s?.dataset.grid, hintWord: s?.dataset.hintWord, hintCells: s?.dataset.hintCells, hints: s?.dataset.hints,
+        score: s?.dataset.score, streak: s?.dataset.streak, bestStreak: s?.dataset.bestStreak, misses: s?.dataset.misses,
+        lastEvent: s?.dataset.lastEvent, lastWord: s?.dataset.lastWord, lastPoints: s?.dataset.lastPoints, lastReason: s?.dataset.lastReason,
+        lastCell: s?.dataset.lastCell, endedReason: s?.dataset.endedReason, modalOpen: s?.dataset.modalOpen,
+        progressHud: document.querySelector('#progress')?.textContent, scoreHud: document.querySelector('#score')?.textContent,
+        streakHud: document.querySelector('#streak')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, foundCountHud: document.querySelector('#found-count')?.textContent,
+        deckTag: document.querySelector('#deck-tag')?.textContent, feedback: document.querySelector('#feedback')?.textContent,
+        selectionText: document.querySelector('#selection')?.textContent,
+        cellCount: cellEls.length, foundCells: cellEls.filter((e) => e.classList.contains('is-found')).length,
+        hintCellsCount: cellEls.filter((e) => e.classList.contains('is-hint')).length,
+        selectedCells: cellEls.filter((e) => e.classList.contains('is-selected')).length,
+        disabledCells: cellEls.filter((e) => e.disabled).length,
+        words: wordEls.map((e) => ({ word: e.dataset.word, found: e.classList.contains('is-found'), hint: e.classList.contains('is-hint'), mark: e.querySelector('.ws-word__mark')?.textContent })),
+        hintDisabled: document.querySelector('#btn-hint')?.disabled, clearDisabled: document.querySelector('#btn-clear')?.disabled,
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent, title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent, modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+      };
+    })()`);
+    const parsePlacements = (raw) => Object.fromEntries(String(raw || '').split('|').filter(Boolean).map((seg) => {
+      const idx = seg.indexOf(':');
+      return [seg.slice(0, idx), seg.slice(idx + 1).split(';').filter(Boolean)];
+    }));
+    const b = await wsSnap();
+    const pl = parsePlacements(b.placements);
+    const gridRows = b.grid.split('/');
+    console.log('  word-search boot:', JSON.stringify({ deck: b.deck, size: b.size, cells: b.cellCount, words: Object.keys(pl), grid: b.grid }));
+    check('word-search: mint/life/10x10 boots with 100 cells and 8 original words', b.status === 'playing' && b.deck === 'life' && b.size === '10' && b.total === '8' && b.cellCount === 100 && b.found === '' && b.foundCells === 0 && b.unfound === '清晨|书架|茶香|灯火|纸笔|门窗|桌椅|碗筷' && Object.keys(pl).join('|') === '清晨|书架|茶香|灯火|纸笔|门窗|桌椅|碗筷' && Object.values(pl).every((keys) => keys.length === 2) && gridRows.length === 10 && gridRows.every((row) => Array.from(row).length === 10) && b.selected === '' && b.selectedText === '' && b.hintWord === '' && b.hintCells === '' && b.hints === '0' && b.score === '0' && b.bestStreak === '0' && b.misses === '0' && b.lastEvent === '' && b.endedReason === '' && b.modalOpen === '0', JSON.stringify({ deck: b.deck, size: b.size, cellCount: b.cellCount, unfound: b.unfound, placements: b.placements }));
+    check('word-search: HUD shows 0/8 progress, deck tag, empty selection and hint enabled', b.progressHud === '0/8' && b.scoreHud === '0' && b.streakHud === '0' && b.bestHud === '0' && b.foundCountHud === '0/8 已找' && b.deckTag === '生活器物 · 10×10' && b.selectionText === '已选：—' && b.statusText === '按直线依次点选相邻的字，拼出词表里的词语' && b.feedback === '从一个字开始，沿横、竖或斜线连选相邻字' && b.words.length === 8 && b.words.every((w) => !w.found && !w.hint && w.mark === '·') && b.hintDisabled === false && b.clearDisabled === true && b.foundCells === 0 && b.hintCellsCount === 0 && b.selectedCells === 0 && b.disabledCells === 0, JSON.stringify(b));
+    await shoot('b6-word-search-01.png');
+
+    await click('#btn-reset');
+    await sleep(80);
+    const reset = await wsSnap();
+    check('word-search: reset keeps the same grid and clears selection/hints/progress', reset.status === 'playing' && reset.grid === b.grid && reset.placements === b.placements && reset.lastEvent === 'reset' && reset.found === '' && reset.selected === '' && reset.hints === '0' && reset.score === '0' && reset.misses === '0' && reset.progressHud === '0/8' && reset.statusText === '已重开本局' && reset.feedback === '已重开本局' && reset.selectionText === '已选：—' && reset.clearDisabled === true && reset.hintDisabled === false && reset.modalOpen === '0', JSON.stringify({ lastEvent: reset.lastEvent, gridSame: reset.grid === b.grid }));
+
+    await click('#btn-hint');
+    await sleep(70);
+    const hint = await wsSnap();
+    const firstWord = b.unfound.split('|')[0];
+    const firstKeys = pl[firstWord];
+    console.log('  word-search hint:', JSON.stringify({ word: hint.hintWord, cells: hint.hintCells }));
+    check('word-search: hint highlights the first two cells of the next word', hint.hintWord === firstWord && hint.hintCells === firstKeys.slice(0, 2).join(';') && hint.hints === '1' && hint.lastEvent === 'hint' && hint.lastWord === firstWord && hint.hintCellsCount === 2 && hint.selected === '' && hint.score === '0' && hint.statusText === `提示：「${firstWord}」的开头两格已点亮` && hint.feedback === `提示：把「${firstWord}」的开头两格连起来` && hint.words.find((w) => w.word === firstWord)?.hint === true && hint.clearDisabled === true && hint.hintDisabled === false, JSON.stringify({ hintWord: hint.hintWord, hintCells: hint.hintCells, hintCellsCount: hint.hintCellsCount }));
+    await shoot('b6-word-search-02-hint.png');
+
+    await click(`#board .ws-cell[data-key="${firstKeys[0]}"]`);
+    await sleep(50);
+    const sel1 = await wsSnap();
+    check('word-search: tapping a cell starts a selection and enables clear', sel1.selected === firstKeys[0] && sel1.selectedText === Array.from(firstWord)[0] && sel1.selectionText === `已选：${Array.from(firstWord)[0]}` && sel1.selectedCells === 1 && sel1.lastEvent === 'select' && sel1.lastCell === firstKeys[0] && sel1.clearDisabled === false && sel1.score === '0', JSON.stringify({ selected: sel1.selected, selectedText: sel1.selectedText, selectionText: sel1.selectionText }));
+    await click('#btn-clear');
+    await sleep(50);
+    const cleared = await wsSnap();
+    check('word-search: clear empties the selection but keeps the hint highlight', cleared.selected === '' && cleared.selectedText === '' && cleared.selectionText === '已选：—' && cleared.selectedCells === 0 && cleared.lastEvent === 'clear' && cleared.statusText === '已清空选择' && cleared.feedback === '已清空，重新选字' && cleared.clearDisabled === true && cleared.hintCellsCount === 2 && cleared.hintWord === firstWord, JSON.stringify({ selected: cleared.selected, lastEvent: cleared.lastEvent }));
+
+    // find a non-collinear / non-word adjacent pair for a miss
+    const rows = gridRows.map((row) => Array.from(row));
+    const remainingWords = b.unfound.split('|');
+    const isPrefixAny = (s) => remainingWords.some((w) => w.startsWith(s) || Array.from(w).reverse().join('').startsWith(s));
+    let missPair = null;
+    for (let r = 0; r < rows.length && !missPair; r++) {
+      for (let c = 0; c < rows[r].length && !missPair; c++) {
+        for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1], [0, -1], [-1, 0], [-1, 1], [-1, -1]]) {
+          const r2 = r + dr;
+          const c2 = c + dc;
+          if (r2 < 0 || r2 >= rows.length || c2 < 0 || c2 >= rows[r].length) continue;
+          const pair = rows[r][c] + rows[r2][c2];
+          const rev = rows[r2][c2] + rows[r][c];
+          if (!isPrefixAny(pair) && !isPrefixAny(rev)) {
+            missPair = [`${r},${c}`, `${r2},${c2}`];
+            break;
+          }
+        }
+      }
+    }
+    if (!missPair) throw new Error('word-search: no non-word pair found for miss test');
+    await click(`#board .ws-cell[data-key="${missPair[0]}"]`);
+    await sleep(30);
+    await click(`#board .ws-cell[data-key="${missPair[1]}"]`);
+    await sleep(60);
+    const miss = await wsSnap();
+    console.log('  word-search miss:', JSON.stringify({ missPair, misses: miss.misses, reason: miss.lastReason }));
+    check('word-search: a non-word pair clears selection and counts one miss', miss.lastEvent === 'miss' && miss.lastReason === 'not-word' && miss.misses === '1' && miss.streak === '0' && miss.selected === '' && miss.selectedText === '' && miss.selectedCells === 0 && miss.score === '0' && miss.statusText === '这样连不成词表中的词' && miss.feedback === '✗ 不是词表里的词 · 已清空选择' && miss.clearDisabled === true && miss.hintCellsCount === 2, JSON.stringify(miss));
+
+    await click(`#board .ws-cell[data-key="${firstKeys[0]}"]`);
+    await sleep(35);
+    const part = await wsSnap();
+    check('word-search: first letter of 清晨 shows partial selection', part.selected === firstKeys[0] && part.selectedText === Array.from(firstWord)[0] && part.selectedCells === 1 && part.lastEvent === 'select', JSON.stringify({ selected: part.selected, text: part.selectedText }));
+    await click(`#board .ws-cell[data-key="${firstKeys[1]}"]`);
+    await sleep(80);
+    const f1 = await wsSnap();
+    console.log('  word-search found 1:', JSON.stringify({ found: f1.found, score: f1.score, hintWord: f1.hintWord }));
+    check('word-search: completes 清晨 for 100, clears its hint and advances 1/8', f1.status === 'playing' && f1.found === firstWord && f1.unfound === '书架|茶香|灯火|纸笔|门窗|桌椅|碗筷' && f1.score === '100' && f1.scoreHud === '100' && f1.streak === '1' && f1.streakHud === '1' && f1.bestStreak === '1' && f1.lastEvent === 'found' && f1.lastWord === firstWord && f1.lastPoints === '100' && f1.lastReason === '' && f1.selected === '' && f1.selectedText === '' && f1.hintWord === '' && f1.hintCells === '' && f1.hintCellsCount === 0 && f1.hints === '1' && f1.misses === '1' && f1.progressHud === '1/8' && f1.foundCountHud === '1/8 已找' && f1.foundCells === 2 && f1.words.find((w) => w.word === firstWord)?.found === true && f1.words.find((w) => w.word === firstWord)?.mark === '✓' && f1.statusText === `找到「${firstWord}」！+100 分` && f1.feedback === `✓ ${firstWord} · +100 分 · 还剩 7 个词` && f1.clearDisabled === true && f1.modalOpen === '0', JSON.stringify({ found: f1.found, score: f1.score, text: f1.statusText }));
+    await shoot('b6-word-search-03-found.png');
+
+    const revWord = f1.unfound.split('|')[0];
+    const revKeys = [...pl[revWord]].reverse();
+    await click(`#board .ws-cell[data-key="${revKeys[0]}"]`);
+    await sleep(35);
+    const revPart = await wsSnap();
+    check('word-search: reversed tracing starts with the last letter', revPart.selected === revKeys[0] && revPart.selectedText === Array.from(revWord).slice(-1)[0] && revPart.selectedCells === 1 && revPart.lastEvent === 'select', JSON.stringify({ revWord, selected: revPart.selectedText }));
+    await click(`#board .ws-cell[data-key="${revKeys[1]}"]`);
+    await sleep(80);
+    const f2 = await wsSnap();
+    console.log('  word-search found reverse:', JSON.stringify({ word: f2.lastWord, score: f2.score, streak: f2.streak }));
+    check('word-search: reversed word 书架 is accepted for 110 with streak 2', f2.status === 'playing' && f2.found === `${firstWord}|${revWord}` && f2.score === '210' && f2.scoreHud === '210' && f2.streak === '2' && f2.streakHud === '2' && f2.bestStreak === '2' && f2.lastEvent === 'found' && f2.lastWord === revWord && f2.lastPoints === '110' && f2.progressHud === '2/8' && f2.foundCountHud === '2/8 已找' && f2.statusText === `找到「${revWord}」！+110 分 · 连击 2` && f2.feedback === `✓ ${revWord} · +110 分 · 连击 ×1.1 · 还剩 6 个词` && f2.selected === '' && f2.misses === '1' && f2.hints === '1' && f2.modalOpen === '0', JSON.stringify({ found: f2.found, score: f2.score, streak: f2.streak }));
+
+    const restWords = f2.unfound.split('|');
+    let expectedScore = 210;
+    let cur = f2;
+    for (let k = 0; k < restWords.length; k++) {
+      const word = restWords[k];
+      const cells = pl[word];
+      const streakNow = k + 3;
+      const points = Math.round(100 * (1 + (streakNow - 1) * 0.1));
+      await click(`#board .ws-cell[data-key="${cells[0]}"]`);
+      await sleep(35);
+      await click(`#board .ws-cell[data-key="${cells[1]}"]`);
+      await sleep(80);
+      expectedScore += points;
+      cur = await wsSnap();
+      if (k < restWords.length - 1) {
+        check(`word-search: word ${k + 3}/8 ${word} scores ${points} with streak ${streakNow}`, cur.status === 'playing' && cur.found.endsWith(word) && cur.score === String(expectedScore) && cur.scoreHud === String(expectedScore) && cur.streak === String(streakNow) && cur.streakHud === String(streakNow) && cur.bestStreak === String(streakNow) && cur.lastWord === word && cur.lastPoints === String(points) && cur.lastEvent === 'found' && cur.progressHud === `${k + 3}/8` && cur.foundCountHud === `${k + 3}/8 已找` && cur.statusText === `找到「${word}」！+${points} 分 · 连击 ${streakNow}` && cur.feedback === `✓ ${word} · +${points} 分 · 连击 ×${Math.round((1 + (streakNow - 1) * 0.1) * 100) / 100} · 还剩 ${restWords.length - k - 1} 个词` && cur.modalOpen === '0', JSON.stringify({ k, word, score: cur.score, streak: cur.streak }));
+      }
+    }
+    const over = cur;
+    console.log('  word-search over:', JSON.stringify({ score: over.score, found: over.found, title: over.title }));
+    check('word-search: finding all eight words opens ALL WORDS FOUND with 1080 points', over.status === 'done' && over.endedReason === 'complete' && over.found === '清晨|书架|茶香|灯火|纸笔|门窗|桌椅|碗筷' && over.unfound === '' && over.score === '1080' && over.scoreHud === '1080' && over.bestHud === '1080' && over.streak === '8' && over.streakHud === '8' && over.bestStreak === '8' && over.lastEvent === 'found' && over.lastWord === '碗筷' && over.lastPoints === '170' && over.selected === '' && over.progressHud === '8/8' && over.foundCountHud === '8/8 已找' && over.hints === '1' && over.misses === '1' && over.hintWord === '' && over.hintCellsCount === 0 && over.statusText === '全部找到！共 8 个词 · 得分 1080' && over.feedback === '8 个词全部找齐，漂亮！' && over.modalOpen === '1' && over.eyebrow === 'ALL WORDS FOUND' && over.title === '全部找到，新纪录！' && over.text === '生活器物 · 10×10 · 找到 8 个词 · 最高连击 ×8 · 提示 1 次 · 失误 1 次 · 得分 1080 · 新纪录！' && over.modalScore === '1080' && over.modalBest === '1080' && over.disabledCells === 100 && over.hintDisabled === true && over.clearDisabled === true && over.words.every((w) => w.found && w.mark === '✓'), JSON.stringify({ status: over.status, score: over.score, found: over.found, title: over.title, text: over.text }));
+    const wsKeysSaved = await evalJson(`Object.keys(localStorage)`);
+    check('word-search: best score saved under life/10', wsKeysSaved.some((k) => k.includes('word-search:best:life:10')), JSON.stringify(wsKeysSaved));
+    await shoot('b6-word-search-04-over.png');
+
+    await click('#modal-restart');
+    await sleep(150);
+    const again = await wsSnap();
+    console.log('  word-search restart:', JSON.stringify({ status: again.status, best: again.bestHud, gridChanged: again.grid !== b.grid }));
+    check('word-search: modal restart deals a fresh grid and keeps best score', again.modalOpen === '0' && again.status === 'playing' && again.deck === 'life' && again.size === '10' && again.cellCount === 100 && again.found === '' && again.unfound === '清晨|书架|茶香|灯火|纸笔|门窗|桌椅|碗筷' && again.score === '0' && again.scoreHud === '0' && again.bestHud === '1080' && again.streak === '0' && again.misses === '0' && again.hints === '0' && again.lastEvent === '' && again.progressHud === '0/8' && again.foundCountHud === '0/8 已找' && again.foundCells === 0 && again.disabledCells === 0 && again.clearDisabled === true && again.hintDisabled === false && again.selectionText === '已选：—' && again.grid !== b.grid, JSON.stringify({ status: again.status, best: again.bestHud, gridChanged: again.grid !== b.grid }));
+  }
+
+  // ---------- 88. word-cross ----------
+  {
+    const f = exp['word-cross'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'word-cross');
+    const wcSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const clueEls = [...document.querySelectorAll('#clues .wc-clue')];
+      const bankEls = [...document.querySelectorAll('#bank .wc-key')];
+      const cellEls = [...document.querySelectorAll('#cross-board .wc-cell:not(.is-block)')];
+      return {
+        status: s?.dataset.status, deck: s?.dataset.deck, difficulty: s?.dataset.difficulty, rows: s?.dataset.rows, cols: s?.dataset.cols,
+        activeEntry: s?.dataset.activeEntry, activePos: s?.dataset.activePos, activeWord: s?.dataset.activeWord, activeKey: s?.dataset.activeKey,
+        activeSolution: s?.dataset.activeSolution, completed: s?.dataset.completed, total: s?.dataset.total, locked: s?.dataset.locked,
+        filled: s?.dataset.filled, solution: s?.dataset.solution, score: s?.dataset.score, streak: s?.dataset.streak,
+        bestStreak: s?.dataset.bestStreak, misses: s?.dataset.misses, hints: s?.dataset.hints, lastEvent: s?.dataset.lastEvent,
+        lastWord: s?.dataset.lastWord, lastPoints: s?.dataset.lastPoints, lastPicked: s?.dataset.lastPicked, lastCorrect: s?.dataset.lastCorrect,
+        endedReason: s?.dataset.endedReason, modalOpen: s?.dataset.modalOpen,
+        progressHud: document.querySelector('#progress')?.textContent, scoreHud: document.querySelector('#score')?.textContent,
+        streakHud: document.querySelector('#streak')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, entryCountHud: document.querySelector('#entry-count')?.textContent,
+        deckTag: document.querySelector('#deck-tag')?.textContent, activeClue: document.querySelector('#active-clue')?.textContent,
+        feedback: document.querySelector('#feedback')?.textContent, activeClueIdx: document.querySelector('.wc-clue.is-active')?.dataset.entry ?? '',
+        activeCells: cellEls.length, blocks: document.querySelectorAll('#cross-board .wc-cell.is-block').length,
+        lockedCells: cellEls.filter((e) => e.classList.contains('is-locked')).length,
+        cellChars: Object.fromEntries(cellEls.map((e) => [e.dataset.key, e.textContent])),
+        clueCount: clueEls.length, clueDisabled: clueEls.filter((e) => e.disabled).length,
+        bankCount: bankEls.length, bankChars: bankEls.map((e) => e.dataset.char), bankDisabled: bankEls.filter((e) => e.disabled).length,
+        hintDisabled: document.querySelector('#btn-hint')?.disabled, eraseDisabled: document.querySelector('#btn-erase')?.disabled,
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent, title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent, modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+      };
+    })()`);
+    const b = await wcSnap();
+    console.log('  word-cross boot:', JSON.stringify({ deck: b.deck, difficulty: b.difficulty, activeWord: b.activeWord, bank: b.bankChars, solution: b.solution }));
+    check('word-cross: ember/daily/hard boots with 6-entry 4x4 board and empty fill', b.status === 'playing' && b.deck === 'daily' && b.difficulty === 'hard' && b.rows === '4' && b.cols === '4' && b.activeEntry === '0' && b.activePos === '0' && b.activeWord === '清晨' && b.activeKey === '0,0' && b.activeSolution === '清' && b.completed === '0' && b.total === '6' && b.locked === '000000' && b.filled === '' && b.solution === '清晨··/·风景·/··色彩/···霞' && b.score === '0' && b.bestStreak === '0' && b.misses === '0' && b.hints === '0' && b.lastEvent === '' && b.endedReason === '' && b.modalOpen === '0' && b.activeCells === 7 && b.blocks === 9 && b.lockedCells === 0, JSON.stringify(b));
+    check('word-cross: HUD, clue list, active clue and letter bank render', b.progressHud === '0/6' && b.scoreHud === '0' && b.streakHud === '0' && b.bestHud === '0' && b.entryCountHud === '0/6 词' && b.deckTag === '晨间风景 · 挑战' && b.activeClue === '当前线索 · 横向 2 字：天刚亮的时候' && b.statusText === '按线索选中词条，再点候选字库填入汉字' && b.feedback === '点线索或字格选中词条，再从候选字库点字填入' && b.clueCount === 6 && b.clueDisabled === 0 && b.activeClueIdx === '0' && b.bankCount === 10 && b.bankChars.includes('清') && b.bankChars.includes('晨') && b.bankChars.includes('风') && b.bankChars.includes('景') && b.bankChars.includes('色') && b.bankChars.includes('彩') && b.bankChars.includes('霞') && b.bankDisabled === 0 && b.hintDisabled === false && b.eraseDisabled === true && Object.values(b.cellChars).every((ch) => ch === ''), JSON.stringify({ clue: b.activeClue, bank: b.bankChars }));
+    await shoot('b6-word-cross-01.png');
+
+    await click('#btn-reset');
+    await sleep(80);
+    const reset = await wcSnap();
+    check('word-cross: reset restores empty board, same solution and first clue', reset.status === 'playing' && reset.solution === b.solution && reset.locked === '000000' && reset.filled === '' && reset.activeEntry === '0' && reset.activePos === '0' && reset.activeKey === '0,0' && reset.score === '0' && reset.misses === '0' && reset.hints === '0' && reset.lastEvent === 'reset' && reset.statusText === '已重开本局' && reset.feedback === '已重开本局' && reset.progressHud === '0/6' && reset.clueDisabled === 0 && reset.modalOpen === '0', JSON.stringify({ lastEvent: reset.lastEvent, locked: reset.locked }));
+
+    const wrongCh = b.bankChars.find((ch) => ch !== '清' && ch !== '晨');
+    await click(`#bank .wc-key[data-char="${wrongCh}"]`);
+    await sleep(60);
+    const fill1 = await wcSnap();
+    check('word-cross: picking a bank letter fills the active cell and moves to the next empty cell', fill1.lastEvent === 'fill' && fill1.activeEntry === '0' && fill1.activePos === '1' && fill1.activeKey === '0,1' && fill1.activeSolution === '晨' && fill1.lastPicked === wrongCh && fill1.filled === `0,0=${wrongCh}` && fill1.cellChars['0,0'] === wrongCh && fill1.lastPoints === '0' && fill1.lastCorrect === '' && fill1.score === '0' && fill1.statusText === '继续填满当前词条' && fill1.eraseDisabled === true && fill1.modalOpen === '0', JSON.stringify(fill1));
+    await click('#bank .wc-key[data-char="晨"]');
+    await sleep(70);
+    const wr = await wcSnap();
+    console.log('  word-cross wrong attempt:', JSON.stringify({ wrongCh, lastEvent: wr.lastEvent, misses: wr.misses, cleared: wr.filled }));
+    check('word-cross: a wrong word clears its editable cells, resets streak and counts a miss', wr.status === 'playing' && wr.activeEntry === '0' && wr.activePos === '0' && wr.activeKey === '0,0' && wr.activeSolution === '清' && wr.filled === '' && wr.cellChars['0,0'] === '' && wr.cellChars['0,1'] === '' && wr.misses === '1' && wr.streak === '0' && wr.score === '0' && wr.completed === '0' && wr.locked === '000000' && wr.lastEvent === 'word-wrong' && wr.lastWord === '清晨' && wr.lastPoints === '0' && wr.lastPicked === '晨' && wr.lastCorrect === '0' && wr.statusText === '这一词还不对，已清空可编辑格，再试试' && wr.feedback === '✗ 填错啦 · 已清空该词，再点候选字重试' && wr.eraseDisabled === true && wr.modalOpen === '0', JSON.stringify({ lastEvent: wr.lastEvent, misses: wr.misses, score: wr.score, status: wr.statusText }));
+
+    await click('#bank .wc-key[data-char="清"]');
+    await sleep(50);
+    const fill2 = await wcSnap();
+    check('word-cross: filling 清 again sets cell (0,0) and advances', fill2.lastEvent === 'fill' && fill2.filled === '0,0=清' && fill2.cellChars['0,0'] === '清' && fill2.activePos === '1' && fill2.lastPicked === '清' && fill2.eraseDisabled === true, JSON.stringify(fill2));
+    await click('#cross-board .wc-cell[data-key="0,0"]');
+    await sleep(50);
+    const selCell = await wcSnap();
+    check('word-cross: tapping a filled board cell selects that position and enables erase', selCell.lastEvent === 'select' && selCell.activeEntry === '0' && selCell.activePos === '0' && selCell.activeKey === '0,0' && selCell.eraseDisabled === false && selCell.statusText === '按线索选中词条，再点候选字库填入汉字', JSON.stringify({ entry: selCell.activeEntry, pos: selCell.activePos, eraseDisabled: selCell.eraseDisabled }));
+    await click('#btn-erase');
+    await sleep(60);
+    const erased = await wcSnap();
+    check('word-cross: erase removes the active editable letter', erased.lastEvent === 'erase' && erased.filled === '' && erased.cellChars['0,0'] === '' && erased.activeEntry === '0' && erased.activePos === '0' && erased.lastCorrect === '' && erased.lastPoints === '0' && erased.statusText === '已擦除这个字' && erased.feedback === '已擦除 · 重新选一个字' && erased.eraseDisabled === true && erased.modalOpen === '0', JSON.stringify({ filled: erased.filled, lastEvent: erased.lastEvent }));
+
+    await click('#bank .wc-key[data-char="清"]');
+    await sleep(45);
+    await click('#bank .wc-key[data-char="晨"]');
+    await sleep(80);
+    const w1 = await wcSnap();
+    console.log('  word-cross 清晨 solved:', JSON.stringify({ locked: w1.locked, score: w1.score, next: w1.activeWord, nextPos: w1.activePos }));
+    check('word-cross: completing 清晨 scores 100, locks its cells and advances to 晨风', w1.status === 'playing' && w1.locked === '100000' && w1.completed === '1' && w1.score === '100' && w1.scoreHud === '100' && w1.streak === '1' && w1.bestStreak === '1' && w1.lastEvent === 'word-correct' && w1.lastWord === '清晨' && w1.lastPoints === '100' && w1.lastPicked === '晨' && w1.lastCorrect === '1' && w1.filled === '0,0=清;0,1=晨' && w1.activeEntry === '1' && w1.activePos === '1' && w1.activeWord === '晨风' && w1.activeKey === '1,1' && w1.activeSolution === '风' && w1.lockedCells === 2 && w1.clueDisabled === 1 && w1.activeClueIdx === '1' && w1.activeClue === '当前线索 · 纵向 2 字：早晨吹拂的风' && w1.progressHud === '1/6' && w1.entryCountHud === '1/6 词' && w1.statusText === '「清晨」填对了！+100 分' && w1.feedback === '✓ 清晨 · +100 分' && w1.modalOpen === '0', JSON.stringify({ score: w1.score, locked: w1.locked, next: w1.activeWord }));
+    await shoot('b6-word-cross-02-progress.png');
+
+    await click('#bank .wc-key[data-char="风"]');
+    await sleep(80);
+    const w2 = await wcSnap();
+    console.log('  word-cross 晨风 solved:', JSON.stringify({ locked: w2.locked, score: w2.score, next: w2.activeWord, nextKey: w2.activeKey }));
+    check('word-cross: 晨风 completes for 110 (streak 2) and advances to 风景', w2.status === 'playing' && w2.locked === '110000' && w2.completed === '2' && w2.score === '210' && w2.scoreHud === '210' && w2.streak === '2' && w2.bestStreak === '2' && w2.lastEvent === 'word-correct' && w2.lastWord === '晨风' && w2.lastPoints === '110' && w2.lastPicked === '风' && w2.lastCorrect === '1' && w2.filled === '0,0=清;0,1=晨;1,1=风' && w2.activeEntry === '2' && w2.activePos === '1' && w2.activeWord === '风景' && w2.activeKey === '1,2' && w2.activeSolution === '景' && w2.lockedCells === 3 && w2.clueDisabled === 2 && w2.activeClueIdx === '2' && w2.activeClue === '当前线索 · 横向 2 字：自然或人工形成的景观' && w2.progressHud === '2/6' && w2.entryCountHud === '2/6 词' && w2.statusText === '「晨风」填对了！+110 分' && w2.feedback === '✓ 晨风 · +110 分 · 连击 ×1.1' && w2.modalOpen === '0', JSON.stringify({ score: w2.score, locked: w2.locked, next: w2.activeWord }));
+
+    await click('#clues .wc-clue[data-entry="3"]');
+    await sleep(50);
+    const selClue = await wcSnap();
+    check('word-cross: tapping clue 4 selects 景色 and its first empty cell', selClue.lastEvent === 'select' && selClue.activeEntry === '3' && selClue.activePos === '0' && selClue.activeWord === '景色' && selClue.activeKey === '1,2' && selClue.activeSolution === '景' && selClue.activeClueIdx === '3' && selClue.activeClue === '当前线索 · 纵向 2 字：眼前的景物与色彩' && selClue.progressHud === '2/6' && selClue.score === '210' && selClue.eraseDisabled === true, JSON.stringify({ entry: selClue.activeEntry, word: selClue.activeWord, key: selClue.activeKey }));
+    await click('#cross-board .wc-cell[data-key="3,3"]');
+    await sleep(50);
+    const selBoard = await wcSnap();
+    check('word-cross: tapping a crossing board cell selects its unlocked entry and position', selBoard.lastEvent === 'select' && selBoard.activeEntry === '5' && selBoard.activePos === '1' && selBoard.activeWord === '彩霞' && selBoard.activeKey === '3,3' && selBoard.activeSolution === '霞' && selBoard.activeClueIdx === '5' && selBoard.activeClue === '当前线索 · 纵向 2 字：日光映照下的彩色云霞' && selBoard.eraseDisabled === true, JSON.stringify({ entry: selBoard.activeEntry, word: selBoard.activeWord, pos: selBoard.activePos }));
+    await key('3');
+    await sleep(50);
+    const selKey = await wcSnap();
+    check('word-cross: keyboard 3 selects clue 3 (风景)', selKey.lastEvent === 'select' && selKey.activeEntry === '2' && selKey.activePos === '1' && selKey.activeWord === '风景' && selKey.activeKey === '1,2' && selKey.activeSolution === '景' && selKey.activeClueIdx === '2', JSON.stringify({ entry: selKey.activeEntry, word: selKey.activeWord }));
+
+    await click('#bank .wc-key[data-char="景"]');
+    await sleep(80);
+    const w3 = await wcSnap();
+    console.log('  word-cross 风景 solved:', JSON.stringify({ locked: w3.locked, score: w3.score, next: w3.activeWord }));
+    check('word-cross: 风景 completes for 120 (streak 3) and advances to 景色', w3.status === 'playing' && w3.locked === '111000' && w3.completed === '3' && w3.score === '330' && w3.scoreHud === '330' && w3.streak === '3' && w3.bestStreak === '3' && w3.lastEvent === 'word-correct' && w3.lastWord === '风景' && w3.lastPoints === '120' && w3.lastPicked === '景' && w3.lastCorrect === '1' && w3.filled === '0,0=清;0,1=晨;1,1=风;1,2=景' && w3.activeEntry === '3' && w3.activePos === '1' && w3.activeWord === '景色' && w3.activeKey === '2,2' && w3.activeSolution === '色' && w3.lockedCells === 4 && w3.clueDisabled === 3 && w3.activeClueIdx === '3' && w3.progressHud === '3/6' && w3.entryCountHud === '3/6 词' && w3.statusText === '「风景」填对了！+120 分' && w3.feedback === '✓ 风景 · +120 分 · 连击 ×1.2' && w3.modalOpen === '0', JSON.stringify({ score: w3.score, locked: w3.locked, next: w3.activeWord }));
+
+    await click('#btn-hint');
+    await sleep(80);
+    const hw = await wcSnap();
+    console.log('  word-cross hint:', JSON.stringify({ locked: hw.locked, score: hw.score, hints: hw.hints, next: hw.activeWord }));
+    check('word-cross: hint reveals 景色, locks it without scoring and advances to 色彩', hw.status === 'playing' && hw.locked === '111100' && hw.completed === '4' && hw.score === '330' && hw.scoreHud === '330' && hw.streak === '0' && hw.streakHud === '0' && hw.bestStreak === '3' && hw.hints === '1' && hw.misses === '1' && hw.lastEvent === 'hint' && hw.lastWord === '景色' && hw.lastPoints === '0' && hw.lastPicked === '' && hw.lastCorrect === '' && hw.filled === '0,0=清;0,1=晨;1,1=风;1,2=景;2,2=色' && hw.activeEntry === '4' && hw.activePos === '1' && hw.activeWord === '色彩' && hw.activeKey === '2,3' && hw.activeSolution === '彩' && hw.lockedCells === 5 && hw.clueDisabled === 4 && hw.activeClueIdx === '4' && hw.activeClue === '当前线索 · 横向 2 字：颜色的种类与样子' && hw.progressHud === '4/6' && hw.entryCountHud === '4/6 词' && hw.statusText === '提示已揭晓「景色」' && hw.feedback === '提示：景色 已直接揭示' && hw.eraseDisabled === true && hw.hintDisabled === false && hw.modalOpen === '0', JSON.stringify({ locked: hw.locked, score: hw.score, next: hw.activeWord }));
+
+    await click('#bank .wc-key[data-char="彩"]');
+    await sleep(80);
+    const w4 = await wcSnap();
+    check('word-cross: 色彩 completes for 100 and advances to final word 彩霞', w4.status === 'playing' && w4.locked === '111110' && w4.completed === '5' && w4.score === '430' && w4.scoreHud === '430' && w4.streak === '1' && w4.streakHud === '1' && w4.bestStreak === '3' && w4.lastEvent === 'word-correct' && w4.lastWord === '色彩' && w4.lastPoints === '100' && w4.lastPicked === '彩' && w4.lastCorrect === '1' && w4.filled === '0,0=清;0,1=晨;1,1=风;1,2=景;2,2=色;2,3=彩' && w4.activeEntry === '5' && w4.activePos === '1' && w4.activeWord === '彩霞' && w4.activeKey === '3,3' && w4.activeSolution === '霞' && w4.lockedCells === 6 && w4.clueDisabled === 5 && w4.activeClueIdx === '5' && w4.activeClue === '当前线索 · 纵向 2 字：日光映照下的彩色云霞' && w4.progressHud === '5/6' && w4.entryCountHud === '5/6 词' && w4.statusText === '「色彩」填对了！+100 分' && w4.feedback === '✓ 色彩 · +100 分' && w4.modalOpen === '0', JSON.stringify({ score: w4.score, locked: w4.locked, next: w4.activeWord }));
+
+    await click('#bank .wc-key[data-char="霞"]');
+    await sleep(100);
+    const over = await wcSnap();
+    console.log('  word-cross over:', JSON.stringify({ score: over.score, locked: over.locked, title: over.title, text: over.text }));
+    check('word-cross: final word opens CROSSWORD COMPLETE with 540 points and streak x3', over.status === 'done' && over.endedReason === 'complete' && over.locked === '111111' && over.completed === '6' && over.total === '6' && over.score === '540' && over.scoreHud === '540' && over.bestHud === '540' && over.streak === '2' && over.streakHud === '2' && over.bestStreak === '3' && over.hints === '1' && over.misses === '1' && over.lastEvent === 'word-correct' && over.lastWord === '彩霞' && over.lastPoints === '110' && over.lastPicked === '霞' && over.lastCorrect === '1' && over.filled === '0,0=清;0,1=晨;1,1=风;1,2=景;2,2=色;2,3=彩;3,3=霞' && over.progressHud === '6/6' && over.entryCountHud === '6/6 词' && over.statusText === '全部填完！完成 6/6 词 · 得分 540' && over.feedback === '全部词条完成，漂亮！' && over.modalOpen === '1' && over.eyebrow === 'CROSSWORD COMPLETE' && over.title === '填字完成，新纪录！' && over.text === '晨间风景 · 挑战 · 完成 6/6 词 · 最高连击 ×3 · 提示 1 次 · 失误 1 次 · 得分 540 · 新纪录！' && over.modalScore === '540' && over.modalBest === '540' && over.lockedCells === 7 && over.activeCells === 7 && over.blocks === 9 && over.clueDisabled === 6 && over.bankCount === 10 && over.bankDisabled === 10 && over.hintDisabled === true && over.eraseDisabled === true, JSON.stringify(over));
+    const wcKeysSaved = await evalJson(`Object.keys(localStorage)`);
+    check('word-cross: best score saved under daily/hard', wcKeysSaved.some((k) => k.includes('word-cross:best:daily:hard')), JSON.stringify(wcKeysSaved));
+    await shoot('b6-word-cross-03-over.png');
+
+    await click('#modal-restart');
+    await sleep(180);
+    const again = await wcSnap();
+    console.log('  word-cross restart:', JSON.stringify({ status: again.status, best: again.bestHud, locked: again.locked }));
+    check('word-cross: modal restart clears board/hints/misses and keeps best score', again.modalOpen === '0' && again.status === 'playing' && again.deck === 'daily' && again.difficulty === 'hard' && again.total === '6' && again.completed === '0' && again.locked === '000000' && again.filled === '' && again.solution === b.solution && again.activeEntry === '0' && again.activePos === '0' && again.activeWord === '清晨' && again.activeKey === '0,0' && again.activeSolution === '清' && again.score === '0' && again.scoreHud === '0' && again.bestHud === '540' && again.streak === '0' && again.misses === '0' && again.hints === '0' && again.lastEvent === '' && again.progressHud === '0/6' && again.entryCountHud === '0/6 词' && again.lockedCells === 0 && again.clueDisabled === 0 && again.activeClueIdx === '0' && again.bankCount === 10 && again.bankDisabled === 0 && again.hintDisabled === false && again.eraseDisabled === true && again.statusText === '按线索选中词条，再点候选字库填入汉字' && again.feedback === '点线索或字格选中词条，再从候选字库点字填入', JSON.stringify(again));
+  }
+
+  // ---------- 89. quiz-hanzi ----------
+  {
+    const f = exp['quiz-hanzi'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'quiz-hanzi');
+    const hzSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const cellEls = [...document.querySelectorAll('#spot-board .hz-cell')];
+      const optEls = [...document.querySelectorAll('#build-options .hz-opt')];
+      return {
+        status: s?.dataset.status, deck: s?.dataset.deck, difficulty: s?.dataset.difficulty, roundIndex: s?.dataset.roundIndex,
+        total: s?.dataset.total, roundKind: s?.dataset.roundKind, answerIndex: s?.dataset.answerIndex, answer: s?.dataset.answer,
+        excluded: s?.dataset.excluded, rounds: s?.dataset.rounds, base: s?.dataset.base, odd: s?.dataset.odd, radical: s?.dataset.radical,
+        radicalChar: s?.dataset.radicalChar, options: s?.dataset.options, score: s?.dataset.score, streak: s?.dataset.streak,
+        bestStreak: s?.dataset.bestStreak, correct: s?.dataset.correct, misses: s?.dataset.misses, hints: s?.dataset.hints,
+        lastEvent: s?.dataset.lastEvent, lastPicked: s?.dataset.lastPicked, lastCorrect: s?.dataset.lastCorrect, lastAnswer: s?.dataset.lastAnswer,
+        lastPoints: s?.dataset.lastPoints, endedReason: s?.dataset.endedReason, modalOpen: s?.dataset.modalOpen,
+        progressHud: document.querySelector('#progress')?.textContent, scoreHud: document.querySelector('#score')?.textContent,
+        streakHud: document.querySelector('#streak')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, roundCountHud: document.querySelector('#round-count')?.textContent,
+        kindTag: document.querySelector('#kind-tag')?.textContent, promptTitle: document.querySelector('#prompt-title')?.textContent,
+        promptSub: document.querySelector('#prompt-sub')?.textContent, feedback: document.querySelector('#feedback')?.textContent,
+        spotHidden: document.querySelector('#spot-board')?.hidden, buildHidden: document.querySelector('#build-options')?.hidden,
+        cells: cellEls.map((e) => ({ index: Number(e.dataset.index), text: e.textContent, disabled: e.disabled, excluded: e.classList.contains('is-excluded') })),
+        opts: optEls.map((e) => ({ index: Number(e.dataset.index), text: e.textContent, disabled: e.disabled, excluded: e.classList.contains('is-excluded') })),
+        hintDisabled: document.querySelector('#btn-hint')?.disabled,
+        eyebrow: document.querySelector('#modal-eyebrow')?.textContent, title: document.querySelector('#modal-title')?.textContent,
+        text: document.querySelector('#modal-text')?.textContent, modalScore: document.querySelector('#modal-score')?.textContent,
+        modalBest: document.querySelector('#modal-best')?.textContent,
+      };
+    })()`);
+    const b = await hzSnap();
+    console.log('  quiz-hanzi boot:', JSON.stringify({ deck: b.deck, difficulty: b.difficulty, kind: b.roundKind, base: b.base, odd: b.odd, answerIndex: b.answerIndex, cells: b.cells.length }));
+    check('quiz-hanzi: midnight/mixed/hard starts with a 5x5 odd-character spot round', b.status === 'playing' && b.deck === 'mixed' && b.difficulty === 'hard' && b.roundIndex === '0' && b.total === '8' && b.rounds === '8' && b.roundKind === 'spot' && b.base.length === 1 && b.odd.length === 1 && b.base !== b.odd && b.answer === b.odd && Number(b.answerIndex) >= 1 && Number(b.answerIndex) < 25 && b.excluded === '' && b.score === '0' && b.bestStreak === '0' && b.correct === '0' && b.misses === '0' && b.hints === '0' && b.lastEvent === '' && b.endedReason === '' && b.modalOpen === '0' && b.spotHidden === false && b.buildHidden === true && b.cells.length === 25 && b.cells.filter((c) => c.text === b.odd).length === 1 && b.cells.filter((c) => c.text === b.base).length === 24 && b.cells[Number(b.answerIndex)]?.text === b.odd && b.cells.every((c) => !c.disabled && !c.excluded), JSON.stringify({ base: b.base, odd: b.odd, answerIndex: b.answerIndex, cells: b.cells.length }));
+    check('quiz-hanzi: HUD and prompt show 1/8, 综合练习 hard, and the odd-char instruction', b.progressHud === '1/8' && b.scoreHud === '0' && b.streakHud === '0' && b.bestHud === '0' && b.roundCountHud === '第 1/8 轮' && b.kindTag === '综合练习 · 挑战' && b.promptTitle === '找出字阵中唯一不同的字' && b.promptSub === `除一个外，其余格子里都是「${b.base}」` && b.statusText === '找出字阵中与众不同的那个字' && b.feedback === '仔细看清每一笔，找出不一样的那个字' && b.hintDisabled === false, JSON.stringify({ tag: b.kindTag, title: b.promptTitle, sub: b.promptSub }));
+    await shoot('b6-quiz-hanzi-01.png');
+
+    await click('#btn-reset');
+    await sleep(80);
+    const reset = await hzSnap();
+    check('quiz-hanzi: reset keeps the same seeded round and clears progress', reset.status === 'playing' && reset.roundIndex === '0' && reset.roundKind === 'spot' && reset.base === b.base && reset.odd === b.odd && reset.answerIndex === b.answerIndex && reset.answer === b.answer && reset.excluded === '' && reset.hints === '0' && reset.misses === '0' && reset.score === '0' && reset.lastEvent === 'reset' && reset.lastAnswer === '' && reset.lastPoints === '0' && reset.statusText === '已重开本局' && reset.feedback === '已重开本局' && reset.cells.length === 25 && reset.cells.every((c) => !c.disabled && !c.excluded) && reset.modalOpen === '0', JSON.stringify({ lastEvent: reset.lastEvent, answerIndex: reset.answerIndex }));
+
+    await click('#btn-hint');
+    await sleep(70);
+    const h1 = await hzSnap();
+    const hintExcluded = h1.excluded.split(',').filter(Boolean).map(Number);
+    console.log('  quiz-hanzi hint:', JSON.stringify({ excluded: hintExcluded, hints: h1.hints }));
+    check('quiz-hanzi: hint excludes two wrong cells on the spot grid', h1.roundIndex === '0' && h1.hints === '1' && h1.lastEvent === 'hint' && h1.lastCorrect === '' && h1.lastPoints === '0' && hintExcluded.length === 2 && !hintExcluded.includes(Number(h1.answerIndex)) && h1.cells.filter((c) => c.excluded && c.disabled).length === 2 && h1.cells.filter((c) => c.excluded).every((c) => hintExcluded.includes(c.index)) && h1.score === '0' && h1.statusText === '已排除 2 个错误选项' && h1.feedback === '已排除 2 个错误选项' && h1.hintDisabled === false && h1.modalOpen === '0', JSON.stringify({ excluded: hintExcluded, hints: h1.hints }));
+    await shoot('b6-quiz-hanzi-02-hint.png');
+
+    const wrongIdx = [...Array(25).keys()].find((i) => i !== Number(b.answerIndex) && !hintExcluded.includes(i));
+    await click(`#spot-board .hz-cell[data-index="${wrongIdx}"]`);
+    await sleep(70);
+    const wr = await hzSnap();
+    const excludedNow = wr.excluded.split(',').filter(Boolean).map(Number);
+    console.log('  quiz-hanzi wrong pick:', JSON.stringify({ wrongIdx, misses: wr.misses, excluded: excludedNow }));
+    check('quiz-hanzi: tapping a wrong cell excludes it, counts a miss and keeps the round', wr.roundIndex === '0' && wr.roundKind === 'spot' && wr.misses === '1' && wr.streak === '0' && wr.score === '0' && excludedNow.length === 3 && excludedNow.includes(wrongIdx) && wr.lastEvent === 'wrong' && wr.lastPicked === b.base && wr.lastCorrect === '0' && wr.lastAnswer === b.odd && wr.lastPoints === '0' && wr.cells.find((c) => c.index === wrongIdx)?.disabled === true && wr.cells.find((c) => c.index === wrongIdx)?.excluded === true && wr.cells.filter((c) => c.excluded).length === 3 && wr.statusText === '不对，这个选项已排除，再选一个' && wr.feedback === `✗ 点到了「${b.base}」 · 已排除，再选` && wr.modalOpen === '0', JSON.stringify({ misses: wr.misses, excluded: excludedNow, feedback: wr.feedback }));
+
+    await click(`#spot-board .hz-cell[data-index="${b.answerIndex}"]`);
+    await sleep(90);
+    const c1 = await hzSnap();
+    console.log('  quiz-hanzi round 1 correct -> round 2:', JSON.stringify({ kind: c1.roundKind, radical: c1.radical, answer: c1.answer, options: c1.options }));
+    const buildOpts = c1.options.split('|').filter(Boolean);
+    check('quiz-hanzi: answering the odd char scores 50 and opens the first radical build round', c1.status === 'playing' && c1.roundIndex === '1' && c1.roundKind === 'build' && c1.score === '50' && c1.scoreHud === '50' && c1.streak === '1' && c1.streakHud === '1' && c1.bestStreak === '1' && c1.correct === '1' && c1.misses === '1' && c1.hints === '1' && c1.excluded === '' && c1.lastEvent === 'correct' && c1.lastPicked === b.odd && c1.lastCorrect === '1' && c1.lastAnswer === b.odd && c1.lastPoints === '50' && c1.progressHud === '2/8' && c1.roundCountHud === '第 2/8 轮' && c1.kindTag === '综合练习 · 挑战' && c1.statusText === '答对了！+50 分' && c1.feedback === `✓ ${b.odd} · +50 分` && c1.spotHidden === true && c1.buildHidden === false && c1.opts.length === 4 && buildOpts.length === 4 && c1.opts.map((o) => o.text).join('|') === c1.options && c1.opts[Number(c1.answerIndex)]?.text === c1.answer && c1.opts.every((o) => !o.disabled && !o.excluded) && c1.radical.length > 0 && c1.radicalChar.length === 1 && c1.promptTitle.startsWith(`偏旁「${c1.radical}」加哪个部件，能组成表示“`) && c1.promptTitle.endsWith('”的字？') && c1.promptSub === '选出正确的部件，和偏旁拼成新字' && c1.hintDisabled === false && c1.modalOpen === '0', JSON.stringify({ score: c1.score, kind: c1.roundKind, radical: c1.radical, char: c1.radicalChar, answer: c1.answer, promptTitle: c1.promptTitle }));
+    await shoot('b6-quiz-hanzi-03-build.png');
+
+    const buildWrong = [...Array(4).keys()].find((i) => i !== Number(c1.answerIndex));
+    const buildWrongText = c1.opts[buildWrong]?.text;
+    await click(`#build-options .hz-opt[data-index="${buildWrong}"]`);
+    await sleep(70);
+    const wb = await hzSnap();
+    check('quiz-hanzi: wrong build option is excluded and breaks the streak', wb.roundIndex === '1' && wb.roundKind === 'build' && wb.excluded === String(buildWrong) && wb.misses === '2' && wb.streak === '0' && wb.score === '50' && wb.lastEvent === 'wrong' && wb.lastPicked === buildWrongText && wb.lastCorrect === '0' && wb.lastAnswer === c1.answer && wb.lastPoints === '0' && wb.opts.find((o) => o.index === buildWrong)?.disabled === true && wb.opts.find((o) => o.index === buildWrong)?.excluded === true && wb.opts.filter((o) => !o.disabled).length === 3 && wb.statusText === '不对，这个选项已排除，再选一个' && wb.feedback === `✗ 点到了「${buildWrongText}」 · 已排除，再选` && wb.modalOpen === '0', JSON.stringify({ excluded: wb.excluded, misses: wb.misses, picked: wb.lastPicked }));
+
+    await click('#btn-hint');
+    await sleep(70);
+    const h2 = await hzSnap();
+    const h2Excl = h2.excluded.split(',').filter(Boolean).map(Number);
+    check('quiz-hanzi: hint on build round excludes two more options, leaving only the answer', h2.roundIndex === '1' && h2.hints === '2' && h2.lastEvent === 'hint' && h2.lastCorrect === '' && h2.lastPoints === '0' && h2Excl.length === 3 && h2Excl.includes(buildWrong) && !h2Excl.includes(Number(c1.answerIndex)) && h2.opts.filter((o) => o.excluded && o.disabled).length === 3 && h2.opts.filter((o) => !o.disabled).length === 1 && h2.opts.find((o) => !o.disabled)?.index === Number(c1.answerIndex) && h2.score === '50' && h2.statusText === '已排除 3 个错误选项' && h2.feedback === '已排除 3 个错误选项' && h2.modalOpen === '0', JSON.stringify({ excluded: h2Excl, hints: h2.hints }));
+
+    await key(String(Number(c1.answerIndex) + 1));
+    await sleep(90);
+    const c2 = await hzSnap();
+    console.log('  quiz-hanzi build solved via key -> round 3:', JSON.stringify({ roundIndex: c2.roundIndex, kind: c2.roundKind, score: c2.score, streak: c2.streak }));
+    check('quiz-hanzi: keyboard picks the remaining build answer for 50 and advances to a new spot round', c2.status === 'playing' && c2.roundIndex === '2' && c2.roundKind === 'spot' && c2.score === '100' && c2.scoreHud === '100' && c2.streak === '1' && c2.streakHud === '1' && c2.bestStreak === '1' && c2.correct === '2' && c2.misses === '2' && c2.hints === '2' && c2.excluded === '' && c2.lastEvent === 'correct' && c2.lastPicked === c1.answer && c2.lastCorrect === '1' && c2.lastAnswer === c1.answer && c2.lastPoints === '50' && c2.progressHud === '3/8' && c2.roundCountHud === '第 3/8 轮' && c2.statusText === '答对了！+50 分' && c2.feedback === `✓ ${c1.answer} · +50 分` && c2.promptTitle === '找出字阵中唯一不同的字' && c2.promptSub === `除一个外，其余格子里都是「${c2.base}」` && c2.spotHidden === false && c2.buildHidden === true && c2.cells.length === 25 && c2.cells.filter((c) => c.text === c2.odd).length === 1 && c2.cells[Number(c2.answerIndex)]?.text === c2.odd && c2.answer === c2.odd && c2.base !== c2.odd && c2.modalOpen === '0', JSON.stringify({ roundIndex: c2.roundIndex, score: c2.score, streak: c2.streak }));
+
+    let expectedScore = 100;
+    let cur = c2;
+    for (let i = 2; i < 8; i++) {
+      const kind = cur.roundKind;
+      const ansIndex = Number(cur.answerIndex);
+      const ansText = cur.answer;
+      const streakNow = i;
+      const points = Math.round(50 * (1 + (streakNow - 1) * 0.1));
+      if (kind === 'spot') await click(`#spot-board .hz-cell[data-index="${ansIndex}"]`);
+      else await click(`#build-options .hz-opt[data-index="${ansIndex}"]`);
+      await sleep(85);
+      expectedScore += points;
+      cur = await hzSnap();
+      if (i < 7) {
+        const nextKind = (i + 1) % 2 === 0 ? 'spot' : 'build';
+        const mult = Math.round((1 + (streakNow - 1) * 0.1) * 100) / 100;
+        let kindOk = cur.roundKind === nextKind;
+        if (nextKind === 'spot') {
+          kindOk = kindOk && cur.spotHidden === false && cur.buildHidden === true && cur.cells.length === 25 && cur.cells.filter((c) => c.text === cur.odd).length === 1 && cur.cells[Number(cur.answerIndex)]?.text === cur.odd && cur.answer === cur.odd && cur.base !== cur.odd && cur.promptTitle === '找出字阵中唯一不同的字' && cur.promptSub === `除一个外，其余格子里都是「${cur.base}」`;
+        } else {
+          kindOk = kindOk && cur.spotHidden === true && cur.buildHidden === false && cur.opts.length === 4 && cur.options.split('|').length === 4 && cur.opts.map((o) => o.text).join('|') === cur.options && cur.opts[Number(cur.answerIndex)]?.text === cur.answer && cur.radical.length > 0 && cur.radicalChar.length === 1 && cur.promptSub === '选出正确的部件，和偏旁拼成新字';
+        }
+        check(`quiz-hanzi: round ${i + 1} (${kind}) correct scores ${points}, streak ${streakNow}, opens ${nextKind} round`, cur.status === 'playing' && cur.roundIndex === String(i + 1) && kindOk && cur.score === String(expectedScore) && cur.scoreHud === String(expectedScore) && cur.streak === String(streakNow) && cur.streakHud === String(streakNow) && cur.bestStreak === String(streakNow) && cur.correct === String(i + 1) && cur.misses === '2' && cur.hints === '2' && cur.excluded === '' && cur.lastEvent === 'correct' && cur.lastPicked === ansText && cur.lastCorrect === '1' && cur.lastAnswer === ansText && cur.lastPoints === String(points) && cur.progressHud === `${i + 2}/8` && cur.roundCountHud === `第 ${i + 2}/8 轮` && cur.statusText === `答对了！+${points} 分 · 连击 ${streakNow}` && cur.feedback === `✓ ${ansText} · +${points} 分 · 连击 ×${mult}` && cur.modalOpen === '0', JSON.stringify({ i, kind, ansText, points, score: cur.score, nextKind: cur.roundKind }));
+      }
+    }
+    const over = cur;
+    console.log('  quiz-hanzi over:', JSON.stringify({ score: over.score, streak: over.streak, bestStreak: over.bestStreak, title: over.title, text: over.text }));
+    check('quiz-hanzi: eight mixed rounds end with HANZI COMPLETE, 505 points and streak x7', over.status === 'done' && over.endedReason === 'complete' && over.roundIndex === '8' && over.roundKind === '' && over.score === '505' && over.scoreHud === '505' && over.bestHud === '505' && over.streak === '7' && over.streakHud === '7' && over.bestStreak === '7' && over.correct === '8' && over.misses === '2' && over.hints === '2' && over.lastEvent === 'correct' && over.lastCorrect === '1' && over.lastPoints === '80' && over.excluded === '' && over.progressHud === '8/8' && over.roundCountHud === '第 8/8 轮' && over.kindTag === '综合练习 · 挑战' && over.statusText === '闯关完成！答对 8/8 轮 · 得分 505' && over.feedback === '8 轮全部完成，漂亮！' && over.promptTitle === '本轮 8 题已全部完成' && over.promptSub === '点“再来一局”重新挑战' && over.answer === '' && over.answerIndex === '' && over.base === '' && over.odd === '' && over.radical === '' && over.radicalChar === '' && over.options === '' && over.spotHidden === true && over.buildHidden === true && over.modalOpen === '1' && over.eyebrow === 'HANZI COMPLETE' && over.title === '闯关完成，新纪录！' && over.text === '综合练习 · 挑战 · 答对 8/8 轮 · 最高连击 ×7 · 提示 2 次 · 失误 2 次 · 得分 505 · 新纪录！' && over.modalScore === '505' && over.modalBest === '505' && over.hintDisabled === true, JSON.stringify(over));
+    const hzKeysSaved = await evalJson(`Object.keys(localStorage)`);
+    check('quiz-hanzi: best score saved under mixed/hard', hzKeysSaved.some((k) => k.includes('quiz-hanzi:best:mixed:hard')), JSON.stringify(hzKeysSaved));
+    await shoot('b6-quiz-hanzi-04-over.png');
+
+    await click('#modal-restart');
+    await sleep(180);
+    const again = await hzSnap();
+    console.log('  quiz-hanzi restart:', JSON.stringify({ status: again.status, best: again.bestHud, kind: again.roundKind }));
+    check('quiz-hanzi: modal restart begins a fresh eight-round run and keeps best score', again.modalOpen === '0' && again.status === 'playing' && again.deck === 'mixed' && again.difficulty === 'hard' && again.roundIndex === '0' && again.total === '8' && again.roundKind === 'spot' && again.score === '0' && again.scoreHud === '0' && again.bestHud === '505' && again.streak === '0' && again.bestStreak === '0' && again.correct === '0' && again.misses === '0' && again.hints === '0' && again.excluded === '' && again.lastEvent === '' && again.lastPicked === '' && again.lastCorrect === '' && again.lastAnswer === '' && again.lastPoints === '0' && again.progressHud === '1/8' && again.roundCountHud === '第 1/8 轮' && again.kindTag === '综合练习 · 挑战' && again.spotHidden === false && again.buildHidden === true && again.cells.length === 25 && again.cells.filter((c) => c.text === again.odd).length === 1 && again.cells[Number(again.answerIndex)]?.text === again.odd && again.base !== again.odd && again.statusText === '找出字阵中与众不同的那个字' && again.feedback === '仔细看清每一笔，找出不一样的那个字' && again.hintDisabled === false, JSON.stringify(again));
+  }
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -8989,7 +9533,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 87 cards + phone preview fits', mob.cards === 87 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 91 cards + phone preview fits', mob.cards === 91 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

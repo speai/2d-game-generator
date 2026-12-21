@@ -1,0 +1,20 @@
+{
+  "id": "word-cross",
+  "name": "填字游戏",
+  "tagline": "按线索填交叉词 · 三套迷你字盘 · 入门 / 挑战",
+  "description": "三套四乘四迷你填字盘，入门四词、挑战六词。按线索选中词条，从候选字库点选汉字填入；填错自动清空可重试，提示可直接揭示当前词条。",
+  "defaultTheme": "ember",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "deck": "scenery",
+    "difficulty": "easy"
+  }
+}
