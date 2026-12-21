@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 83 template cards, category filter, search, share-link encode/restore,
-//          then walk 83 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 87 template cards, category filter, search, share-link encode/restore,
+//          then walk 87 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -1142,7 +1142,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'midnight',
     name: '午夜数桥',
   },
-];
+  {
+    id: 'quiz-math',
+    chip: '速算闯关',
+    defCfg: '"game":{"difficulty":"normal","time":60}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['time', '90'],
+    ],
+    cfg: '"game":{"difficulty":"hard","time":90}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷速算',
+  },
+  {
+    id: 'cards-24',
+    chip: '24 点',
+    defCfg: '"game":{"difficulty":"normal","time":120}',
+    tweaks: [
+      ['difficulty', 'hard'],
+      ['time', '180'],
+    ],
+    cfg: '"game":{"difficulty":"hard","time":180}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '炉火算点',
+  },
+  {
+    id: 'quiz-cards',
+    chip: '知识卡片',
+    defCfg: '"game":{"deck":"science","mode":"study"}',
+    tweaks: [
+      ['deck', 'life'],
+      ['mode', 'quiz'],
+    ],
+    cfg: '"game":{"deck":"life","mode":"quiz"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱落卡片',
+  },
+  {
+    id: 'quiz-typing',
+    chip: '打字练习',
+    defCfg: '"game":{"lang":"en","mode":"words"}',
+    tweaks: [
+      ['lang', 'zh'],
+      ['mode', 'sentences'],
+    ],
+    cfg: '"game":{"lang":"zh","mode":"sentences"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜打字',
+  },];
 
 async function main() {
   // wait for preview server
@@ -1297,12 +1348,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop'];
-  check('83 template cards online', init.tplCards === 83, String(init.tplCards));
-  check('template ids include all 83', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing'];
+  check('87 template cards online', init.tplCards === 87, String(init.tplCards));
+  check('template ids include all 87', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('81 generic art tiles with glyphs', init.genericArt === 81 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥', JSON.stringify(init.glyphs));
+  check('85 generic art tiles with glyphs', init.genericArt === 85 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1369,7 +1420,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 29, board: 6, quiz: 3, casual: 19, all: 83 };
+  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 30, board: 6, quiz: 6, casual: 19, all: 87 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1380,7 +1431,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (3/23/29/6/3/19/83)', catsOk);
+  check('picker: each category filters to the right templates (3/23/30/6/6/19/87)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1401,7 +1452,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 83 cards', (await countCards()) === 83);
+  check('picker: clearing search restores 87 cards', (await countCards()) === 87);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1538,7 +1589,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 83,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 87,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -8049,7 +8100,9 @@ async function main() {
 
     // select first piece → anchors highlight → invalid cell blocked → valid anchor places
     const queue0 = bootShapes;
-    await click('#tray .ghb-piece[data-index="0"]');
+    const pickIdx = Math.max(0, queue0.findIndex((s) => pieceSizes[s] > 1));
+    const pickShape = queue0[pickIdx];
+    await click(`#tray .ghb-piece[data-index="${pickIdx}"]`);
     await sleep(70);
     const sel = await evalJson(`(() => {
       const s = document.querySelector('#stage');
@@ -8057,19 +8110,24 @@ async function main() {
       return {
         selected: s?.dataset.selected, lastEvent: s?.dataset.lastEvent, anchors: s?.dataset.anchors,
         anchorHighlights: document.querySelectorAll('#hex-svg .ghb-cell.is-anchor').length,
+        nonAnchors: document.querySelectorAll('#hex-svg .ghb-cell[data-anchor="0"][data-color="0"]').length,
         traySelected: tray.filter((t) => t.classList.contains('is-selected')).length,
-        trayPressed: tray[0]?.getAttribute('aria-pressed'), trayAria: tray[0]?.getAttribute('aria-label'),
+        trayPressed: tray[${pickIdx}]?.getAttribute('aria-pressed'), trayAria: tray[${pickIdx}]?.getAttribute('aria-label'),
         statusText: document.querySelector('#status')?.textContent,
       };
     })()`);
-    console.log('  grid-hex-block select:', JSON.stringify({ ...sel, anchors: (sel.anchors ?? '').split(';').slice(0, 4) }));
+    console.log('  grid-hex-block select:', JSON.stringify({ ...sel, pickIdx, pickShape, anchors: (sel.anchors ?? '').split(';').slice(0, 4) }));
     const anchorList = (sel.anchors ?? '').split(';').filter(Boolean);
-    check('grid-hex-block: selecting a piece highlights every legal anchor and explains the next tap', sel.selected === '0' && sel.lastEvent === 'select' && anchorList.length > 0 && sel.anchorHighlights === anchorList.length && sel.traySelected === 1 && sel.trayPressed === 'true' && (sel.trayAria ?? '').includes('已选中') && sel.statusText === '已选中「' + pieceNames[queue0[0]] + '」，点按棋盘高亮锚点放入', JSON.stringify(sel));
+    check('grid-hex-block: selecting a piece highlights every legal anchor and explains the next tap', sel.selected === String(pickIdx) && sel.lastEvent === 'select' && anchorList.length > 0 && sel.anchorHighlights === anchorList.length && sel.traySelected === 1 && sel.trayPressed === 'true' && (sel.trayAria ?? '').includes('已选中') && sel.statusText === '已选中「' + pieceNames[pickShape] + '」，点按棋盘高亮锚点放入', JSON.stringify(sel));
 
-    await click('#hex-svg .ghb-cell[data-anchor="0"][data-color="0"]');
+    const nonAnchorCount = sel.nonAnchors;
+    if (nonAnchorCount > 0) await click('#hex-svg .ghb-cell[data-anchor="0"][data-color="0"]');
     await sleep(70);
     const blocked = await evalJson(`(() => { const s = document.querySelector('#stage'); return { lastEvent: s?.dataset.lastEvent, occupied: s?.dataset.occupied, selected: s?.dataset.selected, lastPoints: s?.dataset.lastPoints, statusText: document.querySelector('#status')?.textContent }; })()`);
-    check('grid-hex-block: tapping a non-anchor cell is rejected without spending the piece', blocked.lastEvent === 'blocked' && blocked.occupied === '0' && blocked.selected === '0' && blocked.lastPoints === '0' && blocked.statusText === '这个位置放不下，换一个高亮锚点试试', JSON.stringify(blocked));
+    const blockedOk = nonAnchorCount > 0
+      ? blocked.lastEvent === 'blocked' && blocked.occupied === '0' && blocked.selected === String(pickIdx) && blocked.lastPoints === '0' && blocked.statusText === '这个位置放不下，换一个高亮锚点试试'
+      : blocked.lastEvent === 'select' && blocked.occupied === '0' && blocked.selected === String(pickIdx) && blocked.lastPoints === '0' && blocked.statusText === '已选中「' + pieceNames[pickShape] + '」，点按棋盘高亮锚点放入';
+    check('grid-hex-block: tapping a non-anchor cell is rejected without spending the piece', blockedOk, JSON.stringify({ ...blocked, nonAnchorCount }));
 
     const anchorPicked = await evalJson(`(() => { const el = document.querySelector('#hex-svg .ghb-cell.is-anchor'); return el ? [Number(el.dataset.q), Number(el.dataset.r)] : null; })()`);
     await click(`#hex-svg .ghb-cell[data-q="${anchorPicked[0]}"][data-r="${anchorPicked[1]}"]`);
@@ -8089,8 +8147,8 @@ async function main() {
       };
     })()`);
     console.log('  grid-hex-block first place:', JSON.stringify(placed));
-    const firstSize = pieceSizes[queue0[0]];
-    check('grid-hex-block: tapping a highlighted anchor places the piece, fills its cells and clears the selection', placed.selected === '-1' && placed.lastEvent === 'place' && placed.placements === '1' && placed.occupied === String(firstSize) && placed.filled === firstSize && placed.lastPiece === queue0[0] && placed.lastAnchor === anchorPicked.join(',') && placed.lastVia === 'tap' && placed.lastPoints === '0' && placed.lastLines === '0' && (placed.lastCells ?? '').split(';').length === firstSize && placed.anchors === '' && placed.anchorHighlights === 0 && placed.traySelected === 0 && placed.trayCount === 3 && placed.score === '0' && placed.scoreHud === '0' && placed.statusText === '已放置「' + pieceNames[queue0[0]] + '」 · 得分 0', JSON.stringify(placed));
+    const firstSize = pieceSizes[pickShape];
+    check('grid-hex-block: tapping a highlighted anchor places the piece, fills its cells and clears the selection', placed.selected === '-1' && placed.lastEvent === 'place' && placed.placements === '1' && placed.occupied === String(firstSize) && placed.filled === firstSize && placed.lastPiece === pickShape && placed.lastAnchor === anchorPicked.join(',') && placed.lastVia === 'tap' && placed.lastPoints === '0' && placed.lastLines === '0' && (placed.lastCells ?? '').split(';').length === firstSize && placed.anchors === '' && placed.anchorHighlights === 0 && placed.traySelected === 0 && placed.trayCount === 3 && placed.score === '0' && placed.scoreHud === '0' && placed.statusText === '已放置「' + pieceNames[pickShape] + '」 · 得分 0', JSON.stringify(placed));
     await shoot('b6-grid-hex-block-02-placed.png');
 
     // hint autoplay until no queue piece fits anywhere
@@ -8444,6 +8502,467 @@ async function main() {
     await shoot('b6-grid-loop-04-restart.png');
   }
 
+  // ---------- 82. quiz-math ----------
+  {
+    const f = exp['quiz-math'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'quiz-math');
+    const qmSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      return {
+        status: s?.dataset.status, difficulty: s?.dataset.difficulty, time: s?.dataset.time, index: s?.dataset.index, total: s?.dataset.total,
+        typed: s?.dataset.typed, score: s?.dataset.score, streak: s?.dataset.streak, bestStreak: s?.dataset.bestStreak,
+        correct: s?.dataset.correct, wrong: s?.dataset.wrong, lastEvent: s?.dataset.lastEvent, lastInput: s?.dataset.lastInput,
+        lastCorrect: s?.dataset.lastCorrect, lastAnswer: s?.dataset.lastAnswer, lastPoints: s?.dataset.lastPoints,
+        endedReason: s?.dataset.endedReason, modalOpen: s?.dataset.modalOpen, remainingMs: s?.dataset.remainingMs, elapsedMs: s?.dataset.elapsedMs,
+        scoreHud: document.querySelector('#score')?.textContent, streakHud: document.querySelector('#streak')?.textContent,
+        timeHud: document.querySelector('#time')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, progress: document.querySelector('#progress')?.textContent,
+        tag: document.querySelector('#difficulty-tag')?.textContent, question: document.querySelector('#question')?.textContent,
+        answer: document.querySelector('#answer')?.textContent, feedback: document.querySelector('#feedback')?.textContent,
+        keyCount: document.querySelectorAll('#keypad .qm-key').length,
+        keysDisabled: [...document.querySelectorAll('#keypad .qm-key')].filter((b) => b.disabled).length,
+      };
+    })()`);
+    const parseQm = (text) => {
+      const m = /^\s*(\d+)\s*([+\u2212\u00d7\u00f7])\s*(\d+)\s*=\s*\?\s*$/.exec(text ?? '');
+      if (!m) throw new Error('quiz-math bad question: ' + text);
+      const a = Number(m[1]);
+      const b = Number(m[3]);
+      const op = m[2];
+      const ans = op === '+' ? a + b : op === '\u2212' ? a - b : op === '\u00d7' ? a * b : a / b;
+      return { a, b, op, ans };
+    };
+    const qmPad = async (text) => {
+      for (const ch of text) {
+        await click(`#keypad .qm-key[data-key="${ch}"]`);
+        await sleep(22);
+      }
+    };
+    const qmKeys = async (text) => {
+      for (const ch of text) await key(ch);
+    };
+    const b = await qmSnap();
+    console.log('  quiz-math boot:', JSON.stringify(b));
+    check('quiz-math: mint/hard/90s boots with ten-question zero state and 12-key pad', b.status === 'playing' && b.difficulty === 'hard' && b.time === '90' && b.index === '0' && b.total === '10' && b.typed === '' && b.score === '0' && b.streak === '0' && b.bestStreak === '0' && b.correct === '0' && b.wrong === '0' && b.lastEvent === '' && b.lastInput === '' && b.lastCorrect === '' && b.lastAnswer === '' && b.lastPoints === '0' && b.endedReason === '' && b.modalOpen === '0' && Number(b.remainingMs) > 86000 && Number(b.remainingMs) <= 90000 && Number(b.elapsedMs) >= 0 && Number(b.elapsedMs) < 5000 && b.scoreHud === '0' && b.streakHud === '0' && b.timeHud === '90' && b.bestHud === '0' && b.statusText === '点数字键输入答案，再按“确定”提交' && b.progress === '第 1/10 题' && b.tag === '挑战 · 90 秒' && /^\d+ [+\u2212\u00d7\u00f7] \d+ = \?$/.test(b.question ?? '') && b.answer === '—' && b.feedback === '把答案填进下方数字键' && b.keyCount === 12 && b.keysDisabled === 0, JSON.stringify(b));
+    await shoot('b6-quiz-math-01.png');
+
+    // q1: wrong answer via on-screen keypad advances and records the correct answer
+    const q1 = parseQm(b.question);
+    const wrongText = q1.ans === 0 ? '1' : String(q1.ans + 1);
+    await qmPad(wrongText);
+    await sleep(30);
+    const typedWrong = await qmSnap();
+    check('quiz-math: keypad taps fill the answer display character by character', typedWrong.typed === wrongText && typedWrong.answer === wrongText && typedWrong.score === '0' && typedWrong.wrong === '0', JSON.stringify({ typed: typedWrong.typed, answer: typedWrong.answer }));
+    await click('#keypad .qm-key[data-key="submit"]');
+    await sleep(70);
+    const w = await qmSnap();
+    console.log('  quiz-math wrong:', JSON.stringify({ ...w, question: '…', remainingMs: '…' }));
+    check('quiz-math: wrong keypad answer advances to question 2 and shows the correct answer', w.status === 'playing' && w.index === '1' && w.wrong === '1' && w.correct === '0' && w.streak === '0' && w.bestStreak === '0' && w.score === '0' && w.scoreHud === '0' && w.typed === '' && w.answer === '—' && w.progress === '第 2/10 题' && w.lastEvent === 'wrong' && w.lastInput === wrongText && w.lastCorrect === '0' && w.lastAnswer === String(q1.ans) && w.lastPoints === '0' && w.statusText === '回答错误，正确答案是 ' + q1.ans && w.feedback === '✗ ' + wrongText + ' · 正确答案 ' + q1.ans && w.modalOpen === '0', JSON.stringify(w));
+    await shoot('b6-quiz-math-02-wrong.png');
+
+    // q2: keyboard input + Backspace, then answer correctly
+    const q2 = parseQm(w.question);
+    const ans2 = String(q2.ans);
+    await qmKeys(ans2[0]);
+    await sleep(35);
+    const kTyped = await qmSnap();
+    check('quiz-math: physical digit key enters the first digit', kTyped.typed === ans2[0] && kTyped.answer === ans2[0] && kTyped.lastEvent === 'input', JSON.stringify({ typed: kTyped.typed, lastEvent: kTyped.lastEvent }));
+    await key('Backspace');
+    await sleep(35);
+    const kBack = await qmSnap();
+    check('quiz-math: Backspace deletes the last digit', kBack.typed === '' && kBack.answer === '—' && kBack.lastEvent === 'input', JSON.stringify({ typed: kBack.typed, answer: kBack.answer }));
+    await qmKeys(ans2);
+    await sleep(30);
+    await key('Enter');
+    await sleep(80);
+    const c1 = await qmSnap();
+    check('quiz-math: first correct answer scores 20 with streak 1', c1.index === '2' && c1.correct === '1' && c1.wrong === '1' && c1.streak === '1' && c1.bestStreak === '1' && c1.score === '20' && c1.scoreHud === '20' && c1.streakHud === '1' && c1.lastEvent === 'correct' && c1.lastCorrect === '1' && c1.lastInput === ans2 && c1.lastAnswer === ans2 && c1.lastPoints === '20' && c1.feedback === '✓ ' + ans2 + ' · +20 分' && c1.statusText === '回答正确！+20 分' && c1.progress === '第 3/10 题' && c1.modalOpen === '0', JSON.stringify(c1));
+    await shoot('b6-quiz-math-03-correct.png');
+
+    // q3..q10: keyboard all correct, combo multiplier rises up to streak 9
+    const qmCombo = (k) => Math.round(Math.min(3, 1 + (k - 1) * 0.1) * 100) / 100;
+    const qmPts = (k) => Math.max(0, Math.round(20 * qmCombo(k)));
+    let expScore = 20;
+    let cur = c1;
+    for (let k = 2; k <= 9; k++) {
+      const q = parseQm(cur.question);
+      const ans = String(q.ans);
+      await qmKeys(ans);
+      await sleep(25);
+      await key('Enter');
+      await sleep(75);
+      cur = await qmSnap();
+      const pts = qmPts(k);
+      expScore += pts;
+      const lastQ = k === 9;
+      const combo = ' · 连击 ' + k;
+      const okCommon = cur.correct === String(k) && cur.wrong === '1' && cur.streak === String(k) && cur.bestStreak === String(k) && cur.score === String(expScore) && cur.scoreHud === String(expScore) && cur.streakHud === String(k) && cur.lastEvent === 'correct' && cur.lastCorrect === '1' && cur.lastInput === ans && cur.lastAnswer === ans && cur.lastPoints === String(pts) && cur.feedback === '✓ ' + ans + ' · +' + pts + ' 分 · 连击 ×' + qmCombo(k) && cur.typed === '' && cur.answer === '—';
+      if (!lastQ) {
+        check(`quiz-math: streak ${k} correct answer scores ${pts} and advances`, okCommon && cur.index === String(k + 1) && cur.status === 'playing' && cur.progress === '第 ' + (k + 2) + '/10 题' && cur.statusText === '回答正确！+' + pts + ' 分' + combo && cur.modalOpen === '0', JSON.stringify({ k, index: cur.index, score: cur.score, lastPoints: cur.lastPoints, statusText: cur.statusText }));
+      } else {
+        check('quiz-math: tenth answer completes the run and keeps the last correct streak', okCommon && cur.status === 'done' && cur.index === '10' && cur.endedReason === 'complete' && cur.modalOpen === '1' && cur.progress === '第 10/10 题' && cur.statusText === '本局完成！答对 9/10 题 · 得分 ' + expScore, JSON.stringify({ index: cur.index, score: cur.score, statusText: cur.statusText, modalOpen: cur.modalOpen }));
+      }
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'quiz-math modal');
+    const over = { ...(await qmSnap()), ...(await evalJson(`(() => ({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('quiz-math:best:hard:90')),
+    }))()`)) };
+    console.log('  quiz-math over:', JSON.stringify(over));
+    const expQmSec = Math.max(1, Math.ceil(Number(over.elapsedMs) / 1000));
+    const expQmText = '挑战 · 90 秒 · 答对 9/10 题 · 最高连击 ×9 · 用时 ' + expQmSec + ' 秒 · 新纪录！';
+    check('quiz-math: modal shows DRILL COMPLETE, combo total, elapsed time and saved best', over.modalOpen === '1' && over.eyebrow === 'DRILL COMPLETE' && over.title === '速算完成！' && over.text === expQmText && over.modalScore === String(expScore) && over.modalBest === String(expScore) && over.bestHud === String(expScore) && over.bestStreak === '9' && over.correct === '9' && over.wrong === '1' && over.score === String(expScore) && over.score === '252' && over.saved === true && over.keysDisabled === 12 && over.statusText === '本局完成！答对 9/10 题 · 得分 252', JSON.stringify(over));
+    await shoot('b6-quiz-math-04-over.png');
+
+    await click('#modal-restart');
+    await sleep(150);
+    const again = await qmSnap();
+    console.log('  quiz-math restart:', JSON.stringify({ status: again.status, best: again.best, score: again.score, modalOpen: again.modalOpen }));
+    check('quiz-math: modal restart deals a fresh run and keeps the best score', again.modalOpen === '0' && again.status === 'playing' && again.difficulty === 'hard' && again.time === '90' && again.index === '0' && again.score === '0' && again.scoreHud === '0' && again.streak === '0' && again.bestStreak === '0' && again.correct === '0' && again.wrong === '0' && again.typed === '' && again.bestHud === String(expScore) && again.lastEvent === '' && again.progress === '第 1/10 题' && again.statusText === '点数字键输入答案，再按“确定”提交' && again.keyCount === 12 && again.keysDisabled === 0, JSON.stringify(again));
+  }
+
+  // ---------- 83. cards-24 ----------
+  {
+    const f = exp['cards-24'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'cards-24');
+    const m24Snap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      return {
+        status: s?.dataset.status, difficulty: s?.dataset.difficulty, time: s?.dataset.time, index: s?.dataset.index, total: s?.dataset.total,
+        nums: s?.dataset.nums, used: s?.dataset.used, tokens: s?.dataset.tokens, expr: s?.dataset.expr, score: s?.dataset.score,
+        solved: s?.dataset.solved, hints: s?.dataset.hints, misses: s?.dataset.misses, roundMisses: s?.dataset.roundMisses,
+        streak: s?.dataset.streak, bestStreak: s?.dataset.bestStreak, lastEvent: s?.dataset.lastEvent, lastExpr: s?.dataset.lastExpr,
+        lastPoints: s?.dataset.lastPoints, lastVia: s?.dataset.lastVia, lastReason: s?.dataset.lastReason, lastAnswer: s?.dataset.lastAnswer,
+        lastSolved: s?.dataset.lastSolved, endedReason: s?.dataset.endedReason, remainingMs: s?.dataset.remainingMs, elapsedMs: s?.dataset.elapsedMs,
+        modalOpen: s?.dataset.modalOpen,
+        scoreHud: document.querySelector('#score')?.textContent, timeHud: document.querySelector('#time')?.textContent,
+        solvedHud: document.querySelector('#solved')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, progress: document.querySelector('#progress')?.textContent,
+        tag: document.querySelector('#difficulty-tag')?.textContent, exprText: document.querySelector('#expr')?.textContent,
+        feedback: document.querySelector('#feedback')?.textContent,
+        numbers: [...document.querySelectorAll('#numbers .m24-num')].map((b) => ({ i: Number(b.dataset.index), v: Number(b.dataset.value), text: b.textContent, used: b.classList.contains('is-used'), disabled: b.disabled })),
+        ops: document.querySelectorAll('.m24-op').length,
+        opsDisabled: [...document.querySelectorAll('.m24-op')].filter((b) => b.disabled).length,
+        submitDisabled: document.querySelector('#btn-submit')?.disabled, backDisabled: document.querySelector('#btn-back')?.disabled,
+        clearDisabled: document.querySelector('#btn-clear')?.disabled, hintDisabled: document.querySelector('#btn-hint')?.disabled,
+      };
+    })()`);
+    const b = await m24Snap();
+    console.log('  cards-24 boot:', JSON.stringify({ ...b, nums: b.nums, numbers: b.numbers.length }));
+    const bootNums = b.nums.split(',').map(Number);
+    check('cards-24: ember/hard/180s boots with four number cards and empty expression', b.status === 'playing' && b.difficulty === 'hard' && b.time === '180' && b.index === '0' && b.total === '5' && bootNums.length === 4 && bootNums.every((n) => Number.isInteger(n) && n >= 1 && n <= 13) && b.numbers.length === 4 && b.numbers.every((n, i) => n.i === i && n.v === bootNums[i] && n.text === String(bootNums[i]) && n.used === false && n.disabled === false) && b.used === '0000' && b.tokens === '0' && b.expr === '' && b.score === '0' && b.solved === '0' && b.hints === '0' && b.misses === '0' && b.roundMisses === '0' && b.streak === '0' && b.bestStreak === '0' && b.lastEvent === '' && b.lastExpr === '' && b.lastPoints === '0' && b.lastVia === '' && b.lastReason === '' && b.lastAnswer === '' && b.lastSolved === '' && b.endedReason === '' && b.modalOpen === '0' && Number(b.remainingMs) > 172000 && Number(b.remainingMs) <= 180000 && Number(b.elapsedMs) >= 0 && Number(b.elapsedMs) < 5000 && b.scoreHud === '0' && b.solvedHud === '0/5' && b.bestHud === '0' && b.statusText === '用四张数字卡和运算符，组成等于 24 的算式' && b.progress === '第 1/5 题' && b.tag === '挑战 · 180 秒' && b.exprText === '点数字卡片开始组合' && b.feedback === '用每张数字卡一次，结果等于 24' && b.ops === 6 && b.opsDisabled === 0 && b.submitDisabled === true && b.backDisabled === true && b.clearDisabled === true && b.hintDisabled === false, JSON.stringify(b));
+    await shoot('b6-cards-24-01.png');
+
+    // wrong submit with one number card
+    await click('#numbers .m24-num[data-index="0"]');
+    await sleep(45);
+    const one = await m24Snap();
+    check('cards-24: tapping a number card appends it, marks it used and enables submit', one.used === '1000' && one.tokens === '1' && one.expr === String(bootNums[0]) && one.exprText === String(bootNums[0]) && one.numbers[0].used === true && one.numbers[0].disabled === true && one.numbers.slice(1).every((n) => n.used === false && n.disabled === false) && one.submitDisabled === false && one.backDisabled === false && one.clearDisabled === false && one.lastEvent === 'num', JSON.stringify({ used: one.used, expr: one.expr, tokens: one.tokens }));
+    await click('#btn-submit');
+    await sleep(60);
+    const wrong = await m24Snap();
+    check('cards-24: submitting one card reports incomplete usage without advancing', wrong.status === 'playing' && wrong.index === '0' && wrong.misses === '1' && wrong.roundMisses === '1' && wrong.streak === '0' && wrong.lastEvent === 'wrong' && wrong.lastReason === 'incomplete' && wrong.lastExpr === String(bootNums[0]) && wrong.lastPoints === '0' && wrong.lastVia === 'manual' && wrong.lastAnswer === '' && wrong.lastSolved === '0' && wrong.score === '0' && wrong.used === '1000' && wrong.tokens === '1' && wrong.statusText === '每张数字卡都要恰好用一次' && wrong.feedback === '✗ ' + bootNums[0] + ' · 每张数字卡都要恰好用一次' && wrong.modalOpen === '0', JSON.stringify(wrong));
+    await click('#btn-clear');
+    await sleep(50);
+    const cleared = await m24Snap();
+    check('cards-24: clear resets tokens, used flags and expression', cleared.used === '0000' && cleared.tokens === '0' && cleared.expr === '' && cleared.exprText === '点数字卡片开始组合' && cleared.lastEvent === 'clear' && cleared.submitDisabled === true && cleared.backDisabled === true && cleared.clearDisabled === true && cleared.misses === '1', JSON.stringify({ used: cleared.used, expr: cleared.expr, lastEvent: cleared.lastEvent }));
+
+    // keyboard: 1 + 2, Backspace, Escape
+    await key('1');
+    await sleep(25);
+    await key('+');
+    await sleep(25);
+    await key('2');
+    await sleep(35);
+    const kb = await m24Snap();
+    check('cards-24: keyboard 1 + 2 builds the expression and uses two cards', kb.expr === String(bootNums[0]) + '+' + String(bootNums[1]) && kb.tokens === '3' && kb.used === '1100' && kb.lastEvent === 'num', JSON.stringify({ expr: kb.expr, used: kb.used, lastEvent: kb.lastEvent }));
+    await key('Backspace');
+    await sleep(35);
+    const kbBack = await m24Snap();
+    check('cards-24: Backspace removes the last token and frees that card', kbBack.expr === String(bootNums[0]) + '+' && kbBack.tokens === '2' && kbBack.used === '1000' && kbBack.lastEvent === 'back', JSON.stringify({ expr: kbBack.expr, used: kbBack.used, lastEvent: kbBack.lastEvent }));
+    await key('Escape');
+    await sleep(35);
+    const kbEsc = await m24Snap();
+    check('cards-24: Escape clears the expression', kbEsc.expr === '' && kbEsc.tokens === '0' && kbEsc.used === '0000' && kbEsc.lastEvent === 'clear', JSON.stringify({ expr: kbEsc.expr, used: kbEsc.used, lastEvent: kbEsc.lastEvent }));
+
+    await click('#btn-reset');
+    await sleep(80);
+    const reset = await m24Snap();
+    check('cards-24: reset restores the same puzzle and clears stats', reset.status === 'playing' && reset.index === '0' && reset.nums === b.nums && reset.used === '0000' && reset.tokens === '0' && reset.expr === '' && reset.score === '0' && reset.solved === '0' && reset.hints === '0' && reset.misses === '0' && reset.roundMisses === '0' && reset.lastEvent === 'reset' && reset.lastReason === '' && reset.lastSolved === '' && reset.statusText === '已重开本局' && reset.feedback === '已重开本局' && reset.modalOpen === '0', JSON.stringify({ nums: reset.nums, lastEvent: reset.lastEvent, statusText: reset.statusText }));
+
+    // solve all five via hints
+    let hintClicks = 0;
+    for (let guard = 0; guard < 12; guard++) {
+      const st = await evaluate(`document.querySelector('#stage')?.dataset.status`);
+      if (st === 'done') break;
+      await click('#btn-hint');
+      hintClicks++;
+      await sleep(55);
+    }
+    check('cards-24: repeated hints solve puzzles until all five are done', hintClicks === 5, String(hintClicks));
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'cards-24 modal');
+    const over = { ...(await m24Snap()), ...(await evalJson(`(() => ({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('cards-24:best:hard:180')),
+    }))()`)) };
+    console.log('  cards-24 over:', JSON.stringify({ ...over, numbers: undefined, status: over.status, score: over.score, solved: over.solved, hints: over.hints, text: over.text }));
+    const expM24Sec = Math.max(1, Math.ceil(Number(over.elapsedMs) / 1000));
+    const expM24Text = '挑战 · 180 秒 · 解出 5/5 题 · 提示 5 次 · 失误 0 次 · 用时 ' + expM24Sec + ' 秒 · 新纪录！';
+    check('cards-24: hint-solving all five shows ALL SOLVED with 100 points and saved best', over.status === 'done' && over.index === '5' && over.endedReason === 'complete' && over.solved === '5' && over.solvedHud === '5/5' && over.hints === '5' && over.misses === '0' && over.score === '100' && over.scoreHud === '100' && over.bestHud === '100' && over.lastEvent === 'hint' && over.lastVia === 'hint' && over.lastReason === 'hint' && over.lastPoints === '20' && over.lastSolved === '1' && over.lastExpr !== '' && over.lastAnswer === over.lastExpr && over.lastAnswer.includes('=') === false && over.expr === '' && over.exprText === '点数字卡片开始组合' && over.feedback === '✓ ' + over.lastExpr + ' = 24 · 提示 +20 分' && over.statusText === '全部解出！得分 100' && over.modalOpen === '1' && over.eyebrow === 'ALL SOLVED' && over.title === '五题全解！' && over.text === expM24Text && over.modalScore === '100' && over.modalBest === '100' && over.saved === true && over.numbers.every((n) => n.disabled === true) && over.opsDisabled === 6 && over.submitDisabled === true && over.backDisabled === true && over.clearDisabled === true && over.hintDisabled === true, JSON.stringify({ status: over.status, score: over.score, text: over.text, hintDisabled: over.hintDisabled }));
+    await shoot('b6-cards-24-02-over.png');
+
+    await click('#modal-restart');
+    await sleep(160);
+    const again = await m24Snap();
+    console.log('  cards-24 restart:', JSON.stringify({ status: again.status, best: again.best, nums: again.nums }));
+    check('cards-24: modal restart deals fresh cards and keeps the best score', again.modalOpen === '0' && again.status === 'playing' && again.difficulty === 'hard' && again.time === '180' && again.index === '0' && again.score === '0' && again.solved === '0' && again.hints === '0' && again.misses === '0' && again.streak === '0' && again.bestStreak === '0' && again.used === '0000' && again.tokens === '0' && again.expr === '' && again.lastEvent === '' && again.lastExpr === '' && again.lastVia === '' && again.lastReason === '' && again.lastSolved === '' && again.bestHud === '100' && again.numbers.length === 4 && again.numbers.every((n) => n.disabled === false && n.used === false) && again.ops === 6 && again.opsDisabled === 0 && again.submitDisabled === true && again.hintDisabled === false && again.statusText === '用四张数字卡和运算符，组成等于 24 的算式' && again.progress === '第 1/5 题', JSON.stringify(again));
+  }
+
+  // ---------- 84. quiz-cards ----------
+  {
+    const f = exp['quiz-cards'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'quiz-cards');
+    const qcSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const opts = [...document.querySelectorAll('#choices .qc-opt')];
+      return {
+        status: s?.dataset.status, mode: s?.dataset.mode, deck: s?.dataset.deck, total: s?.dataset.total, pass: s?.dataset.pass,
+        cardIndex: s?.dataset.cardIndex, cardId: s?.dataset.cardId, revealed: s?.dataset.revealed, picked: s?.dataset.picked,
+        score: s?.dataset.score, good: s?.dataset.good, hard: s?.dataset.hard, again: s?.dataset.again,
+        firstPassDone: s?.dataset.firstPassDone, correct: s?.dataset.correct, wrong: s?.dataset.wrong,
+        streak: s?.dataset.streak, bestStreak: s?.dataset.bestStreak, box: s?.dataset.box, queueLeft: s?.dataset.queueLeft,
+        requeueLeft: s?.dataset.requeueLeft, lastEvent: s?.dataset.lastEvent, lastGrade: s?.dataset.lastGrade,
+        lastPoints: s?.dataset.lastPoints, lastCorrect: s?.dataset.lastCorrect, lastPicked: s?.dataset.lastPicked,
+        lastAnswer: s?.dataset.lastAnswer, passed: s?.dataset.passed, modalOpen: s?.dataset.modalOpen,
+        progressHud: document.querySelector('#progress')?.textContent, goodHud: document.querySelector('#good')?.textContent,
+        scoreHud: document.querySelector('#score')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, cardCount: document.querySelector('#card-count')?.textContent,
+        badgeHidden: document.querySelector('#pass-badge')?.hidden, deckTag: document.querySelector('#deck-tag')?.textContent,
+        question: document.querySelector('#card-question')?.textContent, answerHidden: document.querySelector('#card-answer')?.hidden,
+        answerText: document.querySelector('#answer-text')?.textContent, noteHidden: document.querySelector('#card-note')?.hidden,
+        noteText: document.querySelector('#card-note')?.textContent, studyHidden: document.querySelector('#study-actions')?.hidden,
+        quizHidden: document.querySelector('#quiz-actions')?.hidden, feedback: document.querySelector('#feedback')?.textContent,
+        choices: opts.map((b) => b.textContent), choicesDisabled: opts.filter((b) => b.disabled).length,
+        correctClass: opts.flatMap((b, i) => (b.classList.contains('is-correct') ? [i] : [])),
+        wrongClass: opts.flatMap((b, i) => (b.classList.contains('is-wrong') ? [i] : [])),
+        pickedClass: opts.flatMap((b, i) => (b.classList.contains('is-picked') ? [i] : [])),
+        nextDisabled: document.querySelector('#btn-next')?.disabled, nextText: document.querySelector('#btn-next')?.textContent,
+      };
+    })()`);
+    const b = await qcSnap();
+    console.log('  quiz-cards boot:', JSON.stringify({ ...b, choices: b.choices.length }));
+    check('quiz-cards: sakura/life/quiz boots with four choices and empty quiz state', b.status === 'playing' && b.mode === 'quiz' && b.deck === 'life' && b.total === '8' && /^l0[1-8]$/.test(b.cardId ?? '') && b.cardIndex === String(Number((b.cardId ?? '').slice(1)) - 1) && b.revealed === '0' && b.picked === '' && b.score === '0' && b.good === '0' && b.hard === '0' && b.again === '0' && b.firstPassDone === '0' && b.correct === '0' && b.wrong === '0' && b.streak === '0' && b.bestStreak === '0' && b.queueLeft === '8' && b.requeueLeft === '0' && b.lastEvent === '' && b.lastGrade === '' && b.lastPoints === '0' && b.lastCorrect === '' && b.lastPicked === '' && b.lastAnswer === '' && b.passed === '' && b.modalOpen === '0' && b.progressHud === '0/8' && b.goodHud === '0' && b.scoreHud === '0' && b.bestHud === '0' && b.statusText === '选出下面四个选项中的正确答案' && b.cardCount === '第 1/8 题' && b.badgeHidden === true && b.deckTag === '生活常识 · 选择题测验' && (b.question ?? '').length > 2 && b.answerHidden === true && b.noteHidden === true && b.studyHidden === true && b.quizHidden === false && b.feedback === '选择一个选项作答' && b.choices.length === 4 && new Set(b.choices).size === 4 && b.choicesDisabled === 0 && b.correctClass.length === 0 && b.wrongClass.length === 0 && b.pickedClass.length === 0 && b.nextDisabled === true && b.nextText === '下一题', JSON.stringify(b));
+    await shoot('b6-quiz-cards-01.png');
+
+    const combo2 = (streak) => Math.round(Math.min(2, 1 + (streak - 1) * 0.1) * 100) / 100;
+    const picks = [
+      { via: 'click', index: 0, next: 'click' },
+      { via: 'key', index: 1, next: 'key' },
+      { via: 'click', index: 2, next: 'click' },
+      { via: 'click', index: 3, next: 'key' },
+      { via: 'click', index: 0, next: 'click' },
+      { via: 'key', index: 1, next: 'click' },
+      { via: 'click', index: 0, next: 'key' },
+      { via: 'click', index: 3, next: 'click' },
+    ];
+    let expScore = 0;
+    let expCorrect = 0;
+    let expWrong = 0;
+    let expStreak = 0;
+    let expBest = 0;
+    let lastAfter = null;
+    for (let q = 0; q < 8; q++) {
+      const pre = await qcSnap();
+      if (pre.status !== 'playing' || pre.picked !== '' || pre.choices.length !== 4 || pre.choicesDisabled !== 0 || pre.nextDisabled !== true || pre.answerHidden !== true || pre.firstPassDone !== String(q) || pre.progressHud !== q + '/8' || pre.cardCount !== '第 ' + (q + 1) + '/8 题' || pre.queueLeft !== String(8 - q) || pre.statusText !== '选出下面四个选项中的正确答案' || pre.feedback !== '选择一个选项作答') {
+        check(`quiz-cards: question ${q + 1} waits for a pick with clear state`, false, JSON.stringify(pre));
+      }
+      const plan = picks[q];
+      const beforeChoices = [...pre.choices];
+      if (plan.via === 'click') {
+        await click(`#choices .qc-opt[data-index="${plan.index}"]`);
+      } else {
+        await key(String(plan.index + 1));
+      }
+      await sleep(60);
+      const after = await qcSnap();
+      lastAfter = after;
+      const chosen = beforeChoices[plan.index];
+      const isCorrect = after.lastAnswer === chosen;
+      expStreak = isCorrect ? expStreak + 1 : 0;
+      expBest = Math.max(expBest, expStreak);
+      const pts = isCorrect ? Math.round(100 * combo2(expStreak)) : 0;
+      expScore += pts;
+      if (isCorrect) expCorrect++;
+      else expWrong++;
+      const expClassCorrect = beforeChoices.indexOf(after.lastAnswer);
+      const okPick = after.picked === String(plan.index) && after.lastPicked === chosen && after.lastCorrect === (isCorrect ? '1' : '0') && after.lastAnswer === chosen || (after.picked === String(plan.index) && after.lastPicked === chosen && after.lastCorrect === (isCorrect ? '1' : '0') && beforeChoices.includes(after.lastAnswer));
+      const expEvent = isCorrect ? 'pick-correct' : 'pick-wrong';
+      check(`quiz-cards: question ${q + 1} pick ${isCorrect ? 'correct' : 'wrong'} via ${plan.via} scores ${pts}`, okPick && after.lastEvent === expEvent && after.lastPoints === String(pts) && after.score === String(expScore) && after.scoreHud === String(expScore) && after.correct === String(expCorrect) && after.wrong === String(expWrong) && after.streak === String(expStreak) && after.bestStreak === String(expBest) && after.choicesDisabled === 4 && after.nextDisabled === false && after.nextText === (q === 7 ? '查看结果' : '下一题') && after.answerHidden === false && after.answerText === after.lastAnswer && after.noteHidden === false && (after.noteText ?? '').length > 3 && after.correctClass.length === 1 && after.correctClass[0] === expClassCorrect && after.wrongClass.length === (isCorrect ? 0 : 1) && after.pickedClass.length === 1 && after.pickedClass[0] === plan.index && after.statusText === (isCorrect ? '回答正确！+' + pts + ' 分' : '回答错误，正确答案是 ' + after.lastAnswer) && after.feedback === (isCorrect ? '✓ ' + chosen + ' · +' + pts + ' 分' : '✗ ' + chosen + ' · 正确答案 ' + after.lastAnswer) && after.modalOpen === '0', JSON.stringify({ q, chosen, ans: after.lastAnswer, score: after.score, lastEvent: after.lastEvent }));
+      if (q === 1) await shoot('b6-quiz-cards-02-answered.png');
+      if (plan.next === 'click') await click('#btn-next');
+      else await key('Enter');
+      await sleep(70);
+      if (q < 7) {
+        const nxt = await qcSnap();
+        if (nxt.status !== 'playing' || nxt.picked !== '' || nxt.firstPassDone !== String(q + 1) || nxt.progressHud !== (q + 1) + '/8' || nxt.cardCount !== '第 ' + (q + 2) + '/8 题' || nxt.queueLeft !== String(7 - q) || nxt.choices.length !== 4 || nxt.choicesDisabled !== 0 || nxt.nextDisabled !== true || nxt.answerHidden !== true || nxt.lastEvent !== 'next' || nxt.statusText !== '选出下面四个选项中的正确答案' || nxt.feedback !== '选择一个选项作答' || nxt.score !== String(expScore)) {
+          check(`quiz-cards: next after question ${q + 1} advances to question ${q + 2}`, false, JSON.stringify(nxt));
+        }
+      }
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'quiz-cards modal');
+    const over = { ...(await qcSnap()), ...(await evalJson(`(() => ({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('cards:best:life:quiz')),
+    }))()`)) };
+    console.log('  quiz-cards over:', JSON.stringify({ ...over, choices: undefined, status: over.status, correct: over.correct, wrong: over.wrong, score: over.score, passed: over.passed, title: over.title, text: over.text }));
+    const passed = expCorrect >= 6;
+    const record = expScore > 0;
+    const expQcTitle = passed ? '测验通过！' : '再练一次！';
+    const expQcText = '生活常识 · 选择题测验 · 答对 ' + expCorrect + '/8 题 · 最高连击 ×' + expBest + ' · 得分 ' + expScore + (record ? ' · 新纪录！' : '');
+    check('quiz-cards: quiz completion shows modal with exact tally, pass flag and saved best', over.status === 'done' && over.cardIndex === '-1' && over.cardId === '' && over.firstPassDone === '8' && over.progressHud === '8/8' && over.cardCount === '全部完成' && over.queueLeft === '0' && over.picked === '' && over.choices.length === 0 && over.passed === (passed ? '1' : '0') && over.correct === String(expCorrect) && over.wrong === String(expWrong) && over.score === String(expScore) && over.bestStreak === String(expBest) && over.lastEvent === 'done' && over.statusText === (passed ? '测验通过！答对 ' + expCorrect + '/8 题' : '测验完成！答对 ' + expCorrect + '/8 题') && over.feedback === '选择一个选项作答' && over.modalOpen === '1' && over.eyebrow === 'QUIZ COMPLETE' && over.title === expQcTitle && over.text === expQcText && over.modalScore === String(expScore) && over.modalBest === String(Math.max(0, expScore)) && over.bestHud === String(Math.max(0, expScore)) && over.saved === record && over.question === '本轮卡片已全部完成' && over.answerHidden === true && over.nextDisabled === true, JSON.stringify(over));
+    await shoot('b6-quiz-cards-03-over.png');
+
+    await click('#modal-restart');
+    await sleep(160);
+    const again = await qcSnap();
+    console.log('  quiz-cards restart:', JSON.stringify({ status: again.status, best: again.best, firstPassDone: again.firstPassDone, cardId: again.cardId }));
+    check('quiz-cards: modal restart reshuffles a fresh quiz and keeps the best score', again.modalOpen === '0' && again.status === 'playing' && again.mode === 'quiz' && again.deck === 'life' && /^l0[1-8]$/.test(again.cardId ?? '') && again.cardIndex === String(Number((again.cardId ?? '').slice(1)) - 1) && again.firstPassDone === '0' && again.progressHud === '0/8' && again.cardCount === '第 1/8 题' && again.score === '0' && again.scoreHud === '0' && again.correct === '0' && again.wrong === '0' && again.streak === '0' && again.bestStreak === '0' && again.picked === '' && again.lastEvent === '' && again.lastCorrect === '' && again.lastPicked === '' && again.lastAnswer === '' && again.passed === '' && again.bestHud === String(Math.max(0, expScore)) && again.deckTag === '生活常识 · 选择题测验' && again.statusText === '选出下面四个选项中的正确答案' && again.feedback === '选择一个选项作答' && again.choices.length === 4 && again.choicesDisabled === 0 && again.nextDisabled === true && again.nextText === '下一题' && again.answerHidden === true && again.noteHidden === true && again.studyHidden === true && again.quizHidden === false, JSON.stringify(again));
+  }
+
+  // ---------- 85. quiz-typing ----------
+  {
+    const f = exp['quiz-typing'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'quiz-typing');
+    const qtSnap = () => evalJson(`(() => {
+      const s = document.querySelector('#stage');
+      const input = document.querySelector('#type-input');
+      const spans = [...document.querySelectorAll('#prompt .qt-ch')];
+      return {
+        status: s?.dataset.status, lang: s?.dataset.lang, mode: s?.dataset.mode, round: s?.dataset.round, total: s?.dataset.total,
+        prompt: s?.dataset.prompt, input: s?.dataset.input, targetChars: s?.dataset.targetChars, typedChars: s?.dataset.typedChars,
+        correctChars: s?.dataset.correctChars, progressRatio: s?.dataset.progressRatio, keystrokes: s?.dataset.keystrokes,
+        mistakes: s?.dataset.mistakes, lineKeys: s?.dataset.lineKeys, lineMistakes: s?.dataset.lineMistakes,
+        totalCorrectChars: s?.dataset.totalCorrectChars, totalTargetChars: s?.dataset.totalTargetChars, skipped: s?.dataset.skipped,
+        score: s?.dataset.score, overallAccuracy: s?.dataset.overallAccuracy, lastEvent: s?.dataset.lastEvent,
+        lastPoints: s?.dataset.lastPoints, lastAccuracy: s?.dataset.lastAccuracy, lastLine: s?.dataset.lastLine,
+        lastSkipped: s?.dataset.lastSkipped, modalOpen: s?.dataset.modalOpen,
+        scoreHud: document.querySelector('#score')?.textContent, accuracyHud: document.querySelector('#accuracy')?.textContent,
+        progressHud: document.querySelector('#progress')?.textContent, bestHud: document.querySelector('#best')?.textContent,
+        statusText: document.querySelector('#status')?.textContent, roundTag: document.querySelector('#round-tag')?.textContent,
+        modeTag: document.querySelector('#mode-tag')?.textContent, feedback: document.querySelector('#feedback')?.textContent,
+        inputValue: input?.value, inputDisabled: input?.disabled, inputFontSize: input ? parseFloat(getComputedStyle(input).fontSize) : 0,
+        skipDisabled: document.querySelector('#btn-skip')?.disabled,
+        chars: spans.length, correctSpans: spans.filter((e) => e.classList.contains('is-correct')).length,
+        wrongSpans: spans.filter((e) => e.classList.contains('is-wrong')).length,
+        promptText: spans.map((e) => (e.textContent === '\\u00a0' ? ' ' : e.textContent)).join(''),
+      };
+    })()`);
+    const b = await qtSnap();
+    console.log('  quiz-typing boot:', JSON.stringify({ ...b, prompt: b.prompt.slice(0, 12) + '…' }));
+    const p1 = b.prompt;
+    const L1 = Number(b.targetChars);
+    check('quiz-typing: midnight/zh/sentences boots with the first prompt and empty input', b.status === 'playing' && b.lang === 'zh' && b.mode === 'sentences' && b.round === '0' && b.total === '5' && p1.length >= 6 && L1 === [...p1].length && b.input === '' && b.typedChars === '0' && b.correctChars === '0' && b.progressRatio === '0.0000' && b.keystrokes === '0' && b.mistakes === '0' && b.lineKeys === '0' && b.lineMistakes === '0' && b.totalCorrectChars === '0' && b.totalTargetChars === '0' && b.skipped === '0' && b.score === '0' && b.lastEvent === '' && b.lastPoints === '0' && b.lastAccuracy === '0.0000' && b.lastLine === '' && b.lastSkipped === '0' && b.modalOpen === '0' && b.scoreHud === '0' && b.accuracyHud === '100%' && b.bestHud === '0' && b.progressHud === '1/5' && b.statusText === '照着上方文字输入，标点与大小写需一致' && b.roundTag === '第 1/5 句' && b.modeTag === '中文 · 句子' && b.feedback === '逐字对照上方文字，输入正确会自动变绿' && b.inputValue === '' && b.inputDisabled === false && b.skipDisabled === false && b.inputFontSize >= 16 && b.chars === L1 && b.promptText === p1 && b.correctSpans === 0 && b.wrongSpans === 0, JSON.stringify(b));
+    await shoot('b6-quiz-typing-01.png');
+
+    await click('#btn-reset');
+    await sleep(70);
+    const reset = await qtSnap();
+    check('quiz-typing: reset keeps the same prompt queue and clears state', reset.status === 'playing' && reset.prompt === p1 && reset.round === '0' && reset.score === '0' && reset.keystrokes === '0' && reset.mistakes === '0' && reset.skipped === '0' && reset.lastEvent === 'reset' && reset.lastPoints === '0' && reset.lastLine === '' && reset.lastSkipped === '0' && reset.statusText === '已重开本局' && reset.feedback === '已重开本局' && reset.inputValue === '' && reset.inputDisabled === false && reset.skipDisabled === false && reset.progressHud === '1/5' && reset.accuracyHud === '100%', JSON.stringify(reset));
+
+    // wrong char, then fix it, then type the full first sentence
+    const wrongCh = p1[0] === '错' ? '误' : '错';
+    await setInput('#type-input', wrongCh);
+    await sleep(45);
+    const wr = await qtSnap();
+    check('quiz-typing: a wrong character is marked wrong and counted as a mistake', wr.input === wrongCh && wr.inputValue === wrongCh && wr.typedChars === '1' && wr.correctChars === '0' && wr.chars === L1 && wr.wrongSpans === 1 && wr.correctSpans === 0 && wr.keystrokes === '1' && wr.mistakes === '1' && wr.lineKeys === '1' && wr.lineMistakes === '1' && wr.accuracyHud === '0%' && wr.progressRatio === (1 / L1).toFixed(4) && wr.lastEvent === 'input' && wr.status === 'playing' && wr.statusText === '照着上方文字输入，标点与大小写需一致', JSON.stringify(wr));
+    await setInput('#type-input', p1[0]);
+    await sleep(45);
+    const fixed = await qtSnap();
+    check('quiz-typing: replacing the wrong character highlights the correct first char', fixed.typedChars === '1' && fixed.correctChars === '1' && fixed.wrongSpans === 0 && fixed.correctSpans === 1 && fixed.keystrokes === '2' && fixed.mistakes === '1' && fixed.lineKeys === '2' && fixed.lineMistakes === '1' && fixed.accuracyHud === '50%' && fixed.progressRatio === (1 / L1).toFixed(4), JSON.stringify(fixed));
+    await setInput('#type-input', p1);
+    await sleep(80);
+    const l1 = await qtSnap();
+    console.log('  quiz-typing after line 1:', JSON.stringify({ ...l1, prompt: l1.prompt.slice(0, 10) + '…' }));
+    const expPts1 = Math.max(10, L1 * 10 - 15);
+    const expAcc1 = Math.round((L1 / (L1 + 1)) * 100);
+    const p2 = l1.prompt;
+    const L2 = Number(l1.targetChars);
+    check('quiz-typing: completing a sentence with one typo scores len*10-15 and advances to sentence 2', l1.status === 'playing' && l1.round === '1' && p2 !== p1 && L2 > 0 && l1.input === '' && l1.inputValue === '' && l1.typedChars === '0' && l1.correctChars === '0' && l1.chars === L2 && l1.correctSpans === 0 && l1.wrongSpans === 0 && l1.keystrokes === String(L1 + 1) && l1.mistakes === '1' && l1.lineKeys === '0' && l1.lineMistakes === '0' && l1.totalCorrectChars === String(L1) && l1.totalTargetChars === String(L1) && l1.score === String(expPts1) && l1.scoreHud === String(expPts1) && l1.accuracyHud === expAcc1 + '%' && l1.progressHud === '2/5' && l1.roundTag === '第 2/5 句' && l1.lastEvent === 'line' && l1.lastPoints === String(expPts1) && l1.lastAccuracy === (L1 / (L1 + 1)).toFixed(4) && l1.lastLine === p1 && l1.lastSkipped === '0' && l1.statusText === '太棒了！本句 +' + expPts1 + ' 分 · 准确率 ' + expAcc1 + '%' && l1.feedback === '✓ 本句 +' + expPts1 + ' 分 · 准确率 ' + expAcc1 + '%' && l1.modalOpen === '0', JSON.stringify({ round: l1.round, score: l1.score, lastPoints: l1.lastPoints, lastAccuracy: l1.lastAccuracy, statusText: l1.statusText }));
+    await shoot('b6-quiz-typing-02-line.png');
+
+    await click('#btn-skip');
+    await sleep(70);
+    const sk = await qtSnap();
+    console.log('  quiz-typing after skip:', JSON.stringify({ round: sk.round, skipped: sk.skipped, score: sk.score, lastEvent: sk.lastEvent }));
+    const L3 = Number(sk.targetChars);
+    check('quiz-typing: skip moves on without points and records the skipped sentence', sk.status === 'playing' && sk.round === '2' && sk.prompt !== p2 && sk.input === '' && sk.typedChars === '0' && sk.correctChars === '0' && sk.chars === L3 && sk.skipped === '1' && sk.score === String(expPts1) && sk.scoreHud === String(expPts1) && sk.totalCorrectChars === String(L1) && sk.totalTargetChars === String(L1 + L2) && sk.keystrokes === String(L1 + 1) && sk.mistakes === '1' && sk.lineKeys === '0' && sk.lineMistakes === '0' && sk.lastEvent === 'skip' && sk.lastPoints === '0' && sk.lastAccuracy === '0.0000' && sk.lastLine === p2 && sk.lastSkipped === '1' && sk.statusText === '已跳过本句，继续下一句' && sk.feedback === '已跳过：' + p2 + '（' + L2 + ' 字符未计分）' && sk.progressHud === '3/5' && sk.roundTag === '第 3/5 句' && sk.accuracyHud === expAcc1 + '%' && sk.modalOpen === '0', JSON.stringify({ round: sk.round, skipped: sk.skipped, totalTargetChars: sk.totalTargetChars, lastLine: sk.lastLine, feedback: sk.feedback }));
+
+    // finish remaining three sentences exactly
+    let expScore = expPts1;
+    let expTotalCorrect = L1;
+    let expTotalTarget = L1 + L2;
+    let expKeys = L1 + 1;
+    let curQ = sk;
+    const rest = [];
+    for (let i = 2; i < 5; i++) {
+      const p = curQ.prompt;
+      const len = Number(curQ.targetChars);
+      rest.push({ p, len });
+      await setInput('#type-input', p);
+      await sleep(85);
+      expScore += len * 10;
+      expTotalCorrect += len;
+      expTotalTarget += len;
+      expKeys += len;
+      curQ = await qtSnap();
+      if (i < 4) {
+        const nextP = curQ.prompt;
+        const accNow = Math.round(((expKeys - 1) / expKeys) * 100);
+        check(`quiz-typing: sentence ${i + 1} exact input scores ${len * 10} and advances`, curQ.status === 'playing' && curQ.round === String(i + 1) && curQ.lastEvent === 'line' && curQ.lastPoints === String(len * 10) && curQ.lastAccuracy === '1.0000' && curQ.lastLine === p && curQ.lastSkipped === '0' && curQ.score === String(expScore) && curQ.scoreHud === String(expScore) && curQ.totalCorrectChars === String(expTotalCorrect) && curQ.totalTargetChars === String(expTotalTarget) && curQ.keystrokes === String(expKeys) && curQ.mistakes === '1' && curQ.lineKeys === '0' && curQ.lineMistakes === '0' && curQ.input === '' && curQ.inputValue === '' && curQ.chars === [...nextP].length && curQ.correctSpans === 0 && curQ.wrongSpans === 0 && curQ.skipped === '1' && curQ.progressHud === (i + 2) + '/5' && curQ.roundTag === '第 ' + (i + 2) + '/5 句' && curQ.accuracyHud === accNow + '%' && curQ.statusText === '太棒了！本句 +' + len * 10 + ' 分 · 准确率 100%' && curQ.feedback === '✓ 本句 +' + len * 10 + ' 分 · 准确率 100%' && curQ.modalOpen === '0', JSON.stringify({ i, round: curQ.round, score: curQ.score, statusText: curQ.statusText }));
+      }
+      if (i === 3) await shoot('b6-quiz-typing-03-mid.png');
+    }
+    await waitFor(`!!document.querySelector('#modal.is-open')`, 6000, 'quiz-typing modal');
+    const over = { ...(await qtSnap()), ...(await evalJson(`(() => ({
+      eyebrow: document.querySelector('#modal-eyebrow')?.textContent,
+      title: document.querySelector('#modal-title')?.textContent,
+      text: document.querySelector('#modal-text')?.textContent,
+      modalScore: document.querySelector('#modal-score')?.textContent,
+      modalBest: document.querySelector('#modal-best')?.textContent,
+      saved: Object.keys(localStorage).some((k) => k.includes('typing:best:sentences:zh')),
+    }))()`)) };
+    console.log('  quiz-typing over:', JSON.stringify({ ...over, prompt: undefined, status: over.status, score: over.score, text: over.text }));
+    const expAcc = Math.round(((expKeys - 1) / expKeys) * 100);
+    const expQtText = '中文 · 句子 · 完成 4/5 句 · 正确 ' + expTotalCorrect + '/' + expTotalTarget + ' 字符 · 准确率 ' + expAcc + '% · 跳过 1 句 · 新纪录！';
+    check('quiz-typing: final sentence shows TYPING COMPLETE with accuracy, skipped count and saved best', over.status === 'done' && over.round === '5' && over.skipped === '1' && over.score === String(expScore) && over.scoreHud === String(expScore) && over.bestHud === String(expScore) && over.totalCorrectChars === String(expTotalCorrect) && over.totalTargetChars === String(expTotalTarget) && over.keystrokes === String(expKeys) && over.mistakes === '1' && over.lastPoints === String(rest[2].len * 10) && over.lastLine === rest[2].p && over.lastEvent === 'done' && over.accuracyHud === expAcc + '%' && over.progressHud === '5/5' && over.roundTag === '全部完成' && over.statusText === '练习完成！得分 ' + expScore && over.feedback === '完成 4/5 句 · 得分 ' + expScore && over.modalOpen === '1' && over.eyebrow === 'TYPING COMPLETE' && over.title === '练习完成！' && over.text === expQtText && over.modalScore === String(expScore) && over.modalBest === String(expScore) && over.saved === true && over.inputDisabled === true && over.skipDisabled === true, JSON.stringify({ status: over.status, score: over.score, text: over.text, inputDisabled: over.inputDisabled, skipDisabled: over.skipDisabled }));
+    await shoot('b6-quiz-typing-04-over.png');
+
+    await click('#modal-restart');
+    await sleep(170);
+    const again = await qtSnap();
+    console.log('  quiz-typing restart:', JSON.stringify({ status: again.status, best: again.best, round: again.round, prompt: (again.prompt ?? '').slice(0, 8) + '…' }));
+    check('quiz-typing: modal restart starts a fresh five-sentence run and keeps the best score', again.modalOpen === '0' && again.status === 'playing' && again.lang === 'zh' && again.mode === 'sentences' && again.round === '0' && again.total === '5' && (again.prompt ?? '').length >= 6 && again.chars === Number(again.targetChars) && again.input === '' && again.inputValue === '' && again.typedChars === '0' && again.correctChars === '0' && again.keystrokes === '0' && again.mistakes === '0' && again.skipped === '0' && again.score === '0' && again.scoreHud === '0' && again.totalCorrectChars === '0' && again.totalTargetChars === '0' && again.lastEvent === '' && again.lastLine === '' && again.lastPoints === '0' && again.lastSkipped === '0' && again.bestHud === String(expScore) && again.progressHud === '1/5' && again.roundTag === '第 1/5 句' && again.modeTag === '中文 · 句子' && again.accuracyHud === '100%' && again.statusText === '照着上方文字输入，标点与大小写需一致' && again.feedback === '逐字对照上方文字，输入正确会自动变绿' && again.inputDisabled === false && again.skipDisabled === false && again.correctSpans === 0 && again.wrongSpans === 0, JSON.stringify(again));
+  }
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -8470,7 +8989,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 83 cards + phone preview fits', mob.cards === 83 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 87 cards + phone preview fits', mob.cards === 87 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

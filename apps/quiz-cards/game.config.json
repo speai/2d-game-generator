@@ -1,0 +1,20 @@
+{
+  "id": "quiz-cards",
+  "name": "知识卡片",
+  "tagline": "翻卡记忆 + 选择题测验 · 三套原创卡组",
+  "description": "自然科学、语言文字、生活常识三套原创知识卡组，每套 8 张。翻卡记忆模式先回想再核对，按“认识 / 模糊 / 不认识”安排本轮复习并保存熟练度；选择题测验模式即时判分并累计连击。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "deck": "science",
+    "mode": "study"
+  }
+}

@@ -98,6 +98,10 @@ const TEMPLATES = [
   { app: 'apps/grid-tangram', out: 'apps/studio/public/runtimes/tangram.js' },
   { app: 'apps/grid-dots', out: 'apps/studio/public/runtimes/dots.js' },
   { app: 'apps/grid-loop', out: 'apps/studio/public/runtimes/loop.js' },
+  { app: 'apps/quiz-math', out: 'apps/studio/public/runtimes/quiz-math.js' },
+  { app: 'apps/cards-24', out: 'apps/studio/public/runtimes/cards-24.js' },
+  { app: 'apps/quiz-cards', out: 'apps/studio/public/runtimes/quiz-cards.js' },
+  { app: 'apps/quiz-typing', out: 'apps/studio/public/runtimes/quiz-typing.js' },
 ];
 
 const viteBin = [

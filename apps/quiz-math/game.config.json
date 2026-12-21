@@ -1,0 +1,20 @@
+{
+  "id": "quiz-math",
+  "name": "速算闯关",
+  "tagline": "十题四则速算 · 连击越高得分越多",
+  "description": "限时完成十道加减乘除口算题：入门、标准、挑战三档难度控制数字范围，连击越高单题得分越多。支持屏幕数字键盘与实体键盘输入，最佳成绩按难度与时限分别保存。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "time": 60
+  }
+}

@@ -1,0 +1,295 @@
+/* 速算闯关 — 题目卡 + 数字键盘 */
+
+.qm .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.qm .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.qm-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qm-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5dvh, 13px);
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  padding-bottom: 2px;
+}
+
+.qm-card {
+  width: min(100%, 400px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1dvh, 9px);
+  padding: clamp(10px, 2dvh, 16px) clamp(12px, 3vw, 18px);
+  border-radius: var(--radius-lg, 20px);
+  background:
+    radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 58%),
+    var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), var(--shadow-1), 0 0 0 1px var(--border);
+}
+
+.qm-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.qm-progress {
+  color: var(--accent-strong);
+}
+
+.qm-tag {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qm-reset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  min-height: 28px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.qm-reset:active {
+  transform: scale(0.96);
+}
+
+.qm-question {
+  text-align: center;
+  font-family: var(--font-num, system-ui, sans-serif);
+  font-size: clamp(28px, 8.5vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.qm-answer {
+  align-self: center;
+  min-width: 128px;
+  padding: 4px 18px;
+  border-radius: var(--radius-md, 16px);
+  border: 2px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+  text-align: center;
+  font-family: var(--font-num, system-ui, sans-serif);
+  font-size: clamp(24px, 7vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-dim);
+  background: color-mix(in srgb, var(--accent-soft) 48%, transparent);
+}
+
+.qm-answer.is-filled {
+  color: var(--accent-strong);
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.qm-answer.is-wrong {
+  color: #c2410c;
+  border-color: color-mix(in srgb, #ef4444 55%, transparent);
+}
+
+.qm-feedback {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  min-height: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qm-feedback.is-good {
+  color: var(--accent-strong);
+}
+
+.qm-feedback.is-bad {
+  color: #c2410c;
+}
+
+.qm-keypad {
+  width: min(100%, 372px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.1dvh, 9px);
+  touch-action: manipulation;
+}
+
+.qm-key {
+  min-height: clamp(42px, 7.4dvh, 58px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 16px);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-num, system-ui, sans-serif);
+  font-size: clamp(20px, 5.6vw, 26px);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--border) 80%, transparent), var(--shadow-1);
+  transition: transform var(--dur-fast, 120ms) var(--ease-out, ease), background var(--dur-fast, 120ms) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.qm-key:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+  background: var(--surface-2);
+}
+
+.qm-key:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.qm-key--fn {
+  color: var(--text-dim);
+  font-size: clamp(18px, 5vw, 22px);
+}
+
+.qm-key--go {
+  background: var(--accent);
+  color: var(--accent-ink, #1b1405);
+  border-color: transparent;
+  font-size: clamp(16px, 4.6vw, 20px);
+  letter-spacing: 0.06em;
+}
+
+.qm-key--go:active:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.qm-legend {
+  margin: 0;
+  max-width: 400px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+#time.is-low {
+  color: #dc2626;
+  animation: qm-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes qm-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (max-height: 620px) {
+  .qm-legend {
+    display: none;
+  }
+
+  .qm-wrap {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .qm-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 10px;
+    padding: 0 12px 2px;
+    overflow: hidden;
+  }
+
+  .qm-card {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 12px;
+  }
+
+  .qm-question {
+    font-size: clamp(22px, 4vw, 30px);
+  }
+
+  .qm-answer {
+    min-width: 88px;
+    padding: 2px 14px;
+    font-size: clamp(18px, 3.6vw, 24px);
+  }
+
+  .qm-feedback {
+    font-size: 11px;
+    min-height: 14px;
+  }
+
+  .qm-keypad {
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .qm-key {
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+    border-radius: 12px;
+    font-size: clamp(17px, 3.4vw, 22px);
+  }
+
+  .qm-key--fn {
+    font-size: clamp(15px, 3vw, 19px);
+  }
+
+  .qm-key--go {
+    font-size: clamp(14px, 2.8vw, 18px);
+  }
+
+  .qm-legend {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #time.is-low {
+    animation: none;
+  }
+}

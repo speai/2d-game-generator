@@ -1,0 +1,20 @@
+{
+  "id": "quiz-typing",
+  "name": "打字练习",
+  "tagline": "英文与中文逐字对照 · 五句一组练手速",
+  "description": "每局五句原创练习文本，支持英文 / 中文与单词 / 句子 / 混合三种模式。逐字高亮正确与错误输入，完成后自动进入下一句，按每句长度与击键失误计分，最佳成绩分别保存。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "lang": "en",
+    "mode": "words"
+  }
+}

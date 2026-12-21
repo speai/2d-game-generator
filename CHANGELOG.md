@@ -5,9 +5,26 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（67 个）未开始；`@games/platform` 已通过平台桥接入全部 83 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（63 个）未开始；`@games/platform` 已通过平台桥接入全部 87 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
+
+## [0.25.0] - 2026-12-21
+
+阶段 F 批次十五（学习与速练）：新增零运行时依赖速练原语共用层 `@games/drill`，4 个零第三方运行时依赖内核 `@games/kernel-quiz-math / kernel-cards-24 / kernel-quiz-cards / kernel-quiz-typing`，以及 4 个原创模板 `quiz-math`（速算闯关）、`cards-24`（24 点）、`quiz-cards`（知识卡片）、`quiz-typing`（打字练习），模板 **83 → 87**。全部界面为项目内原创 DOM/CSS 与几何 SVG 图标，知识卡片三套共 24 张与打字词句（英文 20 词 + 8 句 / 中文 20 词 + 8 句）均为自拟内容，无第三方图片/题库/品牌/字体/音频/远程素材；四个中文名为通用玩法描述词，英文通用名 `Speed Math / Number 24 / Knowledge Cards / Typing Practice`（「24」仅作玩法目标数值使用）。批次指南见 `docs/32-阶段F批次十五与速算闯关24点知识卡片打字练习模板指南.md`。
+
+### 新增
+
+- **共用层 `@games/drill`**：零依赖纯函数（15 单测）：确定性随机 `Rng / hashSeed / createRng / randInt / pickOne / shuffle`；连击计分 `comboMultiplier / awardScore`（`{step, cap}`）与 `accuracy`；口算题 `generateArithmetic`（三档难度范围、减法非负、除法整除）；分数与 24 点 `Frac / gcd / makeFrac / fracAdd / fracSub / fracMul / fracDiv / fracEquals / solve24 / canMake24 / generate24`（按种子与难度生成保证有解四数题）；表达式 `evaluateExpression / extractNumbers`（括号与优先级、`syntax / div_zero / bad_char / empty` 错误码）；复习盒层 `ReviewGrade / CardProgress / REVIEW_INTERVALS / reviewIntervalDays / reviewCard`；逐字打字 `typingChars / compareTyping`。
+- **4 个内核**：`@games/kernel-quiz-math`（8 单测，十题四则口算、难度基础分 10/15/20、60/90 秒、连击 `step 0.1 / cap 3`、`digit/back/submit/tick/reset`、答完或超时结束、`reset` 同种子重开）、`@games/kernel-cards-24`（8 单测，五题保证有解、难度基础分 100/150/200、120/180 秒、四张数字卡各一次 + 运算符/括号令牌、提交原因码 `incomplete/not24/syntax/div_zero/bad_char/empty`、失误每轮 −15 最低 20、提示直接解出 +20、连击 `step 0.1 / cap 2`）、`@games/kernel-quiz-cards`（8 单测，三套各 8 张原创卡组 `science/words/life`、`study` 翻卡三档评分与盒层/本轮重排、`quiz` 四选一判分与 `awardScore(100,streak,{step:0.1,cap:2})`、通过线 6/8、`firstPassDone` 在 `next` 推进）、`@games/kernel-quiz-typing`（8 单测，五句一组、`en/zh` × `words/sentences/mixed`、种子抽题、逐字对比、每句 `max(10, 长度×10 − 失误×15)`、跳过不计分、`typingOverallAccuracy`）。
+- **4 个模板**：`apps/quiz-math`（4255，`quiz-math.js` 64.4KB，纯 DOM 答题台 + 屏幕数字键盘 + 实体键盘，最佳槽 `quiz-math:best:<difficulty>:<time>`）、`apps/cards-24`（4256，`cards-24.js` 71.1KB，数字卡/运算符/括号按钮 + 键盘输入与原因提示，最佳槽 `cards-24:best:<difficulty>:<time>`）、`apps/quiz-cards`（4257，`quiz-cards.js` 72KB，翻卡记忆 + 四选一测验双模式，最佳槽 `cards:best:<deck>:<mode>`、盒层槽 `cards:boxes:<deck>`）、`apps/quiz-typing`（4258，`quiz-typing.js` 63.8KB，逐字高亮对照 + 中文输入法 `composition` 保护 + 跳过本句，最佳槽 `typing:best:<mode>:<lang>`）；统一共享壳、`SaveStore(platformStorage)`、`AudioDirector`、`DialogController`、`GameChrome`、`hapticCue`、`aria-live`、`prefers-reduced-motion`。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `quiz-math / cards-24 / quiz-cards / quiz-typing`（分类 `quiz/puzzle/quiz/quiz`，计数 `merge 3 / arcade 23 / puzzle 30 / board 6 / quiz 6 / casual 19 / all 87`），通用 glyph 81→85（末四位 `速廿卡打`），新增选项键 `time / deck` 与 4 条英文文案/13 条选项标签（`description ≤ 90` 断言通过）；根 `package.json` 版本升至 `0.25.0` 并追加 4 个 app 构建；`scripts/build-runtimes.mjs`、`scripts/adapt-smoke.mjs`（4 项 `#stage`）、`scripts/e2e-studio.mjs`（Phase A 83→87 计数与 glyph、FLOW 末尾 4 项、Phase B 4 段离线实玩（82–85）与截图）同步接入；`scripts/check-budgets.mjs` 沿用 runtime 总硬上限 7MB；`docs/data/games-catalog.mjs` 4 条占位行（C10-09/C12-10/C12-12/C12-14）原位改已交付并刷新（P0 87 / P2 63 / P3 23 / P0 87 模板 700 组规则配置 / 4,200 种「配置×皮肤」成品 / 253 套题材包）。
+- **缺陷修复**：`kernel-quiz-cards` 的 `moveNext` 原先只在 `study` 评分时递增 `firstPassDone`，导致 `quiz` 模式进度永远停在 `0/8` / `第 1/8 题`；已改为 quiz 每次 `next` 递增并同步更新 `progressHud / cardCount`，单元测试新增 quiz 进度断言；`quiz-math` 与 `cards-24` 的 `pulseClass` 调用补第二参数（原 `TS2554`）。
+- **示例、截图与文档**：全量重导出 87 份示例（新增 `quiz-math-mint-hard-90.html`、`cards-24-ember-hard-180.html`、`quiz-cards-sakura-life-quiz.html`、`quiz-typing-midnight-zh-sentences.html`）；新增 4 张导出实玩截图 + `studio-04-templates-87.png`；新增 `docs/32`，并将 `docs/01`–`03`、`05`–`08`、`10`、`11`、`19 §5.12`、`20 §6.11`、`README` 同步 0.25.0 基线与版权命名合规补记。
+
+### 验证（自动化门禁）
+
+- `npm run typecheck` 通过；`npm test` **123 文件 1302/1302**（新增 5 文件 47 条）；`npm run build` 通过（87 runtime + 87 app + Studio）；`npm run compliance` PASS（1672 文本文件 / 87 examples / 115 外部依赖，0 命中 0 警告）；`npm run budget` 0 fail / 3 warn（Studio gzip 72.8KB / raw 217.4KB；87 runtime 合计 6432.6KB，总量硬上限 7MB；87 示例全部 ≤700KB）；`npm run build:pages` 通过（`dist-pages/` 91 文件 6.50 MB）；`npm run catalog` 无漂移；全量 `npm run adapt:smoke` 3752 次运行 0 flagged；`npm run e2e:studio` 1795/1795。验收以无头 Chromium 自动化门禁为准；APK/iOS 原生构建、CNIPA 官方检索与阶段 G 生态仍为后续项。
 
 ## [0.24.0] - 2026-12-20
 

@@ -1,0 +1,223 @@
+/* 打字练习 — 目标文字 + 输入框 */
+
+.qt .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.qt .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.qt-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qt-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5dvh, 13px);
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  padding-bottom: 2px;
+}
+
+.qt-card {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5dvh, 13px);
+  padding: clamp(12px, 2dvh, 18px) clamp(13px, 3.2vw, 20px);
+  border-radius: var(--radius-lg, 20px);
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 58%),
+    var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--shadow-1), 0 0 0 1px var(--border);
+}
+
+.qt-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.qt-round {
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+.qt-tag {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qt-reset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  min-height: 28px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.qt-reset:active {
+  transform: scale(0.96);
+}
+
+.qt-prompt {
+  min-height: clamp(96px, 16dvh, 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0;
+  padding: clamp(10px, 2dvh, 16px) clamp(8px, 2.4vw, 14px);
+  border-radius: var(--radius-md, 16px);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 78%, transparent);
+  font-family: var(--font-num, system-ui, sans-serif);
+  font-size: clamp(21px, 5.8vw, 28px);
+  font-weight: 800;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.qt-ch {
+  display: inline;
+  padding: 2px 1px;
+  border-radius: 4px;
+  transition: color var(--dur-fast, 120ms) ease, background var(--dur-fast, 120ms) ease;
+}
+
+.qt-ch--space {
+  padding: 0;
+}
+
+.qt-ch.is-correct {
+  color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.qt-ch.is-wrong {
+  color: #f87171;
+  background: color-mix(in srgb, #ef4444 22%, transparent);
+  text-decoration: underline wavy #ef4444 2px;
+  text-underline-offset: 4px;
+}
+
+.qt-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md, 16px);
+  border: 2px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-num, "SF Mono", ui-monospace, monospace);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  outline: none;
+  transition: border-color var(--dur-fast, 120ms) ease, box-shadow var(--dur-fast, 120ms) ease;
+}
+
+.qt-input::placeholder {
+  color: var(--text-dim);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.qt-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.qt-input:disabled {
+  opacity: 0.55;
+}
+
+.qt-feedback {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  min-height: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qt-feedback.is-good {
+  color: var(--accent-strong);
+}
+
+.qt-feedback.is-bad {
+  color: #f87171;
+}
+
+.qt-skip {
+  width: min(100%, 420px);
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.qt-legend {
+  margin: 0;
+  max-width: 420px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+@media (max-height: 640px) {
+  .qt-legend {
+    display: none;
+  }
+
+  .qt-wrap {
+    justify-content: flex-start;
+  }
+
+  .qt-prompt {
+    min-height: 72px;
+    line-height: 1.55;
+  }
+
+  .qt-input {
+    min-height: 42px;
+    padding: 7px 12px;
+  }
+}

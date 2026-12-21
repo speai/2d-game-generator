@@ -116,7 +116,11 @@ export type TemplateId =
   | 'grid-hex-block'
   | 'grid-tangram'
   | 'grid-dots'
-  | 'grid-loop';
+  | 'grid-loop'
+  | 'quiz-math'
+  | 'cards-24'
+  | 'quiz-cards'
+  | 'quiz-typing';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -214,6 +218,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'grid-tangram': 'puzzle',
   'grid-dots': 'puzzle',
   'grid-loop': 'puzzle',
+  'quiz-math': 'quiz',
+  'cards-24': 'puzzle',
+  'quiz-cards': 'quiz',
+  'quiz-typing': 'quiz',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -301,6 +309,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'grid-tangram': ['七巧板拼图', '七巧板', '拼图', '剪影', '旋转', '翻转', 'tangram'],
   'grid-dots': ['划线消除', '连线', '同色', '铺满', '路径', '一笔画', 'dots'],
   'grid-loop': ['数字搭桥', '搭桥', '数桥', '小岛', '桥', '逻辑', 'loop'],
+  'quiz-math': ['速算闯关', '速算', '口算', '四则运算', '限时', '连击', 'drill'],
+  'cards-24': ['24 点', '算 24', '数字卡', '四则运算', '括号', '算点', 'number24'],
+  'quiz-cards': ['知识卡片', '卡片', '闪卡', '翻卡记忆', '选择题', '复习', '记忆'],
+  'quiz-typing': ['打字练习', '打字', '输入', '英文', '中文', '手速', 'typing'],
 };
 
 export interface ChoiceSpec {
@@ -3497,7 +3509,154 @@ export const TEMPLATES: readonly TemplateSpec[] = [
     ],
     toGameConfig: (a) => ({ size: Number(a.size), difficulty: a.difficulty }),
   },
-];
+  {
+    id: 'quiz-math',
+    runtime: 'quiz-math.js',
+    name: '速算闯关',
+    badge: '速算内核',
+    kernel: 'kernel-quiz-math',
+    summary: '限时完成十道加减乘除口算题：入门、标准、挑战三档难度控制数字范围，连击越高单题得分越多。支持屏幕数字键盘与实体键盘输入，最佳成绩按难度与时限分别保存。',
+    features: ['十题加减乘除 · 连击越高单题得分越多', '入门 / 标准 / 挑战三档难度 × 60 / 90 秒时限', '屏幕数字键盘 + 实体键盘输入 · 按难度与时限保存最佳'],
+    defName: '速算闯关',
+    defTagline: '十题四则速算 · 连击越高得分越多',
+    defDescription: '限时完成十道加减乘除口算题：入门、标准、挑战三档难度控制数字范围，连击越高单题得分越多。支持屏幕数字键盘与实体键盘输入，最佳成绩按难度与时限分别保存。',
+    glyph: '速',
+    toneA: '#ccfbf1',
+    toneB: '#0d9488',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '入门', note: '加减 10 以内 · 乘法 5 以内' },
+          { value: 'normal', label: '标准', note: '加减 30 以内 · 乘法 9 以内' },
+          { value: 'hard', label: '挑战', note: '加减 99 以内 · 乘法 12 以内' },
+        ],
+      },
+      {
+        key: 'time',
+        label: '时限',
+        default: '60',
+        choices: [
+          { value: '60', label: '60 秒', note: '标准限时 · 每题约 6 秒' },
+          { value: '90', label: '90 秒', note: '宽裕限时 · 适合挑战难题' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, time: Number(a.time) }),
+  },
+  {
+    id: 'cards-24',
+    runtime: 'cards-24.js',
+    name: '24 点',
+    badge: '算点内核',
+    kernel: 'kernel-cards-24',
+    summary: '用四张数字卡和加减乘除、括号组成等于 24 的算式，每张卡恰好用一次。三档难度与 120/180 秒时限，五道保证有解的原创题；卡住可用提示直接解出。',
+    features: ['四张数字卡各用一次 · 加减乘除与括号自由组合', '三档难度 × 120 / 180 秒时限 · 五道保证有解原创题', '点选组式 + 实体键盘输入 · 提示直接解出本题'],
+    defName: '24 点',
+    defTagline: '四张数字卡 · 凑出 24 的算式',
+    defDescription: '用四张数字卡和加减乘除、括号组成等于 24 的算式，每张卡恰好用一次。三档难度与 120/180 秒时限，五道保证有解的原创题；卡住可用提示直接解出。',
+    glyph: '廿',
+    toneA: '#ffedd5',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '入门', note: '数字 1–6 · 基础组合' },
+          { value: 'normal', label: '标准', note: '数字 1–10 · 标准挑战' },
+          { value: 'hard', label: '挑战', note: '数字 1–13 · 需要除法与括号' },
+        ],
+      },
+      {
+        key: 'time',
+        label: '时限',
+        default: '120',
+        choices: [
+          { value: '120', label: '120 秒', note: '标准限时 · 每题约 24 秒' },
+          { value: '180', label: '180 秒', note: '宽裕限时 · 适合仔细推演' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, time: Number(a.time) }),
+  },
+  {
+    id: 'quiz-cards',
+    runtime: 'quiz-cards.js',
+    name: '知识卡片',
+    badge: '卡片内核',
+    kernel: 'kernel-quiz-cards',
+    summary: '自然科学、语言文字、生活常识三套原创知识卡组，每套 8 张。翻卡记忆模式先回想再核对，按“认识 / 模糊 / 不认识”安排本轮复习并保存熟练度；选择题测验模式即时判分并累计连击。',
+    features: ['三套原创卡组 × 每套 8 张 · 卡片内容全部原创', '翻卡记忆：回想 → 翻看 → 三档评分 → 本轮复习', '选择题测验：四选一即时判分 · 答对 6 题通过'],
+    defName: '知识卡片',
+    defTagline: '翻卡记忆 + 选择题测验 · 三套原创卡组',
+    defDescription: '自然科学、语言文字、生活常识三套原创知识卡组，每套 8 张。翻卡记忆模式先回想再核对，按“认识 / 模糊 / 不认识”安排本轮复习并保存熟练度；选择题测验模式即时判分并累计连击。',
+    glyph: '卡',
+    toneA: '#ffe4ef',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'deck',
+        label: '卡组',
+        default: 'science',
+        choices: [
+          { value: 'science', label: '自然科学', note: '8 张原创自然科学卡' },
+          { value: 'words', label: '语言文字', note: '8 张原创语言文字卡' },
+          { value: 'life', label: '生活常识', note: '8 张原创生活常识卡' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'study',
+        choices: [
+          { value: 'study', label: '翻卡记忆', note: '先回想再翻卡评分 · 自动安排本轮复习' },
+          { value: 'quiz', label: '选择题测验', note: '四选一即时判分 · 答对 6 题通过' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ deck: a.deck, mode: a.mode }),
+  },
+  {
+    id: 'quiz-typing',
+    runtime: 'quiz-typing.js',
+    name: '打字练习',
+    badge: '打字内核',
+    kernel: 'kernel-quiz-typing',
+    summary: '每局五句原创练习文本，支持英文 / 中文与单词 / 句子 / 混合三种模式。逐字高亮正确与错误输入，完成后自动进入下一句，按每句长度与击键失误计分，最佳成绩分别保存。',
+    features: ['英文 / 中文 × 单词 / 句子 / 混合三种模式', '逐字对照高亮 · 完成一句自动进入下一句', '按句长与击键失误计分 · 支持跳过本句 · 按模式语言保存最佳'],
+    defName: '打字练习',
+    defTagline: '英文与中文逐字对照 · 五句一组练手速',
+    defDescription: '每局五句原创练习文本，支持英文 / 中文与单词 / 句子 / 混合三种模式。逐字高亮正确与错误输入，完成后自动进入下一句，按每句长度与击键失误计分，最佳成绩分别保存。',
+    glyph: '打',
+    toneA: '#e0e7ff',
+    toneB: '#3730a3',
+    options: [
+      {
+        key: 'lang',
+        label: '语言',
+        default: 'en',
+        choices: [
+          { value: 'en', label: 'English', note: '20 个小写单词与 8 句英文短句' },
+          { value: 'zh', label: '中文', note: '20 个双字词与 8 句中文短句' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'words',
+        choices: [
+          { value: 'words', label: '单词', note: '每局 5 个词 · 适合热身' },
+          { value: 'sentences', label: '句子', note: '每局 5 句 · 含标点与大小写' },
+          { value: 'mixed', label: '混合', note: '3 个词 + 2 句交替' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ lang: a.lang, mode: a.mode }),
+  },];
 
 export interface UpcomingSpec {
   name: string;

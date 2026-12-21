@@ -102,6 +102,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'grid-tangram': { name: 'Tangram Puzzle', tagline: 'Rotate and flip seven pieces', description: 'Drag, rotate and flip seven shapes into a silhouette; three outlines with optional guides.' },
   'grid-dots': { name: 'Dots & Lines', tagline: 'Connect pairs, fill every cell', description: 'Connect same-colour dots cell by cell to fill the whole board before moves run out.' },
   'grid-loop': { name: 'Bridge Islands', tagline: 'Link every island with bridges', description: 'Tap aligned islands to add one or two bridges; satisfy every number and connect them all.' },
+  'quiz-math': { name: 'Speed Math', tagline: 'Ten quick arithmetic questions', description: 'Solve ten timed arithmetic questions across three levels; streaks boost each score.' },
+  'cards-24': { name: 'Number 24', tagline: 'Make 24 from four number cards', description: 'Use four number cards and arithmetic to make 24; hints and five guaranteed puzzles.' },
+  'quiz-cards': { name: 'Knowledge Cards', tagline: 'Flip, recall, then take the quiz', description: 'Three original eight-card decks: flip-and-recall study plus a four-choice quiz.' },
+  'quiz-typing': { name: 'Typing Practice', tagline: 'Type along in English or Chinese', description: 'Type five original prompts in English or Chinese; words, sentences or mixed mode.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -117,6 +121,8 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   density: 'Obstacle density',
   diagonals: 'Diagonal moves',
   difficulty: 'Difficulty',
+  time: 'Time limit',
+  deck: 'Card deck',
   doubleJump: 'Double jump',
   draw: 'Draw mode',
   duration: 'Duration',
@@ -365,6 +371,19 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   '6×6 小岛': '6x6 isles',
   '7×7 小岛': '7x7 isles',
   挑战: 'Challenge',
+  '60 秒': '60 seconds',
+  '90 秒': '90 seconds',
+  '120 秒': '120 seconds',
+  '180 秒': '180 seconds',
+  自然科学: 'Natural Science',
+  语言文字: 'Language & Words',
+  生活常识: 'Everyday Knowledge',
+  翻卡记忆: 'Flip & Recall',
+  选择题测验: 'Multiple Choice',
+  单词: 'Words',
+  句子: 'Sentences',
+  混合: 'Mixed',
+  中文: 'Chinese',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {
