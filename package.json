@@ -23,6 +23,7 @@
     "catalog": "node scripts/build-game-catalog.mjs",
     "compliance": "node scripts/check-compliance.mjs",
     "examples": "vite-node scripts/export-examples.ts",
+    "play-index": "vite-node scripts/build-play-index.ts",
     "e2e:studio": "node scripts/e2e-studio.mjs",
     "budget": "node scripts/check-budgets.mjs",
     "build:pages": "node scripts/build-pages.mjs",

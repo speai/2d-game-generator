@@ -9,6 +9,13 @@
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
 
+### 站点与仓库发布（2026-12-21）
+
+- **GitHub 公开仓库**：<https://github.com/speai/games>（`main` 推送触发 `deploy-pages.yml` 自动发布 GitHub Pages）。
+- **README 重写为项目门户**：在线生成器 / 在线试玩入口、91 个模板总览（6 分类表格 + 在线试玩链接）、核心数字、架构总览、快速开始、质量门禁、文档地图与边界；原有逐模板详情迁移至新增的 `docs/34-模板玩法速览.md`（总表 / 逐条玩法 / 示例清单 / 按批次截图）。
+- **在线试玩画廊 `/play/`**：新增 `scripts/build-play-index.ts`（`npm run play-index`，由 `build:pages` 末尾调用）——拷贝 91 份示例与 91 张实机截图，生成带搜索框与分类筛选的静态索引页 `dist-pages/play/index.html` 与 `manifest.json`；`scripts/build-pages.mjs` 写入 `CNAME`（`games.specul.com`）与 `robots.txt`。`dist-pages/` 95 文件 6.77 MB → **281 文件 40.03 MB**。
+- **自定义域名**：GitHub Pages 绑定 `games.specul.com`（`*.specul.com` 泛解析已指向 GitHub Pages）；根路径为 Studio 生成器 <https://games.specul.com/>，`/play/` 为 91 个模板在线试玩 <https://games.specul.com/play/>。
+
 ## [0.26.0] - 2026-12-21
 
 阶段 F 批次十六（文字与词趣）：新增零运行时依赖文字/网格原语共用层 `@games/lexicon`，4 个零第三方运行时依赖内核 `@games/kernel-quiz-chain / kernel-word-search / kernel-word-cross / kernel-quiz-hanzi`，以及 4 个原创模板 `quiz-chain`（成语接龙）、`word-search`（找词拼图）、`word-cross`（填字游戏）、`quiz-hanzi`（汉字找茬），模板 **87 → 91**。全部界面为项目内原创 DOM/CSS 与几何 SVG 图标，成语串、词表、填字线索、形近字对与偏旁组字均为通用常见词或自拟内容，无第三方图片/题库/品牌/字体/音频/远程素材；四个中文名为通用玩法描述词，英文通用名 `Idiom Chain / Word Search / Mini Crossword / Hanzi Spot`（`Word Search`、`Mini Crossword` 为通用玩法品类名称）。批次指南见 `docs/33-阶段F批次十六与成语接龙找词拼图填字游戏汉字找茬模板指南.md`。

@@ -9,7 +9,7 @@
 // https://<user>.github.io/<repo>/ without extra configuration.
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,6 +35,14 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(dist, out, { recursive: true });
 
+// 在线试玩画廊：examples/*.html + 截图 + 索引页 → dist-pages/play/（见 scripts/build-play-index.ts）
+run(['run', 'play-index']);
+
+// 自定义域名：*.specul.com 泛解析已指向 GitHub Pages（Cloudflare 代理），仓库只需声明 CNAME。
+const SITE_DOMAIN = 'games.specul.com';
+writeFileSync(join(out, 'CNAME'), `${SITE_DOMAIN}\n`, 'utf8');
+writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n', 'utf8');
+
 let files = 0;
 let bytes = 0;
 (function scan(dir) {
@@ -50,5 +58,7 @@ let bytes = 0;
 })(out);
 
 console.log(`\n✓ build-pages: dist-pages/ (${files} files, ${(bytes / 1024 / 1024).toFixed(2)} MB)`);
-console.log('  GitHub Pages: push main → Actions “Deploy demo to Pages”（仓库 Settings → Pages → Source: GitHub Actions）');
+console.log(`  Studio 生成器: https://${SITE_DOMAIN}/`);
+console.log(`  在线试玩画廊: https://${SITE_DOMAIN}/play/`);
+console.log('  GitHub Pages: 推送到 main 后由 Actions “Deploy demo to Pages” 自动发布（Settings → Pages → Source: GitHub Actions）');
 console.log('  Cloudflare Pages: Build command `npm run build:pages` · Output directory `dist-pages`');
