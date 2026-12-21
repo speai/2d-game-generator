@@ -1,17 +1,17 @@
 <div align="center">
 
-# Games
+# OpenGame2D
 
 **开源、可白标的移动端 2D 游戏底座** —— 平台底座 + 91 个玩法模板 + 6 套皮肤 + 网页游戏生成器
 
-[![在线体验](https://img.shields.io/badge/在线体验-games.specul.com-d9643a?style=for-the-badge)](https://games.specul.com/)
-[![在线试玩](https://img.shields.io/badge/在线试玩-91%20个模板-2ea44f?style=for-the-badge)](https://games.specul.com/play/)
+[![在线体验](https://img.shields.io/badge/在线体验-opengame2d.specul.com-d9643a?style=for-the-badge)](https://opengame2d.specul.com/)
+[![在线试玩](https://img.shields.io/badge/在线试玩-91%20个模板-2ea44f?style=for-the-badge)](https://opengame2d.specul.com/play/)
 
 ![License](https://img.shields.io/badge/license-MIT-blue) ![Version](https://img.shields.io/badge/version-0.26.0-orange) ![Templates](https://img.shields.io/badge/templates-91-2ea44f) ![Tests](https://img.shields.io/badge/tests-1353%20passing-brightgreen) ![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.19-339933)
 
 ![游戏生成器：91 个模板在线 + 六套皮肤 + 实时预览](docs/screenshots/studio-04-templates-91.png)
 
-**[🌐 在线生成器](https://games.specul.com/) · [🎮 在线试玩](https://games.specul.com/play/) · [📖 模板速览](docs/34-模板玩法速览.md) · [📋 全量清单](docs/06-全量可做游戏清单与产量质量评估.md) · [🤖 AI 交接手册](docs/11-新AI交接手册.md)**
+**[🌐 在线生成器](https://opengame2d.specul.com/) · [🎮 在线试玩](https://opengame2d.specul.com/play/) · [📖 模板速览](docs/34-模板玩法速览.md) · [📋 全量清单](docs/06-全量可做游戏清单与产量质量评估.md) · [🤖 AI 交接手册](docs/11-新AI交接手册.md)**
 
 </div>
 
@@ -40,11 +40,11 @@
 
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
-| 🧩 **游戏生成器 Studio 2.0** | <https://games.specul.com/> | 选模板 → 调规则 → 挑皮肤（6 套 / 自定义主色 / 本地图标）→ 起名 → 实时预览 → 导出单文件 HTML / 配置 JSON / PWA 安装套件 / 分享链接与二维码 |
-| 🎮 **在线试玩（91 个模板）** | <https://games.specul.com/play/> | 91 个模板点开即玩（带实机截图、关键词搜索、分类筛选），可下载单文件离线运行 |
-| 💻 **源码仓库** | <https://github.com/speai/games> | 本仓库；`main` 推送后由 GitHub Actions 自动重建并发布到上面的域名 |
+| 🧩 **游戏生成器 Studio 2.0** | <https://opengame2d.specul.com/> | 选模板 → 调规则 → 挑皮肤（6 套 / 自定义主色 / 本地图标）→ 起名 → 实时预览 → 导出单文件 HTML / 配置 JSON / PWA 安装套件 / 分享链接与二维码 |
+| 🎮 **在线试玩（91 个模板）** | <https://opengame2d.specul.com/play/> | 91 个模板点开即玩（带实机截图、关键词搜索、分类筛选），可下载单文件离线运行 |
+| 💻 **源码仓库** | <https://github.com/speai/opengame2d> | 本仓库；`main` 推送后由 GitHub Actions 自动重建并发布到上面的域名 |
 
-> 两个在线地址由 **GitHub Pages** 托管、绑定自定义域名 `games.specul.com`（`*.specul.com` 泛解析已指向 GitHub Pages，无需额外 DNS 配置）。Pages 构建命令 `npm run build:pages` 产出 `dist-pages/`：根路径是 Studio，`/play/` 是试玩画廊。
+> 两个在线地址由 **GitHub Pages** 托管、绑定自定义域名 `opengame2d.specul.com`（`*.specul.com` 泛解析已指向 GitHub Pages，无需额外 DNS 配置）。Pages 构建命令 `npm run build:pages` 产出 `dist-pages/`：根路径是 Studio，`/play/` 是试玩画廊。
 
 ## 91 个模板一览
 
@@ -54,122 +54,122 @@
 
 | 模板 | 玩法 | 试玩 |
 | --- | --- | --- |
-| **数字合并** | 滑动合并相同数字，一路合到目标值。三秒上手，停不下来。 | [▶ 在线玩](https://games.specul.com/play/2048-midnight-4096.html) |
-| **数字连并** | 数字合并的进阶玩法：3×3 到 5×5 棋盘，目标最高 8192，还能开启八向斜滑。 | [▶ 在线玩](https://games.specul.com/play/2248-cream-4096.html) |
-| **合成订单** | 点选数字块，再点相邻的相同数字合并翻倍；合成出当前订单数字（或更大）即自动交付并消耗方块。3 到 5 份订单依次升级，每份订单都有独立倒计时。 | [▶ 在线玩](https://games.specul.com/play/merge-orders-ember-5-orders.html) |
+| **数字合并** | 滑动合并相同数字，一路合到目标值。三秒上手，停不下来。 | [▶ 在线玩](https://opengame2d.specul.com/play/2048-midnight-4096.html) |
+| **数字连并** | 数字合并的进阶玩法：3×3 到 5×5 棋盘，目标最高 8192，还能开启八向斜滑。 | [▶ 在线玩](https://opengame2d.specul.com/play/2248-cream-4096.html) |
+| **合成订单** | 点选数字块，再点相邻的相同数字合并翻倍；合成出当前订单数字（或更大）即自动交付并消耗方块。3 到 5 份订单依次升级，每份订单都有独立倒计时。 | [▶ 在线玩](https://opengame2d.specul.com/play/merge-orders-ember-5-orders.html) |
 
 ### 街机反应（23）
 
 | 模板 | 玩法 | 试玩 |
 | --- | --- | --- |
-| **打地鼠** | 地鼠随机冒头，点中得分；金色地鼠三倍分，炸弹会扣分还断连击。 | [▶ 在线玩](https://games.specul.com/play/whack-sakura-15s.html) |
-| **贪吃蛇** | 滑动、方向键或屏幕方向键操控，越吃越长；三档节奏，可开穿墙模式。 | [▶ 在线玩](https://games.specul.com/play/snake-ember-20x20.html) |
-| **穿越缝隙** | 点一下起飞，穿过一道道管道缝隙；物理固定 10ms 切片，任何刷新率手感一致。 | [▶ 在线玩](https://games.specul.com/play/dodge-cream-easy.html) |
-| **打砖块** | 经典打砖块：经典 / 菱形 / 堡垒三种砖阵、三档球速，挡板接球击碎整面砖墙，带加宽与多重球道具。 | [▶ 在线玩](https://games.specul.com/play/breakout-midnight-diamond.html) |
-| **飞机射击** | 竖版飞机射击：侦察机 / 蛇形机 / 炮艇三类敌机，自动开火并拾取火力升级与护盾道具，支持触控拖动与键盘。 | [▶ 在线玩](https://games.specul.com/play/shooter-midnight-easy-sparse.html) |
-| **彩球连消** | 六边形网格彩球连消：拖动瞄准、点击发射，同色三连消除并震落悬空泡泡，天花板定期下压，可选瞄准辅助线。 | [▶ 在线玩](https://games.specul.com/play/bubble-cream-4colors-9push.html) |
-| **2D 跑酷** | 2D 横版跑酷：自动向前奔跑，轻点起跳、空中再点二段跳，下滑滑铲穿过飞鸟，收集金币，速度随时间逐步加快。 | [▶ 在线玩](https://games.specul.com/play/runner-ember-hard-sparse-1jump.html) |
-| **弹弓抛射** | 拉伸弹弓预测抛物线，击碎木箱与石台，三档布局与有限弹药。 | [▶ 在线玩](https://games.specul.com/play/physics-slingshot-noir-fort-3ammo.html) |
-| **切水果** | 滑动切开抛起的水果，躲避炸弹并打出连击，三档节奏、炸弹密度与每日挑战。 | [▶ 在线玩](https://games.specul.com/play/arcade-slice-midnight-fast-many.html) |
-| **屋檐连跳** | 按住蓄力、松开起跳，在随机平台间连续跳跃，落点越准连击越高。 | [▶ 在线玩](https://games.specul.com/play/arcade-jump-cream-hard-penguin.html) |
-| **乒乓球对打** | 拖动球拍与电脑对手来回对拉，先拿下目标分数的一方获胜。 | [▶ 在线玩](https://games.specul.com/play/arcade-pong-mint-hard-11.html) |
-| **投篮** | 拖拽蓄力把球投向篮筐，挑战定时得分或连续命中的手感。 | [▶ 在线玩](https://games.specul.com/play/physics-hoop-cream-far-streak.html) |
-| **堆叠大师** | 方块左右滑动，看准时机落下：越靠中心保留越宽，正中靶心还能保持原宽连续加分。 | [▶ 在线玩](https://games.specul.com/play/arcade-stack-ember-easy-prism.html) |
-| **台球** | 拖拽白球蓄力送杆，借库边反弹把 6 或 10 颗目标球全部打进六个袋口，单杆多进还有额外加分。 | [▶ 在线玩](https://games.specul.com/play/physics-pool-midnight-10-ball-off.html) |
-| **迷你高尔夫** | 拖拽蓄力推杆，让小球绕过围墙、沙地与水池滚进洞杯，3 / 5 / 7 洞三档球场，杆数越少越好。 | [▶ 在线玩](https://games.specul.com/play/physics-golf-mint-5-hole-off.html) |
-| **点球射门** | 从罚球点拖向球门踢出弧线射门，骗过门将把球送进死角，5 球挑战与 60 秒限时两种玩法。 | [▶ 在线玩](https://games.specul.com/play/physics-soccer-ember-hard-series.html) |
-| **飞镖挑战** | 点击或拖到靶面落点松手投镖，力度越足落点越稳；靶心、三倍区与双倍区按环计分，3 镖或 5 镖一局。 | [▶ 在线玩](https://games.specul.com/play/physics-darts-sakura-hard-5.html) |
-| **打水漂** | 看准摆动指针抛出石子，在石子触水的瞬间再次点按让它继续连跳。三档抛力与两种玩法，越跳越远，连击越高。 | [▶ 在线玩](https://games.specul.com/play/casual-skip-ember-heavy-stones.html) |
-| **节拍琴键** | 四轨音符随节拍下落，落到判定线时敲下 A S D F 或方向键，三首原创五声音阶曲目、三档速度，连击越高倍率越高。 | [▶ 在线玩](https://games.specul.com/play/rhythm-piano-sakura-dawn-fast.html) |
-| **喷气飞行** | 按住屏幕喷气上升、松开下落，穿过水晶柱缺口并顺路吃金币。三档航速与无尽、冲刺两种模式，越飞越熟。 | [▶ 在线玩](https://games.specul.com/play/arcade-jet-noir-fast-sprint.html) |
-| **重力翻转** | 点按翻转重力，让光球在上下通道间切换，穿过与开口方向一致的障碍门。三档速度与经典、护盾两种模式。 | [▶ 在线玩](https://games.specul.com/play/arcade-gravity-midnight-fast-shield.html) |
-| **纸飞机滑翔** | 按住控制升力、乘着气流起伏，让纸飞机滑得越远越好，并穿过金环加分。三种机型与微风、阵风两种气流。 | [▶ 在线玩](https://games.specul.com/play/arcade-glider-sakura-kite-breeze.html) |
-| **平衡塔** | 看准吊车滑块滑到塔顶正上方时落块，叠得越准连击越高；但重心偏出刻度整座塔就会倒。三档摆速与两种判定。 | [▶ 在线玩](https://games.specul.com/play/arcade-tower-ember-hard-strict.html) |
+| **打地鼠** | 地鼠随机冒头，点中得分；金色地鼠三倍分，炸弹会扣分还断连击。 | [▶ 在线玩](https://opengame2d.specul.com/play/whack-sakura-15s.html) |
+| **贪吃蛇** | 滑动、方向键或屏幕方向键操控，越吃越长；三档节奏，可开穿墙模式。 | [▶ 在线玩](https://opengame2d.specul.com/play/snake-ember-20x20.html) |
+| **穿越缝隙** | 点一下起飞，穿过一道道管道缝隙；物理固定 10ms 切片，任何刷新率手感一致。 | [▶ 在线玩](https://opengame2d.specul.com/play/dodge-cream-easy.html) |
+| **打砖块** | 经典打砖块：经典 / 菱形 / 堡垒三种砖阵、三档球速，挡板接球击碎整面砖墙，带加宽与多重球道具。 | [▶ 在线玩](https://opengame2d.specul.com/play/breakout-midnight-diamond.html) |
+| **飞机射击** | 竖版飞机射击：侦察机 / 蛇形机 / 炮艇三类敌机，自动开火并拾取火力升级与护盾道具，支持触控拖动与键盘。 | [▶ 在线玩](https://opengame2d.specul.com/play/shooter-midnight-easy-sparse.html) |
+| **彩球连消** | 六边形网格彩球连消：拖动瞄准、点击发射，同色三连消除并震落悬空泡泡，天花板定期下压，可选瞄准辅助线。 | [▶ 在线玩](https://opengame2d.specul.com/play/bubble-cream-4colors-9push.html) |
+| **2D 跑酷** | 2D 横版跑酷：自动向前奔跑，轻点起跳、空中再点二段跳，下滑滑铲穿过飞鸟，收集金币，速度随时间逐步加快。 | [▶ 在线玩](https://opengame2d.specul.com/play/runner-ember-hard-sparse-1jump.html) |
+| **弹弓抛射** | 拉伸弹弓预测抛物线，击碎木箱与石台，三档布局与有限弹药。 | [▶ 在线玩](https://opengame2d.specul.com/play/physics-slingshot-noir-fort-3ammo.html) |
+| **切水果** | 滑动切开抛起的水果，躲避炸弹并打出连击，三档节奏、炸弹密度与每日挑战。 | [▶ 在线玩](https://opengame2d.specul.com/play/arcade-slice-midnight-fast-many.html) |
+| **屋檐连跳** | 按住蓄力、松开起跳，在随机平台间连续跳跃，落点越准连击越高。 | [▶ 在线玩](https://opengame2d.specul.com/play/arcade-jump-cream-hard-penguin.html) |
+| **乒乓球对打** | 拖动球拍与电脑对手来回对拉，先拿下目标分数的一方获胜。 | [▶ 在线玩](https://opengame2d.specul.com/play/arcade-pong-mint-hard-11.html) |
+| **投篮** | 拖拽蓄力把球投向篮筐，挑战定时得分或连续命中的手感。 | [▶ 在线玩](https://opengame2d.specul.com/play/physics-hoop-cream-far-streak.html) |
+| **堆叠大师** | 方块左右滑动，看准时机落下：越靠中心保留越宽，正中靶心还能保持原宽连续加分。 | [▶ 在线玩](https://opengame2d.specul.com/play/arcade-stack-ember-easy-prism.html) |
+| **台球** | 拖拽白球蓄力送杆，借库边反弹把 6 或 10 颗目标球全部打进六个袋口，单杆多进还有额外加分。 | [▶ 在线玩](https://opengame2d.specul.com/play/physics-pool-midnight-10-ball-off.html) |
+| **迷你高尔夫** | 拖拽蓄力推杆，让小球绕过围墙、沙地与水池滚进洞杯，3 / 5 / 7 洞三档球场，杆数越少越好。 | [▶ 在线玩](https://opengame2d.specul.com/play/physics-golf-mint-5-hole-off.html) |
+| **点球射门** | 从罚球点拖向球门踢出弧线射门，骗过门将把球送进死角，5 球挑战与 60 秒限时两种玩法。 | [▶ 在线玩](https://opengame2d.specul.com/play/physics-soccer-ember-hard-series.html) |
+| **飞镖挑战** | 点击或拖到靶面落点松手投镖，力度越足落点越稳；靶心、三倍区与双倍区按环计分，3 镖或 5 镖一局。 | [▶ 在线玩](https://opengame2d.specul.com/play/physics-darts-sakura-hard-5.html) |
+| **打水漂** | 看准摆动指针抛出石子，在石子触水的瞬间再次点按让它继续连跳。三档抛力与两种玩法，越跳越远，连击越高。 | [▶ 在线玩](https://opengame2d.specul.com/play/casual-skip-ember-heavy-stones.html) |
+| **节拍琴键** | 四轨音符随节拍下落，落到判定线时敲下 A S D F 或方向键，三首原创五声音阶曲目、三档速度，连击越高倍率越高。 | [▶ 在线玩](https://opengame2d.specul.com/play/rhythm-piano-sakura-dawn-fast.html) |
+| **喷气飞行** | 按住屏幕喷气上升、松开下落，穿过水晶柱缺口并顺路吃金币。三档航速与无尽、冲刺两种模式，越飞越熟。 | [▶ 在线玩](https://opengame2d.specul.com/play/arcade-jet-noir-fast-sprint.html) |
+| **重力翻转** | 点按翻转重力，让光球在上下通道间切换，穿过与开口方向一致的障碍门。三档速度与经典、护盾两种模式。 | [▶ 在线玩](https://opengame2d.specul.com/play/arcade-gravity-midnight-fast-shield.html) |
+| **纸飞机滑翔** | 按住控制升力、乘着气流起伏，让纸飞机滑得越远越好，并穿过金环加分。三种机型与微风、阵风两种气流。 | [▶ 在线玩](https://opengame2d.specul.com/play/arcade-glider-sakura-kite-breeze.html) |
+| **平衡塔** | 看准吊车滑块滑到塔顶正上方时落块，叠得越准连击越高；但重心偏出刻度整座塔就会倒。三档摆速与两种判定。 | [▶ 在线玩](https://opengame2d.specul.com/play/arcade-tower-ember-hard-strict.html) |
 
 ### 网格益智（30）
 
 | 模板 | 玩法 | 试玩 |
 | --- | --- | --- |
-| **倒水排序** | 点选两支试管倒水，把五颜六色的液体各归各位；每一关都由求解器验证可解。 | [▶ 在线玩](https://games.specul.com/play/water-mint-4colors.html) |
-| **数独** | 每道题由内核随机生成并保证唯一解；三档难度，支持笔记、擦除与计时挑战。 | [▶ 在线玩](https://games.specul.com/play/sudoku-midnight-easy.html) |
-| **扫雷** | 首点必安全的经典扫雷：零格自动扩散，长按标旗，从 9×9 一路扫到 16×16。 | [▶ 在线玩](https://games.specul.com/play/mines-noir-easy.html) |
-| **记忆翻牌** | 翻两张牌找相同图案：12 / 16 / 20 张牌，水果、动物、太空三套主题。 | [▶ 在线玩](https://games.specul.com/play/memory-sakura-12.html) |
-| **推箱入位** | 把所有箱子推到目标点：三档关卡包共 20 关，每一关都经求解器验证可解。 | [▶ 在线玩](https://games.specul.com/play/box-push-ember-classic.html) |
-| **接水管** | 旋转每一格的弯管与直管，把左上角的源头一路接通到右下角的终点。 | [▶ 在线玩](https://games.specul.com/play/pipe-mint-5x5-60s.html) |
-| **方块拼盘** | 把三块随机形状拖进棋盘，整行整列摆满就消除；连消加倍模式越消越爽。 | [▶ 在线玩](https://games.specul.com/play/block-midnight-8x8-combo.html) |
-| **连连看** | 选两个相同图案连起来：路径不超过两个拐点、可绕棋盘外圈，无解自动重排，支持每日挑战。 | [▶ 在线玩](https://games.specul.com/play/link-mint-easy-120s.html) |
-| **三消** | 经典宝石三消：点选相邻两颗宝石交换，三颗同色连线消除并触发连锁加成，限步内达到目标分数，死局自动重排。 | [▶ 在线玩](https://games.specul.com/play/match3-sakura-8x8-5colors-30moves.html) |
-| **数织** | 根据行列数字提示推理涂格，完成像素图案，三档尺寸与两套图案包。 | [▶ 在线玩](https://games.specul.com/play/grid-nonogram-mint-10x10-space.html) |
-| **华容道** | 滑动方块为主块让出出口，三档盘面与宽松/严格步数限制，支持滑动、方向键与撤销。 | [▶ 在线玩](https://games.specul.com/play/grid-slide-ember-4x5-strict.html) |
-| **寻找隐藏物** | 在书桌或车库场景中按清单找出隐藏的小物件，误点计入失误并影响评分。 | [▶ 在线玩](https://games.specul.com/play/gadget-hidden-sakura-garage-8.html) |
-| **回合地牢** | 在随机生成的地牢中回合制移动，攻击怪物、拾取药水与遗物并找到出口。 | [▶ 在线玩](https://games.specul.com/play/roguelike-grid-midnight-large-many.html) |
-| **聊天谜案** | 在聊天对话里问出关键线索，再决定把信任交给谁。两个原创案件，每个 3 个结局。 | [▶ 在线玩](https://games.specul.com/play/story-chat-sakura-radio-hints-off.html) |
-| **找不同** | 对比左右两幅原创几何场景，点击找出所有不同之处；提示会扣分，零失误可拿满分。 | [▶ 在线玩](https://games.specul.com/play/gadget-spot-noir-camp-7.html) |
-| **迷宫穿行** | 在随机生成的完美迷宫里从左上走到右下，支持三档尺寸与 90 秒限时挑战。 | [▶ 在线玩](https://games.specul.com/play/grid-maze-cream-7x7-blitz.html) |
-| **孔明棋** | 33 孔十字棋盘上隔子跳跃，内置求解器的必胜提示带你挑战一子定局。 | [▶ 在线玩](https://games.specul.com/play/grid-peg-ember-top-assist-off.html) |
-| **一笔画** | 从左上角起笔，一笔经过棋盘上的全部格子并停在终点。 | [▶ 在线玩](https://games.specul.com/play/grid-path-midnight-5x5-relaxed.html) |
-| **激光反射** | 转动镜子改变光束方向，让光线从光源一路折射命中目标。 | [▶ 在线玩](https://games.specul.com/play/grid-laser-cream-hard.html) |
-| **方块消行** | 移动、旋转并落下七种方块，把一行填满就能消掉得分，撑得越久掉得越快。 | [▶ 在线玩](https://games.specul.com/play/grid-fall-midnight-8x16-fast.html) |
-| **箭头消消** | 点按棋盘上的箭头，让它沿箭头方向滑出棋盘；前方被挡住了就先清别的箭头。 | [▶ 在线玩](https://games.specul.com/play/grid-arrow-mint-5x5-hard.html) |
-| **同色点消** | 点按两个以上相连的同色色块整组消掉，上方色块下落、空列左移，朝着目标分一路连消。 | [▶ 在线玩](https://games.specul.com/play/grid-pop-cream-8x8-endless.html) |
-| **宝石方阵** | 三颗一组的竖条从顶部落下，左右移动并旋转颜色，让横竖同色三连消除。三档速度、三到五种宝石颜色，连锁消除时倍率翻倍。 | [▶ 在线玩](https://games.specul.com/play/grid-columns-midnight-hard-3.html) |
-| **三合一消除** | 点按三个及以上四邻接的同类物品，把它们合成为高一阶的新物品并腾出棋盘空间。五阶物品与 6×6 / 7×7 两种棋盘、两档目标分数，步数用完前达成目标即过关。 | [▶ 在线玩](https://games.specul.com/play/grid-triple-sakura-spacious-1000.html) |
-| **连线方块** | 四色方块轮流落下，点按空格落子；横、竖或两条斜线任一方向连成五颗即消除，连续回合消除触发连击倍率。闯关模式满 3 线过关，无尽模式棋盘填满结束。 | [▶ 在线玩](https://games.specul.com/play/grid-lines-mint-endless-8.html) |
-| **六边形拼盘** | 在尖顶六边形棋盘上放置多连六边形拼块：每轮三块，选中后点按高亮锚点放入。填满任意一条完整轴向直线即可消除，连续消除叠加倍率，直到没有拼块可放。 | [▶ 在线玩](https://games.specul.com/play/grid-hex-block-ember-full-4.html) |
-| **七巧板拼图** | 拖拽、旋转与翻转七块几何板，把七块板全部吸附进剪影轮廓。经典方阵、大三角与斜方板三套原创轮廓，可选是否显示内部分割导引。 | [▶ 在线玩](https://games.specul.com/play/grid-tangram-sakura-triangle-off.html) |
-| **划线消除** | 从同色圆点起笔，逐格连线到另一颗同色圆点，每条线都会占满经过的格子。所有同色对连通且棋盘铺满即过关，步数耗尽前完成挑战。 | [▶ 在线玩](https://games.specul.com/play/grid-dots-mint-6x6-5.html) |
-| **数字搭桥** | 在数字小岛之间搭桥：每座岛上的数字代表它需要的桥数，点选两座同行或同列对齐的小岛可循环切换 0 / 1 / 2 座桥。全部小岛满足数字且彼此连通即过关。 | [▶ 在线玩](https://games.specul.com/play/grid-loop-midnight-7x7-hard.html) |
-| **24 点** | 用四张数字卡和加减乘除、括号组成等于 24 的算式，每张卡恰好用一次。三档难度与 120/180 秒时限，五道保证有解的原创题；卡住可用提示直接解出。 | [▶ 在线玩](https://games.specul.com/play/cards-24-ember-hard-180.html) |
+| **倒水排序** | 点选两支试管倒水，把五颜六色的液体各归各位；每一关都由求解器验证可解。 | [▶ 在线玩](https://opengame2d.specul.com/play/water-mint-4colors.html) |
+| **数独** | 每道题由内核随机生成并保证唯一解；三档难度，支持笔记、擦除与计时挑战。 | [▶ 在线玩](https://opengame2d.specul.com/play/sudoku-midnight-easy.html) |
+| **扫雷** | 首点必安全的经典扫雷：零格自动扩散，长按标旗，从 9×9 一路扫到 16×16。 | [▶ 在线玩](https://opengame2d.specul.com/play/mines-noir-easy.html) |
+| **记忆翻牌** | 翻两张牌找相同图案：12 / 16 / 20 张牌，水果、动物、太空三套主题。 | [▶ 在线玩](https://opengame2d.specul.com/play/memory-sakura-12.html) |
+| **推箱入位** | 把所有箱子推到目标点：三档关卡包共 20 关，每一关都经求解器验证可解。 | [▶ 在线玩](https://opengame2d.specul.com/play/box-push-ember-classic.html) |
+| **接水管** | 旋转每一格的弯管与直管，把左上角的源头一路接通到右下角的终点。 | [▶ 在线玩](https://opengame2d.specul.com/play/pipe-mint-5x5-60s.html) |
+| **方块拼盘** | 把三块随机形状拖进棋盘，整行整列摆满就消除；连消加倍模式越消越爽。 | [▶ 在线玩](https://opengame2d.specul.com/play/block-midnight-8x8-combo.html) |
+| **连连看** | 选两个相同图案连起来：路径不超过两个拐点、可绕棋盘外圈，无解自动重排，支持每日挑战。 | [▶ 在线玩](https://opengame2d.specul.com/play/link-mint-easy-120s.html) |
+| **三消** | 经典宝石三消：点选相邻两颗宝石交换，三颗同色连线消除并触发连锁加成，限步内达到目标分数，死局自动重排。 | [▶ 在线玩](https://opengame2d.specul.com/play/match3-sakura-8x8-5colors-30moves.html) |
+| **数织** | 根据行列数字提示推理涂格，完成像素图案，三档尺寸与两套图案包。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-nonogram-mint-10x10-space.html) |
+| **华容道** | 滑动方块为主块让出出口，三档盘面与宽松/严格步数限制，支持滑动、方向键与撤销。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-slide-ember-4x5-strict.html) |
+| **寻找隐藏物** | 在书桌或车库场景中按清单找出隐藏的小物件，误点计入失误并影响评分。 | [▶ 在线玩](https://opengame2d.specul.com/play/gadget-hidden-sakura-garage-8.html) |
+| **回合地牢** | 在随机生成的地牢中回合制移动，攻击怪物、拾取药水与遗物并找到出口。 | [▶ 在线玩](https://opengame2d.specul.com/play/roguelike-grid-midnight-large-many.html) |
+| **聊天谜案** | 在聊天对话里问出关键线索，再决定把信任交给谁。两个原创案件，每个 3 个结局。 | [▶ 在线玩](https://opengame2d.specul.com/play/story-chat-sakura-radio-hints-off.html) |
+| **找不同** | 对比左右两幅原创几何场景，点击找出所有不同之处；提示会扣分，零失误可拿满分。 | [▶ 在线玩](https://opengame2d.specul.com/play/gadget-spot-noir-camp-7.html) |
+| **迷宫穿行** | 在随机生成的完美迷宫里从左上走到右下，支持三档尺寸与 90 秒限时挑战。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-maze-cream-7x7-blitz.html) |
+| **孔明棋** | 33 孔十字棋盘上隔子跳跃，内置求解器的必胜提示带你挑战一子定局。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-peg-ember-top-assist-off.html) |
+| **一笔画** | 从左上角起笔，一笔经过棋盘上的全部格子并停在终点。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-path-midnight-5x5-relaxed.html) |
+| **激光反射** | 转动镜子改变光束方向，让光线从光源一路折射命中目标。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-laser-cream-hard.html) |
+| **方块消行** | 移动、旋转并落下七种方块，把一行填满就能消掉得分，撑得越久掉得越快。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-fall-midnight-8x16-fast.html) |
+| **箭头消消** | 点按棋盘上的箭头，让它沿箭头方向滑出棋盘；前方被挡住了就先清别的箭头。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-arrow-mint-5x5-hard.html) |
+| **同色点消** | 点按两个以上相连的同色色块整组消掉，上方色块下落、空列左移，朝着目标分一路连消。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-pop-cream-8x8-endless.html) |
+| **宝石方阵** | 三颗一组的竖条从顶部落下，左右移动并旋转颜色，让横竖同色三连消除。三档速度、三到五种宝石颜色，连锁消除时倍率翻倍。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-columns-midnight-hard-3.html) |
+| **三合一消除** | 点按三个及以上四邻接的同类物品，把它们合成为高一阶的新物品并腾出棋盘空间。五阶物品与 6×6 / 7×7 两种棋盘、两档目标分数，步数用完前达成目标即过关。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-triple-sakura-spacious-1000.html) |
+| **连线方块** | 四色方块轮流落下，点按空格落子；横、竖或两条斜线任一方向连成五颗即消除，连续回合消除触发连击倍率。闯关模式满 3 线过关，无尽模式棋盘填满结束。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-lines-mint-endless-8.html) |
+| **六边形拼盘** | 在尖顶六边形棋盘上放置多连六边形拼块：每轮三块，选中后点按高亮锚点放入。填满任意一条完整轴向直线即可消除，连续消除叠加倍率，直到没有拼块可放。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-hex-block-ember-full-4.html) |
+| **七巧板拼图** | 拖拽、旋转与翻转七块几何板，把七块板全部吸附进剪影轮廓。经典方阵、大三角与斜方板三套原创轮廓，可选是否显示内部分割导引。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-tangram-sakura-triangle-off.html) |
+| **划线消除** | 从同色圆点起笔，逐格连线到另一颗同色圆点，每条线都会占满经过的格子。所有同色对连通且棋盘铺满即过关，步数耗尽前完成挑战。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-dots-mint-6x6-5.html) |
+| **数字搭桥** | 在数字小岛之间搭桥：每座岛上的数字代表它需要的桥数，点选两座同行或同列对齐的小岛可循环切换 0 / 1 / 2 座桥。全部小岛满足数字且彼此连通即过关。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-loop-midnight-7x7-hard.html) |
+| **24 点** | 用四张数字卡和加减乘除、括号组成等于 24 的算式，每张卡恰好用一次。三档难度与 120/180 秒时限，五道保证有解的原创题；卡住可用提示直接解出。 | [▶ 在线玩](https://opengame2d.specul.com/play/cards-24-ember-hard-180.html) |
 
 ### 棋类对弈（6）
 
 | 模板 | 玩法 | 试玩 |
 | --- | --- | --- |
-| **五子棋** | 经典五子棋人机对战：三档 AI 从轻松到大师，可选先手后手，支持悔棋。 | [▶ 在线玩](https://games.specul.com/play/gomoku-cream-13-easy.html) |
-| **纸牌接龙** | 经典克朗代克纸牌接龙：七列牌阵、四色基础牌堆，发 1 张或发 3 张，自动翻牌、无限撤销与一键收牌。 | [▶ 在线玩](https://games.specul.com/play/solitaire-ember-draw3.html) |
-| **黑白棋** | 在 6×6 或 8×8 棋盘上夹击翻面，三档 AI 陪你从入门磨到深算。 | [▶ 在线玩](https://games.specul.com/play/board-reversi-mint-6x6-hard.html) |
-| **海战棋** | 在 8×8 双棋盘上排兵布阵、轮流开火，三档 AI 与两种舰队规模等你挑战。 | [▶ 在线玩](https://games.specul.com/play/board-battleship-midnight-hard-light.html) |
-| **方格跳棋** | 在 8×8 方格上斜走、跳吃、升王，三档电脑对手陪你下完一盘休闲跳棋。 | [▶ 在线玩](https://games.specul.com/play/board-checkers-mint-hard.html) |
-| **快艇骰子** | 五颗骰子、每回合三次机会、十三个计分栏目，冲刺快艇与上区奖励。 | [▶ 在线玩](https://games.specul.com/play/board-dice-noir-assist-off.html) |
+| **五子棋** | 经典五子棋人机对战：三档 AI 从轻松到大师，可选先手后手，支持悔棋。 | [▶ 在线玩](https://opengame2d.specul.com/play/gomoku-cream-13-easy.html) |
+| **纸牌接龙** | 经典克朗代克纸牌接龙：七列牌阵、四色基础牌堆，发 1 张或发 3 张，自动翻牌、无限撤销与一键收牌。 | [▶ 在线玩](https://opengame2d.specul.com/play/solitaire-ember-draw3.html) |
+| **黑白棋** | 在 6×6 或 8×8 棋盘上夹击翻面，三档 AI 陪你从入门磨到深算。 | [▶ 在线玩](https://opengame2d.specul.com/play/board-reversi-mint-6x6-hard.html) |
+| **海战棋** | 在 8×8 双棋盘上排兵布阵、轮流开火，三档 AI 与两种舰队规模等你挑战。 | [▶ 在线玩](https://opengame2d.specul.com/play/board-battleship-midnight-hard-light.html) |
+| **方格跳棋** | 在 8×8 方格上斜走、跳吃、升王，三档电脑对手陪你下完一盘休闲跳棋。 | [▶ 在线玩](https://opengame2d.specul.com/play/board-checkers-mint-hard.html) |
+| **快艇骰子** | 五颗骰子、每回合三次机会、十三个计分栏目，冲刺快艇与上区奖励。 | [▶ 在线玩](https://opengame2d.specul.com/play/board-dice-noir-assist-off.html) |
 
 ### 问答知识（10）
 
 | 模板 | 玩法 | 试玩 |
 | --- | --- | --- |
-| **猜成语** | 看释义四选一猜成语：60 个常用成语分三档题库，可选首字提示，每局 10 / 15 / 20 题。 | [▶ 在线玩](https://games.specul.com/play/idiom-sakura-15-hint.html) |
-| **知识答题** | 四选一知识问答：入门 / 进阶 / 高手三档 60 道自编题库，答完即时给解析，可选连对加成计分与每日一答。 | [▶ 在线玩](https://games.specul.com/play/trivia-cream-classic-15-streak.html) |
-| **猜词** | 中英双语猜词：4/5 字长度、6 或 8 次机会，绿黄灰逐字反馈，支持每日同词与打卡日历。 | [▶ 在线玩](https://games.specul.com/play/word-guess-sakura-zh-4-8.html) |
-| **速算闯关** | 限时完成十道加减乘除口算题：入门、标准、挑战三档难度控制数字范围，连击越高单题得分越多。支持屏幕数字键盘与实体键盘输入，最佳成绩按难度与时限分别保存。 | [▶ 在线玩](https://games.specul.com/play/quiz-math-mint-hard-90.html) |
-| **知识卡片** | 自然科学、语言文字、生活常识三套原创知识卡组，每套 8 张。翻卡记忆模式先回想再核对，按“认识 / 模糊 / 不认识”安排本轮复习并保存熟练度；选择题测验模式即时判分并累计连击。 | [▶ 在线玩](https://games.specul.com/play/quiz-cards-sakura-life-quiz.html) |
-| **打字练习** | 每局五句原创练习文本，支持英文 / 中文与单词 / 句子 / 混合三种模式。逐字高亮正确与错误输入，完成后自动进入下一句，按每句长度与击键失误计分，最佳成绩分别保存。 | [▶ 在线玩](https://games.specul.com/play/quiz-typing-midnight-zh-sentences.html) |
-| **成语接龙** | 三套自拟常见成语串，每套 10 条首尾相接。看当前成语，从四个候选中选出能接上末字的下一句；8 步，60/90 秒，连击加分。 | [▶ 在线玩](https://games.specul.com/play/quiz-chain-cream-seasons-90.html) |
-| **找词拼图** | 三套原创双字词表，在 8×8 或 10×10 字格中按直线连选相邻格拼出词语，正向反向都算数；8 个词全部找齐即过关，卡住可用提示。 | [▶ 在线玩](https://games.specul.com/play/word-search-mint-life-10.html) |
-| **填字游戏** | 三套四乘四迷你填字盘，入门四词、挑战六词。按线索选中词条，从候选字库点选汉字填入；填错自动清空可重试，提示可直接揭示当前词条。 | [▶ 在线玩](https://games.specul.com/play/word-cross-ember-scenery-hard.html) |
-| **汉字找茬** | 形近字找不同与偏旁组字两种玩法，三套关卡组合、入门/挑战两种规格。每局 8 轮，从字阵或部件中找出唯一正解，连击加分并可排除干扰项。 | [▶ 在线玩](https://games.specul.com/play/quiz-hanzi-noir-mixed-hard.html) |
+| **猜成语** | 看释义四选一猜成语：60 个常用成语分三档题库，可选首字提示，每局 10 / 15 / 20 题。 | [▶ 在线玩](https://opengame2d.specul.com/play/idiom-sakura-15-hint.html) |
+| **知识答题** | 四选一知识问答：入门 / 进阶 / 高手三档 60 道自编题库，答完即时给解析，可选连对加成计分与每日一答。 | [▶ 在线玩](https://opengame2d.specul.com/play/trivia-cream-classic-15-streak.html) |
+| **猜词** | 中英双语猜词：4/5 字长度、6 或 8 次机会，绿黄灰逐字反馈，支持每日同词与打卡日历。 | [▶ 在线玩](https://opengame2d.specul.com/play/word-guess-sakura-zh-4-8.html) |
+| **速算闯关** | 限时完成十道加减乘除口算题：入门、标准、挑战三档难度控制数字范围，连击越高单题得分越多。支持屏幕数字键盘与实体键盘输入，最佳成绩按难度与时限分别保存。 | [▶ 在线玩](https://opengame2d.specul.com/play/quiz-math-mint-hard-90.html) |
+| **知识卡片** | 自然科学、语言文字、生活常识三套原创知识卡组，每套 8 张。翻卡记忆模式先回想再核对，按“认识 / 模糊 / 不认识”安排本轮复习并保存熟练度；选择题测验模式即时判分并累计连击。 | [▶ 在线玩](https://opengame2d.specul.com/play/quiz-cards-sakura-life-quiz.html) |
+| **打字练习** | 每局五句原创练习文本，支持英文 / 中文与单词 / 句子 / 混合三种模式。逐字高亮正确与错误输入，完成后自动进入下一句，按每句长度与击键失误计分，最佳成绩分别保存。 | [▶ 在线玩](https://opengame2d.specul.com/play/quiz-typing-midnight-zh-sentences.html) |
+| **成语接龙** | 三套自拟常见成语串，每套 10 条首尾相接。看当前成语，从四个候选中选出能接上末字的下一句；8 步，60/90 秒，连击加分。 | [▶ 在线玩](https://opengame2d.specul.com/play/quiz-chain-cream-seasons-90.html) |
+| **找词拼图** | 三套原创双字词表，在 8×8 或 10×10 字格中按直线连选相邻格拼出词语，正向反向都算数；8 个词全部找齐即过关，卡住可用提示。 | [▶ 在线玩](https://opengame2d.specul.com/play/word-search-mint-life-10.html) |
+| **填字游戏** | 三套四乘四迷你填字盘，入门四词、挑战六词。按线索选中词条，从候选字库点选汉字填入；填错自动清空可重试，提示可直接揭示当前词条。 | [▶ 在线玩](https://opengame2d.specul.com/play/word-cross-ember-scenery-hard.html) |
+| **汉字找茬** | 形近字找不同与偏旁组字两种玩法，三套关卡组合、入门/挑战两种规格。每局 8 轮，从字阵或部件中找出唯一正解，连击加分并可排除干扰项。 | [▶ 在线玩](https://opengame2d.specul.com/play/quiz-hanzi-noir-mixed-hard.html) |
 
 ### 休闲创意（19）
 
 | 模板 | 玩法 | 试玩 |
 | --- | --- | --- |
-| **点击放置** | 点击放置增量游戏：面包房 / 花园 / 矿洞三套主题，点击产出 + 四项升级 + 转生星级，离线自动结算。 | [▶ 在线玩](https://games.specul.com/play/idle-noir-mine-brisk.html) |
-| **水果罐罐** | 水果罐罐：拖动落点、松手投放水果，两个相同水果碰撞合成下一级，樱桃一路合成到西瓜，水果堆过警戒线即结束。 | [▶ 在线玩](https://games.specul.com/play/fruit-merge-cream-brisk-noguide.html) |
-| **塔防** | 沿路径布防建塔，升级箭塔与炮塔，抵挡三波进攻，三档难度与塔种限制。 | [▶ 在线玩](https://games.specul.com/play/tower-defense-mint-hard-basic.html) |
-| **肉鸽牌组** | 抽牌、费用、护盾与出牌，击败三层敌人并挑选奖励，开局可选战士或法师。 | [▶ 在线玩](https://games.specul.com/play/cards-roguelike-noir-mage-hard.html) |
-| **挖矿放置** | 点击矿脉开采矿石，升级工具提升自动产出，每 8 次下探一层并结算离线收益。 | [▶ 在线玩](https://games.specul.com/play/idle-miner-ember-high-active.html) |
-| **农场种植** | 在田块里播种胡萝卜、番茄与南瓜，等待成熟后收获，摊位还会持续带来收益。 | [▶ 在线玩](https://games.specul.com/play/sim-farm-cream-4x4-autumn.html) |
-| **节奏记忆** | 记住四个色块依次亮起的音序并完整复现，长度会越来越长。 | [▶ 在线玩](https://games.specul.com/play/rhythm-memory-sakura-glass-brisk.html) |
-| **分支故事** | 在雨夜旧书铺与雾夜灯塔之间做出选择，收集洞察、温度与勇气，走向不同的结局。 | [▶ 在线玩](https://games.specul.com/play/story-choices-midnight-lighthouse-guide-off.html) |
-| **云朵咖啡** | 按配方接单出餐，外带窗口自动攒金币并升级咖啡机；舒缓或高峰节奏，限时或悠闲经营。 | [▶ 在线玩](https://games.specul.com/play/sim-cafe-ember-rush-endless.html) |
-| **翻转瓶** | 看准摆动指针抛起玻璃瓶，让瓶身翻个跟头稳稳立住。经典十翻与无尽三条命两种模式，轻松 / 标准 / 硬核三档手感。 | [▶ 在线玩](https://games.specul.com/play/casual-flip-noir-endless-hard.html) |
-| **静水垂钓** | 挑选水域与鱼竿，看准指针抛竿，在浮漂下沉的瞬间提竿，再按住收线、松开泄力，用张力节奏钓起 12 种淡水鱼。 | [▶ 在线玩](https://games.specul.com/play/sim-fishing-midnight-river-bamboo.html) |
-| **数字填色** | 选一种颜色，点一下写着相同数字的连通格子，整块一起填满。小花、小猫、帆船三张原创像素图和两套五色色板，填对得分，填错扣分。 | [▶ 在线玩](https://games.specul.com/play/grid-color-sakura-cat-warm.html) |
-| **涂抹修复** | 按住屏幕来回涂抹，擦开盖在画面上的雾气，擦开八成以上就修复完成。星空小屋、海边灯塔、花园秋千三幅原创程序绘制小景，记录最快用时。 | [▶ 在线玩](https://games.specul.com/play/gadget-scratch-midnight-coast.html) |
-| **捏泡泡** | 把一整张泡泡格逐一按破：两次点按间隔不超过 0.9 秒就能保持连击，每五连击再加半倍得分，最高三倍。气泡膜、云朵泡、泡沫粒三种材质，大小两张。 | [▶ 在线玩](https://games.specul.com/play/gadget-fidget-noir-cloud-large.html) |
-| **收纳整理** | 书桌、厨房、衣柜三个场景：先点一件物品，再点它该去的收纳格。放对 +100 分并累积连击，放错 -20 分又 -3 秒，限时内把台面收干净。 | [▶ 在线玩](https://games.specul.com/play/sim-organize-mint-kitchen-challenge.html) |
-| **下厨时刻** | 看菜谱依次点选食材，全部备齐后按住翻炒出锅。家常小炒、清淡素菜、暖心甜点三套原创菜谱，三档限时，上错食材会扣分扣时。 | [▶ 在线玩](https://games.specul.com/play/sim-cook-ember-sweet-hard.html) |
-| **修补小屋** | 先选抹布、螺丝刀或扳手，再按住对应的修补点位直到进度满格。厨房水槽、书房窗台、阳台花架三处原创场景，九个点位，用错工具会扣分扣时。 | [▶ 在线玩](https://games.specul.com/play/sim-fix-mint-window-hard.html) |
-| **花束工坊** | 看清每束花的三枝搭配顺序，从六种原创花材里依次点选下一枝。春日花语、盛夏花园、秋日私语三套花系，整束零失误完成还有连击加分。 | [▶ 在线玩](https://games.specul.com/play/sim-flower-sakura-autumn-hard.html) |
-| **衣橱搭配** | 看清场合的两个风格标签，为上装、下装和鞋履各挑一件完全匹配的单品，再确认整套搭配。都市、校园、假日三组原创衣橱，三档限时。 | [▶ 在线玩](https://games.specul.com/play/sim-dressup-midnight-holiday-hard.html) |
+| **点击放置** | 点击放置增量游戏：面包房 / 花园 / 矿洞三套主题，点击产出 + 四项升级 + 转生星级，离线自动结算。 | [▶ 在线玩](https://opengame2d.specul.com/play/idle-noir-mine-brisk.html) |
+| **水果罐罐** | 水果罐罐：拖动落点、松手投放水果，两个相同水果碰撞合成下一级，樱桃一路合成到西瓜，水果堆过警戒线即结束。 | [▶ 在线玩](https://opengame2d.specul.com/play/fruit-merge-cream-brisk-noguide.html) |
+| **塔防** | 沿路径布防建塔，升级箭塔与炮塔，抵挡三波进攻，三档难度与塔种限制。 | [▶ 在线玩](https://opengame2d.specul.com/play/tower-defense-mint-hard-basic.html) |
+| **肉鸽牌组** | 抽牌、费用、护盾与出牌，击败三层敌人并挑选奖励，开局可选战士或法师。 | [▶ 在线玩](https://opengame2d.specul.com/play/cards-roguelike-noir-mage-hard.html) |
+| **挖矿放置** | 点击矿脉开采矿石，升级工具提升自动产出，每 8 次下探一层并结算离线收益。 | [▶ 在线玩](https://opengame2d.specul.com/play/idle-miner-ember-high-active.html) |
+| **农场种植** | 在田块里播种胡萝卜、番茄与南瓜，等待成熟后收获，摊位还会持续带来收益。 | [▶ 在线玩](https://opengame2d.specul.com/play/sim-farm-cream-4x4-autumn.html) |
+| **节奏记忆** | 记住四个色块依次亮起的音序并完整复现，长度会越来越长。 | [▶ 在线玩](https://opengame2d.specul.com/play/rhythm-memory-sakura-glass-brisk.html) |
+| **分支故事** | 在雨夜旧书铺与雾夜灯塔之间做出选择，收集洞察、温度与勇气，走向不同的结局。 | [▶ 在线玩](https://opengame2d.specul.com/play/story-choices-midnight-lighthouse-guide-off.html) |
+| **云朵咖啡** | 按配方接单出餐，外带窗口自动攒金币并升级咖啡机；舒缓或高峰节奏，限时或悠闲经营。 | [▶ 在线玩](https://opengame2d.specul.com/play/sim-cafe-ember-rush-endless.html) |
+| **翻转瓶** | 看准摆动指针抛起玻璃瓶，让瓶身翻个跟头稳稳立住。经典十翻与无尽三条命两种模式，轻松 / 标准 / 硬核三档手感。 | [▶ 在线玩](https://opengame2d.specul.com/play/casual-flip-noir-endless-hard.html) |
+| **静水垂钓** | 挑选水域与鱼竿，看准指针抛竿，在浮漂下沉的瞬间提竿，再按住收线、松开泄力，用张力节奏钓起 12 种淡水鱼。 | [▶ 在线玩](https://opengame2d.specul.com/play/sim-fishing-midnight-river-bamboo.html) |
+| **数字填色** | 选一种颜色，点一下写着相同数字的连通格子，整块一起填满。小花、小猫、帆船三张原创像素图和两套五色色板，填对得分，填错扣分。 | [▶ 在线玩](https://opengame2d.specul.com/play/grid-color-sakura-cat-warm.html) |
+| **涂抹修复** | 按住屏幕来回涂抹，擦开盖在画面上的雾气，擦开八成以上就修复完成。星空小屋、海边灯塔、花园秋千三幅原创程序绘制小景，记录最快用时。 | [▶ 在线玩](https://opengame2d.specul.com/play/gadget-scratch-midnight-coast.html) |
+| **捏泡泡** | 把一整张泡泡格逐一按破：两次点按间隔不超过 0.9 秒就能保持连击，每五连击再加半倍得分，最高三倍。气泡膜、云朵泡、泡沫粒三种材质，大小两张。 | [▶ 在线玩](https://opengame2d.specul.com/play/gadget-fidget-noir-cloud-large.html) |
+| **收纳整理** | 书桌、厨房、衣柜三个场景：先点一件物品，再点它该去的收纳格。放对 +100 分并累积连击，放错 -20 分又 -3 秒，限时内把台面收干净。 | [▶ 在线玩](https://opengame2d.specul.com/play/sim-organize-mint-kitchen-challenge.html) |
+| **下厨时刻** | 看菜谱依次点选食材，全部备齐后按住翻炒出锅。家常小炒、清淡素菜、暖心甜点三套原创菜谱，三档限时，上错食材会扣分扣时。 | [▶ 在线玩](https://opengame2d.specul.com/play/sim-cook-ember-sweet-hard.html) |
+| **修补小屋** | 先选抹布、螺丝刀或扳手，再按住对应的修补点位直到进度满格。厨房水槽、书房窗台、阳台花架三处原创场景，九个点位，用错工具会扣分扣时。 | [▶ 在线玩](https://opengame2d.specul.com/play/sim-fix-mint-window-hard.html) |
+| **花束工坊** | 看清每束花的三枝搭配顺序，从六种原创花材里依次点选下一枝。春日花语、盛夏花园、秋日私语三套花系，整束零失误完成还有连击加分。 | [▶ 在线玩](https://opengame2d.specul.com/play/sim-flower-sakura-autumn-hard.html) |
+| **衣橱搭配** | 看清场合的两个风格标签，为上装、下装和鞋履各挑一件完全匹配的单品，再确认整套搭配。都市、校园、假日三组原创衣橱，三档限时。 | [▶ 在线玩](https://opengame2d.specul.com/play/sim-dressup-midnight-holiday-hard.html) |
 
 
 ### 皮肤（6 套，三浅三深）
@@ -327,4 +327,4 @@ npm run build:pages   # 构建在线站到 dist-pages/（Studio + /play/ 试玩�
 
 ## 许可
 
-[MIT](LICENSE) © Games Base Contributors · 第三方组件与参考声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+[MIT](LICENSE) © OpenGame2D Contributors · 第三方组件与参考声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

@@ -1,5 +1,5 @@
 {
-  "name": "games",
+  "name": "opengame2d",
   "version": "0.26.0",
   "private": true,
   "type": "module",

@@ -82,7 +82,7 @@ root.innerHTML = /* html */ `
   <div class="hero__inner">
     <div class="hero__brand">
       <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i class="logo__on"></i></span>
-      <span class="hero__eyebrow">GAME STUDIO · 开源游戏底座</span>
+      <span class="hero__eyebrow">OPENGAME2D · 开源 2D 游戏底座</span>
     </div>
     <h1>游戏生成器</h1>
     <p class="hero__lede">选玩法、调规则、挑皮肤、起个名字 —— 旁边实时试玩，点一下生成一个单文件 HTML 游戏，双击就能玩。</p>

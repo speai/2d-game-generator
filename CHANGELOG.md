@@ -9,12 +9,16 @@
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
 
+### 品牌更名：Games → OpenGame2D（2026-12-21）
+
+- **新名字**：项目由 `Games` 更名为 **OpenGame2D**（`open` + `game` + `2d`，自解释，并与未来 3D 兄弟项目 `OpenGame3D` 成家族；GitHub 同名仓库 0 个）。`open2d` 因 `open3d` 与 Intel Open3D 重名而放弃。
+- **改名清单**：GitHub 仓库 `speai/games` → `speai/opengame2d`（旧地址 301 重定向）；在线域名 `games.specul.com` → `opengame2d.specul.com`（`scripts/build-pages.mjs` 的 `SITE_DOMAIN` 同步）；本地目录 `keel2d` → `opengame2d`；`apps/studio` 页面标题 / hero 文案、`scripts/build-play-index.ts` 画廊页标题与页脚、README / docs 全量链接、根 `package.json` 包名（`games` → `opengame2d`）、`LICENSE` 与 `THIRD_PARTY_NOTICES.md` 版权署名（`OpenGame2D Contributors`）同步更新。
 ### 站点与仓库发布（2026-12-21）
 
-- **GitHub 公开仓库**：<https://github.com/speai/games>（`main` 推送触发 `deploy-pages.yml` 自动发布 GitHub Pages）。
+- **GitHub 公开仓库**：<https://github.com/speai/opengame2d>（`main` 推送触发 `deploy-pages.yml` 自动发布 GitHub Pages）。
 - **README 重写为项目门户**：在线生成器 / 在线试玩入口、91 个模板总览（6 分类表格 + 在线试玩链接）、核心数字、架构总览、快速开始、质量门禁、文档地图与边界；原有逐模板详情迁移至新增的 `docs/34-模板玩法速览.md`（总表 / 逐条玩法 / 示例清单 / 按批次截图）。
-- **在线试玩画廊 `/play/`**：新增 `scripts/build-play-index.ts`（`npm run play-index`，由 `build:pages` 末尾调用）——拷贝 91 份示例与 91 张实机截图，生成带搜索框与分类筛选的静态索引页 `dist-pages/play/index.html` 与 `manifest.json`；`scripts/build-pages.mjs` 写入 `CNAME`（`games.specul.com`）与 `robots.txt`。`dist-pages/` 95 文件 6.77 MB → **281 文件 40.03 MB**。
-- **自定义域名**：GitHub Pages 绑定 `games.specul.com`（`*.specul.com` 泛解析已指向 GitHub Pages）；根路径为 Studio 生成器 <https://games.specul.com/>，`/play/` 为 91 个模板在线试玩 <https://games.specul.com/play/>。
+- **在线试玩画廊 `/play/`**：新增 `scripts/build-play-index.ts`（`npm run play-index`，由 `build:pages` 末尾调用）——拷贝 91 份示例与 91 张实机截图，生成带搜索框与分类筛选的静态索引页 `dist-pages/play/index.html` 与 `manifest.json`；`scripts/build-pages.mjs` 写入 `CNAME`（`opengame2d.specul.com`）与 `robots.txt`。`dist-pages/` 95 文件 6.77 MB → **281 文件 40.03 MB**。
+- **自定义域名**：GitHub Pages 绑定 `opengame2d.specul.com`（`*.specul.com` 泛解析已指向 GitHub Pages）；根路径为 Studio 生成器 <https://opengame2d.specul.com/>，`/play/` 为 91 个模板在线试玩 <https://opengame2d.specul.com/play/>。
 
 ## [0.26.0] - 2026-12-21
 

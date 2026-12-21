@@ -39,7 +39,7 @@ cpSync(dist, out, { recursive: true });
 run(['run', 'play-index']);
 
 // 自定义域名：*.specul.com 泛解析已指向 GitHub Pages（Cloudflare 代理），仓库只需声明 CNAME。
-const SITE_DOMAIN = 'games.specul.com';
+const SITE_DOMAIN = 'opengame2d.specul.com';
 writeFileSync(join(out, 'CNAME'), `${SITE_DOMAIN}\n`, 'utf8');
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n', 'utf8');
 

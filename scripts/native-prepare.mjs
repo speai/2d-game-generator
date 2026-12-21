@@ -38,7 +38,7 @@ export function parseArgs(argv) {
 export function mergeNativeConfig(base, patch = {}) {
   const cfg = {
     appId: patch.appId ?? base.appId ?? 'com.example.gameshell',
-    appName: patch.appName ?? base.appName ?? 'Games Shell',
+    appName: patch.appName ?? base.appName ?? 'OpenGame2D Shell',
     version: patch.version ?? base.version ?? '1.0.0',
     orientation: patch.orientation ?? base.orientation ?? 'unspecified',
     themeColor: patch.themeColor ?? base.themeColor ?? '#0c0f15',

@@ -185,7 +185,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f6f2ea" />
 <meta name="description" content="在线试玩：${entries.length} 个原创移动端 2D 游戏模板，点开即玩，可下载零依赖单文件离线运行。" />
-<title>在线试玩 · ${entries.length} 个模板 · Games 开源游戏底座</title>
+<title>在线试玩 · ${entries.length} 个模板 · OpenGame2D 开源游戏底座</title>
 <style>
 :root{--bg:#f6f2ea;--card:#fffdf8;--ink:#221f1a;--muted:#6b6458;--line:#e3dbcc;--accent:#d9643a;--accent-ink:#fff7ef;--radius:16px}
 *{box-sizing:border-box}
@@ -239,7 +239,7 @@ footer a{color:var(--ink)}
   <div class="top__in">
     <div class="brand"><b>在线试玩</b><span>${entries.length} 个原创模板 · 点开即玩 · 可下载单文件离线运行</span></div>
     <a class="nav" href="../">🧩 去游戏生成器</a>
-    <a class="nav" href="https://github.com/speai/games" rel="noopener">GitHub 源码</a>
+    <a class="nav" href="https://github.com/speai/opengame2d" rel="noopener">GitHub 源码</a>
   </div>
 </header>
 <section class="hero">
@@ -257,10 +257,10 @@ ${sections.join('\n')}
   <p class="empty" id="empty">没有匹配的模板，换个关键词试试。</p>
 </main>
 <footer>
-  <span>© Games · MIT License</span>
+  <span>© OpenGame2D · MIT License</span>
   <a href="../">游戏生成器</a>
-  <a href="https://github.com/speai/games" rel="noopener">GitHub</a>
-  <a href="https://github.com/speai/games/blob/main/docs/11-新AI交接手册.md" rel="noopener">项目文档</a>
+  <a href="https://github.com/speai/opengame2d" rel="noopener">GitHub</a>
+  <a href="https://github.com/speai/opengame2d/blob/main/docs/11-新AI交接手册.md" rel="noopener">项目文档</a>
 </footer>
 <script>
 (function(){
