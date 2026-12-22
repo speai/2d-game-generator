@@ -1,0 +1,20 @@
+{
+  "id": "arcade-gates",
+  "name": "数字门跑酷",
+  "tagline": "加减乘除选对门 · 人群越滚越大 · 10 道门",
+  "description": "左右切换车道，穿过写着加减乘除的数字门：+ 与 × 让人群变多，− 与 ÷ 让人群变少，归零就出局。三种难度与 1 人 / 10 人两种起点，看看 10 道门后你能攒下多少人。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "stage": "novice",
+    "start": "1"
+  }
+}

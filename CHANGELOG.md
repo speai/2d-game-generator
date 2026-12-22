@@ -5,7 +5,7 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（55 个）未开始；`@games/platform` 已通过平台桥接入全部 95 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（51 个）未开始；`@games/platform` 已通过平台桥接入全部 99 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
 
@@ -20,6 +20,25 @@
 - **README 重写为项目门户**：在线生成器 / 在线试玩入口、91 个模板总览（6 分类表格 + 在线试玩链接）、核心数字、架构总览、快速开始、质量门禁、文档地图与边界；原有逐模板详情迁移至新增的 `docs/34-模板玩法速览.md`（总表 / 逐条玩法 / 示例清单 / 按批次截图）。
 - **在线试玩画廊 `/play/`**：新增 `scripts/build-play-index.ts`（`npm run play-index`，由 `build:pages` 末尾调用）——拷贝 91 份示例与 91 张实机截图，生成带搜索框与分类筛选的静态索引页 `dist-pages/play/index.html` 与 `manifest.json`；`scripts/build-pages.mjs` 写入 `CNAME`（`2dgame.specul.com`）与 `robots.txt`。`dist-pages/` 95 文件 6.77 MB → **281 文件 40.03 MB**。
 - **自定义域名**：GitHub Pages 绑定 `2dgame.specul.com`（`*.specul.com` 泛解析已指向 GitHub Pages）；根路径为 Studio 生成器 <https://2dgame.specul.com/>，`/play/` 为 91 个模板在线试玩 <https://2dgame.specul.com/play/>。
+
+## [0.28.0] - 2026-12-22
+
+阶段 F 批次十八（海底竞技 / 双门跑酷 / 放置收集 / 分龄练习）：不新增共用包，新增 4 个仅依赖 `@games/drill` 的纯状态机内核 `@games/kernel-arcade-grow / kernel-arcade-gates / kernel-idle-hatch / kernel-kids-math` 与 4 个原创模板 `arcade-grow`（大鱼吃小鱼）、`arcade-gates`（数字门跑酷）、`idle-hatch`（开蛋收集）、`kids-math`（儿童数学）；模板总数 95 → **99**，README 新增全量实机截图画廊（129 张全收录）。
+
+### 新增
+
+- **4 个内核**：`@games/kernel-arcade-grow`（17 单测；7 档体型半径 `[2.1,2.8,3.6,4.6,5.9,7.5,9.6]` 与分数 `[6,10,15,22,32,46,68]`、玩家半径 `min(11.5, 4.2+0.32×eaten)`、2 秒连吃最高 ×3、受击无敌 1200ms、三档难度 12/15/18 条鱼与 3/3/2 颗心、60/90 秒两档）、`@games/kernel-arcade-gates`（14 单测；10 道门每道加减乘除二选一、新手 16 / 进阶 20 / 大师 24 格每秒、起点 1 或 10 人、冲线延迟 1200ms、人数上限 9999、结算区分到达终点与全军覆没）、`@games/kernel-idle-hatch`（13 单测；三座蛋池 × 12 只原创小生物、普通蛋 70/24/6 与稀有蛋 40/40/20 品质概率、点击加温 `baseTap 12 + 4×lv`、孵化器升级 `25×1.6^lv` 上限 10 级、每秒金币 `2 + power×0.6 + lv×0.5`、离线上限 8 小时）、`@games/kernel-kids-math`（12 单测；3–4 / 5–6 / 7–8 岁三档、每局 10 题、数一数 / 比多少 / 加减 / 乘法 / 填空、连对最高 ×2、全对与 ≥70% 分档结算）。
+- **4 个模板**：`apps/arcade-grow`（4267，运行时 `arcade-grow.js` 70.9KB / gzip 23.5KB，内联 SVG 薄荷鱼群 + CSS 动画，鼠标 / 触屏拖动 / 方向键与 WASD，结算弹窗「被大鱼咬到啦！」/「时间到！」，最佳槽 `arcade-grow:best:<duration>:<difficulty>`）、`apps/arcade-gates`（4268，`arcade-gates.js` 69.2KB / gzip 22.5KB，纯 DOM/CSS 樱花冲刺等三套配色，← → / A D / 按钮 / 点击赛道换道，弹窗「到达终点！」/「全军覆没！」，最佳槽 `arcade-gates:best:<stage>:<start>`）、`apps/idle-hatch`（4269，`idle-hatch.js` 69.9KB / gzip 22.4KB，内联 SVG 蛋体 + DOM/CSS 暖蛋 / 蛋池 / 图鉴 / 离线收益，无弹窗，存档 `idle-hatch:save:<pool>:<rarity>`）、`apps/kids-math`（4270，`kids-math.js` 71.4KB / gzip 23.2KB，内联 SVG 图示 + DOM 大字号算式、1–4 键作答、即时讲解、连对加分，结算全对 / ≥70% / 其余三档标题，最佳槽 `kids-math:best:<age>`）。
+- **Studio 登记与工具链**：`apps/studio/src/catalog.ts` / `i18n.ts` 增加 `arcade-grow / arcade-gates / idle-hatch / kids-math`（分别归 `arcade / arcade / casual / quiz`，计数 `arcade 25 / quiz 12 / casual 22 / all 99`，英文名 `Fish Growth / Number Gates / Egg Hatch / Kids Math`），模板图标新增原创 glyph「鱼 / 门 / 蛋 / 算」；`scripts/build-runtimes.mjs` 与 `scripts/adapt-smoke.mjs` 登记 4 个运行时；`docs/data/games-catalog.mjs` 4 行改 P0；根 `package.json` 0.28.0 并新增 `readme-gallery` 脚本与 `scripts/build-readme-gallery.ts`。
+- **响应式与真实缺陷修复**：`arcade-gates` 初始布局在 ResizeObserver 回调内同步触发布局，定向审计报 6 次 `ResizeObserver loop` 告警 → 改为 `requestAnimationFrame` 调度 `scheduleLayout()`；`idle-hatch` 无弹窗，屏幕阅读器没有常驻状态播报区导致 a11y `live=false` 告警 → 启动时调用 `ensureLiveRegion()` 建立并维护 aria-live 播报区；`scripts/check-budgets.mjs` 运行时总量硬上限按 99 模板体量从 7MB 调为 **8MB**（99 个运行时合计 7268.8KB，均值 73.4KB/个）。
+- **示例、截图与文档**：全量重导出 99 份示例（新增 `arcade-grow-mint-90-easy.html`、`arcade-gates-sakura-skilled-10.html`、`idle-hatch-midnight-star-rare.html`、`kids-math-ember-7.html`，均 ~70–73KB）；新增 4 张导出实玩截图 + `studio-04-templates-99.png`（截图共 **129 张**）；README 新增「实机截图画廊（129 张全收录）」AUTO 区块（由 `npm run readme-gallery` 扫描 `docs/screenshots/` 自动生成，漏一张即报错）；新增 `docs/36-阶段F批次十八大鱼吃小鱼数字门跑酷开蛋收集儿童数学模板指南.md`，并同步 docs/02、03、05、06、07、08、10、11、19、20、34、36 与 README。
+
+### 验证（自动化门禁）
+
+- `npm run typecheck` 通过；`npm test` **136 文件 1460/1460**（新增 4 文件 56 条）；`npm run build` 通过（99 运行时合计 7268.8KB + 99 独立 app + Studio；Studio dist `index-BvnyyxJ5.js` 223.89KB gzip 76.43KB + `index-pQrT9kUj.css` 18.61KB gzip 4.78KB）；`npm run build:pages` 通过（`dist-pages/` 共 `305` 个文件 / `43.95` MB，`/play/` 收录 99 个示例）；`npm run examples` **99/99** 成功。
+- `npm run compliance` PASS（1857 文本文件 / 99 examples / 115 外部依赖，0 命中 0 警告）；`npm run catalog` 通过（P0 99 / P2 51 / P3 23，173 行，P0 766 组配置 / 4,596 套外观 / 285 个变体 / 1,309,860 组合）；`npm run budget` 0 fail / 3 warn（既有告警：2048 运行时 627.2KB、运行时总量超 2560KB 建议线、2048 示例 629.1KB / TTI 1055ms）。
+- `npm run e2e:studio` **2165 passed / 0 failed**（0.27 为 2039；新增 4 模板 126 条：grow 33 / gates 29 / hatch 26 / math 38）；`npm run adapt:smoke` 定向 172 次运行 0 flagged（首轮 7 flagged 修复后复测），全量 `4268 次运行 0 flagged`。
+- 截图 129 张全部收录进 README 画廊：生成器 Studio 25 张、导出成品实玩 101 张、平台与独立版 3 张。
 
 ## [0.27.0] - 2026-12-22
 

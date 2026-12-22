@@ -107,7 +107,7 @@ export const GAMES = [
   ['C5-07', 'arcade-survivor', '弹幕生存', '走位 + 自动攻击，升级三选一，波次清怪', '局内 Roguelike', 'A + Rg → arcade-survivor', '@games/roguelike · @games/kit', '角色 3 × 关卡 3 × 武器池 2', 'S', 'M', 'P2', 18, 3],
   ['C5-08', 'arcade-platformer', '平台跳跃', '跑跳平台，踩敌，收集，到达终点', '关卡制', 'A → arcade-platformer', '@games/kit · 关卡框架', '关卡 3 × 角色 2', 'A', 'M', 'P2', 6, 3],
   ['C5-09', 'arcade-twin-stick', '双摇杆射击', '左摇杆移动，右摇杆瞄准射击，清房', '关卡 · 无尽', 'A → arcade-twin-stick', '@games/kit · 关卡框架', '武器 3 × 难度 3', 'A', 'M', 'P2', 9, 3],
-  ['C5-10', 'arcade-grow', '大鱼吃小鱼', '吃小的变大，躲大的，限时成长', '无尽 · 限时', 'A → arcade-grow', '@games/kit', '时长 2 × 难度 3', 'A', 'M', 'P2', 6, 3],
+  ['C5-10', 'arcade-grow', '大鱼吃小鱼', '吃小的变大，躲大的，限时成长', '无尽 · 限时', 'A → arcade-grow', '@games/drill · @games/kernel-arcade-grow', '时长 2 × 难度 3', 'A', '—', 'P0', 6, 3],
   ['C5-11', 'arcade-jet', '喷气飞行', '按住喷气上升、松开下落，穿水晶门缺口并吃金币，无尽或 45 秒冲刺', '无尽 · 限时', 'A → arcade-jet', '@games/motion · @games/kernel-jet', '速度 3 × 模式 2', 'A', '—', 'P0', 6, 3],
   ['C5-12', 'arcade-gravity', '重力翻转', '点击翻转重力，上下通道切换穿过障碍门，经典一命或三重护盾', '无尽 · 高分', 'A → arcade-gravity', '@games/motion · @games/kernel-gravity', '速度 3 × 模式 2', 'A', '—', 'P0', 6, 2],
   ['C5-13', 'arcade-pinball', '弹珠台', '挡板弹射，撞击轨道得分，多球', '单局 · 高分', 'P → arcade-pinball', '物理内核 P', '台面 2 × 难度 3', 'A', 'M', 'P2', 6, 2],
@@ -144,7 +144,7 @@ export const GAMES = [
   ['C8-07', 'idle-text', '文字修仙', '文本事件 + 数值成长 + 选择', '放置 · 剧情', 'S + I → story-idle', '叙事内核 S · 放置内核 I', '流派 3 × 事件包 2', 'A', 'M', 'P2', 6, 3],
   ['C8-08', 'idle-factory', '自动化工厂', '摆机器、接传送带，自动生产升级', '沙盒 · 经营', 'I → idle-factory', '放置内核 I（大存档）', '产线 3 × 布局 2', 'A', 'L', 'P3', 6, 2],
   ['C8-09', 'idle-hero', '点击英雄', '点击放技能，英雄自动攻击，闯关升级', '挂机 · 离线', 'I + A → idle-hero', '放置内核 · @games/kit', '英雄 3 × 关卡 3', 'A', 'M', 'P2', 9, 3],
-  ['C8-10', 'idle-hatch', '开蛋收集', '孵化随机宠物，图鉴收集与合成', '挂机 · 收集', 'I → idle-hatch', '放置内核 I', '蛋池 3 × 稀有度 2', 'A', 'S', 'P2', 6, 3],
+  ['C8-10', 'idle-hatch', '开蛋收集', '孵化随机宠物，图鉴收集与合成', '挂机 · 收集', 'I → idle-hatch', '@games/drill · @games/kernel-idle-hatch', '蛋池 3 × 稀有度 2', 'A', '—', 'P0', 6, 3],
 
   // ================= C9 模拟经营与养成 =================
   ['C9-01', 'sim-restaurant', '餐厅经营', '接客、做菜、上菜、收钱、升级雇人', '经营 · 关卡', 'I（+A 迷你操作）→ sim-restaurant', '放置内核 I · 关卡框架', '菜系 3 × 关卡 3', 'A', 'M', 'P2', 9, 4],
@@ -201,7 +201,7 @@ export const GAMES = [
   ['C12-13', 'quiz-daily', '每日一题', '每天一题 + 连续打卡 + 冷知识', '每日挑战', 'Q → quiz-daily', '问答内核 Q · 每日挑战', '题库 3', 'B', 'S', 'P2', 3, 2],
   ['C12-14', 'quiz-typing', '打字练习', '看词/句打字，逐字对照，按句长与击键失误计分', '工具 · 关卡', 'Q → quiz-typing', '@games/drill · @games/kernel-quiz-typing', '模式 3 × 语言 2', 'B', '—', 'P0', 6, 2],
   ['C12-15', 'kids-literacy', '儿童识字', '图卡 + 发音 + 选择/描红', '儿童 · 关卡', 'Q → kids-literacy', '问答内核 Q · 语音（可选）· 关卡框架', '字集 3', 'B', 'S', 'P2', 3, 3],
-  ['C12-16', 'kids-math', '儿童数学', '数数、加减、图形认知，大按钮无惩罚', '儿童 · 关卡', 'Q → kids-math', '问答内核 Q · 关卡框架', '年龄 3', 'B', 'S', 'P2', 3, 3],
+  ['C12-16', 'kids-math', '儿童数学', '数数、加减、图形认知，大按钮无惩罚', '儿童 · 关卡', 'Q → kids-math', '@games/drill · @games/kernel-kids-math', '年龄 3', 'B', '—', 'P0', 3, 3],
   ['C12-17', 'kids-puzzle', '儿童形状配对', '拖拽配对/拼图，大按钮，无失败惩罚', '儿童 · 休闲', 'G → kids-puzzle', '关卡框架', '主题 3', 'B', 'S', 'P2', 3, 3],
   ['C12-18', 'quiz-duo', '同屏对战答题', '同屏轮流答题，先答对/答多者胜', '同屏双人', 'Q → quiz-duo', '@games/drill · @games/kernel-quiz-duo', '题库 3 × 题数 2', 'A', '—', 'P0', 6, 2],
 
@@ -232,7 +232,7 @@ export const GAMES = [
   ['C15-03', 'rhythm-piano', '节拍琴键', '四轨音符随原创五声曲目下落，按 A/S/D/F 或点按命中，连击加倍率', '节奏 · 高分', 'R → rhythm-piano', '@games/timing · @games/kernel-keys', '曲目 3 × 速度 3', 'A', 'S', 'P0', 9, 3],
   ['C15-04', 'rhythm-memory', '节奏记忆', '记下并复现音色序列，越来越长', '无尽 · 高分', 'R / Q → rhythm-memory', '现有底座', '音色 3 × 长度 2', 'B', 'S', 'P0', 6, 3],
   ['C15-05', 'casual-flip', '翻转瓶', '时机点按抛起瓶子，物理翻转落稳计分，经典十翻或无尽三命', '时机 · 高分', 'P → casual-flip', '@games/timing · @games/kernel-flip', '玩法 2 × 难度 3', 'A', 'S', 'P0', 6, 3],
-  ['C15-06', 'arcade-gates', '数字门跑酷', '穿过 +/× 门改变人数，终点结算', '无尽 · 高分', 'A → arcade-gates', '@games/kit', '关卡 3 × 起点 2', 'A', 'S', 'P2', 6, 3],
+  ['C15-06', 'arcade-gates', '数字门跑酷', '穿过 +/× 门改变人数，终点结算', '无尽 · 高分', 'A → arcade-gates', '@games/drill · @games/kernel-arcade-gates', '关卡 3 × 起点 2', 'A', '—', 'P0', 6, 3],
   ['C15-07', 'arcade-claw', '抓娃娃机', '摆动爪子，时机抓取，收集图鉴', '单局 · 收集', 'A / J → arcade-claw', '现有底座', '机台 3 × 难度 2', 'A', 'S', 'P2', 6, 4],
   ['C15-08', 'gadget-fidget', '捏泡泡', '按材质捏爆整张气泡/云朵/泡沫，连击触发倍率', '解压 · 点击', 'Canvas → gadget-fidget', '@games/kernel-fidget', '材质 3 × 尺寸 2', 'A', 'S', 'P0', 9, 3],
   ['C15-09', 'gadget-scratch', '涂抹修复', '手指涂抹擦去雾气，逐步还原三幅原创场景，越快越好', '解压 · 涂抹', 'Canvas → gadget-scratch', '@games/brush · @games/kernel-scratch', '场景 3', 'A', 'S', 'P0', 9, 3],

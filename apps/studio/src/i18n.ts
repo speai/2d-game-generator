@@ -114,6 +114,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'grid-sort': { name: 'Sort Master', tagline: 'Sort by color, shape or dots', description: 'Drag or tap items into the right bin by color, shape or dots in 60 or 45 seconds.' },
   'idle-pet': { name: 'Idle Pet', tagline: 'Feed, play, wash, sleep, grow up', description: 'Raise a cat, dog or rabbit: feed, play, clean, sleep, and grow to level five.' },
   'quiz-duo': { name: 'Quiz Duel', tagline: 'One screen, two players, quiz!', description: 'Two players share a screen, take turns on six or ten questions and earn streak bonuses.' },
+  'arcade-grow': { name: 'Fish Growth', tagline: 'Grow by eating smaller fish', description: 'Eat smaller fish to grow, dodge bigger ones, chain combos in 60 or 90 seconds.' },
+  'arcade-gates': { name: 'Number Gates', tagline: 'Pick gates that grow your crowd', description: 'Switch lanes to pass add, minus, times or divide gates; grow your crowd through 10 gates.' },
+  'idle-hatch': { name: 'Egg Hatch', tagline: 'Warm eggs, hatch, collect, idle', description: 'Tap to warm eggs, hatch 12 original creatures and spend idle coins on upgrades.' },
+  'kids-math': { name: 'Kids Math', tagline: 'Counting, add, subtract, times', description: 'Counting, comparing, add, subtract and multiply for ages 3 to 8, with instant tips.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -199,6 +203,11 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   rule: 'Sort rule',
   pet: 'Pet',
   rounds: 'Questions',
+  stage: 'Stage',
+  start: 'Start',
+  pool: 'Egg pool',
+  rarity: 'Egg quality',
+  age: 'Age',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -418,6 +427,17 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   科学常识: 'Science',
   '6 题': '6 questions',
   '10 题': '10 questions',
+  进阶: 'Skilled',
+  '1 人': '1 runner',
+  '10 人': '10 runners',
+  草原蛋: 'Meadow Egg',
+  海洋蛋: 'Ocean Egg',
+  星空蛋: 'Star Egg',
+  普通蛋: 'Common Egg',
+  稀有蛋: 'Rare Egg',
+  '3–4 岁': 'Ages 3–4',
+  '5–6 岁': 'Ages 5–6',
+  '7–8 岁': 'Ages 7–8',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

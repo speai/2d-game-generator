@@ -1,0 +1,20 @@
+{
+  "id": "arcade-grow",
+  "name": "大鱼吃小鱼",
+  "tagline": "吃掉更小的鱼长大 · 躲开更大的鱼 · 60/90 秒",
+  "description": "移动鼠标、拖动屏幕或按方向键操控小鱼，吃掉比自己小的鱼不断变大；碰到更大的鱼会失去一颗心。三种难度与 60/90 秒两档时长，看你能长到多大。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "duration": "60",
+    "difficulty": "normal"
+  }
+}

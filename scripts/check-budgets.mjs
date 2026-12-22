@@ -3,10 +3,11 @@
 //
 // Checks (no network, no browser):
 //   1) Studio own JS+CSS gzip <= 200 KB (runtimes are loaded on demand and excluded)
-//   2) every template runtime <= 700 KB raw (warn > 150 KB), total <= 7 MB (warn > 2.5 MB)
+//   2) every template runtime <= 700 KB raw (warn > 150 KB), total <= 8 MB (warn > 2.5 MB)
 //      Total cap raised 4 MB -> 5 MB in 0.17.0 (55 templates, 4160 KB), 5 MB -> 6 MB in
-//      0.21.0 (71 templates, 5335 KB), and 6 MB -> 7 MB in 0.24.0 (83 templates, ~6170 KB,
-//      average ~74 KB). The total cap tracks template count (each runtime bundles @games/ui
+//      0.21.0 (71 templates, 5335 KB), 6 MB -> 7 MB in 0.24.0 (83 templates, ~6170 KB,
+//      average ~74 KB), and 7 MB -> 8 MB in 0.28.0 (99 templates, 7268.8 KB, average
+//      ~73.4 KB). The total cap tracks template count (each runtime bundles @games/ui
 //      + audio/dialog/a11y); the per-runtime 700 KB cap and Studio 200 KB cap are unchanged.
 //   3) every exported single-file example <= 700 KB raw (warn > 200 KB)
 //   4) heuristic first-interactive estimate per example <= 1500 ms (warn > 800 ms)
@@ -28,7 +29,7 @@ export const BUDGETS = {
   studioGzipBytes: 200 * 1024,
   runtimeMaxRawBytes: 700 * 1024,
   runtimeWarnRawBytes: 150 * 1024,
-  runtimeTotalBytes: 7 * 1024 * 1024,
+  runtimeTotalBytes: 8 * 1024 * 1024,
   runtimeTotalWarnBytes: 2.5 * 1024 * 1024,
   exampleMaxRawBytes: 700 * 1024,
   exampleWarnRawBytes: 200 * 1024,

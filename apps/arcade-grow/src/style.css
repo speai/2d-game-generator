@@ -1,0 +1,412 @@
+/* 大鱼吃小鱼 — 海底竞技场 */
+
+.grw .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grw .stats--4 .stat {
+  padding: 8px 10px;
+}
+
+.grw .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.grw-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 22px;
+}
+
+.grw-lives {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: #e11d48;
+  white-space: nowrap;
+}
+
+.grw-lives.is-low {
+  color: #be123c;
+}
+
+.grw-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grw-combo {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.grw-combo.is-hot {
+  border-color: #ea580c;
+  background: #f97316;
+  color: #fff7ed;
+}
+
+.grw-combo.is-bumped,
+.grw-lives.is-bumped {
+  animation: g-bump 0.3s var(--ease-spring, ease);
+}
+
+.grw-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grw-arena {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1;
+  max-width: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(125, 211, 252, 0.35), transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(45, 212, 191, 0.22), transparent 60%),
+    linear-gradient(180deg, #0e7490 0%, #0b5d78 45%, #083d55 100%);
+  box-shadow: inset 0 0 60px rgba(2, 6, 23, 0.45), var(--shadow-1);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+  isolation: isolate;
+}
+
+.grw-arena.is-eat {
+  box-shadow: inset 0 0 60px rgba(2, 6, 23, 0.45), var(--shadow-1), 0 0 0 2px rgba(253, 224, 71, 0.45);
+}
+
+.grw-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: repeating-linear-gradient(105deg, rgba(255, 255, 255, 0.07) 0 22px, transparent 22px 78px);
+  pointer-events: none;
+}
+
+.grw-seabed {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: -7%;
+  height: 16%;
+  z-index: 0;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, #0d4a60, #082f43);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.grw-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.grw-bubbles i {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  animation: grw-bubble 9s linear infinite;
+}
+
+.grw-bubbles i:nth-child(1) {
+  left: 10%;
+  width: 7px;
+  height: 7px;
+  animation-delay: -1.2s;
+  animation-duration: 8s;
+}
+
+.grw-bubbles i:nth-child(2) {
+  left: 24%;
+  width: 11px;
+  height: 11px;
+  animation-delay: -5.4s;
+  animation-duration: 11s;
+}
+
+.grw-bubbles i:nth-child(3) {
+  left: 41%;
+  width: 6px;
+  height: 6px;
+  animation-delay: -3.1s;
+  animation-duration: 9s;
+}
+
+.grw-bubbles i:nth-child(4) {
+  left: 62%;
+  width: 9px;
+  height: 9px;
+  animation-delay: -7.2s;
+  animation-duration: 12s;
+}
+
+.grw-bubbles i:nth-child(5) {
+  left: 78%;
+  width: 6px;
+  height: 6px;
+  animation-delay: -0.6s;
+  animation-duration: 8.5s;
+}
+
+.grw-bubbles i:nth-child(6) {
+  left: 90%;
+  width: 12px;
+  height: 12px;
+  animation-delay: -4.2s;
+  animation-duration: 13s;
+}
+
+@keyframes grw-bubble {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translateY(-4200%) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.grw-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.grw-layer--fx {
+  z-index: 8;
+}
+
+.grw-fish {
+  position: absolute;
+  aspect-ratio: 64 / 36;
+  z-index: 3;
+  pointer-events: none;
+  will-change: left, top;
+}
+
+.grw-fish--player {
+  z-index: 6;
+  --body: #fb923c;
+  --fin: #ea580c;
+  --stripe: rgba(255, 255, 255, 0.6);
+}
+
+.grw-fish--player.is-hurt {
+  animation: grw-blink 0.22s steps(2, end) infinite;
+}
+
+@keyframes grw-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.grw-fish__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 2px 2px rgba(2, 6, 23, 0.3));
+  animation: grw-wiggle 0.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--ph, 0) * -0.12s);
+}
+
+@keyframes grw-wiggle {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+.grw-fish--t0 {
+  --body: #a7f3d0;
+  --fin: #34d399;
+  --stripe: #059669;
+}
+
+.grw-fish--t1 {
+  --body: #fde68a;
+  --fin: #fbbf24;
+  --stripe: #d97706;
+}
+
+.grw-fish--t2 {
+  --body: #fbcfe8;
+  --fin: #f472b6;
+  --stripe: #db2777;
+}
+
+.grw-fish--t3 {
+  --body: #bfdbfe;
+  --fin: #60a5fa;
+  --stripe: #2563eb;
+}
+
+.grw-fish--t4 {
+  --body: #ddd6fe;
+  --fin: #a78bfa;
+  --stripe: #7c3aed;
+}
+
+.grw-fish--t5 {
+  --body: #fecaca;
+  --fin: #f87171;
+  --stripe: #dc2626;
+}
+
+.grw-fish--t6 {
+  --body: #cbd5e1;
+  --fin: #64748b;
+  --stripe: #475569;
+}
+
+.grw-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 9;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill, 999px);
+  background: rgba(2, 6, 23, 0.4);
+  color: #e0f2fe;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.grw-pop {
+  position: absolute;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  font-weight: 900;
+  font-size: clamp(13px, 3.6vw, 18px);
+  color: #fef08a;
+  text-shadow: 0 1px 3px rgba(2, 6, 23, 0.65);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: grw-pop 0.76s ease-out forwards;
+}
+
+.grw-pop--bad {
+  color: #fecaca;
+}
+
+@keyframes grw-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.7);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -70%) scale(1.05);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -190%) scale(1);
+  }
+}
+
+.grw-legend {
+  margin: 0;
+  max-width: 470px;
+  align-self: center;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+@media (max-height: 700px) {
+  .grw {
+    gap: 10px;
+  }
+
+  .grw-legend {
+    display: none;
+  }
+
+  .grw .stats--4 .stat {
+    padding: 6px 9px;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .grw {
+    gap: 8px;
+  }
+
+  .grw-legend {
+    display: none;
+  }
+
+  .grw-bar {
+    min-height: 18px;
+  }
+
+  .grw-arena {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grw-fish__art,
+  .grw-bubbles i,
+  .grw-fish--player.is-hurt {
+    animation: none !important;
+  }
+
+  .grw-pop {
+    animation-duration: 0.5s;
+  }
+}

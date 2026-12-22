@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 95 template cards, category filter, search, share-link encode/restore,
-//          then walk 95 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 99 template cards, category filter, search, share-link encode/restore,
+//          then walk 99 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -1297,6 +1297,55 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'midnight',
     name: '午夜对战',
   },
+  {
+    id: 'arcade-grow',
+    chip: '大鱼吃小鱼',
+    defCfg: '"game":{"duration":"60","difficulty":"normal"}',
+    tweaks: [
+      ['duration', '90'],
+      ['difficulty', 'easy'],
+    ],
+    cfg: '"game":{"duration":"90","difficulty":"easy"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷鱼群',
+  },
+  {
+    id: 'arcade-gates',
+    chip: '数字门跑酷',
+    defCfg: '"game":{"stage":"novice","start":"1"}',
+    tweaks: [
+      ['stage', 'skilled'],
+      ['start', '10'],
+    ],
+    cfg: '"game":{"stage":"skilled","start":"10"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱花冲刺',
+  },
+  {
+    id: 'idle-hatch',
+    chip: '开蛋收集',
+    defCfg: '"game":{"pool":"meadow","rarity":"common"}',
+    tweaks: [
+      ['pool', 'star'],
+      ['rarity', 'rare'],
+    ],
+    cfg: '"game":{"pool":"star","rarity":"rare"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '星空开蛋',
+  },
+  {
+    id: 'kids-math',
+    chip: '儿童数学',
+    defCfg: '"game":{"age":"5"}',
+    tweaks: [['age', '7']],
+    cfg: '"game":{"age":"7"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '炉火算术',
+  },
 ];
 
 async function main() {
@@ -1452,12 +1501,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo'];
-  check('95 template cards online', init.tplCards === 95, String(init.tplCards));
-  check('template ids include all 95', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math'];
+  check('99 template cards online', init.tplCards === 99, String(init.tplCards));
+  check('template ids include all 99', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('93 generic art tiles with glyphs', init.genericArt === 93 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双', JSON.stringify(init.glyphs));
+  check('97 generic art tiles with glyphs', init.genericArt === 97 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1524,7 +1573,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 30, board: 7, quiz: 11, casual: 21, all: 95 };
+  const CAT_WANT = { merge: 3, arcade: 25, puzzle: 30, board: 7, quiz: 12, casual: 22, all: 99 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1535,7 +1584,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (3/23/30/7/11/21/95)', catsOk);
+  check('picker: each category filters to the right templates (3/25/30/7/12/22/99)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1556,7 +1605,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 95 cards', (await countCards()) === 95);
+  check('picker: clearing search restores 99 cards', (await countCards()) === 99);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1693,7 +1742,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 95,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 99,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -9991,6 +10040,643 @@ async function main() {
     check('quiz-duo: R restarts a fresh match and keeps the best score', fresh.modalOpen === '0' && fresh.status === 'playing' && fresh.index === '0' && fresh.turn === '0' && fresh.scores === '0,0' && fresh.streaks === '0,0' && fresh.lastEvent === '' && fresh.bestHud === '600' && fresh.progressHud === '1/10' && cleanOpts(fresh.options) && fresh.p1Active === true, JSON.stringify({ status: fresh.status, index: fresh.index, scores: fresh.scores, bestHud: fresh.bestHud }));
   }
 
+  // ---------- 94. arcade-grow ----------
+  {
+    const f = exp['arcade-grow'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'arcade-grow');
+    await evaluate(`(() => {
+      const real = performance.now.bind(performance);
+      let prev = real();
+      let virt = prev;
+      window.__grwK = 1;
+      performance.now = () => { const now = real(); virt += (now - prev) * (window.__grwK || 1); prev = now; return virt; };
+      const stageEl = document.querySelector('#stage');
+      const arenaEl = document.querySelector('#arena');
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      window.__grwSnap = () => {
+        const d = stageEl.dataset;
+        let fish = [];
+        try { fish = JSON.parse(d.fish || '[]'); } catch (e) { fish = []; }
+        return {
+          status: d.status, endedReason: d.endedReason, duration: d.duration, difficulty: d.difficulty, remainingMs: d.remainingMs, elapsedMs: d.elapsedMs,
+          score: d.score, combo: d.combo, bestCombo: d.bestCombo, eaten: d.eaten, hits: d.hits, lives: d.lives, invulnMs: d.invulnMs, size: d.size,
+          playerR: d.playerR, playerX: d.playerX, playerY: d.playerY, targetX: d.targetX, targetY: d.targetY,
+          lastEvent: d.lastEvent, lastPoints: d.lastPoints, lastTier: d.lastTier, lastReason: d.lastReason, best: d.best, modalOpen: d.modalOpen,
+          fish, fishCount: fish.length, domFish: document.querySelectorAll('#fish-layer .grw-fish').length,
+          timeHud: text('#time'), scoreHud: text('#score'), sizeHud: text('#size'), bestHud: text('#best'), statusText: text('#status'), livesHud: text('#lives'), comboHud: text('#combo'), modeTag: text('#mode-tag'),
+          livesAria: document.querySelector('#lives')?.getAttribute('aria-label') ?? '', livesLow: document.querySelector('#lives')?.classList.contains('is-low') ?? false,
+          comboHot: document.querySelector('#combo')?.classList.contains('is-hot') ?? false,
+          playerSvg: Boolean(document.querySelector('#player svg')), playerHurt: document.querySelector('#player')?.classList.contains('is-hurt') ?? false,
+          arenaW: Math.round(arenaEl.getBoundingClientRect().width), arenaH: Math.round(arenaEl.getBoundingClientRect().height),
+          legend: text('.grw-legend'), hint: text('.hint'),
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+          storage: Object.keys(localStorage),
+        };
+      };
+      window.__grwLog = { eats: [], hits: [] };
+      const rec = () => {
+        const d = stageEl.dataset;
+        if (d.lastEvent === 'eat' && d.status === 'playing') {
+          const key = d.eaten + '|' + d.score + '|' + d.lastPoints;
+          const log = window.__grwLog.eats;
+          let fc = 0;
+          try { fc = JSON.parse(d.fish || '[]').length; } catch (e) { fc = 0; }
+          if (!log.length || log[log.length - 1].key !== key) log.push({ key, eaten: Number(d.eaten), score: Number(d.score), lastPoints: Number(d.lastPoints), lastTier: Number(d.lastTier), combo: Number(d.combo), bestCombo: Number(d.bestCombo), size: d.size, playerR: d.playerR, fishCount: fc });
+        }
+        if (d.lastEvent === 'hit') {
+          const key = d.hits + '|' + d.lives;
+          const log = window.__grwLog.hits;
+          if (!log.length || log[log.length - 1].key !== key) log.push({ key, hits: Number(d.hits), lives: Number(d.lives), invulnMs: Number(d.invulnMs), combo: Number(d.combo), statusText: text('#status') });
+        }
+        requestAnimationFrame(rec);
+      };
+      requestAnimationFrame(rec);
+      window.__grwAuto = { mode: 'off', stopEaten: 0, stopHits: 0, frames: 0 };
+      const drive = () => {
+        const a = window.__grwAuto;
+        if (a.mode !== 'off') {
+          const d = stageEl.dataset;
+          if (d.status !== 'playing' || d.modalOpen === '1') a.mode = 'off';
+          else if (a.stopEaten && Number(d.eaten) >= a.stopEaten) a.mode = 'off';
+          else if (a.stopHits && Number(d.hits) >= a.stopHits) a.mode = 'off';
+          else {
+            const fish = JSON.parse(d.fish || '[]');
+            const pr = Number(d.playerR), px = Number(d.playerX), py = Number(d.playerY);
+            let tx = px, ty = py;
+            if (a.mode === 'evade') {
+              let best = -1e9, bx = px, by = py;
+              for (const cx of [10, 30, 50, 70, 90]) {
+                for (const cy of [10, 30, 50, 70, 90]) {
+                  let minD = 1e9;
+                  for (const fs of fish) {
+                    if (fs.r <= pr * 1.06) continue;
+                    const dd = Math.hypot(cx - (fs.x + fs.vx * 0.5), cy - (fs.y + fs.vy * 0.5));
+                    if (dd < minD) minD = dd;
+                  }
+                  const sc = minD - 0.12 * Math.hypot(cx - px, cy - py);
+                  if (sc > best) { best = sc; bx = cx; by = cy; }
+                }
+              }
+              tx = bx; ty = by;
+            } else if (a.mode === 'ram') {
+              const preds = fish.filter((fs) => fs.r > pr * 1.06).sort((m, n) => Math.hypot(m.x - px, m.y - py) - Math.hypot(n.x - px, n.y - py));
+              if (preds.length) { const t = preds[0]; tx = t.x + t.vx * 0.15; ty = t.y + t.vy * 0.15; }
+            } else {
+              const preds = fish.filter((fs) => fs.r > pr * 1.06);
+              const near = preds.filter((fs) => Math.hypot(fs.x - px, fs.y - py) < 25).sort((m, n) => Math.hypot(m.x - px, m.y - py) - Math.hypot(n.x - px, n.y - py))[0];
+              const preys = fish.filter((fs) => fs.r < pr * 0.94).sort((m, n) => Math.hypot(m.x - px, m.y - py) - Math.hypot(n.x - px, n.y - py));
+              if (near) { const dx = px - near.x, dy = py - near.y, dl = Math.hypot(dx, dy) || 1; tx = px + (dx / dl) * 30; ty = py + (dy / dl) * 30; }
+              else if (preys.length) { const t = preys[0]; tx = t.x + t.vx * 0.22; ty = t.y + t.vy * 0.22; }
+            }
+            tx = Math.max(3, Math.min(97, tx)); ty = Math.max(3, Math.min(97, ty));
+            const r = arenaEl.getBoundingClientRect();
+            arenaEl.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', pointerId: 1, clientX: r.left + (tx / 100) * r.width, clientY: r.top + (ty / 100) * r.height }));
+            a.frames += 1;
+          }
+        }
+        requestAnimationFrame(drive);
+      };
+      requestAnimationFrame(drive);
+      window.__grwMove = (x, y) => {
+        const r = arenaEl.getBoundingClientRect();
+        arenaEl.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', pointerId: 1, clientX: r.left + (x / 100) * r.width, clientY: r.top + (y / 100) * r.height }));
+        return window.__grwSnap();
+      };
+      return true;
+    })()`);
+    const grw = () => evalJson('window.__grwSnap()');
+    const TIER_R = [2.1, 2.8, 3.6, 4.6, 5.9, 7.5, 9.6];
+    const TIER_PTS = [6, 10, 15, 22, 32, 46, 68];
+    const growLevel = (eaten) => { let lv = 1; [0, 1, 3, 6, 10, 15].forEach((n, i) => { if (eaten >= n) lv = i + 1; }); return lv; };
+    const comboMult = (combo) => 1 + 0.25 * Math.min(Math.max(0, combo - 1), 8);
+    const b = await grw();
+    console.log('  arcade-grow boot:', JSON.stringify({ duration: b.duration, difficulty: b.difficulty, remaining: b.remainingMs, fish: b.fishCount, domFish: b.domFish, modeTag: b.modeTag, arena: [b.arenaW, b.arenaH] }));
+    check('arcade-grow: 90s/easy boots playing with 12 fish, 3 hearts and an empty score', b.status === 'playing' && b.endedReason === '' && b.duration === '90' && b.difficulty === 'easy' && b.lastEvent === '' && b.lastPoints === '0' && b.lastTier === '-1' && b.lastReason === '' && b.score === '0' && b.combo === '0' && b.bestCombo === '0' && b.eaten === '0' && b.hits === '0' && b.lives === '3' && b.invulnMs === '0' && b.size === '1' && b.playerR === '4.20' && b.best === '0' && b.modalOpen === '0' && b.fishCount === 12 && b.domFish === 12 && Number(b.remainingMs) >= 80000 && Number(b.remainingMs) <= 90000 && Math.abs(Number(b.remainingMs) + Number(b.elapsedMs) - 90000) <= 2 && b.fish.every((fs) => Number.isInteger(fs.tier) && fs.tier >= 0 && fs.tier <= 6 && Math.abs(fs.r - TIER_R[fs.tier]) < 1e-9 && fs.x >= 0 && fs.x <= 100 && fs.y >= 0 && fs.y <= 100) && b.playerSvg === true && b.playerHurt === false, JSON.stringify({ status: b.status, lives: b.lives, fish: b.fishCount, remaining: b.remainingMs, elapsed: b.elapsedMs }));
+    check('arcade-grow: HUD shows 90 秒 · 轻松, full hearts, legend and hint copy', b.modeTag === '90 秒 · 轻松' && b.livesHud === '♥♥♥' && b.livesAria === '生命 3' && b.livesLow === false && b.comboHud === '连击 ×1' && b.comboHot === false && b.scoreHud === '0' && b.sizeHud === 'Lv.1' && b.bestHud === '0' && b.timeHud === String(Math.ceil(Number(b.remainingMs) / 1000)) && b.statusText === '把小鱼带向更小的鱼，别碰大鱼' && b.legend === '追着更小的鱼吃 · 2 秒内连吃倍率更高（最高 ×3）· 别碰更大的鱼' && b.hint === '鼠标、拖动或方向键操控 · R 重开' && Math.abs(b.arenaW - b.arenaH) <= 1 && b.arenaW >= 200 && b.arenaW <= 390, JSON.stringify({ modeTag: b.modeTag, lives: b.livesHud, time: b.timeHud, arena: [b.arenaW, b.arenaH], legend: b.legend }));
+    await shoot('b6-arcade-grow-01-boot.png');
+
+    await key('ArrowRight');
+    const k1 = await grw();
+    check('arcade-grow: ArrowRight nudges the swim target +20 on X', k1.status === 'playing' && Math.abs(Number(k1.targetX) - 70) <= 2 && Math.abs(Number(k1.targetY) - 50) <= 2, JSON.stringify({ tx: k1.targetX, ty: k1.targetY }));
+    await key('ArrowDown');
+    const k2 = await grw();
+    check('arcade-grow: ArrowDown nudges the swim target +20 on Y', Math.abs(Number(k2.targetX) - 70) <= 2 && Math.abs(Number(k2.targetY) - 70) <= 2, JSON.stringify({ tx: k2.targetX, ty: k2.targetY }));
+    const mv = await evalJson('window.__grwMove(18, 26)');
+    check('arcade-grow: a pointer move over the arena retargets the player fish', Math.abs(Number(mv.targetX) - 18) <= 0.11 && Math.abs(Number(mv.targetY) - 26) <= 0.11, JSON.stringify({ tx: mv.targetX, ty: mv.targetY }));
+    await waitFor(`(() => { const s = window.__grwSnap(); return s.status !== 'playing' || Math.hypot(Number(s.playerX) - Number(s.targetX), Number(s.playerY) - Number(s.targetY)) < 1.5; })()`, 3000, 'grow swim to pointer target');
+    const mvd = await grw();
+    check('arcade-grow: the player fish swims to the pointer target', mvd.status === 'playing' && Math.abs(Number(mvd.playerX) - 18) <= 2 && Math.abs(Number(mvd.playerY) - 26) <= 2, JSON.stringify({ px: mvd.playerX, py: mvd.playerY, tx: mvd.targetX, ty: mvd.targetY }));
+
+    await evaluate(`window.__grwLog.eats.length = 0; window.__grwLog.hits.length = 0; window.__grwAuto.stopHits = 0; window.__grwAuto.stopEaten = 2; window.__grwAuto.mode = 'hunt'; true`);
+    await waitFor(`window.__grwSnap().eaten >= 2 || window.__grwSnap().status !== 'playing'`, 25000, 'grow hunt two meals');
+    const hunted = await evalJson('({ snap: window.__grwSnap(), eats: window.__grwLog.eats, hits: window.__grwLog.hits })');
+    const h = hunted.snap;
+    const eats = hunted.eats;
+    console.log('  arcade-grow hunt:', JSON.stringify({ eaten: h.eaten, score: h.score, size: h.size, combo: h.combo, eatenLog: eats.map((e) => [e.eaten, e.lastTier, e.combo, e.lastPoints, e.score]), hits: hunted.hits.length }));
+    check('arcade-grow: the autopilot fish eats two smaller fish, growing its body and keeping 12 fish in the sea', h.status === 'playing' && h.eaten >= 2 && eats.length >= 2 && h.fishCount === 12 && h.domFish === 12 && Number(h.score) > 0 && Number(h.score) === eats[eats.length - 1].score && h.playerR === Math.min(11.5, 4.2 + Number(h.eaten) * 0.32).toFixed(2) && h.size === String(growLevel(Number(h.eaten))) && h.sizeHud === 'Lv.' + growLevel(Number(h.eaten)) && h.scoreHud === h.score && h.best === h.score && h.bestHud === h.score && h.comboHud === (Number(h.combo) >= 2 ? '连击 ×' + h.combo : '连击 ×1') && h.storage.some((k) => k.includes('arcade-grow:best:90:easy')), JSON.stringify({ status: h.status, eaten: h.eaten, score: h.score, size: h.size, playerR: h.playerR, fish: h.fishCount, log: eats.length }));
+    const e1 = eats[0];
+    check('arcade-grow: first meal scores exactly the tier base points (combo ×1) and bumps size to Lv.2', e1.eaten === 1 && e1.combo === 1 && e1.bestCombo === 1 && e1.lastTier >= 0 && e1.lastTier <= 6 && e1.lastPoints === TIER_PTS[e1.lastTier] && e1.score === e1.lastPoints && e1.size === '2' && e1.playerR === '4.52' && e1.fishCount === 12, JSON.stringify(e1));
+    let eatsOk = true;
+    for (let i = 0; i < eats.length; i += 1) {
+      const e = eats[i];
+      const prevE = i > 0 ? eats[i - 1] : null;
+      const expPts = Math.round(TIER_PTS[e.lastTier] * comboMult(e.combo));
+      const chainOk = prevE ? e.eaten === prevE.eaten + 1 && e.score === prevE.score + e.lastPoints && e.combo >= 1 && e.combo <= prevE.combo + 1 : e.eaten === 1;
+      const bestOk = e.bestCombo === Math.max(...eats.slice(0, i + 1).map((x) => x.combo));
+      if (!(e.lastPoints === expPts && chainOk && bestOk && e.size === String(growLevel(e.eaten)) && e.playerR === (4.2 + e.eaten * 0.32).toFixed(2) && e.fishCount === 12)) eatsOk = false;
+    }
+    check('arcade-grow: every logged meal follows the tier × combo multiplier table, size levels and refill', eatsOk, JSON.stringify(eats.map((e) => ({ eaten: e.eaten, tier: e.lastTier, combo: e.combo, pts: e.lastPoints, score: e.score }))));
+    await shoot('b6-arcade-grow-02-eat.png');
+
+    let s = await grw();
+    let guard = 0;
+    while (s.status === 'playing' && guard < 5) {
+      const targetHits = Number(s.hits) + 1;
+      const livesBefore = Number(s.lives);
+      await evaluate(`window.__grwAuto.stopEaten = 0; window.__grwAuto.stopHits = ${targetHits}; window.__grwAuto.mode = 'ram'; true`);
+      await waitFor(`Number(window.__grwSnap().hits) >= ${targetHits} || window.__grwSnap().status === 'over'`, 15000, 'grow ram hit ' + targetHits);
+      s = await grw();
+      const livesAfter = Number(s.lives);
+      const hitsLog = await evalJson('window.__grwLog.hits');
+      const hitEntry = hitsLog[hitsLog.length - 1];
+      const expectLives = livesBefore - 1;
+      const fatal = livesAfter === 0;
+      const hitLogged = Boolean(hitEntry) && hitEntry.hits === targetHits && hitEntry.lives === expectLives && hitEntry.combo === 0 && hitEntry.invulnMs > 0 && Number(s.invulnMs) > 0;
+      const fatalOver = s.status === 'over' && s.endedReason === 'hit' && s.lastReason === 'hit' && s.lastEvent === 'over' && s.combo === '0';
+      const hitOk = livesAfter === expectLives && Number(s.hits) === targetHits && (fatal ? fatalOver : hitLogged);
+      check(`arcade-grow: swimming into a bigger fish #${targetHits} costs one heart (${livesBefore} → ${livesAfter}), resets the combo and starts invulnerability`, hitOk, JSON.stringify({ before: livesBefore, after: livesAfter, hits: s.hits, status: s.status, reason: s.endedReason, hitEntry }));
+      if (livesAfter > 0) {
+        check(`arcade-grow: after hit #${targetHits} the hearts HUD, low-life flag and hint copy update`, s.status === 'playing' && s.livesHud === '♥'.repeat(livesAfter) + '♡'.repeat(3 - livesAfter) && s.livesAria === '生命 ' + livesAfter && s.livesLow === (livesAfter <= 1) && s.comboHud === '连击 ×1' && hitEntry.statusText === '被大鱼咬到了！还剩 ' + livesAfter + ' 颗心', JSON.stringify({ livesHud: s.livesHud, aria: s.livesAria, low: s.livesLow, lastEvent: s.lastEvent, hitLog: hitEntry.statusText }));
+      }
+      await evaluate(`window.__grwAuto.mode = 'off'; true`);
+      guard += 1;
+    }
+    await waitFor(`window.__grwSnap().modalOpen === '1'`, 4000, 'grow caught modal');
+    const over = await grw();
+    const caughtText = `90 秒 · 轻松 · 吃到 ${over.eaten} 条 · 体型 Lv.${over.size} · 最高连击 ×${Math.max(1, Number(over.bestCombo))} · 新纪录！`;
+    console.log('  arcade-grow caught:', JSON.stringify({ hits: over.hits, lives: over.lives, score: over.score, best: over.best, modalText: over.modalText }));
+    check('arcade-grow: losing the last heart opens CAUGHT with full stats, a new record and the saved best', over.status === 'over' && over.endedReason === 'hit' && over.lastReason === 'hit' && over.lastEvent === 'over' && over.lives === '0' && over.livesHud === '♡♡♡' && over.livesAria === '生命 0' && over.livesLow === true && over.modalOpen === '1' && over.modalEyebrow === 'CAUGHT' && over.modalTitle === '被大鱼咬到啦！' && over.modalText === caughtText && over.modalScore === over.score && over.modalBest === over.best && over.best === over.score && over.bestHud === over.score && over.statusText === '被大鱼咬到啦！' && over.comboHud === '连击 ×1' && over.fishCount === 12 && over.storage.some((k) => k.includes('arcade-grow:best:90:easy')), JSON.stringify({ status: over.status, reason: over.endedReason, lives: over.lives, score: over.score, best: over.best, modalText: over.modalText, eyebrow: over.modalEyebrow }));
+    await shoot('b6-arcade-grow-03-caught.png');
+
+    const prevBest = over.best;
+    const restart = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__grwSnap(); })()`);
+    check('arcade-grow: 再来一局 deals a fresh 90s round, resets the catch stats and keeps the best score', restart.modalOpen === '0' && restart.status === 'playing' && restart.endedReason === '' && restart.lastEvent === '' && restart.lastPoints === '0' && restart.lastTier === '-1' && restart.lastReason === '' && restart.remainingMs === '90000' && restart.elapsedMs === '0' && restart.timeHud === '90' && restart.score === '0' && restart.scoreHud === '0' && restart.combo === '0' && restart.bestCombo === '0' && restart.comboHud === '连击 ×1' && restart.eaten === '0' && restart.hits === '0' && restart.lives === '3' && restart.livesHud === '♥♥♥' && restart.livesAria === '生命 3' && restart.livesLow === false && restart.invulnMs === '0' && restart.size === '1' && restart.sizeHud === 'Lv.1' && restart.playerR === '4.20' && restart.playerX === '50.0' && restart.playerY === '50.0' && restart.targetX === '50.0' && restart.targetY === '50.0' && restart.best === prevBest && restart.bestHud === prevBest && restart.fishCount === 12 && restart.domFish === 12 && restart.statusText === '把小鱼带向更小的鱼，别碰大鱼' && restart.playerHurt === false, JSON.stringify({ status: restart.status, remaining: restart.remainingMs, elapsed: restart.elapsedMs, best: restart.best, lives: restart.livesHud, score: restart.score }));
+
+    await evaluate(`window.__grwLog.eats.length = 0; window.__grwLog.hits.length = 0; window.__grwK = 4; window.__grwAuto.stopEaten = 0; window.__grwAuto.stopHits = 0; window.__grwAuto.mode = 'evade'; true`);
+    await waitFor(`(() => { const s = window.__grwSnap(); return s.status === 'over' && s.modalOpen === '1'; })()`, 45000, 'grow time up');
+    const tOver = await grw();
+    const tRecord = Number(tOver.score) > Number(prevBest) && Number(tOver.score) > 0;
+    const tBest = Math.max(Number(prevBest), Number(tOver.score));
+    const tText = `90 秒 · 轻松 · 吃到 ${tOver.eaten} 条 · 体型 Lv.${tOver.size} · 最高连击 ×${Math.max(1, Number(tOver.bestCombo))}${tRecord ? ' · 新纪录！' : ''}`;
+    console.log('  arcade-grow time up:', JSON.stringify({ status: tOver.status, reason: tOver.endedReason, elapsed: tOver.elapsedMs, eaten: tOver.eaten, score: tOver.score, best: tOver.best, modalText: tOver.modalText }));
+    check('arcade-grow: the 90s clock runs out into TIME UP with a full summary, record flag and saved best', tOver.status === 'over' && tOver.endedReason === 'time' && tOver.lastReason === 'time' && tOver.lastEvent === 'over' && tOver.remainingMs === '0' && tOver.timeHud === '0' && Number(tOver.elapsedMs) >= 90000 && Number(tOver.elapsedMs) <= 90020 && tOver.modalOpen === '1' && tOver.modalEyebrow === 'TIME UP' && tOver.modalTitle === '时间到！' && tOver.modalText === tText && tOver.modalScore === tOver.score && tOver.modalBest === String(tBest) && tOver.best === String(tBest) && tOver.bestHud === String(tBest) && tOver.statusText === '时间到！' && tOver.size === String(growLevel(Number(tOver.eaten))) && tOver.playerR === Math.min(11.5, 4.2 + Number(tOver.eaten) * 0.32).toFixed(2) && tOver.fishCount === 12 && tOver.storage.some((k) => k.includes('arcade-grow:best:90:easy')), JSON.stringify({ status: tOver.status, reason: tOver.endedReason, elapsed: tOver.elapsedMs, eaten: tOver.eaten, score: tOver.score, best: tOver.best, modalText: tOver.modalText }));
+    await shoot('b6-arcade-grow-04-timeup.png');
+
+    const finalRestart = await evalJson(`(() => { document.querySelector('#modal-restart').click(); window.__grwK = 1; window.__grwAuto.mode = 'off'; return window.__grwSnap(); })()`);
+    check('arcade-grow: restarting after TIME UP keeps the new best and zeroes the round', finalRestart.modalOpen === '0' && finalRestart.status === 'playing' && finalRestart.score === '0' && finalRestart.eaten === '0' && finalRestart.hits === '0' && finalRestart.lives === '3' && finalRestart.remainingMs === '90000' && finalRestart.best === String(tBest) && finalRestart.bestHud === String(tBest) && finalRestart.fishCount === 12, JSON.stringify({ best: finalRestart.best, remaining: finalRestart.remainingMs }));
+    await shoot('b6-arcade-grow-05-fresh.png');
+    await key('r');
+    const rKey = await grw();
+    check('arcade-grow: R restarts a fresh round with the best score kept', rKey.status === 'playing' && rKey.modalOpen === '0' && rKey.lastEvent === '' && rKey.score === '0' && rKey.eaten === '0' && rKey.lives === '3' && rKey.livesHud === '♥♥♥' && Number(rKey.remainingMs) >= 89500 && rKey.best === String(tBest) && rKey.fishCount === 12, JSON.stringify({ status: rKey.status, remaining: rKey.remainingMs, best: rKey.best }));
+  }
+
+  // ---------- 95. arcade-gates ----------
+  {
+    const f = exp['arcade-gates'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'arcade-gates');
+    await evaluate(`(() => {
+      const real = performance.now.bind(performance);
+      let prev = real();
+      let virt = prev;
+      window.__gatK = 1;
+      performance.now = () => { const now = real(); virt += (now - prev) * (window.__gatK || 1); prev = now; return virt; };
+      const stageEl = document.querySelector('#stage');
+      const trackEl = document.querySelector('#track');
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      window.__gatSnap = () => {
+        const d = stageEl.dataset;
+        let gates = [];
+        try { gates = JSON.parse(d.gates || '[]'); } catch (e) { gates = []; }
+        const gateEls = Array.from(document.querySelectorAll('#gates-layer .gat-gate'));
+        const doors = gateEls.length ? Array.from(gateEls[0].querySelectorAll('.gat-door')) : [];
+        const runnerEl = document.querySelector('#runner');
+        const tr = trackEl.getBoundingClientRect();
+        const cr = document.querySelector('#controls').getBoundingClientRect();
+        return {
+          stageMode: d.stageMode, start: d.start, status: d.status, endedReason: d.endedReason, crowd: d.crowd, startCrowd: d.startCrowd, maxCrowd: d.maxCrowd, score: d.score,
+          lane: d.lane, laneMoves: d.laneMoves, gatesPassed: d.gatesPassed, gatesSpawned: d.gatesSpawned, finishMs: d.finishMs, elapsedMs: d.elapsedMs,
+          lastEvent: d.lastEvent, lastGateId: d.lastGateId, lastPicked: d.lastPicked, lastPickedLabel: d.lastPickedLabel, lastOtherLabel: d.lastOtherLabel,
+          lastCrowdBefore: d.lastCrowdBefore, lastCrowdAfter: d.lastCrowdAfter, lastCrowdDelta: d.lastCrowdDelta, best: d.best, modalOpen: d.modalOpen,
+          gates, domGates: gateEls.length,
+          gateDom: gateEls.length ? {
+            id: gateEls[0].dataset.gateId,
+            left: { text: doors[0]?.textContent ?? '', cls: doors[0]?.className ?? '' },
+            right: { text: doors[1]?.textContent ?? '', cls: doors[1]?.className ?? '' },
+            near: gateEls[0].classList.contains('is-near'),
+          } : null,
+          crowdHud: text('#crowd'), progressHud: text('#progress'), peakHud: text('#peak'), bestHud: text('#best'), statusText: text('#status'), modeTag: text('#mode-tag'),
+          runnerCount: text('#runner-count'), dots: document.querySelector('#runner-dots')?.dataset.count ?? '', dotEls: document.querySelectorAll('#runner-dots i').length,
+          runnerLeft: runnerEl?.style.left ?? '', runnerRight: runnerEl?.classList.contains('is-right') ?? false,
+          btnLeftActive: document.querySelector('#btn-left')?.classList.contains('is-active') ?? false, btnRightActive: document.querySelector('#btn-right')?.classList.contains('is-active') ?? false,
+          laneLeftActive: document.querySelector('#lane-left')?.classList.contains('is-active') ?? false, laneRightActive: document.querySelector('#lane-right')?.classList.contains('is-active') ?? false,
+          trackW: Math.round(tr.width), trackH: Math.round(tr.height), controlsW: Math.round(cr.width),
+          legend: text('.gat-legend'), hint: text('.hint'),
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+          storage: Object.keys(localStorage),
+        };
+      };
+      window.__gatLog = [];
+      const applyOp = (crowd, label) => {
+        const op = label[0];
+        const v = Number(label.slice(1));
+        if (op === '+') return Math.min(9999, crowd + v);
+        if (op === '−') return Math.max(0, Math.min(9999, crowd - v));
+        if (op === '×') return Math.min(9999, crowd * v);
+        return Math.max(0, Math.min(9999, Math.floor(crowd / v)));
+      };
+      window.__gatApply = applyOp;
+      window.__gatAuto = { on: false };
+      const tick = () => {
+        const d = stageEl.dataset;
+        if (d.lastEvent === 'gate' && d.lastGateId !== '0') {
+          const key = d.lastGateId + '|' + d.gatesPassed;
+          const log = window.__gatLog;
+          if (!log.length || log[log.length - 1].key !== key) {
+            log.push({ key, gateId: Number(d.lastGateId), passed: Number(d.gatesPassed), picked: d.lastPicked, pickedLabel: d.lastPickedLabel, otherLabel: d.lastOtherLabel, before: Number(d.lastCrowdBefore), after: Number(d.lastCrowdAfter), delta: Number(d.lastCrowdDelta), crowd: Number(d.crowd), maxCrowd: Number(d.maxCrowd), score: Number(d.score), best: Number(d.best), statusText: document.querySelector('#status')?.textContent ?? '' });
+          }
+        }
+        if (window.__gatAuto.on && d.status === 'playing' && d.modalOpen !== '1') {
+          let gates = [];
+          try { gates = JSON.parse(d.gates || '[]'); } catch (e) { gates = []; }
+          const g = gates[0];
+          if (g) {
+            const crowd = Number(d.crowd);
+            const l = applyOp(crowd, g.left);
+            const r = applyOp(crowd, g.right);
+            const lane = Number(d.lane);
+            const want = r > l ? 1 : l > r ? 0 : lane;
+            if (want !== lane) {
+              const btn = document.querySelector(want === 1 ? '#btn-right' : '#btn-left');
+              if (btn) btn.click();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      return true;
+    })()`);
+    const gat = () => evalJson('window.__gatSnap()');
+    const LABEL_KIND = { '+': 'add', '−': 'sub', '×': 'mul', '÷': 'div' };
+    const fmtDelta = (d) => (d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '±0');
+    const isDoor = (op) => /^[+−×÷]\d+$/.test(op.label) && LABEL_KIND[op.label[0]] === op.kind;
+    const b = await gat();
+    console.log('  arcade-gates boot:', JSON.stringify({ modeTag: b.modeTag, crowd: b.crowd, gate: b.gates[0], track: [b.trackW, b.trackH], controls: b.controlsW }));
+    check('arcade-gates: skilled/10 boots playing with 1 spawned gate, 10 runners and a clean HUD', b.status === 'playing' && b.endedReason === '' && b.stageMode === 'skilled' && b.start === '10' && b.crowd === '10' && b.startCrowd === '10' && b.maxCrowd === '10' && b.score === '10' && b.lane === '0' && b.laneMoves === '0' && b.gatesPassed === '0' && b.gatesSpawned === '1' && b.finishMs === '0' && b.lastEvent === '' && b.lastGateId === '0' && b.lastPicked === '' && b.lastPickedLabel === '' && b.lastOtherLabel === '' && b.lastCrowdBefore === '0' && b.lastCrowdAfter === '0' && b.lastCrowdDelta === '0' && b.best === '0' && b.modalOpen === '0' && b.gates.length === 1 && b.domGates === 1 && b.gates[0].id === 1 && b.gates[0].y >= 6 && b.gates[0].y <= 40 && isDoor({ label: b.gates[0].left, kind: b.gates[0].lk }) && isDoor({ label: b.gates[0].right, kind: b.gates[0].rk }) && b.gates[0].left !== b.gates[0].right && b.gateDom.id === '1' && b.gateDom.left.text === b.gates[0].left && b.gateDom.right.text === b.gates[0].right && b.gateDom.left.cls.includes('gat-door--left') && b.gateDom.right.cls.includes('gat-door--right') && b.gateDom.left.cls.includes(['add', 'mul'].includes(b.gates[0].lk) ? 'is-up' : 'is-down') && b.gateDom.right.cls.includes(['add', 'mul'].includes(b.gates[0].rk) ? 'is-up' : 'is-down'), JSON.stringify({ status: b.status, crowd: b.crowd, gate: b.gates[0], dom: b.gateDom }));
+    check('arcade-gates: HUD, lane controls, runner dots and copy match the skilled / 10 players config', b.modeTag === '进阶 · 起点 10 人' && b.crowdHud === '10' && b.progressHud === '0/10' && b.peakHud === '10' && b.bestHud === '10' && b.runnerCount === '10' && b.dots === '10' && b.dotEls === 10 && b.runnerLeft === '25%' && b.runnerRight === false && b.btnLeftActive === true && b.btnRightActive === false && b.laneLeftActive === true && b.laneRightActive === false && b.statusText === '看准加减乘除，切到数字更大的门' && b.legend === '+ 与 × 变多，− 与 ÷ 变少 · 人群归零出局 · 10 道门后看终点' && b.hint === '← → / A D 或点按钮切换车道 · R 重开' && b.trackH > b.trackW && Math.abs(b.trackH / b.trackW - 100 / 62) < 0.03 && b.trackW >= 90 && b.controlsW >= 150 && b.controlsW <= 360 && b.controlsW === Math.max(150, Math.min(360, b.trackW)), JSON.stringify({ modeTag: b.modeTag, progress: b.progressHud, dots: b.dots, track: [b.trackW, b.trackH], controls: b.controlsW, legend: b.legend }));
+    await shoot('b6-arcade-gates-01-boot.png');
+
+    await key('ArrowRight');
+    await waitFor(`document.querySelector('#runner').classList.contains('is-right') === true`, 800, 'gates runner slides right');
+    const m1 = await gat();
+    check('arcade-gates: ArrowRight switches to the right lane and slides the runner', m1.status === 'playing' && m1.lane === '1' && m1.laneMoves === '1' && m1.lastEvent === '' && m1.btnRightActive === true && m1.btnLeftActive === false && m1.laneRightActive === true && m1.laneLeftActive === false && m1.runnerRight === true && m1.runnerLeft === '75%', JSON.stringify({ lane: m1.lane, moves: m1.laneMoves, left: m1.runnerLeft, right: m1.runnerRight }));
+    await key('a');
+    const m2 = await gat();
+    check('arcade-gates: A switches back to the left lane', m2.lane === '0' && m2.laneMoves === '2' && m2.btnLeftActive === true && m2.btnRightActive === false && m2.laneLeftActive === true && m2.laneRightActive === false && m2.lastEvent === '', JSON.stringify({ lane: m2.lane, moves: m2.laneMoves }));
+    await click('#btn-right');
+    const m3 = await gat();
+    check('arcade-gates: the 右门 button switches lane and re-clicking the same lane is a no-op', m3.lane === '1' && m3.laneMoves === '3' && m3.btnRightActive === true, JSON.stringify({ lane: m3.lane, moves: m3.laneMoves }));
+    await click('#btn-right');
+    const m3b = await gat();
+    check('arcade-gates: clicking the button of the current lane does not count as a move', m3b.lane === '1' && m3b.laneMoves === '3', JSON.stringify({ lane: m3b.lane, moves: m3b.laneMoves }));
+    const m4 = await evalJson(`(() => { const t = document.querySelector('#track'); const r = t.getBoundingClientRect(); t.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerType: 'mouse', pointerId: 1, clientX: r.left + 12, clientY: r.top + r.height / 2 })); return window.__gatSnap(); })()`);
+    check('arcade-gates: tapping the left half of the track switches to the left lane', m4.lane === '0' && m4.laneMoves === '4' && m4.lastEvent === '', JSON.stringify({ lane: m4.lane, moves: m4.laneMoves }));
+    const m5 = await evalJson(`(() => { const t = document.querySelector('#track'); const r = t.getBoundingClientRect(); t.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerType: 'mouse', pointerId: 1, clientX: r.left + r.width - 8, clientY: r.top + r.height / 2 })); return window.__gatSnap(); })()`);
+    check('arcade-gates: tapping the right half of the track switches to the right lane', m5.lane === '1' && m5.laneMoves === '5' && m5.lastEvent === '', JSON.stringify({ lane: m5.lane, moves: m5.laneMoves }));
+
+    await key('r');
+    const fresh = await gat();
+    check('arcade-gates: R deals a fresh round on gate 1 with no lane moves and the best kept', fresh.status === 'playing' && fresh.modalOpen === '0' && fresh.lane === '0' && fresh.laneMoves === '0' && fresh.crowd === '10' && fresh.maxCrowd === '10' && fresh.score === '10' && fresh.gatesPassed === '0' && fresh.gatesSpawned === '1' && fresh.finishMs === '0' && fresh.lastEvent === '' && fresh.lastGateId === '0' && fresh.lastPicked === '' && fresh.gates.length === 1 && fresh.gates[0].id === 1 && fresh.domGates === 1 && fresh.best === '0' && fresh.progressHud === '0/10' && fresh.runnerCount === '10' && fresh.btnLeftActive === true && fresh.btnRightActive === false && fresh.statusText === '看准加减乘除，切到数字更大的门' && Number(fresh.elapsedMs) <= 80, JSON.stringify({ status: fresh.status, elapsed: fresh.elapsedMs, gates: fresh.gates.length, lane: fresh.lane }));
+
+    await evaluate(`window.__gatLog.length = 0; window.__gatK = 4; window.__gatAuto.on = true; true`);
+    await waitFor(`window.__gatLog.length >= 1`, 12000, 'gates first gate');
+    const g1 = await evalJson('({ snap: window.__gatSnap(), log: window.__gatLog })');
+    const L1 = g1.log[0];
+    const S1 = g1.snap;
+    const firstGate = fresh.gates[0];
+    const pickFirst = L1.picked === 'left' ? firstGate.left : firstGate.right;
+    const otherFirst = L1.picked === 'left' ? firstGate.right : firstGate.left;
+    const exp1 = Math.max(evalApply(L1.before, firstGate.left), evalApply(L1.before, firstGate.right));
+    function evalApply(c, label) { const v = Number(label.slice(1)); if (label[0] === '+') return Math.min(9999, c + v); if (label[0] === '−') return Math.max(0, Math.min(9999, c - v)); if (label[0] === '×') return Math.min(9999, c * v); return Math.max(0, Math.min(9999, Math.floor(c / v))); }
+    console.log('  arcade-gates gate 1:', JSON.stringify({ snapPassed: S1.gatesPassed, log: L1, firstGate, exp1 }));
+    check('arcade-gates: the autopilot lane choice at gate 1 picks the larger door and reports before → after with delta', L1.gateId === 1 && L1.passed === 1 && L1.before === 10 && L1.picked === S1.lastPicked && L1.pickedLabel === pickFirst && L1.otherLabel === otherFirst && L1.after === exp1 && L1.delta === L1.after - L1.before && evalApply(L1.before, L1.pickedLabel) >= evalApply(L1.before, L1.otherLabel) && L1.crowd === L1.after && L1.score === L1.after && L1.maxCrowd === Math.max(10, L1.after) && L1.statusText === (L1.picked === 'left' ? '左门 ' : '右门 ') + L1.pickedLabel + '：' + L1.before + ' → ' + L1.after + '（' + fmtDelta(L1.delta) + '）', JSON.stringify(L1));
+    check('arcade-gates: after gate 1 the HUD, runner count, dots, dataset and best score follow the crowd', S1.gatesPassed === '1' && S1.crowd === String(L1.after) && S1.score === String(L1.after) && S1.maxCrowd === String(Math.max(10, L1.after)) && S1.lastGateId === '1' && S1.lastPicked === L1.picked && S1.lastPickedLabel === L1.pickedLabel && S1.lastOtherLabel === L1.otherLabel && S1.lastCrowdBefore === '10' && S1.lastCrowdAfter === String(L1.after) && S1.lastCrowdDelta === String(L1.delta) && S1.progressHud === '1/10' && S1.crowdHud === String(L1.after) && S1.peakHud === String(Math.max(10, L1.after)) && S1.bestHud === String(L1.best) && L1.best === Math.max(L1.after, 0) && S1.runnerCount === String(L1.after) && Number(S1.dots) === Math.max(1, Math.min(10, L1.after)) && S1.dotEls === Number(S1.dots) && S1.storage.some((k) => k.includes('arcade-gates:best:skilled:10')), JSON.stringify({ snap: { passed: S1.gatesPassed, crowd: S1.crowd, max: S1.maxCrowd, best: S1.best, dots: S1.dots, dotEls: S1.dotEls, progress: S1.progressHud, runner: S1.runnerCount }, log: L1 }));
+
+    await waitFor(`window.__gatLog.length >= 4`, 12000, 'gates fourth gate');
+    await shoot('b6-arcade-gates-02-mid.png');
+    await waitFor(`(() => { const s = window.__gatSnap(); return s.status === 'done' && s.modalOpen === '1'; })()`, 25000, 'gates finish');
+    const fin = await evalJson('({ snap: window.__gatSnap(), log: window.__gatLog })');
+    const F = fin.snap;
+    const LOG = fin.log;
+    const runMax = (arr) => arr.reduce((m, v) => Math.max(m, v), 0);
+    let logOk = LOG.length === 10;
+    let prevAfter = 10;
+    let runBest = 0;
+    for (let i = 0; i < LOG.length; i += 1) {
+      const e = LOG[i];
+      const eBest = Math.max(evalApply(e.before, e.pickedLabel), evalApply(e.before, e.otherLabel));
+      runBest = Math.max(runBest, e.after);
+      const rowMax = Math.max(10, ...LOG.slice(0, i + 1).map((x) => x.after));
+      const expStatus = e.passed === 10 ? '最后一道门 ' + e.pickedLabel + ' · 冲向终点…' : (e.picked === 'left' ? '左门 ' : '右门 ') + e.pickedLabel + '：' + e.before + ' → ' + e.after + '（' + fmtDelta(e.delta) + '）';
+      if (!(e.gateId === i + 1 && e.passed === i + 1 && e.before === prevAfter && e.after === eBest && e.delta === e.after - e.before && e.pickedLabel !== e.otherLabel && e.crowd === e.after && e.score === e.after && e.maxCrowd === rowMax && e.best === runBest && e.statusText === expStatus)) logOk = false;
+      prevAfter = e.after;
+    }
+    const finalCrowd = LOG.length === 10 ? LOG[9].after : -1;
+    const finalMax = Math.max(10, ...LOG.map((x) => x.after));
+    const finalBest = Math.max(...LOG.map((x) => x.after));
+    const finishText = `进阶 · 起点 10 人 · 10 道门 · 最终 ${finalCrowd} 人 · 峰值 ${finalMax} 人 · 新纪录！`;
+    console.log('  arcade-gates finish:', JSON.stringify({ status: F.status, reason: F.endedReason, crowd: F.crowd, max: F.maxCrowd, best: F.best, steps: LOG.map((x) => x.before + '→' + x.after), modalText: F.modalText }));
+    check('arcade-gates: all 10 gates kept the larger door, chained crowd before → after, tracked peak/best and status copy', logOk, JSON.stringify(LOG.map((x) => ({ pass: x.passed, before: x.before, pick: x.pickedLabel, other: x.otherLabel, after: x.after, delta: x.delta, best: x.best, status: x.statusText }))));
+    check('arcade-gates: gate 10 hands over to the 1.2s finish rush and ends done/finish with FINISH modal, stats and saved best', F.status === 'done' && F.endedReason === 'finish' && F.lastEvent === 'finish' && F.gatesPassed === '10' && F.gatesSpawned === '10' && F.gates.length === 0 && F.domGates === 0 && F.finishMs === '0' && F.crowd === String(finalCrowd) && F.score === String(finalCrowd) && F.maxCrowd === String(finalMax) && F.best === String(finalBest) && F.bestHud === String(finalBest) && F.crowdHud === String(finalCrowd) && F.peakHud === String(finalMax) && F.progressHud === '10/10' && F.lastPicked === LOG[9].picked && F.lastPickedLabel === LOG[9].pickedLabel && F.lastOtherLabel === LOG[9].otherLabel && F.lastGateId === '10' && F.lastCrowdBefore === String(LOG[9].before) && F.lastCrowdAfter === String(LOG[9].after) && F.lastCrowdDelta === String(LOG[9].delta) && F.runnerCount === String(finalCrowd) && Number(F.dots) === Math.max(1, Math.min(10, finalCrowd)) && F.dotEls === Number(F.dots) && F.modalOpen === '1' && F.statusText === '冲过终点！' && F.modalEyebrow === 'FINISH' && F.modalTitle === '到达终点！' && F.modalText === finishText && F.modalScore === String(finalCrowd) && F.modalBest === String(finalBest) && finalCrowd > 0 && F.storage.some((k) => k.includes('arcade-gates:best:skilled:10')), JSON.stringify({ status: F.status, reason: F.endedReason, passed: F.gatesPassed, crowd: F.crowd, max: F.maxCrowd, best: F.best, modal: F.modalText, progress: F.progressHud, domGates: F.domGates }));
+    await shoot('b6-arcade-gates-03-finish.png');
+
+    const again = await evalJson(`(() => { document.querySelector('#modal-restart').click(); window.__gatK = 1; window.__gatAuto.on = false; return window.__gatSnap(); })()`);
+    check('arcade-gates: 再来一局 resets to gate 1, 10 runners and lane 0 while keeping the best crowd', again.modalOpen === '0' && again.status === 'playing' && again.endedReason === '' && again.lane === '0' && again.laneMoves === '0' && again.crowd === '10' && again.startCrowd === '10' && again.maxCrowd === '10' && again.score === '10' && again.gatesPassed === '0' && again.gatesSpawned === '1' && again.finishMs === '0' && again.lastEvent === '' && again.lastGateId === '0' && again.lastPicked === '' && again.lastPickedLabel === '' && again.lastOtherLabel === '' && again.lastCrowdBefore === '0' && again.lastCrowdAfter === '0' && again.lastCrowdDelta === '0' && again.gates.length === 1 && again.gates[0].id === 1 && again.domGates === 1 && again.gateDom.id === '1' && again.best === String(finalBest) && again.bestHud === String(finalBest) && again.progressHud === '0/10' && again.crowdHud === '10' && again.runnerCount === '10' && again.btnLeftActive === true && again.btnRightActive === false && again.statusText === '看准加减乘除，切到数字更大的门' && Number(again.elapsedMs) <= 60, JSON.stringify({ status: again.status, elapsed: again.elapsedMs, best: again.best, gates: again.gates.length, dom: again.gateDom }));
+
+    await key('r');
+    const rKey = await gat();
+    check('arcade-gates: R restarts a fresh round and keeps the best crowd', rKey.status === 'playing' && rKey.modalOpen === '0' && rKey.lastEvent === '' && rKey.lane === '0' && rKey.laneMoves === '0' && rKey.crowd === '10' && rKey.gatesPassed === '0' && rKey.gatesSpawned === '1' && rKey.gates.length === 1 && rKey.best === String(finalBest) && rKey.bestHud === String(finalBest) && Number(rKey.elapsedMs) <= 60, JSON.stringify({ status: rKey.status, elapsed: rKey.elapsedMs, best: rKey.best }));
+  }
+
+  // ---------- 96. idle-hatch ----------
+  {
+    const f = exp['idle-hatch'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'idle-hatch');
+    const hchInject = `(() => {
+      const stageEl = document.querySelector('#stage');
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      window.__hchSnap = () => {
+        const d = stageEl.dataset;
+        let book = {};
+        try { book = JSON.parse(d.book || '{}'); } catch (e) { book = {}; }
+        const cells = Array.from(document.querySelectorAll('#book-grid .hch-book__cell'));
+        return {
+          pool: d.pool, rarity: d.rarity, warmth: d.warmth, incubator: d.incubator, coins: d.coins, totalCoins: d.totalCoins, collectionPower: d.collectionPower,
+          hatches: d.hatches, taps: d.taps, upgrades: d.upgrades, elapsedMs: d.elapsedMs, lastEvent: d.lastEvent, lastGain: d.lastGain,
+          lastCreature: d.lastCreature, lastCreatureName: d.lastCreatureName, lastRarity: d.lastRarity, lastIsNew: d.lastIsNew, lastRefused: d.lastRefused,
+          lastCapped: d.lastCapped, lastCollectMs: d.lastCollectMs, rate: d.rate, tapPower: d.tapPower, upgradeCost: d.upgradeCost, owned: d.owned, reveal: d.reveal, book,
+          coinsHud: text('#coins'), rateHud: text('#rate'), powerHud: text('#power'), hatchesHud: text('#hatches'), statusText: text('#status'), modeTag: text('#mode-tag'),
+          bookPool: text('#book-pool'), bookCount: text('#book-count'),
+          warmthNow: document.querySelector('#warmth-bar')?.getAttribute('aria-valuenow') ?? '', warmthFill: document.querySelector('#warmth-fill')?.style.width ?? '', warmthText: text('#warmth-text'),
+          eggWarm: document.querySelector('#egg')?.classList.contains('is-warm') ?? false, eggHot: document.querySelector('#egg')?.classList.contains('is-hot') ?? false, eggPool: document.querySelector('#egg')?.className ?? '',
+          warmBtnText: text('#btn-warm'), upgradeTitle: text('#upgrade-title'), upgradeSub: text('#upgrade-sub'),
+          upgradePoor: document.querySelector('#btn-upgrade')?.classList.contains('is-poor') ?? false, upgradeDisabled: document.querySelector('#btn-upgrade')?.disabled ?? false,
+          revealVisible: document.querySelector('#reveal')?.classList.contains('is-show') ?? false, revealAria: document.querySelector('#reveal')?.getAttribute('aria-hidden') ?? '',
+          revealRarity: text('#reveal-rarity'), revealRarityCls: document.querySelector('#reveal-rarity')?.className ?? '', revealName: text('#reveal-name'), revealGain: text('#reveal-gain'),
+          cells: cells.map((c) => ({ id: c.dataset.creature, count: c.dataset.count, owned: c.classList.contains('is-owned'), num: c.querySelector('.hch-book__num')?.textContent ?? '', name: c.querySelector('.hch-book__name')?.textContent ?? '' })),
+          legend: text('.hch-legend'), hint: text('.hint'), liveRegions: document.querySelectorAll('[aria-live="polite"]').length, storage: Object.keys(localStorage),
+        };
+      };
+      return true;
+    })()`;
+    await evaluate(hchInject);
+    const hch = () => evalJson('window.__hchSnap()');
+    const fmtNum = (n) => { if (!Number.isFinite(n)) return '0'; if (n >= 100) return String(Math.floor(n)); const r = Math.round(Math.max(0, n) * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+    const round2 = (v) => Math.round(v * 100) / 100;
+    const RARITY_LABEL = { common: '普通', rare: '稀有', epic: '史诗' };
+    const RARITY_POWER = { common: 1, rare: 2, epic: 4 };
+    const STAR_NAMES = { cat: '星尘猫', owl: '月牙猫头鹰', rabbit: '流星兔', dragon: '极光龙' };
+    const b = await hch();
+    console.log('  idle-hatch boot:', JSON.stringify({ pool: b.pool, rarity: b.rarity, coins: b.coins, rate: b.rate, modeTag: b.modeTag, book: b.cells.map((c) => c.id + ':' + c.name) }));
+    check('idle-hatch: star/rare boots a fresh 0-progress save with the base rate and a 4-cell star book', b.pool === 'star' && b.rarity === 'rare' && b.warmth === '0' && b.incubator === '0' && b.collectionPower === '0' && b.hatches === '0' && b.taps === '0' && b.upgrades === '0' && b.lastEvent === '' && b.lastGain === '0' && b.lastCreature === '' && b.lastCreatureName === '' && b.lastRarity === '' && b.lastIsNew === '0' && b.lastRefused === '' && b.lastCapped === '0' && b.rate === '2.0' && b.tapPower === '12' && b.upgradeCost === '25' && b.owned === '0 / 4' && b.reveal === '0' && Object.keys(b.book).length === 0 && Number(b.coins) >= 0 && Number(b.coins) < 4 && Math.abs(Number(b.coins) - Number(b.totalCoins)) < 0.011 && b.liveRegions >= 1 && b.cells.length === 4 && b.cells.map((c) => c.id).join(',') === 'cat,owl,rabbit,dragon' && b.cells.every((c) => c.count === '0' && c.owned === false && c.num === '未发现') && b.cells.map((c) => c.name).join(',') === '星尘猫,月牙猫头鹰,流星兔,极光龙', JSON.stringify({ pool: b.pool, coins: b.coins, rate: b.rate, book: b.cells, live: b.liveRegions }));
+    check('idle-hatch: HUD, warmth meter, egg look, reveal card and upgrade button start clean', b.modeTag === '星空蛋 · 稀有蛋' && b.bookPool === '星空蛋 · 星空' && b.bookCount === '0 / 4' && b.coinsHud === fmtNum(Number(b.coins)) && b.rateHud === '+2.0' && b.powerHud === '0' && b.hatchesHud === '0' && b.statusText === '轻敲暖蛋，攒满温暖就破壳' && b.warmthText === '温暖 0 / 100 · 再敲 9 下破壳' && b.warmthNow === '0' && b.warmthFill === '0%' && b.warmBtnText === '轻敲暖蛋 +12' && b.upgradeTitle === '升级孵化器' && b.upgradeSub === '25 金币' && b.upgradePoor === true && b.upgradeDisabled === false && b.eggWarm === false && b.eggHot === false && b.eggPool.includes('hch-egg--star') && b.revealVisible === false && b.revealAria === 'true' && b.legend === '新生物每秒自动产金币（离线也产，上限 8 小时）· 升级孵化器：敲得更用力、产得更快 · 进度自动保存' && b.hint === 'W 或点按钮暖蛋 · U 升级 · R 重开', JSON.stringify({ mode: b.modeTag, bookPool: b.bookPool, warmth: b.warmthText, sub: b.upgradeSub, legend: b.legend }));
+    await shoot('b6-idle-hatch-01-boot.png');
+
+    const r0 = await evalJson(`(() => { const b = window.__hchSnap(); document.querySelector('#btn-upgrade').click(); const a = window.__hchSnap(); return { b, a }; })()`);
+    check('idle-hatch: upgrading without enough coins is refused with the exact shortfall and no state change', r0.a.lastEvent === 'refuse' && r0.a.lastRefused === 'coins' && r0.a.incubator === '0' && r0.a.upgrades === '0' && r0.a.lastGain === '0' && r0.a.coins === r0.b.coins && r0.a.statusText === '金币不足 · 还差 ' + fmtNum(25 - Number(r0.a.coins)) + ' 金币', JSON.stringify({ coins: r0.a.coins, status: r0.a.statusText, event: r0.a.lastEvent }));
+
+    const w8 = await evalJson(`(() => { const btn = document.querySelector('#btn-warm'); for (let i = 0; i < 8; i += 1) btn.click(); return window.__hchSnap(); })()`);
+    check('idle-hatch: eight taps warm the egg to 96/100 and light up both the warm and hot egg states', w8.taps === '8' && w8.warmth === '96' && w8.hatches === '0' && w8.lastEvent === 'warm' && w8.lastGain === '0' && w8.statusText === '温暖 +12 · 再敲 1 下破壳' && w8.warmthText === '温暖 96 / 100 · 再敲 1 下破壳' && w8.warmthNow === '96' && w8.warmthFill === '96%' && w8.eggWarm === true && w8.eggHot === true && w8.reveal === '0' && w8.revealVisible === false && w8.revealAria === 'true' && w8.hatchesHud === '0', JSON.stringify({ warmth: w8.warmth, text: w8.warmthText, tap: w8.taps, fill: w8.warmthFill }));
+
+    const h1 = await evalJson(`(() => { const b = window.__hchSnap(); document.querySelector('#btn-warm').click(); const a = window.__hchSnap(); return { b, a }; })()`);
+    const A = h1.a;
+    const B = h1.b;
+    const rar = A.lastRarity;
+    const cre = A.lastCreature;
+    const pGain = RARITY_POWER[rar];
+    const gain = 5 * (pGain || 0);
+    console.log('  idle-hatch hatch:', JSON.stringify({ rarity: rar, creature: cre, name: A.lastCreatureName, gain: A.lastGain, power: A.collectionPower, rate: A.rate, coinsBefore: B.coins, coinsAfter: A.coins }));
+    check('idle-hatch: the ninth tap cracks the shell — a new star creature, bonus coins, higher rate and live reveal card', A.lastEvent === 'hatch' && A.taps === '9' && A.hatches === '1' && A.warmth === '0' && A.lastIsNew === '1' && Object.prototype.hasOwnProperty.call(STAR_NAMES, cre) && A.lastCreatureName === STAR_NAMES[cre] && Object.prototype.hasOwnProperty.call(RARITY_POWER, rar) && A.lastGain === String(gain) && A.collectionPower === String(pGain) && Number(A.coins) === round2(Number(B.coins) + gain) && Math.abs(Number(A.totalCoins) - Number(A.coins)) < 0.011 && A.rate === (2 + 0.6 * pGain).toFixed(1) && A.rateHud === '+' + A.rate && A.powerHud === String(pGain) && A.hatchesHud === '1' && A.reveal === '1' && A.revealVisible === true && A.revealAria === 'false' && A.revealRarity === RARITY_LABEL[rar] && A.revealRarityCls === 'hch-reveal__rarity hch-reveal__rarity--' + rar && A.revealName === STAR_NAMES[cre] + ' · 新发现' && A.revealGain === '+' + gain && A.statusText === '破壳！' + RARITY_LABEL[rar] + '·' + STAR_NAMES[cre] + '（新发现） +' + gain + ' 金币' && Object.keys(A.book).length === 1 && A.book[cre] === 1 && A.owned === '1 / 4' && A.bookCount === '1 / 4' && A.eggWarm === false && A.eggHot === false && A.warmthNow === '0' && A.warmthFill === '0%' && A.warmBtnText === '轻敲暖蛋 +12' && A.cells.filter((c) => c.id === cre).every((c) => c.owned === true && c.count === '1' && c.num === '×1') && A.cells.filter((c) => c.id !== cre).every((c) => c.owned === false && c.count === '0' && c.num === '未发现'), JSON.stringify({ rarity: rar, creature: cre, gain: A.lastGain, rate: A.rate, coins: [B.coins, A.coins], reveal: [A.revealRarity, A.revealName, A.revealGain], status: A.statusText }));
+    await shoot('b6-idle-hatch-02-hatch.png');
+
+    await key('w');
+    const w9 = await hch();
+    check('idle-hatch: W warms again after a hatch, hides the reveal card and drops the egg back to 12/100', w9.lastEvent === 'warm' && w9.taps === '10' && w9.warmth === '12' && w9.hatches === '1' && w9.lastGain === '0' && w9.reveal === '0' && w9.revealVisible === false && w9.revealAria === 'true' && w9.statusText === '温暖 +12 · 再敲 8 下破壳' && w9.warmthText === '温暖 12 / 100 · 再敲 8 下破壳' && w9.warmthNow === '12' && w9.warmthFill === '12%' && w9.eggWarm === false && w9.eggHot === false, JSON.stringify({ warmth: w9.warmth, taps: w9.taps, text: w9.warmthText, event: w9.lastEvent }));
+
+    const grinded = await evalJson(`(() => {
+      const btn = document.querySelector('#btn-warm');
+      let guard = 0;
+      while (Number(window.__hchSnap().coins) < 25 && guard < 12) {
+        const h0 = Number(window.__hchSnap().hatches);
+        let inner = 0;
+        while (Number(window.__hchSnap().hatches) === h0 && inner < 12) { btn.click(); inner += 1; }
+        guard += 1;
+      }
+      return window.__hchSnap();
+    })()`);
+    console.log('  idle-hatch grind:', JSON.stringify({ hatches: grinded.hatches, coins: grinded.coins, power: grinded.collectionPower, rate: grinded.rate, warmth: grinded.warmth }));
+    check('idle-hatch: hatching until 25 coins are banked leaves the egg cold and the book growing', Number(grinded.coins) >= 25 && Number(grinded.hatches) >= 2 && grinded.warmth === '0' && grinded.book[grinded.lastCreature] >= 1 && grinded.owned === Object.keys(grinded.book).length + ' / 4', JSON.stringify({ coins: grinded.coins, hatches: grinded.hatches, owned: grinded.owned, book: grinded.book }));
+
+    const up = await evalJson(`(() => { const b = window.__hchSnap(); document.querySelector('#btn-upgrade').click(); const a = window.__hchSnap(); return { b, a }; })()`);
+    const U = up.a;
+    const rate1 = (2 + 0.6 * Number(U.collectionPower) + 0.5).toFixed(1);
+    check('idle-hatch: 升级孵化器 spends 25 coins, raises tap power to 16 and speed to +rate, and the next level costs 40', U.lastEvent === 'upgrade' && U.upgrades === '1' && U.incubator === '1' && U.tapPower === '16' && U.upgradeCost === '40' && Number(U.coins) === round2(Number(up.b.coins) - 25) && U.rate === rate1 && U.rateHud === '+' + rate1 && U.statusText === '孵化器升到 Lv.1 · 每敲 +16 温暖 · 每秒 +' + rate1 + ' 金币' && U.warmBtnText === '轻敲暖蛋 +16' && U.upgradeTitle === '升级孵化器' && U.upgradeSub === '40 金币' && U.upgradePoor === (Number(U.coins) + 1e-9 < 40) && U.upgradeDisabled === false && U.warmthText === '温暖 0 / 100 · 再敲 7 下破壳' && U.reveal === '0' && U.revealAria === 'true' && U.lastGain === '0' && U.taps === up.b.taps && U.hatches === up.b.hatches && U.collectionPower === up.b.collectionPower && U.owned === up.b.owned, JSON.stringify({ coins: [up.b.coins, U.coins], rate: U.rate, status: U.statusText, sub: U.upgradeSub, poor: U.upgradePoor }));
+    await shoot('b6-idle-hatch-03-upgrade.png');
+
+    const r2 = await evalJson(`(() => { const b = window.__hchSnap(); document.querySelector('#btn-upgrade').click(); const a = window.__hchSnap(); return { b, a }; })()`);
+    check('idle-hatch: a second upgrade right away is refused for coins, quoting the 40-coin shortfall', r2.a.lastEvent === 'refuse' && r2.a.lastRefused === 'coins' && r2.a.upgrades === '1' && r2.a.incubator === '1' && r2.a.tapPower === '16' && r2.a.coins === r2.b.coins && r2.a.statusText === '金币不足 · 还差 ' + fmtNum(40 - Number(r2.a.coins)) + ' 金币', JSON.stringify({ coins: r2.a.coins, status: r2.a.statusText }));
+
+    const saved = await hch();
+    await openGame(f);
+    await evaluate(hchInject);
+    const re = await hch();
+    console.log('  idle-hatch restored:', JSON.stringify({ taps: re.taps, hatches: re.hatches, incubator: re.incubator, coins: re.coins, savedCoins: saved.coins, power: re.collectionPower, rate: re.rate, status: re.statusText }));
+    check('idle-hatch: reopening the page restores taps, hatches, incubator, power, book and coins (plus offline earnings if away > 4s)', re.taps === saved.taps && re.hatches === saved.hatches && re.upgrades === '1' && re.incubator === '1' && re.collectionPower === saved.collectionPower && JSON.stringify(re.book) === JSON.stringify(saved.book) && re.owned === saved.owned && re.lastEvent === '' && re.reveal === '0' && re.revealVisible === false && re.revealAria === 'true' && re.warmBtnText === '轻敲暖蛋 +16' && re.rate === saved.rate && re.rateHud === '+' + saved.rate && re.upgradeCost === '40' && re.upgradeSub === '40 金币' && re.warmth === '0' && Number(re.coins) >= Number(saved.coins) - 0.011 && (re.statusText === '轻敲暖蛋，攒满温暖就破壳' || re.statusText.startsWith('离线收益 +')) && re.powerHud === saved.collectionPower && re.hatchesHud === saved.hatches && re.modeTag === '星空蛋 · 稀有蛋' && re.cells.every((c, i) => c.owned === saved.cells[i].owned && c.count === saved.cells[i].count) && re.storage.some((k) => k.includes('idle-hatch:save:star:rare')), JSON.stringify({ taps: [saved.taps, re.taps], hatches: [saved.hatches, re.hatches], coins: [saved.coins, re.coins], rate: re.rate, status: re.statusText, book: re.book }));
+    await shoot('b6-idle-hatch-04-restored.png');
+
+    const rst = await evalJson(`(() => { document.querySelector('#btn-restart').click(); return window.__hchSnap(); })()`);
+    check('idle-hatch: the topbar restart button wipes the pool back to a cold Lv.0 egg with an empty book', rst.taps === '0' && rst.hatches === '0' && rst.warmth === '0' && rst.incubator === '0' && rst.collectionPower === '0' && rst.upgrades === '0' && Object.keys(rst.book).length === 0 && rst.owned === '0 / 4' && rst.bookCount === '0 / 4' && rst.warmBtnText === '轻敲暖蛋 +12' && rst.upgradeCost === '25' && rst.tapPower === '12' && rst.rate === '2.0' && rst.rateHud === '+2.0' && rst.lastEvent === '' && rst.lastGain === '0' && rst.lastCreature === '' && rst.lastCreatureName === '' && rst.lastRarity === '' && rst.lastIsNew === '0' && rst.statusText === '轻敲暖蛋，攒满温暖就破壳' && rst.warmthText === '温暖 0 / 100 · 再敲 9 下破壳' && rst.reveal === '0' && rst.revealAria === 'true' && rst.upgradePoor === true && rst.upgradeDisabled === false && rst.cells.every((c) => c.owned === false && c.count === '0' && c.num === '未发现') && Number(rst.coins) < 0.5 && Number(rst.totalCoins) < 0.5, JSON.stringify({ taps: rst.taps, coins: rst.coins, rate: rst.rate, status: rst.statusText, book: rst.book }));
+
+    const stored = await evalJson(`(() => { const key = Object.keys(localStorage).find((k) => k.includes('idle-hatch:save:star:rare')); const raw = key ? JSON.parse(localStorage.getItem(key)) : null; return { key: key ?? '', snap: raw && raw.data ? raw.data.snap : null }; })()`);
+    check('idle-hatch: the cleared pool is persisted under the star/rare save slot right away', Boolean(stored.key) && Boolean(stored.snap) && stored.snap.pool === 'star' && stored.snap.rarity === 'rare' && stored.snap.taps === 0 && stored.snap.hatches === 0 && stored.snap.incubator === 0 && stored.snap.upgrades === 0 && stored.snap.coins < 1 && stored.snap.hatched !== undefined && Object.keys(stored.snap.hatched).length === 0, JSON.stringify({ key: stored.key, snap: stored.snap }));
+  }
+
+  // ---------- 97. kids-math ----------
+  {
+    const f = exp['kids-math'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'kids-math');
+    await evaluate(`(() => {
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      window.__kmtSnap = () => {
+        const stageEl = document.querySelector('#stage');
+        const d = stageEl.dataset;
+        const visualEl = document.querySelector('#visual');
+        const explainEl = document.querySelector('#explain');
+        const nextEl = document.querySelector('#btn-next');
+        const modeEl = document.querySelector('#mode-tag');
+        const optEl = document.querySelector('#options');
+        const options = Array.from(document.querySelectorAll('#options .kmt-opt')).map((b) => ({
+          index: Number(b.dataset.index), option: b.dataset.option ?? '', text: b.querySelector('.kmt-opt__text')?.textContent ?? '', key: b.querySelector('.kmt-opt__key')?.textContent ?? '',
+          aria: b.getAttribute('aria-label') ?? '', disabled: b.disabled,
+          correct: b.classList.contains('is-correct'), wrong: b.classList.contains('is-wrong'), picked: b.classList.contains('is-picked'), faded: b.classList.contains('is-faded'),
+        }));
+        return {
+          status: d.status, endedReason: d.endedReason, age: d.age, index: d.index, total: d.total, answered: d.answered, picked: d.picked, correct: d.correct, wrong: d.wrong,
+          streak: d.streak, bestStreak: d.bestStreak, score: d.score, elapsedMs: d.elapsedMs, lastEvent: d.lastEvent, lastPoints: d.lastPoints, lastCorrect: d.lastCorrect,
+          lastPicked: d.lastPicked, lastAnswer: d.lastAnswer, questionId: d.questionId, kind: d.kind, stem: d.stem, answer: d.answer, optionCount: d.optionCount, best: d.best, modalOpen: d.modalOpen,
+          scoreHud: text('#score'), correctHud: text('#correct'), streakHud: text('#streak'), bestHud: text('#best'), statusText: text('#status'), progress: text('#progress'),
+          modeTag: text('#mode-tag'), modeTitle: modeEl?.getAttribute('title') ?? '', kindTag: text('#kind-tag'), qIndex: text('#q-index'), prompt: text('#prompt'), stemText: text('#stem'),
+          visualHidden: visualEl?.hidden ?? true, visualGroups: document.querySelectorAll('#visual .kmt-group').length, visualItems: document.querySelectorAll('#visual .kmt-item').length,
+          explain: text('#explain'), explainGood: explainEl?.classList.contains('is-good') ?? false, explainBad: explainEl?.classList.contains('is-bad') ?? false,
+          nextHidden: nextEl?.hidden ?? true, nextText: text('#btn-next'),
+          options, optionsWords: optEl?.classList.contains('is-words') ?? false,
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+          legend: text('.kmt-legend'), hint: text('.hint'), storage: Object.keys(localStorage),
+        };
+      };
+      return true;
+    })()`);
+    const kmt = () => evalJson('window.__kmtSnap()');
+    const AGE_HINT = '20 以内加减 · 表内乘法 · 填空';
+    const DEFAULT_EXPLAIN = '选一个答案吧，答完会告诉你为什么';
+    const KIND_LABEL = { add: '加法', sub: '减法', mul: '乘法', missing: '填空题' };
+    const KIND_PROMPT = { add: '算一算，得多少？', sub: '算一算，得多少？', mul: '背一背口诀，算一算', missing: '想一想，□ 里应该填几？' };
+    const EXPECT_KINDS = ['add', 'sub', 'mul', 'missing', 'add', 'mul', 'sub', 'missing', 'mul', 'add'];
+    const EXPECT_PTS = [10, 11, 12, 13, 14];
+    const STEM_RE = { add: /^(\d+) \+ (\d+) = \?$/, sub: /^(\d+) − (\d+) = \?$/, mul: /^(\d+) × (\d+) = \?$/ };
+    const cleanOptions = (s) => s.options.length === 4 && s.options.every((o, i) => o.index === i && o.option === o.text && o.key === String(i + 1) && o.aria === '选项 ' + (i + 1) + '：' + o.option && o.disabled === false && !o.correct && !o.wrong && !o.picked && !o.faded) && new Set(s.options.map((o) => o.option)).size === 4;
+    const expectedFor = (s) => {
+      const ans = Number(s.answer);
+      const pickedOpt = s.options[ans]?.option ?? '';
+      if (s.kind === 'missing') {
+        const m1 = /^□ ([+×]) (\d+) = (\d+)$/.exec(s.stem);
+        const m2 = /^(\d+) ([+×]) □ = (\d+)$/.exec(s.stem);
+        let val = NaN;
+        if (m1) { const b = Number(m1[2]); const c = Number(m1[3]); val = m1[1] === '+' ? c - b : c / b; }
+        if (m2) { const a = Number(m2[1]); const c = Number(m2[3]); val = m2[2] === '+' ? c - a : c / a; }
+        return { val: String(val), explain: '因为 ' + (m1 ? (m1[1] === '+' ? Number(m1[3]) + ' − ' + m1[2] : Number(m1[3]) + ' ÷ ' + m1[2]) : (m2[2] === '+' ? Number(m2[3]) + ' − ' + m2[1] : Number(m2[3]) + ' ÷ ' + m2[1])) + ' = ' + val + '，所以 □ = ' + val + '。', pickedOpt };
+      }
+      const m = STEM_RE[s.kind].exec(s.stem);
+      const a = Number(m[1]);
+      const b = Number(m[2]);
+      const val = s.kind === 'add' ? a + b : s.kind === 'sub' ? a - b : a * b;
+      const opSym = s.kind === 'add' ? '+' : s.kind === 'sub' ? '−' : '×';
+      return { val: String(val), explain: a + ' ' + opSym + ' ' + b + ' = ' + val + '。', pickedOpt };
+    };
+    const b = await kmt();
+    console.log('  kids-math boot:', JSON.stringify({ age: b.age, modeTag: b.modeTag, kind: b.kind, stem: b.stem, answer: b.answer, options: b.options.map((o) => o.option), hint: b.statusText }));
+    check('kids-math: age 7 boots on question 1 (addition) with 4 clean numeric options and empty stats', b.status === 'playing' && b.endedReason === '' && b.age === '7' && b.index === '0' && b.total === '10' && b.answered === '0' && b.picked === '-1' && b.correct === '0' && b.wrong === '0' && b.streak === '0' && b.bestStreak === '0' && b.score === '0' && b.lastEvent === '' && b.lastPoints === '0' && b.lastCorrect === '' && b.lastPicked === '-1' && b.lastAnswer === '-1' && b.questionId === 'q1' && b.kind === 'add' && b.stem === b.stemText && /^\d+ \+ \d+ = \?$/.test(b.stem) && b.optionCount === '4' && Number(b.answer) >= 0 && Number(b.answer) <= 3 && b.best === '0' && b.modalOpen === '0' && cleanOptions(b) && expectedFor(b).val === b.options[Number(b.answer)].option, JSON.stringify({ kind: b.kind, stem: b.stem, answer: b.answer, options: b.options.map((o) => o.option) }));
+    check('kids-math: age tag, hint, progress, kind tag, prompt and default explanation all render', b.modeTag === '7–8 岁' && b.modeTitle === AGE_HINT && b.statusText === AGE_HINT && b.scoreHud === '0' && b.correctHud === '0/10' && b.streakHud === '0' && b.bestHud === '0' && b.progress === '1/10' && b.kindTag === '加法' && b.qIndex === '第 1 / 10 题' && b.prompt === '算一算，得多少？' && b.explain === DEFAULT_EXPLAIN && b.explainGood === false && b.explainBad === false && b.nextHidden === true && b.nextText === '下一题 →' && b.visualHidden === true && b.visualGroups === 0 && b.visualItems === 0 && b.optionsWords === false && b.legend === '1–4 或点按钮选答案 · 连对越多得分越高（最高 ×2）· 答错也会给出讲解' && b.hint === '1–4 选答案 · Enter 下一题 · R 换题', JSON.stringify({ mode: b.modeTag, hint: b.modeTitle, prompt: b.prompt, progress: b.progress, legend: b.legend }));
+
+    // Q1: answer wrong via the number keys
+    const q1 = b;
+    const w1 = (Number(q1.answer) + 1) % 4;
+    await key(String(w1 + 1));
+    const a1 = await kmt();
+    const exp1 = expectedFor(q1);
+    const opt1 = q1.options[Number(q1.answer)].option;
+    console.log('  kids-math q1 wrong:', JSON.stringify({ stem: q1.stem, wrongKey: w1 + 1, status: a1.statusText, explain: a1.explain }));
+    check('kids-math: a wrong key press marks the answer, reveals the right one and explains the sum', a1.status === 'playing' && a1.answered === '1' && a1.picked === String(w1) && a1.lastEvent === 'pick-wrong' && a1.lastCorrect === '0' && a1.lastPoints === '0' && a1.wrong === '1' && a1.correct === '0' && a1.streak === '0' && a1.bestStreak === '0' && a1.score === '0' && a1.lastPicked === String(w1) && a1.lastAnswer === q1.answer && a1.statusText === '答错了，正确答案是「' + opt1 + '」' && a1.explain === '✗ 正确答案是「' + opt1 + '」 · ' + exp1.explain && a1.explainBad === true && a1.explainGood === false && a1.index === '0' && a1.questionId === 'q1' && a1.best === '0' && a1.modalOpen === '0' && a1.nextHidden === false && a1.nextText === '下一题 →' && a1.options.every((o) => o.disabled === true && !o.correct === (o.index !== Number(q1.answer)) && !o.wrong === (o.index !== w1) && o.picked === (o.index === w1) && o.faded === (o.index !== Number(q1.answer) && o.index !== w1)), JSON.stringify({ picked: a1.picked, answer: a1.lastAnswer, status: a1.statusText, explain: a1.explain, options: a1.options.map((o) => [o.index, o.disabled, o.correct, o.wrong, o.picked, o.faded]) }));
+    await shoot('b6-kids-math-01-wrong.png');
+
+    // Enter → Q2 (sub)
+    await key('Enter');
+    const q2 = await kmt();
+    check('kids-math: Enter moves to question 2 (subtraction) and clears the board for a new pick', q2.status === 'playing' && q2.index === '1' && q2.answered === '0' && q2.picked === '-1' && q2.lastEvent === 'next' && q2.lastPoints === '0' && q2.lastCorrect === '' && q2.lastPicked === String(w1) && q2.lastAnswer === q1.answer && q2.statusText === '第 2 题来啦，加油！' && q2.kind === 'sub' && q2.kindTag === '减法' && q2.qIndex === '第 2 / 10 题' && q2.prompt === '算一算，得多少？' && q2.progress === '2/10' && q2.questionId === 'q2' && /^\d+ − \d+ = \?$/.test(q2.stem) && q2.explain === DEFAULT_EXPLAIN && q2.explainGood === false && q2.explainBad === false && q2.nextHidden === true && q2.correct === '0' && q2.wrong === '1' && q2.score === '0' && q2.streak === '0' && q2.bestStreak === '0' && cleanOptions(q2) && expectedFor(q2).val === q2.options[Number(q2.answer)].option, JSON.stringify({ kind: q2.kind, stem: q2.stem, answer: q2.answer, options: q2.options.map((o) => o.option), status: q2.statusText }));
+
+    // Q2: click the right option
+    const ans2 = Number(q2.answer);
+    const a2 = await evalJson(`(() => { document.querySelector('.kmt-opt[data-index="${ans2}"]').click(); return window.__kmtSnap(); })()`);
+    const exp2 = expectedFor(q2);
+    console.log('  kids-math q2 correct:', JSON.stringify({ stem: q2.stem, score: a2.score, points: a2.lastPoints, status: a2.statusText, explain: a2.explain }));
+    check('kids-math: clicking the right option scores 10, locks the buttons and shows the worked subtraction', a2.answered === '1' && a2.picked === String(ans2) && a2.lastEvent === 'pick-correct' && a2.lastCorrect === '1' && a2.lastPoints === '10' && a2.correct === '1' && a2.wrong === '1' && a2.streak === '1' && a2.bestStreak === '1' && a2.score === '10' && a2.statusText === '答对啦！+10 分' && a2.explain === '✓ ' + exp2.explain && a2.explainGood === true && a2.explainBad === false && a2.scoreHud === '10' && a2.correctHud === '1/10' && a2.streakHud === '1' && a2.nextHidden === false && a2.nextText === '下一题 →' && a2.options.every((o) => o.disabled === true && o.correct === (o.index === ans2) && o.picked === (o.index === ans2) && o.wrong === false && o.faded === (o.index !== ans2)) && a2.options.filter((o) => o.wrong).length === 0, JSON.stringify({ picked: a2.picked, score: a2.score, status: a2.statusText, explain: a2.explain, options: a2.options.map((o) => [o.index, o.correct, o.picked, o.faded]) }));
+
+    // Enter → Q3 (mul), answered by keyboard
+    await key('Enter');
+    const q3 = await kmt();
+    check('kids-math: Enter moves to question 3 (multiplication) keeping score and streak', q3.index === '2' && q3.kind === 'mul' && q3.kindTag === '乘法' && q3.qIndex === '第 3 / 10 题' && q3.prompt === '背一背口诀，算一算' && q3.progress === '3/10' && q3.questionId === 'q3' && /^\d+ × \d+ = \?$/.test(q3.stem) && q3.lastEvent === 'next' && q3.answered === '0' && q3.picked === '-1' && q3.lastPoints === '0' && q3.lastCorrect === '' && q3.score === '10' && q3.streak === '1' && q3.statusText === '第 3 题来啦，加油！' && q3.lastPicked === String(ans2) && q3.lastAnswer === q2.answer && cleanOptions(q3) && expectedFor(q3).val === q3.options[Number(q3.answer)].option, JSON.stringify({ kind: q3.kind, stem: q3.stem, answer: q3.answer, options: q3.options.map((o) => o.option) }));
+    const ans3 = Number(q3.answer);
+    await key(String(ans3 + 1));
+    const a3 = await kmt();
+    const exp3 = expectedFor(q3);
+    check('kids-math: a correct number key extends the streak to 2 and raises the award to 11 points', a3.answered === '1' && a3.lastEvent === 'pick-correct' && a3.lastCorrect === '1' && a3.lastPoints === '11' && a3.streak === '2' && a3.bestStreak === '2' && a3.correct === '2' && a3.score === '21' && a3.statusText === '答对啦！+11 分 · 连对 2' && a3.explain === '✓ ' + exp3.explain && a3.explainGood === true && a3.options[ans3].correct === true && a3.options[ans3].picked === true, JSON.stringify({ score: a3.score, points: a3.lastPoints, streak: a3.streak, status: a3.statusText, explain: a3.explain }));
+
+    // next button → Q4 (missing)
+    const q4 = await evalJson(`(() => { document.querySelector('#btn-next').click(); return window.__kmtSnap(); })()`);
+    console.log('  kids-math q4:', JSON.stringify({ kind: q4.kind, stem: q4.stem, options: q4.options.map((o) => o.option), answer: q4.answer }));
+    check('kids-math: the 下一题 button moves to question 4 (fill the box) with a clean 4-option board', q4.index === '3' && q4.kind === 'missing' && q4.kindTag === '填空题' && q4.prompt === '想一想，□ 里应该填几？' && q4.stem.includes('□') && q4.stem.includes('=') && q4.progress === '4/10' && q4.questionId === 'q4' && q4.lastEvent === 'next' && q4.answered === '0' && q4.picked === '-1' && q4.statusText === '第 4 题来啦，加油！' && q4.score === '21' && q4.streak === '2' && q4.lastPicked === String(ans3) && q4.lastAnswer === q3.answer && cleanOptions(q4) && expectedFor(q4).val === q4.options[Number(q4.answer)].option, JSON.stringify({ kind: q4.kind, stem: q4.stem, answer: q4.answer, options: q4.options.map((o) => o.option) }));
+    const ans4 = Number(q4.answer);
+    const a4 = await evalJson(`(() => { document.querySelector('.kmt-opt[data-index="${ans4}"]').click(); return window.__kmtSnap(); })()`);
+    const exp4 = expectedFor(q4);
+    check('kids-math: solving the fill-the-box question streaks to 3 for 12 points and explains the inverse operation', a4.answered === '1' && a4.lastEvent === 'pick-correct' && a4.lastCorrect === '1' && a4.lastPoints === '12' && a4.streak === '3' && a4.bestStreak === '3' && a4.correct === '3' && a4.score === '33' && a4.statusText === '答对啦！+12 分 · 连对 3' && a4.explain === '✓ ' + exp4.explain && a4.explainGood === true && a4.scoreHud === '33' && a4.streakHud === '3' && a4.correctHud === '3/10', JSON.stringify({ score: a4.score, points: a4.lastPoints, status: a4.statusText, explain: a4.explain }));
+    await shoot('b6-kids-math-02-progress.png');
+
+    // next → Q5 (add), answer wrong by clicking a wrong option
+    const q5 = await evalJson(`(() => { document.querySelector('#btn-next').click(); return window.__kmtSnap(); })()`);
+    check('kids-math: question 5 arrives as a fresh addition after the button click', q5.index === '4' && q5.kind === 'add' && q5.kindTag === '加法' && q5.progress === '5/10' && q5.questionId === 'q5' && q5.answered === '0' && q5.statusText === '第 5 题来啦，加油！' && cleanOptions(q5) && expectedFor(q5).val === q5.options[Number(q5.answer)].option, JSON.stringify({ kind: q5.kind, stem: q5.stem, options: q5.options.map((o) => o.option) }));
+    const w5 = (Number(q5.answer) + 1) % 4;
+    const a5 = await evalJson(`(() => { document.querySelector('.kmt-opt[data-index="${w5}"]').click(); return window.__kmtSnap(); })()`);
+    check('kids-math: clicking a wrong option on question 5 snaps the streak back to 0 but keeps best streak 3', a5.answered === '1' && a5.picked === String(w5) && a5.lastEvent === 'pick-wrong' && a5.lastCorrect === '0' && a5.lastPoints === '0' && a5.wrong === '2' && a5.correct === '3' && a5.streak === '0' && a5.bestStreak === '3' && a5.score === '33' && a5.statusText === '答错了，正确答案是「' + q5.options[Number(q5.answer)].option + '」' && a5.explainBad === true && a5.options[Number(q5.answer)].correct === true && a5.options[w5].wrong === true && a5.options[w5].picked === true, JSON.stringify({ wrong: a5.wrong, streak: a5.streak, best: a5.bestStreak, score: a5.score, status: a5.statusText }));
+
+    // next → Q6..Q10: all answered correctly (streak 1..5, points 10..14)
+    await click('#btn-next');
+    let expScore = 33;
+    let expCorrect = 3;
+    const gameLog = [];
+    for (let qi = 5; qi < 10; qi += 1) {
+      const cur = await kmt();
+      check(`kids-math: question ${qi + 1} is a fresh ${EXPECT_KINDS[qi]} (${KIND_LABEL[EXPECT_KINDS[qi]]}) with clean options`, cur.status === 'playing' && cur.index === String(qi) && cur.kind === EXPECT_KINDS[qi] && cur.kindTag === KIND_LABEL[EXPECT_KINDS[qi]] && cur.questionId === 'q' + (qi + 1) && cur.progress === (qi + 1) + '/10' && cur.prompt === KIND_PROMPT[EXPECT_KINDS[qi]] && cur.answered === '0' && cur.picked === '-1' && cur.lastEvent === 'next' && cur.statusText === '第 ' + (qi + 1) + ' 题来啦，加油！' && cleanOptions(cur) && expectedFor(cur).val === cur.options[Number(cur.answer)].option, JSON.stringify({ index: cur.index, kind: cur.kind, stem: cur.stem, answer: cur.answer, options: cur.options.map((o) => o.option) }));
+      const ans = Number(cur.answer);
+      const after = await evalJson(`(() => { document.querySelector('.kmt-opt[data-index="${ans}"]').click(); return window.__kmtSnap(); })()`);
+      const streakNow = qi - 4;
+      const pts = EXPECT_PTS[streakNow - 1];
+      expScore += pts;
+      expCorrect += 1;
+      const expBestStreak = Math.max(3, streakNow);
+      const exp = expectedFor(cur);
+      gameLog.push({ q: qi + 1, kind: cur.kind, stem: cur.stem, pts, score: expScore });
+      check(`kids-math: question ${qi + 1} correct → streak ${streakNow}, +${pts} points, total ${expScore}, best streak ${expBestStreak}`, after.answered === '1' && after.picked === String(ans) && after.lastEvent === 'pick-correct' && after.lastCorrect === '1' && after.lastPoints === String(pts) && after.streak === String(streakNow) && after.bestStreak === String(expBestStreak) && after.correct === String(expCorrect) && after.score === String(expScore) && after.wrong === '2' && after.statusText === '答对啦！+' + pts + ' 分' + (streakNow >= 2 ? ' · 连对 ' + streakNow : '') && after.explain === '✓ ' + exp.explain && after.explainGood === true && after.explainBad === false && after.scoreHud === String(expScore) && after.streakHud === String(streakNow) && after.correctHud === expCorrect + '/10' && after.options[ans].correct === true && after.options[ans].picked === true && after.nextHidden === false && after.modalOpen === '0', JSON.stringify({ q: qi + 1, score: after.score, points: after.lastPoints, streak: after.streak, best: after.bestStreak, status: after.statusText, explain: after.explain }));
+      if (qi === 9) {
+        check('kids-math: on the last question the next button turns into 查看成绩 → and the modal waits for it', after.status === 'playing' && after.index === '9' && after.nextText === '查看成绩 →' && after.nextHidden === false && after.modalOpen === '0' && after.score === '93' && after.correct === '8' && after.wrong === '2' && after.streak === '5' && after.bestStreak === '5', JSON.stringify({ index: after.index, nextText: after.nextText, score: after.score, streak: after.streak, modalOpen: after.modalOpen }));
+      } else {
+        await click('#btn-next');
+      }
+    }
+    console.log('  kids-math run:', JSON.stringify(gameLog));
+
+    const done = await evalJson(`(() => { document.querySelector('#btn-next').click(); return window.__kmtSnap(); })()`);
+    const secs = Math.max(1, Math.round(Number(done.elapsedMs) / 1000));
+    const doneText = '低年级 · 7–8 岁 · 答对 8/10 题 · 最高连对 5 · 用时 ' + secs + ' 秒 · 新纪录！';
+    console.log('  kids-math done:', JSON.stringify({ status: done.status, reason: done.endedReason, score: done.score, best: done.best, title: done.modalTitle, modalText: done.modalText, elapsedMs: done.elapsedMs }));
+    check('kids-math: 查看成绩 ends the round and opens ALL DONE with the grade headline, stats, new record and saved best', done.status === 'done' && done.endedReason === 'complete' && done.lastEvent === 'done' && done.index === '10' && done.answered === '0' && done.picked === '-1' && done.lastPoints === '0' && done.lastCorrect === '' && done.questionId === '' && done.kind === '' && done.stem === '' && done.answer === '-1' && done.optionCount === '0' && done.modalOpen === '1' && done.correct === '8' && done.wrong === '2' && done.streak === '5' && done.bestStreak === '5' && done.score === '93' && done.best === '93' && done.scoreHud === '93' && done.bestHud === '93' && done.correctHud === '8/10' && done.streakHud === '5' && done.progress === '10/10' && done.statusText === '全部答完啦！答对 8/10 题' && done.kindTag === '完成' && done.qIndex === '共 10 题' && done.prompt === '全部答完啦！' && done.stemText === '8 / 10' && done.explain === '本局结束，点击「再来一局」换一批题目' && done.explainGood === false && done.explainBad === false && done.options.length === 0 && done.nextHidden === true && done.nextText === '查看成绩 →' && done.visualHidden === true && done.modalEyebrow === 'ALL DONE' && done.modalTitle === '答得真不错！' && done.modalScore === '93' && done.modalBest === '93' && done.modalText === doneText && done.storage.some((k) => k.includes('kids-math:best:7')), JSON.stringify({ status: done.status, reason: done.endedReason, score: done.score, best: done.best, title: done.modalTitle, modalText: done.modalText, statusText: done.statusText, options: done.options.length, elapsedMs: done.elapsedMs }));
+    await shoot('b6-kids-math-03-over.png');
+
+    const restarted = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__kmtSnap(); })()`);
+    check('kids-math: 再来一局 deals a fresh 10-question round, clears the stats and keeps the 93 best score', restarted.modalOpen === '0' && restarted.status === 'playing' && restarted.endedReason === '' && restarted.index === '0' && restarted.correct === '0' && restarted.wrong === '0' && restarted.streak === '0' && restarted.bestStreak === '0' && restarted.score === '0' && restarted.answered === '0' && restarted.picked === '-1' && restarted.lastEvent === '' && restarted.lastPoints === '0' && restarted.lastCorrect === '' && restarted.lastPicked === '-1' && restarted.lastAnswer === '-1' && restarted.kind === 'add' && restarted.questionId === 'q1' && restarted.progress === '1/10' && restarted.scoreHud === '0' && restarted.correctHud === '0/10' && restarted.streakHud === '0' && restarted.bestHud === '93' && restarted.best === '93' && restarted.statusText === AGE_HINT && restarted.explain === DEFAULT_EXPLAIN && restarted.explainGood === false && restarted.explainBad === false && restarted.nextHidden === true && restarted.nextText === '下一题 →' && restarted.visualHidden === true && restarted.elapsedMs === '0' && cleanOptions(restarted) && expectedFor(restarted).val === restarted.options[Number(restarted.answer)].option, JSON.stringify({ status: restarted.status, index: restarted.index, score: restarted.score, best: restarted.best, bestHud: restarted.bestHud, options: restarted.options.length, elapsedMs: restarted.elapsedMs }));
+
+    await key('r');
+    const rKey = await kmt();
+    check('kids-math: R restarts another fresh round and keeps the best score', rKey.status === 'playing' && rKey.index === '0' && rKey.score === '0' && rKey.correct === '0' && rKey.wrong === '0' && rKey.streak === '0' && rKey.best === '93' && rKey.bestHud === '93' && rKey.modalOpen === '0' && rKey.questionId === 'q1' && rKey.lastEvent === '' && rKey.progress === '1/10' && cleanOptions(rKey) && expectedFor(rKey).val === rKey.options[Number(rKey.answer)].option, JSON.stringify({ status: rKey.status, index: rKey.index, score: rKey.score, best: rKey.best, modalOpen: rKey.modalOpen }));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -10017,7 +10703,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 95 cards + phone preview fits', mob.cards === 95 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 99 cards + phone preview fits', mob.cards === 99 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

@@ -1,0 +1,432 @@
+/* 数字门跑酷 — 双车道数字门 */
+
+.gat .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gat .stats--4 .stat {
+  padding: 8px 10px;
+}
+
+.gat .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.gat-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 22px;
+}
+
+.gat-tag {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.gat-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gat-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gat-stage-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.gat-track {
+  position: relative;
+  container-type: size;
+  width: 200px;
+  height: 320px;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.35);
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgba(56, 189, 248, 0.2), transparent 60%),
+    linear-gradient(180deg, #1e293b 0%, #172033 45%, #0f172a 100%);
+  box-shadow: inset 0 0 44px rgba(2, 6, 23, 0.55), var(--shadow-1);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.gat-road {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gat-road::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0 10px, transparent 10px 22px);
+}
+
+.gat-lane-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 1;
+  pointer-events: none;
+  transition: background 0.15s ease;
+}
+
+.gat-lane-col--left {
+  left: 0;
+}
+
+.gat-lane-col--right {
+  left: 50%;
+}
+
+.gat-lane-col.is-active {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.17), rgba(56, 189, 248, 0.05));
+  box-shadow: inset 0 0 0 1.5px rgba(125, 211, 252, 0.42);
+}
+
+.gat-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 86%;
+  height: 3px;
+  z-index: 2;
+  background: repeating-linear-gradient(90deg, rgba(250, 204, 21, 0.85) 0 12px, rgba(250, 204, 21, 0.22) 12px 24px);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+  pointer-events: none;
+}
+
+.gat-gates {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.gat-gate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8.5%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+  pointer-events: none;
+}
+
+.gat-door {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+  font-weight: 900;
+  font-size: clamp(10px, 5.6cqw, 17px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 2px 6px rgba(2, 6, 23, 0.35);
+}
+
+.gat-door.is-up {
+  background: linear-gradient(180deg, #34d399, #059669);
+}
+
+.gat-door.is-down {
+  background: linear-gradient(180deg, #fb7185, #e11d48);
+}
+
+.gat-gate.is-near .gat-door {
+  border-color: rgba(255, 255, 255, 0.9);
+  filter: brightness(1.08);
+}
+
+.gat-runner {
+  position: absolute;
+  top: 86%;
+  left: 25%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  width: 44%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 4px 3px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(125, 211, 252, 0.78);
+  background: rgba(15, 23, 42, 0.84);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16), 0 4px 10px rgba(2, 6, 23, 0.4);
+  color: #f8fafc;
+  pointer-events: none;
+  transition: left 0.12s ease;
+  will-change: left;
+}
+
+.gat-runner__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.gat-runner__dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  box-shadow: 0 0 3px rgba(125, 211, 252, 0.85);
+}
+
+.gat-runner__count {
+  font-size: clamp(12px, 7cqw, 22px);
+  font-weight: 900;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.gat-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.gat-pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-weight: 900;
+  font-size: clamp(12px, 6.4cqw, 20px);
+  color: #86efac;
+  text-shadow: 0 1px 3px rgba(2, 6, 23, 0.75);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: gat-pop 0.72s ease-out forwards;
+}
+
+.gat-pop--bad {
+  color: #fda4af;
+}
+
+@keyframes gat-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20%) scale(0.7);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1.06);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -200%) scale(0.95);
+  }
+}
+
+.gat-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.gat-flash.is-good {
+  animation: gat-flash-good 0.34s ease-out forwards;
+}
+
+.gat-flash.is-bad {
+  animation: gat-flash-bad 0.34s ease-out forwards;
+}
+
+@keyframes gat-flash-good {
+  from {
+    opacity: 1;
+    box-shadow: inset 0 0 60px 12px rgba(52, 211, 153, 0.55);
+  }
+
+  to {
+    opacity: 0;
+    box-shadow: inset 0 0 60px 12px rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes gat-flash-bad {
+  from {
+    opacity: 1;
+    box-shadow: inset 0 0 60px 12px rgba(244, 63, 94, 0.6);
+  }
+
+  to {
+    opacity: 0;
+    box-shadow: inset 0 0 60px 12px rgba(244, 63, 94, 0);
+  }
+}
+
+.gat-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+.gat-lane-btn {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+
+.gat-lane-btn:active {
+  transform: scale(0.97);
+}
+
+.gat-lane-btn.is-active {
+  border-color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.gat-legend {
+  margin: 0;
+  max-width: 470px;
+  align-self: center;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+@container (max-height: 210px) {
+  .gat-runner__dots {
+    display: none;
+  }
+
+  .gat-runner {
+    padding: 2px 3px;
+    border-radius: 10px;
+  }
+
+  .gat-door {
+    border-radius: 7px;
+  }
+}
+
+@media (max-height: 700px) {
+  .gat {
+    gap: 10px;
+  }
+
+  .gat-legend {
+    display: none;
+  }
+
+  .gat .stats--4 .stat {
+    padding: 6px 9px;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .gat {
+    gap: 8px;
+  }
+
+  .gat-legend {
+    display: none;
+  }
+
+  .gat-bar {
+    min-height: 18px;
+  }
+
+  .gat-track {
+    border-radius: 16px;
+  }
+
+  .gat-lane-btn {
+    min-height: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gat-runner,
+  .gat-lane-col,
+  .gat-lane-btn {
+    transition: none;
+  }
+
+  .gat-pop {
+    animation-duration: 0.48s;
+  }
+
+  .gat-flash.is-good,
+  .gat-flash.is-bad {
+    animation-duration: 0.2s;
+  }
+}

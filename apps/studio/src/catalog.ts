@@ -128,7 +128,11 @@ export type TemplateId =
   | 'board-bingo'
   | 'grid-sort'
   | 'idle-pet'
-  | 'quiz-duo';
+  | 'quiz-duo'
+  | 'arcade-grow'
+  | 'arcade-gates'
+  | 'idle-hatch'
+  | 'kids-math';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -238,6 +242,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'grid-sort': 'casual',
   'idle-pet': 'casual',
   'quiz-duo': 'quiz',
+  'arcade-grow': 'arcade',
+  'arcade-gates': 'arcade',
+  'idle-hatch': 'casual',
+  'kids-math': 'quiz',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -337,6 +345,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'grid-sort': ['分类', '整理', '拖拽', '颜色', '形状', '点数', 'sort'],
   'idle-pet': ['电子宠物', '宠物', '养成', '喂养', '照料', 'pet'],
   'quiz-duo': ['双人', '对战', '答题', '同屏', '同屏对战', '问答', 'duo'],
+  'arcade-grow': ['大鱼吃小鱼', '大鱼', '吃小鱼', '海底', '长大', '连击', 'grow'],
+  'arcade-gates': ['数字门', '跑酷', '车道', '加减乘除', '人群', '越多越好', 'gates'],
+  'idle-hatch': ['开蛋', '孵化', '收集', '图鉴', '放置', '离线', 'hatch'],
+  'kids-math': ['儿童', '数学', '口算', '数一数', '比多少', '加减法', '乘法', 'kids'],
 };
 
 export interface ChoiceSpec {
@@ -3967,6 +3979,145 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ deck: a.deck, rounds: Number(a.rounds) }),
+  },
+  {
+    id: 'arcade-grow',
+    runtime: 'arcade-grow.js',
+    name: '大鱼吃小鱼',
+    badge: '海底竞技',
+    kernel: 'kernel-arcade-grow',
+    summary: '操控一条小鱼在海底追着更小的鱼吃，每吃一条体型就大一圈；碰到更大的鱼会掉一颗心。60 / 90 秒两档时长与三种难度，2 秒内连吃倍率最高 ×3。',
+    features: ['吃鱼变大 · 7 档鱼群 · 2 秒连吃最高 ×3', '轻松 / 标准 / 硬核三档难度 · 3 / 3 / 2 颗心', '鼠标、触屏拖动、方向键（WASD）都能操控'],
+    defName: '大鱼吃小鱼',
+    defTagline: '吃掉更小的鱼长大 · 躲开更大的鱼',
+    defDescription: '移动鼠标、拖动屏幕或按方向键操控小鱼，吃掉比自己小的鱼不断变大；碰到更大的鱼会失去一颗心。三种难度与 60 / 90 秒两档时长，看你能长到多大。',
+    glyph: '鱼',
+    toneA: '#cffafe',
+    toneB: '#0e7490',
+    options: [
+      {
+        key: 'duration',
+        label: '时长',
+        default: '60',
+        choices: [
+          { value: '60', label: '60 秒', note: '60 秒一局' },
+          { value: '90', label: '90 秒', note: '90 秒长局' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '12 条鱼 · 3 颗心 · 不追不逃' },
+          { value: 'normal', label: '标准', note: '15 条鱼 · 3 颗心 · 小鱼会逃' },
+          { value: 'hard', label: '硬核', note: '18 条鱼 · 2 颗心 · 又逃又追' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ duration: a.duration, difficulty: a.difficulty }),
+  },
+  {
+    id: 'arcade-gates',
+    runtime: 'arcade-gates.js',
+    name: '数字门跑酷',
+    badge: '双门跑酷',
+    kernel: 'kernel-arcade-gates',
+    summary: '左右切换车道，穿过写着加减乘除的数字门：+ 与 × 让人群变多，− 与 ÷ 让人群变少，归零就出局。跑完 10 道门冲过终点，看你能攒下多少人。',
+    features: ['10 道随机数字门 · 两道门二选一', '新手 / 进阶 / 大师三档速度 · 1 人 / 10 人两种起点', '← → / A D / 按钮 / 点击赛道都能换道'],
+    defName: '数字门跑酷',
+    defTagline: '加减乘除选对门 · 人群越滚越大',
+    defDescription: '左右切换车道，穿过写着加减乘除的数字门：+ 与 × 让人群变多，− 与 ÷ 让人群变少，归零就出局。三种难度与 1 人 / 10 人两种起点，跑完 10 道门看看能攒下多少人。',
+    glyph: '门',
+    toneA: '#fce7f3',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'stage',
+        label: '难度',
+        default: 'novice',
+        choices: [
+          { value: 'novice', label: '新手', note: '16 格/秒 · 以加减为主' },
+          { value: 'skilled', label: '进阶', note: '20 格/秒 · 出现除法' },
+          { value: 'master', label: '大师', note: '24 格/秒 · 大数乘除' },
+        ],
+      },
+      {
+        key: 'start',
+        label: '起点',
+        default: '1',
+        choices: [
+          { value: '1', label: '1 人', note: '从 1 人开始滚雪球' },
+          { value: '10', label: '10 人', note: '从 10 人起步' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ stage: a.stage, start: a.start }),
+  },
+  {
+    id: 'idle-hatch',
+    runtime: 'idle-hatch.js',
+    name: '开蛋收集',
+    badge: '放置收集',
+    kernel: 'kernel-idle-hatch',
+    summary: '轻敲暖蛋攒满温暖就会破壳，随机孵化出普通、稀有或史诗品质的原创小生物并收入图鉴；每只小生物每秒自动产金币，用来升级孵化器敲得更快、产得更多。进度自动保存并结算离线收益。',
+    features: ['草原 / 海洋 / 星空三座蛋池 · 12 只原创小生物', '普通蛋 / 稀有蛋两档蛋质 · 普通 / 稀有 / 史诗品质', '每秒自动产金币 · 10 级孵化器 · 8 小时离线收益'],
+    defName: '开蛋收集',
+    defTagline: '轻敲暖蛋破壳 · 收集 12 只小生物',
+    defDescription: '轻敲暖蛋攒满温暖就会破壳，随机孵化出普通、稀有或史诗品质的小生物并进入图鉴；每只新生物每秒自动产出金币，用来升级孵化器。进度自动保存并结算离线收益（上限 8 小时）。',
+    glyph: '蛋',
+    toneA: '#fef9c3',
+    toneB: '#ca8a04',
+    options: [
+      {
+        key: 'pool',
+        label: '蛋池',
+        default: 'meadow',
+        choices: [
+          { value: 'meadow', label: '草原蛋', note: '萌芽鹿 / 绵云羊 / 蒲公英兔 / 蜜糖狐' },
+          { value: 'ocean', label: '海洋蛋', note: '泡泡章鱼 / 珍珠贝 / 珊瑚海马 / 灯笼鱼' },
+          { value: 'star', label: '星空蛋', note: '星尘猫 / 月牙猫头鹰 / 流星兔 / 极光龙' },
+        ],
+      },
+      {
+        key: 'rarity',
+        label: '蛋质',
+        default: 'common',
+        choices: [
+          { value: 'common', label: '普通蛋', note: '普通 70% · 稀有 24% · 史诗 6%' },
+          { value: 'rare', label: '稀有蛋', note: '普通 40% · 稀有 40% · 史诗 20%' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pool: a.pool, rarity: a.rarity }),
+  },
+  {
+    id: 'kids-math',
+    runtime: 'kids-math.js',
+    name: '儿童数学',
+    badge: '分龄练习',
+    kernel: 'kernel-kids-math',
+    summary: '按年龄分三档的数学练习：3–4 岁数一数、比多少，5–6 岁 10 以内加减与比多少，7–8 岁 20 以内加减、表内乘法与填空。每题配图示或大字号算式，答完立刻讲解，10 题一张成绩单。',
+    features: ['3–4 / 5–6 / 7–8 岁三档年龄 · 每档 10 题', '数一数图示 · 比多少双组图 · 大字号算式', '答错给讲解 · 连对加分最高 ×2 · 1–4 键作答'],
+    defName: '儿童数学',
+    defTagline: '分龄数学练习 · 10 题一局',
+    defDescription: '为 3–8 岁孩子设计的分龄数学练习：数一数、比多少、加减法与表内乘法，每题都有图示和即时讲解，连对还有加分，答完 10 题给出成绩单。',
+    glyph: '算',
+    toneA: '#ffedd5',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'age',
+        label: '年龄',
+        default: '5',
+        choices: [
+          { value: '3', label: '3–4 岁', note: '数一数 · 比多少（5 以内）' },
+          { value: '5', label: '5–6 岁', note: '10 以内加减 · 比多少' },
+          { value: '7', label: '7–8 岁', note: '20 以内加减 · 表内乘法 · 填空' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ age: a.age }),
   },
 ];
 

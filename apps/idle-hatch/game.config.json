@@ -1,0 +1,20 @@
+{
+  "id": "idle-hatch",
+  "name": "开蛋收集",
+  "tagline": "轻敲暖蛋破壳 · 收集 12 只原创小生物 · 放置产金币",
+  "description": "轻敲暖蛋攒满温暖就会破壳，随机孵化出普通、稀有或史诗品质的小生物并进入图鉴；每只新生物每秒自动产出金币，用来升级孵化器敲得更快、产得更多。三种蛋池、两档蛋质，进度自动保存并结算离线收益（上限 8 小时）。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pool": "meadow",
+    "rarity": "common"
+  }
+}

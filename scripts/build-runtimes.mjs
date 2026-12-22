@@ -110,6 +110,10 @@ const TEMPLATES = [
   { app: 'apps/grid-sort', out: 'apps/studio/public/runtimes/grid-sort.js' },
   { app: 'apps/idle-pet', out: 'apps/studio/public/runtimes/idle-pet.js' },
   { app: 'apps/quiz-duo', out: 'apps/studio/public/runtimes/quiz-duo.js' },
+  { app: 'apps/arcade-grow', out: 'apps/studio/public/runtimes/arcade-grow.js' },
+  { app: 'apps/arcade-gates', out: 'apps/studio/public/runtimes/arcade-gates.js' },
+  { app: 'apps/idle-hatch', out: 'apps/studio/public/runtimes/idle-hatch.js' },
+  { app: 'apps/kids-math', out: 'apps/studio/public/runtimes/kids-math.js' },
 ];
 
 const viteBin = [
