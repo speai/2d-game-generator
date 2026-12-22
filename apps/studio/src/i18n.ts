@@ -110,6 +110,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'word-search': { name: 'Word Search', tagline: 'Trace letters, find eight words', description: 'Find eight words by tracing adjacent letters in straight lines across three decks.' },
   'word-cross': { name: 'Mini Crossword', tagline: 'Read clues, fill crossing words', description: 'Fill a 4x4 mini crossword from clues and letter banks across three decks and two levels.' },
   'quiz-hanzi': { name: 'Hanzi Spot', tagline: 'Spot odd hanzi, build characters', description: 'Spot the odd character or pick the right part across eight rounds in three original decks.' },
+  'board-bingo': { name: 'Bingo', tagline: 'Call numbers, light up a line', description: 'Light called numbers on your card and race your rival to a line across three modes.' },
+  'grid-sort': { name: 'Sort Master', tagline: 'Sort by color, shape or dots', description: 'Drag or tap items into the right bin by color, shape or dots in 60 or 45 seconds.' },
+  'idle-pet': { name: 'Idle Pet', tagline: 'Feed, play, wash, sleep, grow up', description: 'Raise a cat, dog or rabbit: feed, play, clean, sleep, and grow to level five.' },
+  'quiz-duo': { name: 'Quiz Duel', tagline: 'One screen, two players, quiz!', description: 'Two players share a screen, take turns on six or ten questions and earn streak bonuses.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -192,6 +196,9 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   orders: 'Orders',
   shape: 'Silhouette',
   guides: 'Pattern guide',
+  rule: 'Sort rule',
+  pet: 'Pet',
+  rounds: 'Questions',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -398,6 +405,19 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   形近字: 'Look-alikes',
   偏旁组字: 'Radicals',
   综合练习: 'Mixed',
+  极速: 'Speed',
+  满线: 'Double line',
+  按颜色: 'By color',
+  按形状: 'By shape',
+  按点数: 'By dots',
+  小狗: 'Dog',
+  小兔: 'Rabbit',
+  暖屋: 'Cozy',
+  花园: 'Garden',
+  自然常识: 'Nature',
+  科学常识: 'Science',
+  '6 题': '6 questions',
+  '10 题': '10 questions',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

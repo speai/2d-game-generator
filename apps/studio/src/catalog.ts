@@ -124,7 +124,11 @@ export type TemplateId =
   | 'quiz-chain'
   | 'word-search'
   | 'word-cross'
-  | 'quiz-hanzi';
+  | 'quiz-hanzi'
+  | 'board-bingo'
+  | 'grid-sort'
+  | 'idle-pet'
+  | 'quiz-duo';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -230,6 +234,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'word-search': 'quiz',
   'word-cross': 'quiz',
   'quiz-hanzi': 'quiz',
+  'board-bingo': 'board',
+  'grid-sort': 'casual',
+  'idle-pet': 'casual',
+  'quiz-duo': 'quiz',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -325,6 +333,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'word-search': ['找词拼图', '找词', '拼词', '字格', '连选', '词表', 'wordsearch'],
   'word-cross': ['填字游戏', '填字', '交叉词', '线索', '字库', 'crossword'],
   'quiz-hanzi': ['汉字找茬', '汉字', '找茬', '形近字', '偏旁', '组字', 'hanzi'],
+  'board-bingo': ['宾果', 'bingo', '连线', '叫号', '号码', '棋盘'],
+  'grid-sort': ['分类', '整理', '拖拽', '颜色', '形状', '点数', 'sort'],
+  'idle-pet': ['电子宠物', '宠物', '养成', '喂养', '照料', 'pet'],
+  'quiz-duo': ['双人', '对战', '答题', '同屏', '同屏对战', '问答', 'duo'],
 };
 
 export interface ChoiceSpec {
@@ -3816,6 +3828,145 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ deck: a.deck, difficulty: a.difficulty }),
+  },
+  {
+    id: 'board-bingo',
+    runtime: 'board-bingo.js',
+    name: '宾果',
+    badge: '连线棋盘',
+    kernel: 'kernel-board-bingo',
+    summary: '号码逐一点名，在卡片上点亮被叫到的格子，抢先对手连成横、竖或斜线。经典 5×5、极速 4×4、满线 5×5 三种模式，点错只断连击。',
+    features: ['自动叫号 + 同位对手卡竞速', '经典 5×5 / 极速 4×4 / 满线 5×5 三种模式', '点错只清连击 · 连成线加奖励分 · 方向键可玩'],
+    defName: '宾果',
+    defTagline: '叫号划格 · 抢先对手连成一线',
+    defDescription: '号码逐一点名，在卡片上点亮被叫到的格子，抢先对手连成横、竖或斜线。经典 5×5、极速 4×4、满线 5×5 三种模式，点错只断连击。',
+    glyph: '宾',
+    toneA: '#ffe4d1',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'classic',
+        choices: [
+          { value: 'classic', label: '经典', note: '5×5 · 75 颗球 · 先连一线' },
+          { value: 'speed', label: '极速', note: '4×4 · 40 颗球 · 快节奏' },
+          { value: 'full', label: '满线', note: '5×5 · 75 颗球 · 需连两线' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ mode: a.mode }),
+  },
+  {
+    id: 'grid-sort',
+    runtime: 'grid-sort.js',
+    name: '分类大师',
+    badge: '分类速练',
+    kernel: 'kernel-grid-sort',
+    summary: '限时把一件件物品按当前规则投进正确的分类箱：按颜色、按形状或按点数。可点击也可拖拽，答对连击越多单题分越高，放错不扣分只断连击。',
+    features: ['按颜色 / 按形状 / 按点数三套规则', '悠闲 60 秒与疾速 45 秒两档节奏', '点击、拖拽或 1–3 键作答 · 下一件预告'],
+    defName: '分类大师',
+    defTagline: '看规则分物品 · 悠闲 60 秒',
+    defDescription: '限时把一件件物品按当前规则投进正确的分类箱：按颜色、按形状或按点数。可点击也可拖拽，答对连击越多单题分越高，放错不扣分只断连击。',
+    glyph: '类',
+    toneA: '#dbeafe',
+    toneB: '#0369a1',
+    options: [
+      {
+        key: 'rule',
+        label: '规则',
+        default: 'color',
+        choices: [
+          { value: 'color', label: '按颜色', note: '红 / 黄 / 蓝 三个分类箱' },
+          { value: 'shape', label: '按形状', note: '圆形 / 方形 / 三角' },
+          { value: 'dots', label: '按点数', note: '1 点 / 2 点 / 3 点' },
+        ],
+      },
+      {
+        key: 'speed',
+        label: '节奏',
+        default: 'calm',
+        choices: [
+          { value: 'calm', label: '悠闲', note: '60 秒一局' },
+          { value: 'rush', label: '疾速', note: '45 秒一局' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ rule: a.rule, speed: a.speed }),
+  },
+  {
+    id: 'idle-pet',
+    runtime: 'idle-pet.js',
+    name: '电子宠物',
+    badge: '养成内核',
+    kernel: 'kernel-idle-pet',
+    summary: '领养一只小猫、小狗或小兔，喂食、玩耍、清洁、哄睡，四项状态随时间缓慢变化。每次照料积累成长值并升级，从幼崽一路养成「贴心伙伴」。',
+    features: ['小猫 / 小狗 / 小兔 × 暖屋 / 花园双场景', '饱食、心情、清洁、精力四项实时状态条', '睡觉恢复精力 · 五级成长 · 本机最高成长记录'],
+    defName: '电子宠物',
+    defTagline: '喂食玩耍清洁哄睡 · 养成贴心伙伴',
+    defDescription: '领养一只小猫、小狗或小兔，喂食、玩耍、清洁、哄睡，四项状态随时间缓慢变化。每次照料积累成长值并升级，从幼崽一路养成「贴心伙伴」。',
+    glyph: '宠',
+    toneA: '#ffe4ef',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'pet',
+        label: '宠物',
+        default: 'cat',
+        choices: [
+          { value: 'cat', label: '小猫', note: '活泼好奇的橘猫' },
+          { value: 'dog', label: '小狗', note: '忠厚贪睡的小狗' },
+          { value: 'rabbit', label: '小兔', note: '爱干净的小白兔' },
+        ],
+      },
+      {
+        key: 'theme',
+        label: '场景',
+        default: 'cozy',
+        choices: [
+          { value: 'cozy', label: '暖屋', note: '有壁灯和小窝的暖色房间' },
+          { value: 'garden', label: '花园', note: '有栅栏和花草的小院' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pet: a.pet, theme: a.theme }),
+  },
+  {
+    id: 'quiz-duo',
+    runtime: 'quiz-duo.js',
+    name: '同屏对战答题',
+    badge: '双人答题',
+    kernel: 'kernel-quiz-duo',
+    summary: '两位玩家共用一块屏幕轮流作答，从自然、科学或生活常识题库抽题。答对按连击加成计分，答错清空连击，全部答完分高者胜。',
+    features: ['三套原创题库 · 每套 10 题', '6 题短局 / 10 题长局', '同屏轮流作答 · 连击加分 · 平局比答对题数'],
+    defName: '同屏对战答题',
+    defTagline: '同屏轮流答题 · 连击加分 · 双人胜负',
+    defDescription: '两位玩家共用一块屏幕轮流作答，从自然、科学或生活常识题库抽题。答对按连击加成计分，答错清空连击，全部答完分高者胜。',
+    glyph: '双',
+    toneA: '#dcfce7',
+    toneB: '#15803d',
+    options: [
+      {
+        key: 'deck',
+        label: '题库',
+        default: 'nature',
+        choices: [
+          { value: 'nature', label: '自然常识', note: '10 道自然与动植物题' },
+          { value: 'science', label: '科学常识', note: '10 道科学与常识题' },
+          { value: 'life', label: '生活常识', note: '10 道生活与安全题' },
+        ],
+      },
+      {
+        key: 'rounds',
+        label: '题数',
+        default: '6',
+        choices: [
+          { value: '6', label: '6 题', note: '短局 · 每人 3 题' },
+          { value: '10', label: '10 题', note: '长局 · 每人 5 题' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ deck: a.deck, rounds: Number(a.rounds) }),
   },
 ];
 

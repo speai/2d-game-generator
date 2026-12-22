@@ -106,6 +106,10 @@ const TEMPLATES = [
   { app: 'apps/word-search', out: 'apps/studio/public/runtimes/word-search.js' },
   { app: 'apps/word-cross', out: 'apps/studio/public/runtimes/word-cross.js' },
   { app: 'apps/quiz-hanzi', out: 'apps/studio/public/runtimes/quiz-hanzi.js' },
+  { app: 'apps/board-bingo', out: 'apps/studio/public/runtimes/board-bingo.js' },
+  { app: 'apps/grid-sort', out: 'apps/studio/public/runtimes/grid-sort.js' },
+  { app: 'apps/idle-pet', out: 'apps/studio/public/runtimes/idle-pet.js' },
+  { app: 'apps/quiz-duo', out: 'apps/studio/public/runtimes/quiz-duo.js' },
 ];
 
 const viteBin = [

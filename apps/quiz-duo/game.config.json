@@ -1,0 +1,20 @@
+{
+  "id": "quiz-duo",
+  "name": "同屏对战答题",
+  "tagline": "两位玩家轮流答题 · 三套自拟题库 · 6 或 10 题",
+  "description": "自然常识、科学常识、生活常识三套原创题库，6 题或 10 题一局。两位玩家同屏轮流作答，答对得 100 分，连对按连击加成；总分高者获胜，同分先比答对题数。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "deck": "nature",
+    "rounds": 6
+  }
+}

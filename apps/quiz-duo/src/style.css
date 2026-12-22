@@ -1,0 +1,579 @@
+/* 同屏对战答题 — 轮流作答 */
+
+.qdu .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.qdu .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.qdu-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qdu-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2dvh, 10px);
+  min-height: 0;
+  width: 100%;
+  padding-bottom: 2px;
+}
+
+.qdu-card {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 1.3dvh, 11px);
+  padding: clamp(10px, 1.7dvh, 15px) clamp(11px, 3vw, 18px);
+  border-radius: var(--radius-lg, 22px);
+  background:
+    radial-gradient(circle at 88% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 55%),
+    var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--shadow-1), 0 0 0 1px var(--border);
+}
+
+.qdu-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.qdu-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 6px;
+  border-radius: var(--radius-md, 16px);
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  transition: border-color var(--dur-fast, 120ms) ease, background-color var(--dur-fast, 120ms) ease, transform var(--dur-fast, 120ms) var(--ease-out, ease);
+}
+
+.qdu-player--p1.is-active {
+  border-color: #3b82f6;
+  background: color-mix(in srgb, #3b82f6 12%, var(--surface));
+}
+
+.qdu-player--p2.is-active {
+  border-color: #f97316;
+  background: color-mix(in srgb, #f97316 12%, var(--surface));
+}
+
+.qdu-player.is-winner {
+  box-shadow: 0 0 0 2px color-mix(in srgb, #f59e0b 60%, transparent);
+}
+
+.qdu-player__name {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.qdu-player__score {
+  font-size: clamp(20px, 5.8vw, 26px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.qdu-player__streak {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.qdu-vs {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.qdu-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.qdu-tag {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+.qdu-turn {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+}
+
+.qdu-reset {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  min-height: 28px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.qdu-reset:active {
+  transform: scale(0.96);
+}
+
+.qdu-qbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: clamp(6px, 1.2dvh, 10px) 10px;
+  border-radius: var(--radius-md, 16px);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.qdu-qnum {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.qdu-question {
+  margin: 0;
+  font-size: clamp(16px, 4.4vw, 20px);
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--text);
+  text-wrap: balance;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qdu-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qdu-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 7px 8px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--dur-fast, 120ms) var(--ease-out, ease), border-color var(--dur-fast, 120ms) ease, background-color var(--dur-fast, 120ms) ease;
+}
+
+.qdu-opt__key {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.qdu-opt__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.qdu-opt:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.qdu-opt:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.qdu-opt:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+
+.qdu-opt.is-correct {
+  border-color: #16a34a;
+  background: color-mix(in srgb, #22c55e 16%, var(--surface));
+  opacity: 1;
+}
+
+.qdu-opt.is-wrong {
+  border-color: #ef4444;
+  background: color-mix(in srgb, #ef4444 14%, var(--surface));
+  opacity: 1;
+}
+
+.qdu-opt.is-correct .qdu-opt__key {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.qdu-opt.is-wrong .qdu-opt__key {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.qdu-answer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.qdu-feedback {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qdu-feedback.is-good {
+  color: #16a34a;
+}
+
+.qdu-feedback.is-bad {
+  color: #dc2626;
+}
+
+.qdu-next {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  min-height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.qdu-next[hidden] {
+  display: none;
+}
+
+.qdu-next:active {
+  transform: scale(0.96);
+}
+
+.qdu-explain {
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  min-height: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qdu-legend {
+  margin: 0;
+  max-width: 430px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+@media (max-height: 640px) {
+  .qdu-legend {
+    display: none;
+  }
+
+  .qdu-wrap {
+    justify-content: flex-start;
+  }
+
+  .qdu-card {
+    gap: 6px;
+    padding: 8px 11px;
+  }
+
+  .qdu-question {
+    font-size: clamp(15px, 4vw, 18px);
+    min-height: 2.5em;
+  }
+
+  .qdu-opt {
+    min-height: 42px;
+    padding: 6px 7px;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .qdu-wrap {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  .qdu-legend,
+  .qdu-explain {
+    display: none;
+  }
+
+  .qdu-card {
+    width: min(100%, 660px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-areas:
+      'board options'
+      'meta options'
+      'qbox options'
+      'answer answer';
+    align-items: center;
+    gap: 4px 10px;
+    padding: 6px 12px;
+  }
+
+  .qdu-board {
+    grid-area: board;
+    gap: 4px;
+  }
+
+  .qdu-player {
+    padding: 1px 4px;
+    border-radius: 10px;
+  }
+
+  .qdu-player__score {
+    font-size: 17px;
+  }
+
+  .qdu-player__streak {
+    display: none;
+  }
+
+  .qdu-meta {
+    grid-area: meta;
+  }
+
+  .qdu-qbox {
+    grid-area: qbox;
+    padding: 3px 6px;
+    gap: 1px;
+  }
+
+  .qdu-question {
+    font-size: 13px;
+    min-height: 0;
+    line-height: 1.3;
+  }
+
+  .qdu-qnum {
+    font-size: 9px;
+  }
+
+  .qdu-options {
+    grid-area: options;
+    gap: 4px;
+  }
+
+  .qdu-opt {
+    min-height: 36px;
+    padding: 3px 6px;
+    font-size: 11.5px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .qdu-opt__key {
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+  }
+
+  .qdu-answer-row {
+    grid-area: answer;
+    min-height: 24px;
+  }
+
+  .qdu-feedback {
+    font-size: 10.5px;
+  }
+
+  .qdu-next {
+    min-height: 26px;
+    padding: 3px 10px;
+    font-size: 11px;
+  }
+}
+
+/*
+ * 窄横屏（短边手机横放、480×320 等）：通用游戏框架把舞台压到约 250×256，
+ * 两栏题卡在这里放不下，改为单栏紧凑题卡，保证重开按钮、选项互不遮挡。
+ */
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 567px) {
+  .qdu-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .qdu-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 5px 8px;
+  }
+
+  .qdu-board {
+    grid-area: auto;
+    gap: 4px;
+  }
+
+  .qdu-player {
+    gap: 0;
+    padding: 1px 4px;
+    border-radius: 8px;
+    border-width: 1px;
+  }
+
+  .qdu-player__name {
+    font-size: 9px;
+    line-height: 1.2;
+  }
+
+  .qdu-player__score {
+    font-size: 15px;
+  }
+
+  .qdu-vs {
+    font-size: 9px;
+  }
+
+  .qdu-meta {
+    grid-area: auto;
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .qdu-tag,
+  .qdu-turn {
+    font-size: 10px;
+  }
+
+  .qdu-reset {
+    min-height: 22px;
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .qdu-qbox {
+    grid-area: auto;
+    gap: 0;
+    padding: 3px 6px;
+    border-radius: 10px;
+  }
+
+  .qdu-qnum {
+    font-size: 9px;
+  }
+
+  .qdu-question {
+    font-size: 12.5px;
+    line-height: 1.3;
+    min-height: 0;
+  }
+
+  .qdu-options {
+    grid-area: auto;
+    gap: 4px;
+  }
+
+  .qdu-opt {
+    min-height: 30px;
+    padding: 2px 5px;
+    font-size: 11px;
+    line-height: 1.25;
+    border-radius: 8px;
+    gap: 4px;
+  }
+
+  .qdu-opt__key {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    font-size: 8px;
+  }
+
+  .qdu-answer-row {
+    grid-area: auto;
+    gap: 6px;
+    min-height: 22px;
+  }
+
+  .qdu-feedback {
+    font-size: 10px;
+  }
+
+  .qdu-next {
+    min-height: 22px;
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "board-bingo",
+  "name": "宾果",
+  "tagline": "自动叫号点号码 · 抢先对手连成一线",
+  "description": "经典 5×5、极速 4×4 与双线 5×5 三种玩法。自动叫号，在卡片上点亮被叫到的号码；抢在对手自动连线之前连成横、竖或斜线。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "mode": "classic"
+  }
+}

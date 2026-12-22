@@ -1,0 +1,20 @@
+{
+  "name": "@games/grid-sort",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4264 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/drill": "*",
+    "@games/kernel-grid-sort": "*",
+    "@games/ui": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "grid-sort",
+  "name": "分类大师",
+  "tagline": "按颜色形状点数分类 · 限时 60/45 秒",
+  "description": "三种分类规则（按颜色、按形状、按点数）与两档时限。点击或拖动物品，把它放进正确的分类箱；放对连击加分，放错清零连击。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "rule": "color",
+    "speed": "calm"
+  }
+}

@@ -1,0 +1,353 @@
+/* 宾果 — 自动叫号连线 */
+
+.bng .stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.bng .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+}
+
+.bng-status {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-strong);
+  min-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bng-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2dvh, 10px);
+  min-height: 0;
+  width: 100%;
+  padding-bottom: 2px;
+}
+
+.bng-table {
+  width: min(100%, 372px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.1dvh, 10px);
+  padding: clamp(9px, 1.5dvh, 14px) clamp(10px, 2.8vw, 16px);
+  border-radius: var(--radius-lg, 22px);
+  background:
+    radial-gradient(circle at 90% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--shadow-1), 0 0 0 1px var(--border);
+}
+
+.bng-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.bng-tag {
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+.bng-rival {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bng-rival.is-danger {
+  color: #dc2626;
+}
+
+.bng-reset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  min-height: 28px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bng-reset:active {
+  transform: scale(0.96);
+}
+
+.bng-called {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border-radius: var(--radius-md, 16px);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  min-height: 40px;
+}
+
+.bng-called__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.bng-called__num {
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 900;
+  line-height: 1;
+  min-width: 2.2ch;
+  text-align: center;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.bng-called__num.is-fresh {
+  animation: bng-pop 260ms var(--ease-out, ease);
+}
+
+.bng-history {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.bng-chip {
+  flex: 0 0 auto;
+  min-width: 24px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bng-card {
+  --n: 5;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: clamp(4px, 1.2vw, 7px);
+}
+
+.bng-letter {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  line-height: 1.35;
+}
+
+.bng-cell {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border-radius: clamp(8px, 2vw, 14px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(13px, 4.2vw, 20px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--dur-fast, 120ms) var(--ease-out, ease), background-color var(--dur-fast, 120ms) ease, border-color var(--dur-fast, 120ms) ease;
+}
+
+.bng-cell--free {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  cursor: default;
+  font-size: 0.86em;
+}
+
+.bng-cell--marked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  cursor: default;
+}
+
+.bng-cell--called {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  border-color: var(--accent);
+  animation: bng-glow 1.1s ease-in-out infinite;
+}
+
+.bng-cell.is-line {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #f59e0b 55%, transparent);
+}
+
+.bng-cell:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.bng-cell:active:not(.bng-cell--marked):not(.bng-cell--free) {
+  transform: scale(0.94);
+}
+
+.bng-feedback {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  min-height: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bng-feedback.is-good {
+  color: var(--accent-strong);
+}
+
+.bng-feedback.is-bad {
+  color: #dc2626;
+}
+
+.bng-legend {
+  margin: 0;
+  max-width: 420px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+@keyframes bng-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bng-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 44%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bng-cell--called,
+  .bng-called__num.is-fresh {
+    animation: none;
+  }
+}
+
+@media (max-height: 640px) {
+  .bng-legend {
+    display: none;
+  }
+
+  .bng-wrap {
+    justify-content: flex-start;
+  }
+
+  .bng-called {
+    min-height: 34px;
+  }
+
+  .bng-table {
+    gap: 5px;
+    padding: 8px 10px;
+  }
+
+  .bng-cell {
+    border-radius: 10px;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .bng-wrap {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  .bng-legend {
+    display: none;
+  }
+
+  .bng-table {
+    display: grid;
+    grid-template-columns: auto minmax(0, 230px);
+    grid-template-areas:
+      'card head'
+      'card called'
+      'card feedback';
+    align-items: center;
+    gap: 4px 10px;
+    width: auto;
+    max-width: calc(100vw - 16px);
+    padding: 6px 10px;
+  }
+
+  .bng-card {
+    grid-area: card;
+    width: min(44vw, max(120px, calc(100dvh - 196px)));
+  }
+
+  .bng-head {
+    grid-area: head;
+  }
+
+  .bng-called {
+    grid-area: called;
+    min-height: 30px;
+    padding: 2px 8px;
+  }
+
+  .bng-history {
+    display: none;
+  }
+
+  .bng-feedback {
+    grid-area: feedback;
+    white-space: normal;
+    font-size: 10.5px;
+    line-height: 1.3;
+    min-height: 0;
+  }
+
+  .bng-letter {
+    font-size: 9px;
+  }
+}

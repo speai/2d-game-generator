@@ -1,7 +1,7 @@
 // End-to-end check for the open-source game base + Studio generator.
 //
-// Phase A  Studio desktop 1440x900: 91 template cards, category filter, search, share-link encode/restore,
-//          then walk 91 templates through option tweaks → skin → rename → export single-file HTML.
+// Phase A  Studio desktop 1440x900: 95 template cards, category filter, search, share-link encode/restore,
+//          then walk 95 templates through option tweaks → skin → rename → export single-file HTML.
 // Phase B  Every exported HTML is opened offline at 390x844@2x and played (tap / keys / swipe / state checks).
 // Phase C  Studio mobile 390x844: no overflow, 1-column template grid, phone preview fits.
 //
@@ -1245,7 +1245,59 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     skin: 'midnight',
     theme: 'midnight',
     name: '午夜找茬',
-  },];
+  },
+  {
+    id: 'board-bingo',
+    chip: '宾果',
+    defCfg: '"game":{"mode":"classic"}',
+    tweaks: [
+      ['mode', 'speed'],
+    ],
+    cfg: '"game":{"mode":"speed"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱花宾果',
+  },
+  {
+    id: 'grid-sort',
+    chip: '分类大师',
+    defCfg: '"game":{"rule":"color","speed":"calm"}',
+    tweaks: [
+      ['rule', 'shape'],
+      ['speed', 'rush'],
+    ],
+    cfg: '"game":{"rule":"shape","speed":"rush"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷分类',
+  },
+  {
+    id: 'idle-pet',
+    chip: '电子宠物',
+    defCfg: '"game":{"pet":"cat","theme":"cozy"}',
+    tweaks: [
+      ['pet', 'dog'],
+      ['theme', 'garden'],
+    ],
+    cfg: '"game":{"pet":"dog","theme":"garden"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '炉火萌宠',
+  },
+  {
+    id: 'quiz-duo',
+    chip: '同屏对战答题',
+    defCfg: '"game":{"deck":"nature","rounds":6}',
+    tweaks: [
+      ['deck', 'science'],
+      ['rounds', '10'],
+    ],
+    cfg: '"game":{"deck":"science","rounds":10}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜对战',
+  },
+];
 
 async function main() {
   // wait for preview server
@@ -1400,12 +1452,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi'];
-  check('91 template cards online', init.tplCards === 91, String(init.tplCards));
-  check('template ids include all 91', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo'];
+  check('95 template cards online', init.tplCards === 95, String(init.tplCards));
+  check('template ids include all 95', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('89 generic art tiles with glyphs', init.genericArt === 89 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字', JSON.stringify(init.glyphs));
+  check('93 generic art tiles with glyphs', init.genericArt === 93 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1472,7 +1524,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 30, board: 6, quiz: 10, casual: 19, all: 91 };
+  const CAT_WANT = { merge: 3, arcade: 23, puzzle: 30, board: 7, quiz: 11, casual: 21, all: 95 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1483,7 +1535,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (3/23/30/6/10/19/91)', catsOk);
+  check('picker: each category filters to the right templates (3/23/30/7/11/21/95)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1504,7 +1556,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 91 cards', (await countCards()) === 91);
+  check('picker: clearing search restores 95 cards', (await countCards()) === 95);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1641,7 +1693,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 91,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 95,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -7656,7 +7708,7 @@ async function main() {
       const tiles = [...document.querySelectorAll('#board .gt-tile')];
       const atEl = document.querySelector('#board .gt-tile[data-r="${first.at[0]}"][data-c="${first.at[1]}"]');
       return {
-        status: s?.dataset.status, score: Number(s?.dataset.score ?? '0'), moves: s?.dataset.moves, movesLeft: s?.dataset.movesLeft,
+        status: s?.dataset.status, won: s?.dataset.won, score: Number(s?.dataset.score ?? '0'), moves: s?.dataset.moves, movesLeft: s?.dataset.movesLeft,
         lastEvent: s?.dataset.lastEvent, lastPoints: Number(s?.dataset.lastPoints ?? '0'), lastCells: s?.dataset.lastCells,
         lastTier: Number(s?.dataset.lastTier ?? '0'), lastMergedTier: Number(s?.dataset.lastMergedTier ?? '0'),
         lastCount: Number(s?.dataset.lastCount ?? '0'), bestTier: Number(s?.dataset.bestTier ?? '1'),
@@ -9507,6 +9559,438 @@ async function main() {
     console.log('  quiz-hanzi restart:', JSON.stringify({ status: again.status, best: again.bestHud, kind: again.roundKind }));
     check('quiz-hanzi: modal restart begins a fresh eight-round run and keeps best score', again.modalOpen === '0' && again.status === 'playing' && again.deck === 'mixed' && again.difficulty === 'hard' && again.roundIndex === '0' && again.total === '8' && again.roundKind === 'spot' && again.score === '0' && again.scoreHud === '0' && again.bestHud === '505' && again.streak === '0' && again.bestStreak === '0' && again.correct === '0' && again.misses === '0' && again.hints === '0' && again.excluded === '' && again.lastEvent === '' && again.lastPicked === '' && again.lastCorrect === '' && again.lastAnswer === '' && again.lastPoints === '0' && again.progressHud === '1/8' && again.roundCountHud === '第 1/8 轮' && again.kindTag === '综合练习 · 挑战' && again.spotHidden === false && again.buildHidden === true && again.cells.length === 25 && again.cells.filter((c) => c.text === again.odd).length === 1 && again.cells[Number(again.answerIndex)]?.text === again.odd && again.base !== again.odd && again.statusText === '找出字阵中与众不同的那个字' && again.feedback === '仔细看清每一笔，找出不一样的那个字' && again.hintDisabled === false, JSON.stringify(again));
   }
+// ---------- 90. board-bingo ----------
+  {
+    const f = exp['board-bingo'];
+    // Fast-forward the game clock: each 250ms tick now reports a capped 1000ms delta, so a call lands every two ticks.
+    const accel = await send('Page.addScriptToEvaluateOnNewDocument', {
+      source: `(() => { const real = performance.now.bind(performance); const t0 = real(); performance.now = () => (real() - t0) * 25; })();`,
+    });
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'board-bingo');
+    await evaluate(`window.__bngSnap = () => {
+      const d = document.querySelector('#stage').dataset;
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      const cells = [...document.querySelectorAll('#card .bng-cell')].map((el) => ({ idx: Number(el.dataset.index), value: Number(el.dataset.value), kind: el.dataset.kind, text: el.textContent }));
+      return {
+        status: d.status, mode: d.mode, size: d.size, calls: d.calls,
+        called: d.called ? d.called.split(',').filter(Boolean).map(Number) : [],
+        markedCount: d.markedCount, lines: d.lines, linesToWin: d.linesToWin, rivalLines: d.rivalLines,
+        score: d.score, streak: d.streak, bestStreak: d.bestStreak, daubs: d.daubs, misses: d.misses,
+        lastEvent: d.lastEvent, lastNumber: d.lastNumber, lastCell: d.lastCell, lastPoints: d.lastPoints, lastLineBonus: d.lastLineBonus,
+        endedReason: d.endedReason, modalOpen: d.modalOpen,
+        callsHud: text('#calls'), linesHud: text('#lines'), scoreHud: text('#score'), bestHud: text('#best'),
+        statusText: text('#status'), modeTag: text('#mode-tag'), rivalTag: text('#rival-tag'), calledNumber: text('#called-number'),
+        history: [...document.querySelectorAll('#history .bng-chip')].map((el) => Number(el.textContent)),
+        cells, feedback: text('#feedback'),
+        modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'),
+        modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+      };
+    }; true`);
+    const bng = () => evalJson('window.__bngSnap()');
+    const b = await bng();
+    const cardVals = b.cells.map((c) => c.value);
+    console.log('  board-bingo boot:', JSON.stringify({ status: b.status, mode: b.mode, size: b.size, calls: b.calls, cells: b.cells.length, linesHud: b.linesHud, modeTag: b.modeTag }));
+    check('board-bingo: speed 4x4 card (16 unique 1..40 cells, no free cell)', b.status === 'playing' && b.mode === 'speed' && b.size === '4' && b.linesToWin === '1' && b.cells.length === 16 && cardVals.every((v) => v >= 1 && v <= 40) && new Set(cardVals).size === 16 && b.cells.every((c) => ['idle', 'called'].includes(c.kind)) && b.cells.every((c, i) => c.idx === i), JSON.stringify({ mode: b.mode, size: b.size, n: b.cells.length }));
+    check('board-bingo: HUD starts at 0/1 lines, 0 score and speed tag', b.linesHud === '0/1' && b.scoreHud === '0' && b.bestHud === '0' && b.score === '0' && b.daubs === '0' && b.misses === '0' && b.streak === '0' && b.modeTag === '极速 4×4' && b.rivalLines === '0' && b.rivalTag === '对手连线 0/1' && b.modalOpen === '0', JSON.stringify({ linesHud: b.linesHud, scoreHud: b.scoreHud, bestHud: b.bestHud, modeTag: b.modeTag, rivalTag: b.rivalTag }));
+
+    await waitFor(`Number(document.querySelector('#stage').dataset.calls) >= 1`, 5000, 'board-bingo first call');
+    const c1 = await bng();
+    const wantHistory = c1.called.slice(-5).reverse();
+    console.log('  board-bingo first call:', JSON.stringify({ calls: c1.calls, lastNumber: c1.lastNumber, history: c1.history }));
+    check('board-bingo: the first automatic call updates the called list, history, big number and prompt', c1.lastEvent === 'call' && c1.callsHud === c1.calls && Number(c1.calls) >= 1 && c1.called.length === Number(c1.calls) && Number(c1.lastNumber) === c1.called[c1.called.length - 1] && c1.calledNumber === String(c1.lastNumber) && JSON.stringify(c1.history) === JSON.stringify(wantHistory) && c1.statusText === `叫号 ${c1.lastNumber}！在卡片上点亮它` && c1.feedback === `新号码 ${c1.lastNumber} · 找到它并点亮` && c1.cells.every((c) => c.kind !== 'called' || c1.called.includes(c.value)) && c1.cells.filter((c) => c1.called.includes(c.value)).length === c1.cells.filter((c) => c.kind === 'called').length, JSON.stringify({ lastNumber: c1.lastNumber, called: c1.called, history: c1.history, statusText: c1.statusText }));
+    await shoot('b6-board-bingo-01.png');
+
+    const m1 = await evalJson(`(() => {
+      const el = document.querySelector('#card .bng-cell[data-kind="idle"]');
+      const idx = Number(el.dataset.index), value = Number(el.dataset.value);
+      el.click();
+      const s = window.__bngSnap();
+      s.clicked = { idx, value };
+      return s;
+    })()`);
+    console.log('  board-bingo miss:', JSON.stringify({ clicked: m1.clicked, misses: m1.misses, lastEvent: m1.lastEvent, score: m1.score }));
+    check('board-bingo: tapping a number that was not called counts a miss and breaks the streak', m1.lastEvent === 'miss' && m1.misses === '1' && m1.daubs === '0' && m1.score === '0' && m1.scoreHud === '0' && m1.streak === '0' && m1.lastCell === String(m1.clicked.idx) && m1.lastNumber === String(m1.clicked.value) && m1.markedCount === '0' && m1.statusText === '这个号码还没叫到，再找找' && m1.feedback === `✗ ${m1.clicked.value} 还没叫到 · 连击已清零` && m1.cells[m1.clicked.idx].kind === 'idle', JSON.stringify({ clicked: m1.clicked, lastEvent: m1.lastEvent, misses: m1.misses, feedback: m1.feedback }));
+
+    await waitFor(`document.querySelectorAll('#card .bng-cell[data-kind="called"]').length > 0`, 6000, 'board-bingo called cell');
+    const d1 = await evalJson(`(() => {
+      const el = document.querySelector('#card .bng-cell[data-kind="called"]');
+      const idx = Number(el.dataset.index), value = Number(el.dataset.value);
+      el.click();
+      el.click();
+      const s = window.__bngSnap();
+      s.clicked = { idx, value };
+      return s;
+    })()`);
+    console.log('  board-bingo daub:', JSON.stringify({ clicked: d1.clicked, score: d1.score, streak: d1.streak, daubs: d1.daubs, misses: d1.misses }));
+    check('board-bingo: daubing a called number marks it, scores 10 and ignores a duplicate tap', d1.lastEvent === 'daub' && d1.daubs === '1' && d1.misses === '1' && d1.streak === '1' && d1.score === '10' && d1.scoreHud === '10' && d1.lastPoints === '10' && d1.lastLineBonus === '0' && d1.lastCell === String(d1.clicked.idx) && d1.lastNumber === String(d1.clicked.value) && d1.markedCount === '1' && d1.statusText === `点亮 ${d1.clicked.value} · +10 分` && d1.feedback === `✓ 点亮 ${d1.clicked.value} · +10 分` && d1.cells[d1.clicked.idx].kind === 'marked' && d1.cells.filter((c) => c.kind === 'marked').length === 1, JSON.stringify({ clicked: d1.clicked, score: d1.score, daubs: d1.daubs, streak: d1.streak, lastEvent: d1.lastEvent }));
+    await shoot('b6-board-bingo-02-progress.png');
+
+    const r1 = await evalJson(`(() => { document.querySelector('#btn-reset').click(); return window.__bngSnap(); })()`);
+    check('board-bingo: reset restores the same card and clears calls, score and misses', r1.status === 'playing' && r1.lastEvent === 'reset' && r1.calls === '0' && r1.called.length === 0 && r1.callsHud === '0' && r1.score === '0' && r1.daubs === '0' && r1.misses === '0' && r1.streak === '0' && r1.markedCount === '0' && r1.linesHud === '0/1' && r1.calledNumber === '—' && r1.history.length === 0 && r1.cells.every((c) => c.kind === 'idle') && JSON.stringify(r1.cells.map((c) => c.value)) === JSON.stringify(cardVals) && r1.statusText === '已重开本局' && r1.feedback === '已重开本局' && r1.modalOpen === '0', JSON.stringify({ status: r1.status, calls: r1.calls, lastEvent: r1.lastEvent, score: r1.score }));
+    const nav = await evalJson(`(() => {
+      const cells = [...document.querySelectorAll('#card .bng-cell')];
+      cells[0].focus();
+      const f0 = document.activeElement === cells[0];
+      const idx = () => Number(document.activeElement?.dataset?.index ?? -1);
+      const steps = [];
+      for (const k of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+        steps.push(idx());
+      }
+      return { f0, steps };
+    })()`);
+    check('board-bingo: arrow keys move focus between card cells', nav.f0 === true && JSON.stringify(nav.steps) === JSON.stringify([1, 5, 4, 0]), JSON.stringify(nav));
+    const kb = await evalJson(`(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true, cancelable: true })); return window.__bngSnap(); })()`);
+    check('board-bingo: R starts a fresh round with an empty card and zeroed HUD', kb.status === 'playing' && kb.lastEvent === '' && kb.calls === '0' && kb.score === '0' && kb.daubs === '0' && kb.misses === '0' && kb.cells.every((c) => c.kind === 'idle') && kb.linesHud === '0/1' && kb.statusText === '听清叫号，点亮号码抢先连线' && kb.feedback === '读一读上方号码，在卡片上找到并点亮它' && kb.modalOpen === '0', JSON.stringify({ status: kb.status, calls: kb.calls, statusText: kb.statusText }));
+
+    await evaluate(`(() => { window.__bngAuto = setInterval(() => { const el = document.querySelector('#card .bng-cell[data-kind="called"]'); if (el) el.click(); }, 20); return true; })()`);
+    let win = null;
+    let attempts = 0;
+    for (let i = 0; i < 6; i++) {
+      attempts += 1;
+      await waitFor(`['won','lost'].includes(document.querySelector('#stage').dataset.status)`, 26000, `board-bingo round ${attempts}`);
+      const s = await bng();
+      if (s.status === 'won') { win = s; break; }
+      await click('#modal-restart');
+      await sleep(60);
+    }
+    check('board-bingo: daubing called numbers reaches a win within six rounds', Boolean(win), `attempts=${attempts}`);
+    if (win) {
+      console.log('  board-bingo win:', JSON.stringify({ score: win.score, calls: win.calls, daubs: win.daubs, misses: win.misses, streak: win.bestStreak, attempts }));
+      check('board-bingo: win opens the BINGO modal with line bonus, status text and new record', win.endedReason === 'line' && win.lines === '1' && win.linesHud === '1/1' && win.modalOpen === '1' && win.modalEyebrow === 'BINGO!' && win.modalTitle === '宾果！连成一线' && win.modalScore === win.score && win.modalBest === win.score && win.bestHud === win.score && win.statusText === `宾果！你抢先连成 一线 · 得分 ${win.score}` && win.modalText.startsWith('极速 4×4 · 叫号 ') && win.modalText.includes(`· 叫号 ${win.calls} 次`) && win.modalText.includes(`点亮 ${win.daubs} 格`) && win.modalText.includes(`最高连击 ×${win.bestStreak}`) && win.modalText.includes(`失误 ${win.misses} 次`) && win.modalText.endsWith('· 新纪录！'), JSON.stringify({ title: win.modalTitle, text: win.modalText, score: win.score, best: win.modalBest }));
+      const bngKeys = await evalJson(`Object.keys(localStorage)`);
+      check('board-bingo: best score saved under the speed mode slot', bngKeys.some((k) => k.includes('board-bingo:best:speed')), JSON.stringify(bngKeys));
+      await shoot('b6-board-bingo-03-over.png');
+      const again = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__bngSnap(); })()`);
+      check('board-bingo: modal restart deals a fresh card, zeroes the round and keeps the best score', again.modalOpen === '0' && again.status === 'playing' && again.calls === '0' && again.score === '0' && again.daubs === '0' && again.misses === '0' && again.lastEvent === '' && again.linesHud === '0/1' && again.bestHud === win.score && again.cells.every((c) => c.kind === 'idle') && again.statusText === '听清叫号，点亮号码抢先连线', JSON.stringify({ status: again.status, score: again.score, bestHud: again.bestHud }));
+    }
+    await evaluate(`(() => { clearInterval(window.__bngAuto); return true; })()`);
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: accel.result.identifier });
+  }
+
+  // ---------- 91. grid-sort ----------
+  {
+    const f = exp['grid-sort'];
+    const accel = await send('Page.addScriptToEvaluateOnNewDocument', {
+      source: `(() => { const real = performance.now.bind(performance); const t0 = real(); performance.now = () => (real() - t0) * 25; })();`,
+    });
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'grid-sort');
+    await evaluate(`window.__gstSnap = () => {
+      const d = document.querySelector('#stage').dataset;
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      const bins = [...document.querySelectorAll('#bins .gst-bin')].map((el) => ({ bin: el.dataset.bin, label: el.dataset.label, text: el.querySelector('.gst-bin__label')?.textContent ?? '', aria: el.getAttribute('aria-label') ?? '' }));
+      return {
+        status: d.status, rule: d.rule, speed: d.speed, totalMs: d.totalMs, elapsedMs: d.elapsedMs, remainingMs: d.remainingMs,
+        itemIndex: d.itemIndex, itemShape: d.itemShape, itemColor: d.itemColor, itemDots: d.itemDots, answer: d.answer, nextAnswer: d.nextAnswer,
+        score: d.score, streak: d.streak, bestStreak: d.bestStreak, correct: d.correct, wrong: d.wrong,
+        lastEvent: d.lastEvent, lastPoints: d.lastPoints, lastBin: d.lastBin, lastCorrect: d.lastCorrect, lastAnswer: d.lastAnswer,
+        endedReason: d.endedReason, modalOpen: d.modalOpen,
+        timeHud: text('#time'), scoreHud: text('#score'), streakHud: text('#streak'), bestHud: text('#best'),
+        statusText: text('#status'), ruleTag: text('#rule-tag'), nextTag: text('#next-tag'), ruleName: text('#rule-name'), ruleHint: text('#rule-hint'), feedback: text('#feedback'),
+        bins, itemAria: document.querySelector('#item')?.getAttribute('aria-label') ?? '', itemSvg: Boolean(document.querySelector('#item svg')), nextSvg: Boolean(document.querySelector('#next-item svg')),
+        modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+      };
+    }; true`);
+    const gst = () => evalJson('window.__gstSnap()');
+    const COLOR = ['红色', '黄色', '蓝色'];
+    const SHAPE = ['圆形', '方形', '三角'];
+    const descOf = (s) => `${COLOR[Number(s.itemColor)]}${SHAPE[Number(s.itemShape)]} · ${s.itemDots} 点`;
+    await waitFor(`Number(window.__gstSnap().elapsedMs) >= 1000`, 4000, 'grid-sort first tick');
+    const b = await gst();
+    console.log('  grid-sort boot:', JSON.stringify({ status: b.status, rule: b.rule, speed: b.speed, elapsed: b.elapsedMs, remaining: b.remainingMs, item: [b.itemShape, b.itemColor, b.itemDots], answer: b.answer, nextAnswer: b.nextAnswer, ruleTag: b.ruleTag }));
+    const bElapsed = Number(b.elapsedMs);
+    const bRemaining = Number(b.remainingMs);
+    check('grid-sort: shape/rush boots with a 45s clock, three shape bins and a first item', b.status === 'playing' && b.rule === 'shape' && b.speed === 'rush' && b.totalMs === '45000' && bElapsed >= 1000 && bElapsed < 20000 && bElapsed + bRemaining === 45000 && b.timeHud === String(Math.ceil(bRemaining / 1000)) && b.itemIndex === '0' && ['0', '1', '2'].includes(b.itemShape) && ['0', '1', '2'].includes(b.itemColor) && ['1', '2', '3'].includes(b.itemDots) && b.answer === b.itemShape && ['0', '1', '2'].includes(b.nextAnswer) && b.score === '0' && b.correct === '0' && b.wrong === '0' && b.streak === '0' && b.bestStreak === '0', JSON.stringify({ elapsed: bElapsed, remaining: bRemaining, answer: b.answer, nextAnswer: b.nextAnswer, item: [b.itemShape, b.itemColor, b.itemDots] }));
+    check('grid-sort: HUD, rule card, bins and previews match 按形状 · 疾速 45 秒', b.scoreHud === '0' && b.streakHud === '0' && b.bestHud === '0' && b.ruleTag === '按形状 · 疾速 45 秒' && b.ruleName === '按形状' && b.ruleHint === '圆形 / 方形 / 三角' && b.statusText === '看规则，把当前物品投进正确的分类箱' && b.feedback === '点一下正确分类箱；也可以把物品拖到箱子上' && b.bins.length === 3 && JSON.stringify(b.bins.map((x) => x.label)) === JSON.stringify(SHAPE) && JSON.stringify(b.bins.map((x) => x.text)) === JSON.stringify(SHAPE) && JSON.stringify(b.bins.map((x) => x.bin)) === JSON.stringify(['0', '1', '2']) && b.bins.every((x) => x.aria.startsWith('分类箱 ')) && b.itemSvg && b.nextSvg && b.itemAria === `当前物品：${descOf(b)}` && b.nextTag.startsWith('下一件：') && b.nextTag !== '下一件：—' && b.modalOpen === '0', JSON.stringify({ ruleTag: b.ruleTag, bins: b.bins.map((x) => x.label), itemAria: b.itemAria, nextTag: b.nextTag }));
+    await shoot('b6-grid-sort-01.png');
+    const t0 = await gst();
+    await waitFor(`Number(window.__gstSnap().elapsedMs) >= ${Number(t0.elapsedMs) + 2000}`, 3000, 'grid-sort clock advances while idle');
+    const t1 = await gst();
+    check('grid-sort: the countdown ticks down by itself without any input', Number(t1.elapsedMs) > Number(t0.elapsedMs) && Number(t1.remainingMs) < Number(t0.remainingMs) && Number(t1.elapsedMs) + Number(t1.remainingMs) === 45000 && t1.timeHud === String(Math.ceil(Number(t1.remainingMs) / 1000)) && t1.timeHud !== t0.timeHud && t1.score === '0' && t1.itemIndex === '0' && t1.lastEvent === t0.lastEvent, JSON.stringify({ before: { elapsed: t0.elapsedMs, remaining: t0.remainingMs, timeHud: t0.timeHud }, after: { elapsed: t1.elapsedMs, remaining: t1.remainingMs, timeHud: t1.timeHud } }));
+
+    const pre0 = await gst();
+    const ans0 = Number(pre0.answer);
+    await key(String(ans0 + 1));
+    const c1 = await gst();
+    console.log('  grid-sort key correct:', JSON.stringify({ ans0, score: c1.score, streak: c1.streak, itemIndex: c1.itemIndex, nextShape: c1.itemShape, feedback: c1.feedback }));
+    check('grid-sort: pressing the matching number key sorts the item, scores 10 and advances to the previewed next item', c1.lastEvent === 'sort-correct' && c1.correct === '1' && c1.wrong === '0' && c1.score === '10' && c1.scoreHud === '10' && c1.streak === '1' && c1.streakHud === '1' && c1.bestStreak === '1' && c1.lastPoints === '10' && c1.lastBin === String(ans0) && c1.lastCorrect === '1' && c1.lastAnswer === String(ans0) && c1.itemIndex === '1' && c1.itemShape === pre0.nextAnswer && c1.answer === c1.itemShape && c1.statusText === '分对了！+10 分' && c1.feedback === `✓ ${descOf(pre0)} → ${SHAPE[ans0]} · +10 分` && c1.itemAria === `当前物品：${descOf(c1)}`, JSON.stringify({ ans0, score: c1.score, streak: c1.streak, itemIndex: c1.itemIndex, nextShape: c1.itemShape, feedback: c1.feedback }));
+
+    const pre1 = await gst();
+    const wrongBin = (Number(pre1.answer) + 1) % 3;
+    await click(`#bins .gst-bin[data-bin="${wrongBin}"]`);
+    const w1 = await gst();
+    console.log('  grid-sort wrong bin:', JSON.stringify({ wrongBin, wrong: w1.wrong, streak: w1.streak, score: w1.score, itemIndex: w1.itemIndex }));
+    check('grid-sort: a wrong bin keeps the current item, resets the streak and counts a mistake', w1.lastEvent === 'sort-wrong' && w1.wrong === '1' && w1.correct === '1' && w1.score === '10' && w1.scoreHud === '10' && w1.streak === '0' && w1.streakHud === '0' && w1.itemIndex === '1' && w1.itemShape === pre1.itemShape && w1.itemColor === pre1.itemColor && w1.itemDots === pre1.itemDots && w1.answer === pre1.answer && w1.lastBin === String(wrongBin) && w1.lastCorrect === '0' && w1.lastAnswer === pre1.answer && w1.statusText === '放错箱了，再想想「按形状」' && w1.feedback === `✗ ${descOf(pre1)} 不属于「${SHAPE[wrongBin]}」 · 再试一次`, JSON.stringify({ wrongBin, wrong: w1.wrong, streak: w1.streak, score: w1.score, itemIndex: w1.itemIndex, feedback: w1.feedback }));
+    await shoot('b6-grid-sort-02-wrong.png');
+
+    const pre2 = await gst();
+    const dragRes = await evalJson(`(() => {
+      const itemEl = document.querySelector('#item');
+      const binEl = document.querySelector('#bins .gst-bin[data-bin="${pre2.answer}"]');
+      const ir = itemEl.getBoundingClientRect();
+      const br = binEl.getBoundingClientRect();
+      const sx = ir.left + ir.width / 2, sy = ir.top + ir.height / 2;
+      const tx = br.left + br.width / 2, ty = br.top + br.height / 2;
+      const fire = (target, type, x, y) => target.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'mouse', isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+      fire(itemEl, 'pointerdown', sx, sy);
+      fire(window, 'pointermove', sx + 14, sy + 10);
+      fire(window, 'pointermove', tx, ty);
+      const dragging = itemEl.classList.contains('is-dragging');
+      const hover = binEl.classList.contains('is-hover');
+      const movedStyle = itemEl.style.transform;
+      const pe = itemEl.style.pointerEvents;
+      fire(window, 'pointerup', tx, ty);
+      const s = window.__gstSnap();
+      s.drag = { dragging, hover, movedStyle, pe, restingTransform: itemEl.style.transform, restingPe: itemEl.style.pointerEvents, restingClass: itemEl.className };
+      return s;
+    })()`);
+    console.log('  grid-sort drag correct:', JSON.stringify({ answer: pre2.answer, score: dragRes.score, streak: dragRes.streak, itemIndex: dragRes.itemIndex, drag: { dragging: dragRes.drag.dragging, hover: dragRes.drag.hover } }));
+    check('grid-sort: dragging the item onto the matching bin highlights it and scores', dragRes.drag.dragging === true && dragRes.drag.hover === true && dragRes.drag.movedStyle.length > 0 && dragRes.drag.pe === 'none' && dragRes.drag.restingTransform === '' && dragRes.drag.restingPe === '' && !dragRes.drag.restingClass.includes('is-dragging') && dragRes.lastEvent === 'sort-correct' && dragRes.correct === '2' && dragRes.wrong === '1' && dragRes.score === '20' && dragRes.streak === '1' && dragRes.bestStreak === '1' && dragRes.lastPoints === '10' && dragRes.lastBin === pre2.answer && dragRes.lastCorrect === '1' && dragRes.itemIndex === '2' && dragRes.itemShape === pre2.nextAnswer && dragRes.statusText === '分对了！+10 分' && dragRes.feedback === `✓ ${descOf(pre2)} → ${SHAPE[Number(pre2.answer)]} · +10 分`, JSON.stringify({ lastEvent: dragRes.lastEvent, score: dragRes.score, drag: dragRes.drag, feedback: dragRes.feedback }));
+
+    const r1 = await evalJson(`(() => { document.querySelector('#btn-reset').click(); return window.__gstSnap(); })()`);
+    check('grid-sort: reset restores the same queue, resets the 45s clock and clears the score', r1.status === 'playing' && r1.lastEvent === 'reset' && r1.score === '0' && r1.correct === '0' && r1.wrong === '0' && r1.streak === '0' && r1.bestStreak === '0' && r1.itemIndex === '0' && r1.itemShape === b.itemShape && r1.itemColor === b.itemColor && r1.itemDots === b.itemDots && r1.answer === b.answer && r1.nextAnswer === b.nextAnswer && r1.elapsedMs === '0' && r1.remainingMs === '45000' && r1.timeHud === '45' && r1.scoreHud === '0' && r1.statusText === '已重开本局' && r1.feedback === '已重开本局' && r1.modalOpen === '0', JSON.stringify({ score: r1.score, elapsed: r1.elapsedMs, remaining: r1.remainingMs, lastEvent: r1.lastEvent }));
+
+    const s2 = await gst();
+    await key(String(Number(s2.answer) + 1));
+    const s3 = await gst();
+    await key(String(Number(s3.answer) + 1));
+    const s4 = await gst();
+    check('grid-sort: two key sorts in a row score 10 + 11 with the streak multiplier', s4.status === 'playing' && s4.score === '21' && s4.scoreHud === '21' && s4.streak === '2' && s4.streakHud === '2' && s4.bestStreak === '2' && s4.correct === '2' && s4.wrong === '0' && s4.lastPoints === '11' && s4.itemIndex === '2' && s4.statusText === '分对了！+11 分 · 连击 ×2', JSON.stringify({ score: s4.score, streak: s4.streak, statusText: s4.statusText }));
+
+    await waitFor(`document.querySelector('#stage').dataset.status === 'done'`, 24000, 'grid-sort timeout');
+    const over = await gst();
+    console.log('  grid-sort over:', JSON.stringify({ score: over.score, elapsed: over.elapsedMs, modalTitle: over.modalTitle, modalText: over.modalText }));
+    check('grid-sort: the 45s clock runs out, opens TIME UP with a new record and marks the time as low', over.status === 'done' && over.endedReason === 'time' && over.lastEvent === 'timeout' && over.elapsedMs === '45000' && over.remainingMs === '0' && over.timeHud === '0' && over.score === '21' && over.scoreHud === '21' && over.bestHud === '21' && over.correct === '2' && over.bestStreak === '2' && over.modalOpen === '1' && over.modalEyebrow === 'TIME UP' && over.modalTitle === '时间到！' && over.modalScore === '21' && over.modalBest === '21' && over.modalText === '按形状 · 疾速 45 秒 · 分对 2 件 · 最多连击 ×2 · 失误 0 次 · 新纪录！' && over.statusText === '时间到！本局分对 2 件 · 得分 21' && over.feedback === '时间到 · 分对 2 件', JSON.stringify({ score: over.score, modalText: over.modalText, modalOpen: over.modalOpen }));
+    const gstKeys = await evalJson(`Object.keys(localStorage)`);
+    check('grid-sort: best score saved under shape/rush', gstKeys.some((k) => k.includes('grid-sort:best:shape:rush')), JSON.stringify(gstKeys));
+    await shoot('b6-grid-sort-03-over.png');
+
+    const again = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__gstSnap(); })()`);
+    check('grid-sort: modal restart buys a fresh 45s round, zeroes the score and keeps the best', again.modalOpen === '0' && again.status === 'playing' && again.lastEvent === '' && again.elapsedMs === '0' && again.remainingMs === '45000' && again.timeHud === '45' && again.score === '0' && again.correct === '0' && again.wrong === '0' && again.streak === '0' && again.bestStreak === '0' && again.itemIndex === '0' && again.bestHud === '21' && again.bins.length === 3 && again.itemSvg && again.statusText === '看规则，把当前物品投进正确的分类箱' && again.feedback === '点一下正确分类箱；也可以把物品拖到箱子上', JSON.stringify({ status: again.status, elapsed: again.elapsedMs, remaining: again.remainingMs, bestHud: again.bestHud }));
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: accel.result.identifier });
+  }
+
+  // ---------- 92. idle-pet ----------
+  {
+    const f = exp['idle-pet'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'idle-pet');
+    await evaluate(`window.__petSnap = () => {
+      const d = document.querySelector('#stage').dataset;
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      const meter = (k) => ({ val: text('#val-' + k), fill: document.querySelector('#fill-' + k)?.style.width ?? '', now: document.querySelector('#bar-' + k)?.getAttribute('aria-valuenow') ?? '', low: document.querySelector('#bar-' + k)?.classList.contains('is-low') ?? false });
+      return {
+        status: d.status, pet: d.pet, theme: d.theme, sleeping: d.sleeping, satiety: d.satiety, mood: d.mood, hygiene: d.hygiene, energy: d.energy,
+        xp: d.xp, level: d.level, careCount: d.careCount, elapsedMs: d.elapsedMs, endedReason: d.endedReason, lastEvent: d.lastEvent, lastGain: d.lastGain, lastLevelUp: d.lastLevelUp, lastRefuse: d.lastRefuse, petMood: d.petMood, modalOpen: d.modalOpen,
+        levelHud: text('#level'), xpHud: text('#xp'), careHud: text('#care'), bestHud: text('#best'), statusText: text('#status'), petTag: text('#pet-tag'), sleepTag: text('#sleep-tag'), sleepLabel: text('#sleep-label'), bubble: text('#bubble'), feedback: text('#feedback'),
+        sceneClass: document.querySelector('#scene')?.className ?? '', petMoodAttr: document.querySelector('#pet')?.dataset.mood ?? '', petAria: document.querySelector('#pet')?.getAttribute('aria-label') ?? '', petSvg: Boolean(document.querySelector('#pet svg')),
+        sleepBtn: document.querySelector('#btn-sleep')?.dataset.sleeping ?? '',
+        satietyMeter: meter('satiety'), moodMeter: meter('mood'), hygieneMeter: meter('hygiene'), energyMeter: meter('energy'),
+        modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+      };
+    }; true`);
+    const pet = () => evalJson('window.__petSnap()');
+    const petClick = (selector) => evalJson(`(() => { const before = window.__petSnap(); document.querySelector(${JSON.stringify(selector)}).click(); return { before, after: window.__petSnap() }; })()`);
+    const r2 = (v) => Math.round(v * 100) / 100;
+    const clampStat = (v) => Math.max(0, Math.min(100, v));
+    const statStr = (v) => String(r2(clampStat(v)));
+    const gainOf = (deficit) => Math.max(1, Math.round(deficit / 12));
+
+    const b = await pet();
+    const near = (v, want) => Math.abs(Number(v) - want) <= 2;
+    console.log('  idle-pet boot:', JSON.stringify({ pet: b.pet, theme: b.theme, satiety: b.satiety, mood: b.mood, hygiene: b.hygiene, energy: b.energy, petTag: b.petTag, petMood: b.petMood }));
+    check('idle-pet: dog/garden boots at Lv.1 with four near-initial meters and happy mood', b.status === 'playing' && b.pet === 'dog' && b.theme === 'garden' && b.sleeping === '0' && b.level === '1' && b.xp === '0' && b.careCount === '0' && near(b.satiety, 70) && near(b.mood, 70) && near(b.hygiene, 70) && near(b.energy, 80) && b.endedReason === '' && b.lastEvent === '' && b.lastGain === '0' && b.lastLevelUp === '0' && b.lastRefuse === '' && b.petMood === 'happy' && b.petMoodAttr === 'happy' && b.petTag === '小狗 · 花园' && b.sleepTag === '清醒' && b.sleepLabel === '睡觉' && b.sleepBtn === '0' && b.bubble === '好开心！' && b.petSvg && b.petAria.startsWith('小狗，'), JSON.stringify({ pet: b.pet, theme: b.theme, s: b.satiety, m: b.mood, h: b.hygiene, e: b.energy, petMood: b.petMood }));
+    check('idle-pet: HUD, scene, meters and default copy render for ember dog/garden', b.levelHud === 'Lv.1' && b.xpHud === '0/80' && b.careHud === '0' && b.bestHud === '—' && b.statusText === '照顾好它：喂食、玩耍、清洁、睡觉' && b.feedback === '四项状态会慢慢下降，留意最低的那一项' && b.sceneClass.includes('pet-scene--garden') && !b.sceneClass.includes('is-night') && b.modalOpen === '0' && b.satietyMeter.val === String(Math.round(Number(b.satiety))) && b.satietyMeter.now === b.satietyMeter.val && b.satietyMeter.fill.endsWith('%') && b.moodMeter.val === String(Math.round(Number(b.mood))) && b.hygieneMeter.now === b.hygieneMeter.val && b.energyMeter.val === String(Math.round(Number(b.energy))) && b.energyMeter.val === '80', JSON.stringify({ hud: [b.levelHud, b.xpHud, b.careHud, b.bestHud], satietyVal: b.satietyMeter.val, energyVal: b.energyMeter.val, scene: b.sceneClass }));
+    await shoot('b6-idle-pet-01.png');
+
+    const f1 = await petClick('.pet-act[data-care="feed"]');
+    const g1 = gainOf(100 - Number(f1.before.satiety));
+    check('idle-pet: feeding raises satiety +24, mood +4, hygiene −3 and adds growth', f1.after.lastEvent === 'feed' && f1.after.satiety === statStr(Number(f1.before.satiety) + 24) && f1.after.mood === statStr(Number(f1.before.mood) + 4) && f1.after.hygiene === statStr(Number(f1.before.hygiene) - 3) && f1.after.energy === f1.before.energy && f1.after.careCount === '1' && f1.after.xp === String(g1) && f1.after.lastGain === String(g1) && f1.after.lastLevelUp === '0' && f1.after.level === '1' && f1.after.xpHud === `${g1}/80` && f1.after.careHud === '1' && f1.after.statusText === `喂得真香！成长 +${g1}` && f1.after.feedback === `✓ 饱食 +24 · 心情 +4 · 成长 +${g1}` && f1.after.petMood === 'happy' && f1.after.lastRefuse === '', JSON.stringify({ before: [f1.before.satiety, f1.before.mood, f1.before.hygiene], after: [f1.after.satiety, f1.after.mood, f1.after.hygiene, f1.after.xp, f1.after.lastGain], statusText: f1.after.statusText }));
+
+    const f2 = await petClick('.pet-act[data-care="feed"]');
+    const g2 = gainOf(100 - Number(f2.before.satiety));
+    check('idle-pet: a second feed tops satiety up to 100 and adds the smaller remainder gain', f2.before.satiety === f1.after.satiety && f2.after.lastEvent === 'feed' && f2.after.satiety === '100' && f2.after.mood === statStr(Number(f2.before.mood) + 4) && f2.after.hygiene === statStr(Number(f2.before.hygiene) - 3) && f2.after.careCount === '2' && f2.after.xp === String(Number(f2.before.xp) + g2) && f2.after.lastGain === String(g2) && f2.after.xpHud === `${f2.after.xp}/80` && f2.after.statusText === `喂得真香！成长 +${g2}` && f2.after.feedback === `✓ 饱食 +24 · 心情 +4 · 成长 +${g2}`, JSON.stringify({ beforeSatiety: f2.before.satiety, afterSatiety: f2.after.satiety, gain: f2.after.lastGain, xp: f2.after.xp, statusText: f2.after.statusText }));
+
+    const f3 = await petClick('.pet-act[data-care="feed"]');
+    check('idle-pet: feeding a full pet is refused with a hint and no growth', f3.after.lastEvent === 'refuse' && f3.after.lastRefuse === 'feed' && f3.after.lastGain === '0' && f3.after.xp === f3.before.xp && f3.after.careCount === f3.before.careCount && f3.after.satiety === f3.before.satiety && f3.after.feedback === '已经吃得饱饱的啦，等一会儿再喂' && f3.after.statusText === '已经吃得饱饱的啦，等一会儿再喂', JSON.stringify({ lastEvent: f3.after.lastEvent, lastRefuse: f3.after.lastRefuse, satiety: f3.after.satiety, xp: f3.after.xp }));
+
+    const sl = await petClick('#btn-sleep');
+    check('idle-pet: sleep switches to the night scene, sleeping face and 叫醒 label', sl.after.sleeping === '1' && sl.after.lastEvent === 'sleep' && sl.after.sleepTag === '睡觉中' && sl.after.sleepLabel === '叫醒' && sl.after.sleepBtn === '1' && sl.after.petMood === 'sleeping' && sl.after.petMoodAttr === 'sleeping' && sl.after.bubble === 'Zzz…' && sl.after.sceneClass.includes('pet-scene--garden') && sl.after.sceneClass.includes('is-night') && sl.after.petAria.startsWith('小狗，') && sl.after.statusText === '安静地睡着了 · 精力慢慢恢复' && sl.after.feedback === '睡觉时精力恢复更快，其他状态消耗减慢', JSON.stringify({ sleeping: sl.after.sleeping, mood: sl.after.petMood, bubble: sl.after.bubble, scene: sl.after.sceneClass }));
+    await shoot('b6-idle-pet-02-sleep.png');
+
+    const sr = await petClick('.pet-act[data-care="play"]');
+    check('idle-pet: care while asleep is refused with a wake-up hint', sr.after.lastEvent === 'refuse' && sr.after.lastRefuse === 'play' && sr.after.sleeping === '1' && sr.after.lastGain === '0' && sr.after.xp === sr.before.xp && sr.after.careCount === sr.before.careCount && sr.after.statusText === '正在睡觉，先叫醒它再照顾' && sr.after.feedback === '正在睡觉，先叫醒它再照顾', JSON.stringify({ lastEvent: sr.after.lastEvent, lastRefuse: sr.after.lastRefuse, sleeping: sr.after.sleeping, statusText: sr.after.statusText }));
+
+    const wk = await petClick('#btn-sleep');
+    check('idle-pet: waking restores the day scene, label and message', wk.after.sleeping === '0' && wk.after.lastEvent === 'wake' && wk.after.sleepTag === '清醒' && wk.after.sleepLabel === '睡觉' && wk.after.sleepBtn === '0' && wk.after.petMood === 'happy' && wk.after.petMoodAttr === 'happy' && wk.after.bubble === '好开心！' && !wk.after.sceneClass.includes('is-night') && wk.after.sceneClass.includes('pet-scene--garden') && wk.after.statusText === '睡醒啦，精神满满' && wk.after.feedback === '叫醒啦，继续陪它玩吧', JSON.stringify({ sleeping: wk.after.sleeping, mood: wk.after.petMood, statusText: wk.after.statusText }));
+
+    let steps = 0;
+    let cur = wk.after;
+    while (Number(cur.xp) < 12 && steps < 8) {
+      const selector = Number(cur.hygiene) < 70 ? '.pet-act[data-care="clean"]' : '.pet-act[data-care="play"]';
+      const step = await petClick(selector);
+      const before = step.before;
+      const after = step.after;
+      const kind = selector.includes('clean') ? 'clean' : 'play';
+      const gain = kind === 'clean' ? gainOf(100 - Number(before.hygiene)) : gainOf(100 - Number(before.mood));
+      const lvTable = [0, 12, 30, 55, 80];
+      const lvNames = ['幼崽', '俏皮', '机灵', '懂事', '贴心伙伴'];
+      const expectLevel = String(lvTable.filter((x) => Number(after.xp) >= x).length);
+      const leveled = expectLevel !== before.level;
+      const goodStats = kind === 'clean'
+        ? after.hygiene === statStr(Number(before.hygiene) + 28) && after.mood === statStr(Number(before.mood) + 2)
+        : after.mood === statStr(Number(before.mood) + 22) && after.energy === statStr(Number(before.energy) - 14) && after.satiety === statStr(Number(before.satiety) - 6) && after.hygiene === statStr(Number(before.hygiene) - 4);
+      const expectStatus = `${kind === 'clean' ? '洗得干干净净！成长 +' : '玩得很开心！成长 +'}${gain}${leveled ? ` · 升到「${lvNames[Number(expectLevel) - 1]}」` : ''}`;
+      check(`idle-pet: care step ${steps + 1} (${kind}) matches the stat deltas, growth table, level-up flag and status copy`, after.lastEvent === kind && goodStats && after.lastGain === String(gain) && after.xp === String(Number(before.xp) + gain) && after.careCount === String(Number(before.careCount) + 1) && after.level === expectLevel && after.lastLevelUp === (leveled ? '1' : '0') && after.xpHud === `${after.xp}/80` && after.careHud === after.careCount && after.statusText === expectStatus && after.feedback.startsWith(kind === 'clean' ? '✓ 清洁 +28 · 心情 +2 · 成长 +' : '✓ 心情 +22 · 精力 −14 · 饱食 −6 · 成长 +') && after.lastRefuse === '', JSON.stringify({ kind, before: { xp: before.xp, level: before.level, mood: before.mood, hygiene: before.hygiene, energy: before.energy, satiety: before.satiety }, after: { xp: after.xp, level: after.level, gain: after.lastGain, lastLevelUp: after.lastLevelUp, statusText: after.statusText, feedback: after.feedback } }));
+      cur = after;
+      steps += 1;
+    }
+    const lv = await pet();
+    console.log('  idle-pet level up:', JSON.stringify({ steps, xp: lv.xp, level: lv.level, bestHud: lv.bestHud, statusText: lv.statusText, lastEvent: lv.lastEvent }));
+    check('idle-pet: reaching 12 growth levels up to Lv.2 俏皮, updates best and records the level-up', lv.level === '2' && lv.levelHud === 'Lv.2' && Number(lv.xp) >= 12 && lv.lastLevelUp === '1' && lv.bestHud === 'Lv.2' && lv.status === 'playing' && lv.statusText.endsWith('升到「俏皮」') && lv.statusText.startsWith(lv.lastEvent === 'clean' ? '洗得干干净净！成长 +' : '玩得很开心！成长 +'), JSON.stringify({ steps, xp: lv.xp, level: lv.level, statusText: lv.statusText, lastEvent: lv.lastEvent, bestHud: lv.bestHud }));
+    const petKeys = await evalJson(`Object.keys(localStorage)`);
+    check('idle-pet: best growth saved under dog/garden', petKeys.some((k) => k.includes('idle-pet:best:dog:garden')), JSON.stringify(petKeys));
+    await shoot('b6-idle-pet-03-levelup.png');
+
+    const reset = await evalJson(`(() => { document.querySelector('#btn-reset').click(); return window.__petSnap(); })()`);
+    check('idle-pet: reset starts a fresh pet with zeroed growth while keeping the Lv.2 best', reset.status === 'playing' && reset.lastEvent === 'reset' && reset.sleeping === '0' && reset.xp === '0' && reset.level === '1' && reset.levelHud === 'Lv.1' && reset.xpHud === '0/80' && reset.careCount === '0' && reset.careHud === '0' && reset.lastGain === '0' && reset.lastLevelUp === '0' && reset.lastRefuse === '' && reset.petTag === '小狗 · 花园' && reset.sleepTag === '清醒' && reset.sleepLabel === '睡觉' && reset.bestHud === 'Lv.2' && reset.petMood === 'happy' && reset.bubble === '好开心！' && near(reset.satiety, 70) && near(reset.mood, 70) && near(reset.hygiene, 70) && near(reset.energy, 80) && reset.statusText === '已重开本局' && reset.feedback === '已重开一局' && reset.sceneClass.includes('pet-scene--garden') && !reset.sceneClass.includes('is-night') && reset.modalOpen === '0' && reset.elapsedMs === '0', JSON.stringify({ status: reset.status, xp: reset.xp, level: reset.level, bestHud: reset.bestHud, metrics: [reset.satiety, reset.mood, reset.hygiene, reset.energy], lastEvent: reset.lastEvent }));
+  }
+
+  // ---------- 93. quiz-duo ----------
+  {
+    const f = exp['quiz-duo'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'quiz-duo');
+    await evaluate(`window.__qduSnap = () => {
+      const d = document.querySelector('#stage').dataset;
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      const opts = [...document.querySelectorAll('#options .qdu-opt')].map((el) => ({ idx: Number(el.dataset.index), option: el.dataset.option, text: el.querySelector('.qdu-opt__text')?.textContent ?? '', key: el.querySelector('.qdu-opt__key')?.textContent ?? '', disabled: el.disabled, correct: el.classList.contains('is-correct'), wrong: el.classList.contains('is-wrong'), picked: el.classList.contains('is-picked') }));
+      return {
+        status: d.status, deck: d.deck, rounds: d.rounds, index: d.index, turn: d.turn, answered: d.answered, picked: d.picked,
+        scores: d.scores, streaks: d.streaks, bestStreak: d.bestStreak, correct: d.correct, lastEvent: d.lastEvent, lastPoints: d.lastPoints,
+        lastCorrect: d.lastCorrect, lastPicked: d.lastPicked, lastAnswer: d.lastAnswer, lastTurn: d.lastTurn, questionId: d.questionId, answer: d.answer,
+        winner: d.winner, endedReason: d.endedReason, modalOpen: d.modalOpen,
+        progressHud: text('#progress'), p1Hud: text('#p1-score'), p2Hud: text('#p2-score'), bestHud: text('#best'), statusText: text('#status'),
+        deckTag: text('#deck-tag'), turnTag: text('#turn-tag'), qIndex: text('#q-index'), question: text('#question'), options: opts,
+        feedback: text('#feedback'), explain: text('#explain'), nextHidden: document.querySelector('#btn-next')?.hidden ?? true, nextText: text('#btn-next'),
+        p1Big: text('#p1-big'), p2Big: text('#p2-big'), p1Streak: text('#p1-streak'), p2Streak: text('#p2-streak'),
+        p1Active: document.querySelector('#player-0')?.classList.contains('is-active') ?? false, p2Active: document.querySelector('#player-1')?.classList.contains('is-active') ?? false,
+        p1Winner: document.querySelector('#player-0')?.classList.contains('is-winner') ?? false, p2Winner: document.querySelector('#player-1')?.classList.contains('is-winner') ?? false,
+        modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalP1: text('#modal-p1'), modalP2: text('#modal-p2'),
+      };
+    }; true`);
+    const qdu = () => evalJson('window.__qduSnap()');
+    const cleanOpts = (opts) => opts.length === 4 && opts.every((o, i) => o.idx === i && o.option.length > 0 && o.text === o.option && o.key === String(i + 1) && !o.disabled && !o.correct && !o.wrong && !o.picked) && new Set(opts.map((o) => o.option)).size === 4;
+    const b = await qdu();
+    console.log('  quiz-duo boot:', JSON.stringify({ deck: b.deck, rounds: b.rounds, index: b.index, questionId: b.questionId, answer: b.answer, deckTag: b.deckTag, options: b.options.map((o) => o.text) }));
+    check('quiz-duo: science/10 boots on question 1 with player 1 up and clean four-choice options', b.status === 'playing' && b.deck === 'science' && b.rounds === '10' && b.index === '0' && b.turn === '0' && b.answered === '0' && b.picked === '-1' && b.scores === '0,0' && b.streaks === '0,0' && b.bestStreak === '0,0' && b.correct === '0,0' && b.lastEvent === '' && b.lastPoints === '0' && b.lastCorrect === '' && b.lastPicked === '' && b.lastAnswer === '' && b.lastTurn === '0' && b.winner === '' && b.endedReason === '' && b.modalOpen === '0' && b.questionId.length === 3 && b.questionId.startsWith('s') && ['0', '1', '2', '3'].includes(b.answer) && b.question.length > 3 && b.question !== '题目加载中…' && cleanOpts(b.options), JSON.stringify({ status: b.status, deck: b.deck, rounds: b.rounds, qid: b.questionId, answer: b.answer }));
+    check('quiz-duo: HUD, tags, prompt and hints render for 科学常识 · 10 题', b.progressHud === '1/10' && b.p1Hud === '0' && b.p2Hud === '0' && b.bestHud === '0' && b.p1Big === '0' && b.p2Big === '0' && b.p1Streak === '连击 0' && b.p2Streak === '连击 0' && b.deckTag === '科学常识 · 10 题' && b.turnTag === '玩家 1 的回合' && b.qIndex === '第 1 / 10 题' && b.statusText === '玩家 1 先答题，同屏轮流作答' && b.feedback === '双方轮流答题，答对得 100 分，连对还有加成' && b.explain === '每题作答后会给出简短解析' && b.nextHidden === true && b.p1Active === true && b.p2Active === false && b.p1Winner === false && b.p2Winner === false, JSON.stringify({ progressHud: b.progressHud, deckTag: b.deckTag, turnTag: b.turnTag, qIndex: b.qIndex }));
+    await shoot('b6-quiz-duo-01.png');
+
+    const wrongIdx = (Number(b.answer) + 1) % 4;
+    const r1 = await evalJson(`(() => { const s0 = window.__qduSnap(); const el = document.querySelector('#options .qdu-opt[data-index="${wrongIdx}"]'); el.click(); el.click(); return { s0, s: window.__qduSnap() }; })()`);
+    const correctText1 = r1.s0.options[Number(r1.s0.answer)].option;
+    console.log('  quiz-duo wrong pick:', JSON.stringify({ wrongIdx, picked: r1.s.picked, lastAnswer: r1.s.lastAnswer, statusText: r1.s.statusText, nextHidden: r1.s.nextHidden }));
+    check('quiz-duo: a wrong pick locks all options, highlights the answer and gives no points', r1.s.answered === '1' && r1.s.picked === String(wrongIdx) && r1.s.lastEvent === 'pick-wrong' && r1.s.lastCorrect === '0' && r1.s.lastPoints === '0' && r1.s.lastTurn === '0' && r1.s.turn === '0' && r1.s.scores === '0,0' && r1.s.streaks === '0,0' && r1.s.correct === '0,0' && r1.s.lastPicked === r1.s0.options[wrongIdx].option && r1.s.lastAnswer === correctText1 && r1.s.statusText === '玩家 1 答错了，正确答案已标出' && r1.s.feedback === `✗ 玩家 1 答错 · 正确答案：${correctText1}` && r1.s.explain.length > 3 && r1.s.explain !== '每题作答后会给出简短解析' && r1.s.turnTag === '玩家 1 已作答' && r1.s.nextHidden === false && r1.s.nextText === '下一题 →' && r1.s.p1Active === true && r1.s.p2Active === false && r1.s.options.length === 4 && r1.s.options.every((o) => o.disabled) && r1.s.options[Number(r1.s0.answer)].correct === true && r1.s.options[Number(r1.s0.answer)].wrong === false && r1.s.options[wrongIdx].wrong === true && r1.s.options[wrongIdx].picked === true && r1.s.options[wrongIdx].correct === false && r1.s.options.filter((o) => o.correct || o.wrong).length === 2 && r1.s.questionId === b.questionId && r1.s.question === b.question, JSON.stringify({ picked: r1.s.picked, lastAnswer: r1.s.lastAnswer, statusText: r1.s.statusText, opts: r1.s.options.map((o) => [o.correct, o.wrong, o.disabled]) }));
+    await shoot('b6-quiz-duo-02-wrong.png');
+
+    await key('Enter');
+    const n1 = await qdu();
+    check('quiz-duo: Enter advances to question 2 and hands the turn to player 2 with fresh options', n1.index === '1' && n1.turn === '1' && n1.answered === '0' && n1.picked === '-1' && n1.lastEvent === 'next' && n1.lastPoints === '0' && n1.lastCorrect === '' && n1.lastPicked === '' && n1.lastAnswer === '' && n1.lastTurn === '1' && n1.scores === '0,0' && n1.streaks === '0,0' && n1.progressHud === '2/10' && n1.turnTag === '玩家 2 的回合' && n1.qIndex === '第 2 / 10 题' && n1.statusText === '轮到玩家 2 答题' && n1.feedback === '轮到玩家 2 作答，1–4 或点击选项' && n1.explain === '每题作答后会给出简短解析' && n1.nextHidden === true && n1.nextText === '下一题 →' && n1.p1Active === false && n1.p2Active === true && n1.questionId !== b.questionId && n1.question !== b.question && cleanOpts(n1.options), JSON.stringify({ index: n1.index, turn: n1.turn, qid: n1.questionId, turnTag: n1.turnTag, statusText: n1.statusText }));
+
+    const a1 = Number(n1.answer);
+    await key(String(a1 + 1));
+    const c2 = await qdu();
+    check('quiz-duo: player 2 answers correctly with the number key and scores 100', c2.index === '1' && c2.turn === '1' && c2.answered === '1' && c2.picked === String(a1) && c2.lastEvent === 'pick-correct' && c2.lastCorrect === '1' && c2.lastPoints === '100' && c2.lastTurn === '1' && c2.scores === '0,100' && c2.streaks === '0,1' && c2.bestStreak === '0,1' && c2.correct === '0,1' && c2.lastPicked === n1.options[a1].option && c2.lastAnswer === n1.options[a1].option && c2.statusText === '玩家 2 答对了！+100 分' && c2.feedback === '✓ 玩家 2 答对 +100 分' && c2.p1Hud === '0' && c2.p2Hud === '100' && c2.p1Big === '0' && c2.p2Big === '100' && c2.p1Streak === '连击 0' && c2.p2Streak === '连击 1' && c2.turnTag === '玩家 2 已作答' && c2.p1Active === false && c2.p2Active === true && c2.nextHidden === false && c2.options[a1].correct === true && c2.options.filter((o) => o.correct).length === 1 && c2.options.filter((o) => o.wrong).length === 0, JSON.stringify({ a1, scores: c2.scores, streaks: c2.streaks, statusText: c2.statusText }));
+
+    await key('Enter');
+    const n2 = await qdu();
+    check('quiz-duo: Enter moves to question 3 with player 1 up and the scoreboard kept', n2.index === '2' && n2.turn === '0' && n2.answered === '0' && n2.lastEvent === 'next' && n2.turnTag === '玩家 1 的回合' && n2.statusText === '轮到玩家 1 答题' && n2.progressHud === '3/10' && n2.qIndex === '第 3 / 10 题' && n2.scores === '0,100' && n2.streaks === '0,1' && n2.p1Active === true && n2.p2Active === false && cleanOpts(n2.options) && n2.nextHidden === true, JSON.stringify({ index: n2.index, turn: n2.turn, scores: n2.scores }));
+
+    const a2 = Number(n2.answer);
+    const c3 = await evalJson(`(() => { document.querySelector('#options .qdu-opt[data-index="${a2}"]').click(); return window.__qduSnap(); })()`);
+    check('quiz-duo: player 1 clicks the right option and scores 100', c3.index === '2' && c3.lastEvent === 'pick-correct' && c3.lastCorrect === '1' && c3.lastPoints === '100' && c3.lastTurn === '0' && c3.scores === '100,100' && c3.streaks === '1,1' && c3.bestStreak === '1,1' && c3.correct === '1,1' && c3.lastPicked === n2.options[a2].option && c3.lastAnswer === n2.options[a2].option && c3.statusText === '玩家 1 答对了！+100 分' && c3.feedback === '✓ 玩家 1 答对 +100 分' && c3.p1Hud === '100' && c3.p2Hud === '100' && c3.p1Streak === '连击 1' && c3.p1Active === true && c3.turnTag === '玩家 1 已作答' && c3.options[a2].correct === true && c3.options.every((o) => o.disabled), JSON.stringify({ a2, scores: c3.scores, streaks: c3.streaks, statusText: c3.statusText }));
+
+    await click('#btn-next');
+    const n3 = await qdu();
+    check('quiz-duo: next button moves to question 4 with player 2 up', n3.index === '3' && n3.turn === '1' && n3.answered === '0' && n3.lastEvent === 'next' && n3.turnTag === '玩家 2 的回合' && n3.statusText === '轮到玩家 2 答题' && n3.progressHud === '4/10' && n3.qIndex === '第 4 / 10 题' && n3.scores === '100,100' && n3.streaks === '1,1' && n3.p2Active === true && n3.p1Active === false && cleanOpts(n3.options), JSON.stringify({ index: n3.index, turn: n3.turn, scores: n3.scores }));
+
+    const a3 = Number(n3.answer);
+    const c4 = await evalJson(`(() => { document.querySelector('#options .qdu-opt[data-index="${a3}"]').click(); return window.__qduSnap(); })()`);
+    check('quiz-duo: player 2 second straight answer scores 110 with the streak multiplier', c4.index === '3' && c4.lastEvent === 'pick-correct' && c4.lastPoints === '110' && c4.lastTurn === '1' && c4.scores === '100,210' && c4.streaks === '1,2' && c4.bestStreak === '1,2' && c4.correct === '1,2' && c4.statusText === '玩家 2 答对了！+110 分' && c4.feedback === '✓ 玩家 2 答对 +110 分' && c4.p2Streak === '连击 2' && c4.p2Hud === '210' && c4.p2Big === '210', JSON.stringify({ a3, scores: c4.scores, streaks: c4.streaks, lastPoints: c4.lastPoints }));
+    await shoot('b6-quiz-duo-03-progress.png');
+
+    await key(' ');
+    const n4 = await qdu();
+    check('quiz-duo: space advances to question 5 with player 1 up', n4.index === '4' && n4.turn === '0' && n4.answered === '0' && n4.lastEvent === 'next' && n4.turnTag === '玩家 1 的回合' && n4.statusText === '轮到玩家 1 答题' && n4.progressHud === '5/10' && n4.qIndex === '第 5 / 10 题' && n4.scores === '100,210' && n4.streaks === '1,2' && n4.p1Active === true && cleanOpts(n4.options), JSON.stringify({ index: n4.index, turn: n4.turn, scores: n4.scores }));
+
+    const wrongKey4 = ((Number(n4.answer) + 2) % 4) + 1;
+    await key(String(wrongKey4));
+    const c5 = await qdu();
+    check('quiz-duo: player 1 wrong key resets their streak and reveals the answer', c5.index === '4' && c5.answered === '1' && c5.picked === String(wrongKey4 - 1) && c5.lastEvent === 'pick-wrong' && c5.lastCorrect === '0' && c5.lastPoints === '0' && c5.lastTurn === '0' && c5.scores === '100,210' && c5.streaks === '0,2' && c5.bestStreak === '1,2' && c5.correct === '1,2' && c5.lastPicked === n4.options[wrongKey4 - 1].option && c5.lastAnswer === n4.options[Number(n4.answer)].option && c5.statusText === '玩家 1 答错了，正确答案已标出' && c5.feedback === `✗ 玩家 1 答错 · 正确答案：${n4.options[Number(n4.answer)].option}` && c5.p1Streak === '连击 0' && c5.options[Number(n4.answer)].correct === true && c5.options[wrongKey4 - 1].wrong === true && c5.nextHidden === false, JSON.stringify({ wrongKey4, scores: c5.scores, streaks: c5.streaks, statusText: c5.statusText }));
+
+    await click('#btn-next');
+    const n5 = await qdu();
+    check('quiz-duo: next moves to question 6 with player 2 up', n5.index === '5' && n5.turn === '1' && n5.answered === '0' && n5.lastEvent === 'next' && n5.turnTag === '玩家 2 的回合' && n5.progressHud === '6/10' && n5.qIndex === '第 6 / 10 题' && n5.scores === '100,210' && n5.streaks === '0,2' && n5.p2Active === true && cleanOpts(n5.options), JSON.stringify({ index: n5.index, turn: n5.turn, scores: n5.scores }));
+
+    const a5 = Number(n5.answer);
+    const c6 = await evalJson(`(() => { document.querySelector('#options .qdu-opt[data-index="${a5}"]').click(); return window.__qduSnap(); })()`);
+    check('quiz-duo: player 2 third straight answer scores 120', c6.index === '5' && c6.lastEvent === 'pick-correct' && c6.lastPoints === '120' && c6.scores === '100,330' && c6.streaks === '0,3' && c6.bestStreak === '1,3' && c6.correct === '1,3' && c6.statusText === '玩家 2 答对了！+120 分' && c6.feedback === '✓ 玩家 2 答对 +120 分' && c6.p2Streak === '连击 3' && c6.p2Hud === '330', JSON.stringify({ a5, scores: c6.scores, streaks: c6.streaks, lastPoints: c6.lastPoints }));
+
+    await key('Enter');
+    const n6 = await qdu();
+    check('quiz-duo: Enter moves to question 7 with player 1 up', n6.index === '6' && n6.turn === '0' && n6.answered === '0' && n6.lastEvent === 'next' && n6.turnTag === '玩家 1 的回合' && n6.progressHud === '7/10' && n6.qIndex === '第 7 / 10 题' && n6.scores === '100,330' && n6.streaks === '0,3' && n6.p1Active === true && cleanOpts(n6.options), JSON.stringify({ index: n6.index, turn: n6.turn, scores: n6.scores }));
+
+    const a6 = Number(n6.answer);
+    const c7 = await evalJson(`(() => { document.querySelector('#options .qdu-opt[data-index="${a6}"]').click(); return window.__qduSnap(); })()`);
+    check('quiz-duo: player 1 restarts a streak with 100 points', c7.index === '6' && c7.lastEvent === 'pick-correct' && c7.lastPoints === '100' && c7.scores === '200,330' && c7.streaks === '1,3' && c7.bestStreak === '1,3' && c7.correct === '2,3' && c7.statusText === '玩家 1 答对了！+100 分' && c7.feedback === '✓ 玩家 1 答对 +100 分' && c7.p1Streak === '连击 1' && c7.p1Hud === '200', JSON.stringify({ a6, scores: c7.scores, streaks: c7.streaks }));
+
+    await key('Enter');
+    const n7 = await qdu();
+    check('quiz-duo: Enter moves to question 8 with player 2 up', n7.index === '7' && n7.turn === '1' && n7.answered === '0' && n7.lastEvent === 'next' && n7.turnTag === '玩家 2 的回合' && n7.progressHud === '8/10' && n7.qIndex === '第 8 / 10 题' && n7.scores === '200,330' && n7.streaks === '1,3' && n7.p2Active === true && cleanOpts(n7.options), JSON.stringify({ index: n7.index, turn: n7.turn, scores: n7.scores }));
+
+    const a7 = Number(n7.answer);
+    const c8 = await evalJson(`(() => { document.querySelector('#options .qdu-opt[data-index="${a7}"]').click(); return window.__qduSnap(); })()`);
+    check('quiz-duo: player 2 fourth straight answer scores 130', c8.index === '7' && c8.lastEvent === 'pick-correct' && c8.lastPoints === '130' && c8.scores === '200,460' && c8.streaks === '1,4' && c8.bestStreak === '1,4' && c8.correct === '2,4' && c8.statusText === '玩家 2 答对了！+130 分' && c8.feedback === '✓ 玩家 2 答对 +130 分' && c8.p2Streak === '连击 4' && c8.p2Hud === '460' && c8.nextText === '下一题 →', JSON.stringify({ a7, scores: c8.scores, streaks: c8.streaks, lastPoints: c8.lastPoints }));
+
+    await click('#btn-next');
+    const n8 = await qdu();
+    check('quiz-duo: next moves to question 9 with player 1 up', n8.index === '8' && n8.turn === '0' && n8.answered === '0' && n8.lastEvent === 'next' && n8.turnTag === '玩家 1 的回合' && n8.statusText === '轮到玩家 1 答题' && n8.progressHud === '9/10' && n8.qIndex === '第 9 / 10 题' && n8.scores === '200,460' && n8.streaks === '1,4' && n8.p1Active === true && cleanOpts(n8.options), JSON.stringify({ index: n8.index, turn: n8.turn, scores: n8.scores }));
+
+    const a8 = Number(n8.answer);
+    await key(String(a8 + 1));
+    const c9 = await qdu();
+    check('quiz-duo: player 1 second straight answer via keyboard scores 110', c9.index === '8' && c9.lastEvent === 'pick-correct' && c9.lastPoints === '110' && c9.scores === '310,460' && c9.streaks === '2,4' && c9.bestStreak === '2,4' && c9.correct === '3,4' && c9.statusText === '玩家 1 答对了！+110 分' && c9.feedback === '✓ 玩家 1 答对 +110 分' && c9.p1Streak === '连击 2' && c9.p1Hud === '310' && c9.nextText === '下一题 →', JSON.stringify({ a8, scores: c9.scores, streaks: c9.streaks, lastPoints: c9.lastPoints }));
+
+    await click('#btn-next');
+    const n9 = await qdu();
+    check('quiz-duo: the last question starts with player 2 up and the 查看结果 label waiting', n9.index === '9' && n9.turn === '1' && n9.answered === '0' && n9.lastEvent === 'next' && n9.turnTag === '玩家 2 的回合' && n9.statusText === '轮到玩家 2 答题' && n9.progressHud === '10/10' && n9.qIndex === '第 10 / 10 题' && n9.scores === '310,460' && n9.streaks === '2,4' && n9.p2Active === true && cleanOpts(n9.options) && n9.nextHidden === true, JSON.stringify({ index: n9.index, turn: n9.turn, scores: n9.scores }));
+
+    const a9 = Number(n9.answer);
+    const c10 = await evalJson(`(() => { document.querySelector('#options .qdu-opt[data-index="${a9}"]').click(); return window.__qduSnap(); })()`);
+    check('quiz-duo: player 2 fifth straight answer scores 140 and offers 查看结果', c10.index === '9' && c10.lastEvent === 'pick-correct' && c10.lastPoints === '140' && c10.scores === '310,600' && c10.streaks === '2,5' && c10.bestStreak === '2,5' && c10.correct === '3,5' && c10.statusText === '玩家 2 答对了！+140 分' && c10.feedback === '✓ 玩家 2 答对 +140 分' && c10.p2Streak === '连击 5' && c10.p2Hud === '600' && c10.modalOpen === '0' && c10.status === 'playing' && c10.nextHidden === false && c10.nextText === '查看结果 →', JSON.stringify({ a9, scores: c10.scores, streaks: c10.streaks, nextText: c10.nextText }));
+
+    await click('#btn-next');
+    const over = await qdu();
+    console.log('  quiz-duo over:', JSON.stringify({ winner: over.winner, scores: over.scores, modalTitle: over.modalTitle, modalText: over.modalText }));
+    check('quiz-duo: finishing all 10 questions opens MATCH OVER with the winner, final score and new record', over.status === 'done' && over.endedReason === 'complete' && over.winner === 'p2' && over.index === '10' && over.turn === '-1' && over.answered === '0' && over.picked === '-1' && over.scores === '310,600' && over.streaks === '2,5' && over.bestStreak === '2,5' && over.correct === '3,5' && over.lastEvent === 'done' && over.lastPoints === '0' && over.lastCorrect === '' && over.lastTurn === '1' && over.lastPicked === c10.lastPicked && over.lastAnswer === c10.lastAnswer && over.questionId === '' && over.answer === '-1' && over.modalOpen === '1' && over.progressHud === '10/10' && over.p1Hud === '310' && over.p2Hud === '600' && over.bestHud === '600' && over.statusText === '玩家 2 获胜！ 310 : 600' && over.turnTag === '本局结束' && over.qIndex === '共 10 题' && over.question === '本局已结束' && over.options.length === 0 && over.feedback === '双方轮流答题，答对得 100 分，连对还有加成' && over.explain === '本局结束，点击「再来一局」换一批题目' && over.nextHidden === true && over.p1Active === false && over.p2Active === false && over.p1Winner === false && over.p2Winner === true && over.modalEyebrow === 'MATCH OVER' && over.modalTitle === '玩家 2 获胜！' && over.modalP1 === '310' && over.modalP2 === '600' && over.modalText === '科学常识 · 10 题 · 玩家 1 答对 3 题 · 玩家 2 答对 5 题 · 最高连击 ×5 · 新纪录！', JSON.stringify({ winner: over.winner, scores: over.scores, statusText: over.statusText, modalText: over.modalText, modalOpen: over.modalOpen }));
+    const qduKeys = await evalJson(`Object.keys(localStorage)`);
+    check('quiz-duo: best score saved under science/10', qduKeys.some((k) => k.includes('quiz-duo:best:science:10')), JSON.stringify(qduKeys));
+    await shoot('b6-quiz-duo-04-over.png');
+
+    const again = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__qduSnap(); })()`);
+    check('quiz-duo: modal restart deals a fresh ten-question match and keeps the best score', again.modalOpen === '0' && again.status === 'playing' && again.deck === 'science' && again.rounds === '10' && again.index === '0' && again.turn === '0' && again.answered === '0' && again.picked === '-1' && again.scores === '0,0' && again.streaks === '0,0' && again.bestStreak === '0,0' && again.correct === '0,0' && again.lastEvent === '' && again.lastPoints === '0' && again.lastCorrect === '' && again.lastPicked === '' && again.lastAnswer === '' && again.lastTurn === '0' && again.winner === '' && again.endedReason === '' && again.progressHud === '1/10' && again.bestHud === '600' && again.statusText === '玩家 1 先答题，同屏轮流作答' && again.turnTag === '玩家 1 的回合' && again.qIndex === '第 1 / 10 题' && again.question.length > 3 && again.questionId.startsWith('s') && cleanOpts(again.options) && again.p1Active === true && again.p2Active === false && again.nextHidden === true && again.feedback === '双方轮流答题，答对得 100 分，连对还有加成' && again.explain === '每题作答后会给出简短解析', JSON.stringify({ status: again.status, index: again.index, scores: again.scores, bestHud: again.bestHud }));
+
+    const fresh = await evalJson(`(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true, cancelable: true })); return window.__qduSnap(); })()`);
+    check('quiz-duo: R restarts a fresh match and keeps the best score', fresh.modalOpen === '0' && fresh.status === 'playing' && fresh.index === '0' && fresh.turn === '0' && fresh.scores === '0,0' && fresh.streaks === '0,0' && fresh.lastEvent === '' && fresh.bestHud === '600' && fresh.progressHud === '1/10' && cleanOpts(fresh.options) && fresh.p1Active === true, JSON.stringify({ status: fresh.status, index: fresh.index, scores: fresh.scores, bestHud: fresh.bestHud }));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -9533,7 +10017,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 91 cards + phone preview fits', mob.cards === 91 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 95 cards + phone preview fits', mob.cards === 95 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

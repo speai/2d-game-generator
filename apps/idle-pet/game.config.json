@@ -1,0 +1,20 @@
+{
+  "id": "idle-pet",
+  "name": "电子宠物",
+  "tagline": "喂食玩耍清洁睡觉 · 把幼崽养成贴心伙伴",
+  "description": "三只宠物（小猫、小狗、小兔）与两套场景（暖屋、花园）。四项状态随时间下降，照料积累成长值；睡觉恢复精力，成长值满 80 后长成「贴心伙伴」。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pet": "cat",
+    "theme": "cozy"
+  }
+}
