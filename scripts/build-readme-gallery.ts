@@ -1,15 +1,19 @@
 /**
- * 生成 README「实机截图画廊」区块：把 docs/screenshots/ 里的每一张截图都排进 README.md。
+ * 同步 README 截图：
+ *  1. 「99 个模板一览」每个分类表（<!-- AUTO:templates:start/end -->）：
+ *     从 apps/studio/src/catalog.ts + examples/ 自动生成「截图 | 模板 | 玩法 | 试玩」四列，
+ *     把 docs/screenshots/exported-*.png 直接配到对应模板旁；截图与「▶ 在线玩」都指向该模板的在线示例。
+ *  2. 「生成器 Studio 与平台截图」（<!-- AUTO:gallery:start/end -->）：
+ *     只放 25 张生成器 Studio 截图 + 3 张平台/独立版截图（导出成品图已在上方模板表内）。
  *
  * 用法：
  *   npm run readme-gallery
  *
  * 规则：
- *  - exported-*.png 用与 scripts/build-play-index.ts 相同的「最长模板 ID 前缀」映射到模板，
- *    按 Studio 的 6 个分类分组，每张图用 <a> 链到该模板的在线试玩示例；
+ *  - exported-*.png 用与 scripts/build-play-index.ts 相同的「最长模板 ID 前缀」映射到模板；
+ *    一张模板有多张导出截图时全部并排展示（如打地鼠、数独）。
  *  - studio-04-templates-NN.png 归入「模板数量演进」，其余 studio-* 为生成器功能截图；
  *  - demo-* / whack-* 等归入平台与独立版；
- *  - 只有位于 <!-- AUTO:gallery:start --> 与 <!-- AUTO:gallery:end --> 之间的内容会被重写。
  *  - 任何一张 docs/screenshots/*.png 没有被收录都会报错退出（保证「一张都不浪费」）。
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -33,6 +37,8 @@ const README = join(ROOT, 'README.md');
 const PLAY_BASE = 'https://2dgame.specul.com/play/';
 const SITE = 'https://2dgame.specul.com/';
 
+const TEMPLATES_START = '<!-- AUTO:templates:start -->';
+const TEMPLATES_END = '<!-- AUTO:templates:end -->';
 const START = '<!-- AUTO:gallery:start -->';
 const END = '<!-- AUTO:gallery:end -->';
 
@@ -70,12 +76,28 @@ for (const t of TEMPLATES) {
   });
 }
 
+// 这 4 个 0.28.0 模板的 README 文案比 Studio 卡片摘要更细（保留原有精修介绍）。
+const SUMMARY_OVERRIDES: Record<string, string> = {
+  'arcade-grow':
+    '鼠标、触屏拖动或方向键 / WASD 操控小鱼，吃掉比自己小的鱼不断变大，碰到更大的鱼会失去一颗心；2 秒内连吃倍率最高 ×3。三档难度与 60 / 90 秒两档时长。',
+  'arcade-gates':
+    '左右切换车道，穿过写着加减乘除的数字门：+ 与 × 让人群变多，− 与 ÷ 让人群变少，归零就出局。三种难度与 1 人 / 10 人两种起点，跑完 10 道门看看能攒下多少人。',
+  'idle-hatch':
+    '轻敲暖蛋攒满温暖就会破壳，随机孵化出普通、稀有或史诗品质的小动物并进入图鉴；每只新生物每秒自动产出金币，用来升级孵化器敲得更快、产得更多。三种蛋池、两档蛋质，进度自动保存并结算离线收益（上限 8 小时）。',
+  'kids-math':
+    '为 3–8 岁孩子设计的分龄数学练习：3–4 岁数一数、比多少，5–6 岁 10 以内加减，7–8 岁 20 以内加减、表内乘法和填空。每题都有图示、即时讲解和连对加分，答完 10 题给出成绩单。',
+};
+
 function esc(s: string): string {
   return s
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+}
+
+function mdCell(s: string): string {
+  return s.replaceAll('|', '\\|');
 }
 
 const STUDIO_CAPTION: Record<string, string> = {
@@ -140,15 +162,61 @@ for (const file of allFiles) {
   }
 }
 
-// ---------- 生成 Markdown ----------
+// ---------- 1) 生成「99 个模板一览」表格（内嵌截图） ----------
+const tplOut: string[] = [];
+let exportedUsed = 0;
+const templatesWithoutShot: string[] = [];
+
+tplOut.push(TEMPLATES_START);
+tplOut.push('');
+tplOut.push(
+  `> 本模板表由 \`npm run readme-gallery\` 扫描 \`docs/screenshots/\` 自动同步截图：共 **${TEMPLATES.length} 个模板**，每个模板都配了对应的实机截图，**点截图或“▶ 在线玩”都能直接开玩**；玩法速览与可调规则见 [docs/34](docs/34-模板玩法速览.md)。`,
+);
+tplOut.push('');
+
+for (const cat of CATEGORY_ORDER) {
+  const list = TEMPLATES.filter((t) => String(TEMPLATE_CATEGORY[t.id] ?? 'casual') === cat);
+  if (!list.length) continue;
+  const label = CATEGORY_LABEL.get(cat) ?? cat;
+  tplOut.push(`### ${label}（${list.length}）`);
+  tplOut.push('');
+  tplOut.push('| 截图 | 模板 | 玩法 | 试玩 |');
+  tplOut.push('| :---: | --- | --- | :---: |');
+  for (const t of list) {
+    const id = String(t.id);
+    const m = meta.get(id);
+    if (!m) continue;
+    const shots = exportedByTemplate.get(id) ?? [];
+    if (!shots.length) templatesWithoutShot.push(id);
+    const href = m.example ? `${PLAY_BASE}${m.example}` : PLAY_BASE;
+    const thumbW = shots.length > 1 ? 74 : 112;
+    const links = shots
+      .map((file, i) => {
+        used.add(file);
+        exportedUsed += 1;
+        const alt = shots.length > 1 ? `${m.name}实机截图 ${i + 1}/${shots.length}` : `${m.name}实机截图`;
+        return `<a href="${esc(href)}"><img src="docs/screenshots/${esc(file)}" width="${thumbW}" alt="${esc(alt)}" loading="lazy" /></a>`;
+      })
+      .join(' ');
+    const desc = SUMMARY_OVERRIDES[id] ?? t.summary;
+    tplOut.push(`| ${links || '—'} | **${mdCell(m.name)}** | ${mdCell(desc)} | [▶ 在线玩](${href}) |`);
+  }
+  tplOut.push('');
+}
+tplOut.push(TEMPLATES_END);
+
+// ---------- 2) 生成「生成器 Studio 与平台截图」区块 ----------
 const out: string[] = [];
+const studioTotal = studioFeature.length + evolution.length;
 out.push(START);
 out.push('');
-out.push(`> 本画廊由 \`npm run readme-gallery\` 扫描 \`docs/screenshots/\` 自动生成（当前 **${allFiles.length} 张**，一张不落）；新增模板或截图后重跑即可同步。每张导出成品截图都可以点击进入对应的在线试玩。`);
+out.push(
+  `> 本区块由 \`npm run readme-gallery\` 自动生成：\`docs/screenshots/\` 共 **${allFiles.length} 张**——其中 **${exportedUsed} 张**导出成品实玩图已直接配在上方 [99 个模板一览](#99-个模板一览) 的每个模板旁（点图即玩），下面展示 **${studioTotal + otherShots.length + exportedUnmatched.length} 张**生成器 Studio（${studioTotal} 张）与平台/独立版（${otherShots.length + exportedUnmatched.length} 张）截图，一张不落。`,
+);
 out.push('');
 
 // 1) Studio
-out.push(`### 生成器 Studio（${studioFeature.length + evolution.length} 张）`);
+out.push(`### 生成器 Studio（${studioTotal} 张）`);
 out.push('');
 const featured = evolution.length ? evolution[evolution.length - 1] : null;
 if (featured) {
@@ -176,60 +244,21 @@ if (evolution.length > 1) {
   out.push('');
 }
 
-// 2) Exported
-const exportedTotal = allFiles.length ? allFiles.filter((f) => f.startsWith('exported-')).length : 0;
-out.push(`### 导出成品实玩（${exportedTotal} 张）`);
-out.push('');
-out.push('全部为 Studio 导出的单文件 HTML 在 390×844 手机视口下的实机截图，按生成器分类分组；点图即玩。');
-out.push('');
-let exportedUsed = 0;
-for (const cat of CATEGORY_ORDER) {
-  const list = TEMPLATES.filter((t) => String(TEMPLATE_CATEGORY[t.id] ?? 'casual') === cat);
-  const cells: string[] = [];
-  for (const t of list) {
-    const id = String(t.id);
-    const shots = exportedByTemplate.get(id) ?? [];
-    const m = meta.get(id);
-    if (!m) continue;
-    for (let i = 0; i < shots.length; i += 1) {
-      const file = shots[i] as string;
-      used.add(file);
-      exportedUsed += 1;
-      const href = m.example ? `${PLAY_BASE}${m.example}` : PLAY_BASE;
-      const alt = `${m.name} 导出成品实机截图`;
-      const extra = shots.length > 1 ? `（${i + 1}/${shots.length}）` : '';
-      const caption = `<b>${esc(m.name)}</b>${extra} · ${esc(m.badge)}<br/><code>${esc(id)}</code>`;
-      cells.push(imgCell(href, `docs/screenshots/${file}`, alt, caption, 25));
-    }
-  }
-  if (!cells.length) continue;
-  out.push(`#### ${CATEGORY_LABEL.get(cat) ?? cat}（${cells.length} 张）`);
+// 2) 平台与独立版（以及任何未映射的导出图，正常应为 0）
+const otherCells = otherShots.map((file) => {
+  used.add(file);
+  const caption = OTHER_CAPTION[file] ?? file.replace(/\.png$/, '');
+  return imgCell(SITE, `docs/screenshots/${file}`, caption, `<b>${esc(caption)}</b><br/><code>${esc(file)}</code>`, 33);
+});
+const unmatchedCells = exportedUnmatched.map((file) => {
+  used.add(file);
+  return imgCell(PLAY_BASE, `docs/screenshots/${file}`, file, `<sub>${esc(file)}</sub>`, 25);
+});
+const platformCells = [...otherCells, ...unmatchedCells];
+if (platformCells.length) {
+  out.push(`### 平台与独立版（${platformCells.length} 张）`);
   out.push('');
-  out.push(...table(cells, 4));
-  out.push('');
-}
-if (exportedUnmatched.length) {
-  out.push(`#### 其他导出成品（${exportedUnmatched.length} 张）`);
-  out.push('');
-  const cells = exportedUnmatched.map((file) => {
-    used.add(file);
-    exportedUsed += 1;
-    return imgCell(PLAY_BASE, `docs/screenshots/${file}`, file, `<sub>${esc(file)}</sub>`, 25);
-  });
-  out.push(...table(cells, 4));
-  out.push('');
-}
-
-// 3) Other
-if (otherShots.length) {
-  out.push(`### 平台与独立版（${otherShots.length} 张）`);
-  out.push('');
-  const cells = otherShots.map((file) => {
-    used.add(file);
-    const caption = OTHER_CAPTION[file] ?? file.replace(/\.png$/, '');
-    return imgCell(SITE, `docs/screenshots/${file}`, caption, `<b>${esc(caption)}</b><br/><code>${esc(file)}</code>`, 33);
-  });
-  out.push(...table(cells, 3));
+  out.push(...table(platformCells, 3));
   out.push('');
 }
 
@@ -238,21 +267,32 @@ out.push('');
 out.push(END);
 
 // ---------- 写回 README ----------
-const readme = readFileSync(README, 'utf8');
-const startIdx = readme.indexOf(START);
-const endIdx = readme.indexOf(END);
-if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
-  console.error(`✗ README 中找不到 ${START} / ${END} 标记，请先在 README 里放好两个标记。`);
-  process.exit(1);
+function replaceBlock(readme: string, start: string, end: string, content: string): string {
+  const s = readme.indexOf(start);
+  const e = readme.indexOf(end);
+  if (s === -1 || e === -1 || e < s) {
+    console.error(`✗ README 中找不到 ${start} / ${end} 标记，请先在 README 里放好两个标记。`);
+    process.exit(1);
+  }
+  return readme.slice(0, s) + content + readme.slice(e + end.length);
 }
-const next = readme.slice(0, startIdx) + out.join('\n') + readme.slice(endIdx + END.length);
-if (next !== readme) writeFileSync(README, next, 'utf8');
+
+let readme = readFileSync(README, 'utf8');
+readme = replaceBlock(readme, TEMPLATES_START, TEMPLATES_END, tplOut.join('\n'));
+readme = replaceBlock(readme, START, END, out.join('\n'));
+writeFileSync(README, readme, 'utf8');
 
 // ---------- 校验 ----------
+if (templatesWithoutShot.length) {
+  console.error(`✗ 有 ${templatesWithoutShot.length} 个模板没有导出截图：${templatesWithoutShot.join(', ')}`);
+  process.exit(1);
+}
 const missing = allFiles.filter((f) => !used.has(f));
 if (missing.length) {
   console.error(`✗ 有 ${missing.length} 张截图没有被收录：${missing.join(', ')}`);
   process.exit(1);
 }
-console.log(`✓ README 画廊已同步：共 ${allFiles.length} 张（Studio ${studioFeature.length + evolution.length} / 导出成品 ${exportedUsed} / 平台与独立版 ${otherShots.length}）`);
-console.log(`  模板映射：${exportedByTemplate.size} 个模板有导出截图；examples ${existsSync(EXAMPLES_DIR) ? exampleByTemplate.size : 0} 个`);
+console.log(
+  `✓ README 截图已同步：共 ${allFiles.length} 张（模板表内嵌导出成品 ${exportedUsed} 张 / Studio ${studioTotal} 张 / 平台与独立版 ${otherShots.length + exportedUnmatched.length} 张）`,
+);
+console.log(`  模板表：${TEMPLATES.length} 个模板（${templatesWithoutShot.length} 个缺图）；examples ${existsSync(EXAMPLES_DIR) ? exampleByTemplate.size : 0} 个`);

@@ -9,6 +9,11 @@
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
 
+### README 模板一览内嵌实机截图（2026-12-22）
+
+- README「99 个模板一览」改为「截图 | 模板 | 玩法 | 试玩」四列表：`docs/screenshots/exported-*.png` 101 张导出成品截图直接配到对应模板旁（打地鼠、数独各 2 张并排），点击缩略图或「▶ 在线玩」即进入在线试玩；模板顺序与玩法文案保持不变。
+- 原 129 张集中画廊调整为「生成器 Studio 与平台截图（28 张）」（Studio 25 + 平台/独立版 3）；`npm run readme-gallery` 同步更新模板表与区块，仍强制校验 `docs/screenshots/` 129 张截图全部被引用（漏一张即报错）。
+
 ### 品牌与命名定稿：2D Game Generator（2026-12-22）
 
 - **定名**：项目名 **2D Game Generator（2D 游戏生成器）**，GitHub 仓库 `speai/2d-game-generator`，在线域名 `2dgame.specul.com`；未来 3D 兄弟项目沿用 `3d-game-generator` / `3dgame.specul.com`。仓库名直接使用搜索词（GitHub 同名仓库仅 15 个、最高 ★2），description / topics 同步补齐 `game-generator`、`game-studio`、`game-maker`、`2d-game-generator` 等关键词。
