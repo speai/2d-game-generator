@@ -1,0 +1,21 @@
+{
+  "id": "merge-board",
+  "name": "合成小铺",
+  "tagline": "点选合成 · 订单经营",
+  "description": "在方格小铺里点选两个相同物品合成升级，完成顾客订单赚取金币，解锁更多格位，把工坊一路升级到最高阶。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "board": "cozy",
+    "producer": "orchard",
+    "orders": "casual"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "merge-rush",
+  "name": "合成冲刺",
+  "tagline": "限时合成 · 订单连击",
+  "description": "原料会自动落进烤盘，点选两个相同烘焙品合成升级，凑齐订单立即交付、连锁加时，在倒计时结束前刷新最高分。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "duration": 60,
+    "difficulty": "normal"
+  }
+}

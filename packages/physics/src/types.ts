@@ -18,6 +18,8 @@ export interface CircleBody {
   restitution: number;
   /** True on the frame the body touched the floor with near-zero vertical speed. */
   onGround: boolean;
+  /** Immovable body (bumper, peg, wall post): zero inverse mass, never integrated. */
+  fixed: boolean;
   tag: string;
 }
 
@@ -29,11 +31,15 @@ export interface BodySpec {
   vy?: number;
   mass?: number;
   restitution?: number;
+  /** Static body that collides with dynamic bodies but never moves. */
+  fixed?: boolean;
   tag?: string;
 }
 
 export interface WorldOptions {
   gravity?: number;
+  /** Horizontal gravity (px/s²); lets a board tilt accelerate bodies sideways. */
+  gravityX?: number;
   restitution?: number;
   wallRestitution?: number;
   /** Velocity damping per second (0 = none). */
@@ -44,6 +50,7 @@ export interface WorldOptions {
 export interface PhysicsWorld {
   bounds: Bounds;
   gravity: number;
+  gravityX: number;
   restitution: number;
   wallRestitution: number;
   damping: number;

@@ -1392,6 +1392,59 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'mint',
     name: '薄荷每日一题',
   },
+  {
+    id: 'merge-board',
+    chip: '合成小铺',
+    defCfg: '"game":{"board":"cozy","producer":"orchard","orders":"casual"}',
+    tweaks: [
+      ['producer', 'bakery'],
+      ['orders', 'busy'],
+      ['board', 'grand'],
+    ],
+    cfg: '"game":{"board":"grand","producer":"bakery","orders":"busy"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '暖阳烘焙小铺',
+  },
+  {
+    id: 'merge-rush',
+    chip: '合成冲刺',
+    defCfg: '"game":{"duration":60,"difficulty":"normal"}',
+    tweaks: [
+      ['duration', '90'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"duration":90,"difficulty":"hard"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱花冲刺',
+  },
+  {
+    id: 'physics-balance',
+    chip: '平衡滚球',
+    defCfg: '"game":{"level":"garden","control":"steady"}',
+    tweaks: [
+      ['stage', 'workshop'],
+      ['control', 'swift'],
+    ],
+    cfg: '"game":{"level":"workshop","control":"swift"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷平衡滚球',
+  },
+  {
+    id: 'arcade-pinball',
+    chip: '弹珠台',
+    defCfg: '"game":{"table":"aurora","difficulty":"normal"}',
+    tweaks: [
+      ['table', 'candy'],
+      ['difficulty', 'hard'],
+    ],
+    cfg: '"game":{"table":"candy","difficulty":"hard"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜弹珠台',
+  },
 ];
 
 async function main() {
@@ -1547,12 +1600,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math', 'rhythm-tap', 'arcade-boxer', 'arcade-claw', 'quiz-daily'];
-  check('103 template cards online', init.tplCards === 103, String(init.tplCards));
-  check('template ids include all 103', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math', 'rhythm-tap', 'arcade-boxer', 'arcade-claw', 'quiz-daily', 'merge-board', 'merge-rush', 'physics-balance', 'arcade-pinball'];
+  check('107 template cards online', init.tplCards === 107, String(init.tplCards));
+  check('template ids include all 107', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('101 generic art tiles with glyphs', init.genericArt === 101 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算拍拳抓日', JSON.stringify(init.glyphs));
+  check('105 generic art tiles with glyphs', init.genericArt === 105 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算拍拳抓日合冲衡弹', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1619,7 +1672,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 3, arcade: 27, puzzle: 30, board: 7, quiz: 13, casual: 23, all: 103 };
+  const CAT_WANT = { merge: 5, arcade: 29, puzzle: 30, board: 7, quiz: 13, casual: 23, all: 107 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1630,7 +1683,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (3/27/30/7/13/23/103)', catsOk);
+  check('picker: each category filters to the right templates (5/29/30/7/13/23/107)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1651,7 +1704,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 103 cards', (await countCards()) === 103);
+  check('picker: clearing search restores 107 cards', (await countCards()) === 107);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1788,7 +1841,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 103,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 107,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -10216,7 +10269,7 @@ async function main() {
     check('arcade-grow: the player fish swims to the pointer target', mvd.status === 'playing' && Math.abs(Number(mvd.playerX) - 18) <= 2 && Math.abs(Number(mvd.playerY) - 26) <= 2, JSON.stringify({ px: mvd.playerX, py: mvd.playerY, tx: mvd.targetX, ty: mvd.targetY }));
 
     await evaluate(`window.__grwLog.eats.length = 0; window.__grwLog.hits.length = 0; window.__grwAuto.stopHits = 0; window.__grwAuto.stopEaten = 2; window.__grwAuto.mode = 'hunt'; true`);
-    await waitFor(`window.__grwSnap().eaten >= 2 || window.__grwSnap().status !== 'playing'`, 25000, 'grow hunt two meals');
+    await waitFor(`(window.__grwSnap().eaten >= 2 && window.__grwLog.eats.length >= 2) || window.__grwSnap().status !== 'playing'`, 25000, 'grow hunt two meals');
     const hunted = await evalJson('({ snap: window.__grwSnap(), eats: window.__grwLog.eats, hits: window.__grwLog.hits })');
     const h = hunted.snap;
     const eats = hunted.eats;
@@ -10242,7 +10295,7 @@ async function main() {
       const targetHits = Number(s.hits) + 1;
       const livesBefore = Number(s.lives);
       await evaluate(`window.__grwAuto.stopEaten = 0; window.__grwAuto.stopHits = ${targetHits}; window.__grwAuto.mode = 'ram'; true`);
-      await waitFor(`Number(window.__grwSnap().hits) >= ${targetHits} || window.__grwSnap().status === 'over'`, 15000, 'grow ram hit ' + targetHits);
+      await waitFor(`(Number(window.__grwSnap().hits) >= ${targetHits} && window.__grwLog.hits.length > 0 && window.__grwLog.hits[window.__grwLog.hits.length - 1].hits >= ${targetHits}) || window.__grwSnap().status === 'over'`, 15000, 'grow ram hit ' + targetHits);
       s = await grw();
       const livesAfter = Number(s.lives);
       const hitsLog = await evalJson('window.__grwLog.hits');
@@ -11223,6 +11276,698 @@ async function main() {
     check('quiz-daily: R restarts a fresh round after reload while keeping the persisted best', rKey.status === 'playing' && rKey.index === '0' && rKey.score === '0' && rKey.answered === '0' && rKey.best === '70' && rKey.streakCurrent === '1' && rKey.boardCount === '1' && rKey.optionsHidden === '0' && rKey.nextVisible === '0', JSON.stringify({ status: rKey.status, score: rKey.score, best: rKey.best, streak: rKey.streakCurrent, boardCount: rKey.boardCount }));
   }
 
+  const keyEvent = (type, k, code = '') =>
+    evaluate(`window.dispatchEvent(new KeyboardEvent(${JSON.stringify(type)}, { key: ${JSON.stringify(k)}, code: ${JSON.stringify(code)}, bubbles: true, cancelable: true })); true`);
+
+  // ---------- 102. merge-board ----------
+  {
+    const f = exp['merge-board'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'merge-board');
+    const injectMb = () => evaluate(`(() => {
+      window.__mbSnap = () => {
+        const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+        const d = document.querySelector('#stage').dataset;
+        const chips = [...document.querySelectorAll('#order-items .mrb-chip')].map((c) => {
+          const parts = (c.querySelector('.mrb-chip__meta span')?.textContent ?? '0/0').split('/');
+          return { tier: Number(c.dataset.tier), have: Number(parts[0]) || 0, need: Number(parts[1]) || 0, met: c.classList.contains('is-met'), text: c.textContent };
+        });
+        return {
+          ...d,
+          tiles: document.querySelectorAll('#board .mrb-tile').length,
+          locked: document.querySelectorAll('#board .mrb-tile--locked').length,
+          items: document.querySelectorAll('#board .mrb-tile--item').length,
+          empties: document.querySelectorAll('#board .mrb-tile--empty').length,
+          selectedTiles: document.querySelectorAll('#board .mrb-tile.is-selected').length,
+          matchTiles: document.querySelectorAll('#board .mrb-tile.is-match').length,
+          selectedIndex: document.querySelector('#board .mrb-tile.is-selected')?.dataset.index ?? '',
+          newTiles: document.querySelectorAll('#board .mrb-tile.is-new').length,
+          scoreHud: text('#score'), coinsHud: text('#coins'), ordersHud: text('#orders'), topTierHud: text('#top-tier'),
+          energyHud: text('#energy-text'), energyHint: text('#energy-hint'),
+          orderEyebrow: text('#order-eyebrow'), orderReward: text('#order-reward'), deliverText: text('#btn-deliver'), deliverDisabled: document.querySelector('#btn-deliver')?.disabled ?? true,
+          spawnText: text('#btn-spawn'), orderReadyClass: document.querySelector('#order-card')?.classList.contains('is-ready') ?? false,
+          orderCardClass: document.querySelector('#order-card')?.className ?? '', toast: text('#toast'), toastOpen: document.querySelector('#toast')?.classList.contains('is-open') ?? false,
+          chips, storage: Object.keys(localStorage), scoreTitle: document.querySelector('#score')?.title ?? '',
+        };
+      };
+      return true;
+    })()`);
+    await injectMb();
+    const mb = () => evalJson('window.__mbSnap()');
+    const b = await mb();
+    console.log('  merge-board boot:', JSON.stringify({ modeTag: b.modeTag, producer: b.producer, tiles: b.tiles, locked: b.locked, items: b.items, empties: b.empties, order: b.orderEyebrow, chips: b.chips.map((c) => c.tier + ':' + c.have + '/' + c.need), reward: b.orderReward, scoreTitle: b.scoreTitle }));
+    check('merge-board: busy/grand/bakery config boots with 4x5 board, 6 locked tiles and zero stats', b.modeTag === '忙碌订单 · 4×5 大铺' && b.board === 'grand' && b.producer === '烘焙工坊' && b.status === 'playing' && b.score === '0' && b.coins === '0' && b.orders === '0' && b.merges === '0' && b.selected === '-1' && b.maxTier === '1' && b.order === '1' && b.orderReady === '0' && b.unlockedExtra === '0' && b.energy === '24' && b.scoreHud === '0' && b.coinsHud === '0' && b.ordersHud === '0' && b.topTierHud === '小面包' && b.energyHud === '24/30' && b.scoreTitle === '历史最佳 0', JSON.stringify({ modeTag: b.modeTag, score: b.score, top: b.topTierHud, energy: b.energyHud }));
+    check('merge-board: 20 tiles rendered (6 locked, 8 items, 6 empty) and board aspect 4:5', b.tiles === 20 && b.locked === 6 && b.items >= 6 && b.items + b.empties === 14 && b.empties >= 2, JSON.stringify({ tiles: b.tiles, locked: b.locked, items: b.items, empties: b.empties }));
+    const orderRewardNum = Number((b.orderEyebrow ? b.orderReward : '0').replace(/[^0-9]/g, ''));
+    check('merge-board: order card shows 订单 #1, a reward in coins, unmet chips, disabled 待凑齐 button and bakery producer', b.orderEyebrow === '订单 #1' && orderRewardNum >= 20 && b.chips.length >= 1 && b.chips.some((c) => !c.met) && b.chips.every((c) => c.tier >= 0 && c.need >= 1) && b.deliverDisabled === true && b.deliverText === '待凑齐' && b.orderReadyClass === false && b.spawnText.includes('烘焙') && b.spawnText.includes('消耗 1 能量'), JSON.stringify({ chips: b.chips, reward: orderRewardNum, deliver: b.deliverText }));
+    await shoot('b7-merge-board-01-boot.png');
+
+    await click('.mrb-tile--locked');
+    await sleep(90);
+    const lockFail = await mb();
+    check('merge-board: tapping a locked tile at 0 coins refuses with 开格需要 20 金币 and keeps board state', lockFail.unlockedExtra === '0' && lockFail.locked === 6 && lockFail.coins === '0' && lockFail.toast.includes('开格需要 20 金币') && lockFail.toast.includes('还差 20') && lockFail.toastOpen === true, JSON.stringify({ toast: lockFail.toast, coins: lockFail.coins, extra: lockFail.unlockedExtra }));
+
+    const sel = await evalJson(`(() => {
+      const tiles = [...document.querySelectorAll('.mrb-tile--item')];
+      const counts = {};
+      for (const t of tiles) counts[t.dataset.tier] = (counts[t.dataset.tier] || 0) + 1;
+      const pick = tiles.find((t) => counts[t.dataset.tier] >= 2) ?? tiles[0];
+      const idx = pick.dataset.index, tier = pick.dataset.tier;
+      const same = tiles.filter((t) => t.dataset.tier === tier && t.dataset.index !== idx).length;
+      pick.click();
+      return { idx, tier, same, snap: window.__mbSnap() };
+    })()`);
+    check('merge-board: clicking an item selects it, exposes same-tier .is-match hints and paints one selected tile', sel.snap.selected === sel.idx && sel.snap.selectedIndex === sel.idx && sel.snap.selectedTiles === 1 && sel.snap.matchTiles === sel.same && sel.same >= 1, JSON.stringify({ idx: sel.idx, tier: sel.tier, same: sel.same, matches: sel.snap.matchTiles }));
+    await key('Escape');
+    await sleep(60);
+    const desel = await mb();
+    check('merge-board: Esc cancels the selection and clears all match hints', desel.selected === '-1' && desel.selectedTiles === 0 && desel.matchTiles === 0, JSON.stringify({ selected: desel.selected, matches: desel.matchTiles }));
+
+    const moved = await evalJson(`(() => {
+      const tiles = [...document.querySelectorAll('.mrb-tile--item')];
+      const src = tiles.find((t) => document.querySelectorAll('.mrb-tile--item[data-tier="' + t.dataset.tier + '"]').length >= 1) ?? tiles[0];
+      const sIdx = src.dataset.index, tier = src.dataset.tier;
+      src.click();
+      const empty = document.querySelector('.mrb-tile--empty');
+      const eIdx = empty.dataset.index;
+      empty.click();
+      const s = window.__mbSnap();
+      const dest = document.querySelector('.mrb-tile[data-index="' + eIdx + '"]');
+      return { sIdx, eIdx, tier, snap: s, destTier: dest?.dataset.tier ?? '', destItem: dest?.classList.contains('mrb-tile--item') ?? false, srcEmpty: document.querySelector('.mrb-tile[data-index="' + sIdx + '"]')?.classList.contains('mrb-tile--empty') ?? false };
+    })()`);
+    check('merge-board: selecting then tapping an empty cell moves the tile (move event, selection cleared)', moved.snap.lastEvent === 'move' && moved.snap.selected === '-1' && moved.snap.items === b.items && moved.destItem === true && moved.destTier === moved.tier && moved.srcEmpty === true, JSON.stringify({ from: moved.sIdx, to: moved.eIdx, tier: moved.tier, event: moved.snap.lastEvent }));
+
+    const preSpawn = await mb();
+    await click('#btn-spawn');
+    await sleep(90);
+    const postSpawn = await mb();
+    check('merge-board: 烘焙 button spends 1 energy and spawns a new tile (spawn event, .is-new flash)', Number(postSpawn.energy) === Number(preSpawn.energy) - 1 && postSpawn.lastEvent === 'spawn' && postSpawn.items === preSpawn.items + 1 && postSpawn.empties === preSpawn.empties - 1 && postSpawn.newTiles === 1 && postSpawn.energyHud === postSpawn.energy + '/30', JSON.stringify({ energy: preSpawn.energy + '->' + postSpawn.energy, items: preSpawn.items + '->' + postSpawn.items, newTiles: postSpawn.newTiles }));
+    await keyEvent('keydown', 'e', 'KeyE');
+    await sleep(90);
+    const keySpawn = await mb();
+    check('merge-board: E shortcut spawns another tile and spends another energy', Number(keySpawn.energy) === Number(postSpawn.energy) - 1 && keySpawn.lastEvent === 'spawn' && keySpawn.items === postSpawn.items + 1, JSON.stringify({ energy: keySpawn.energy, items: keySpawn.items, event: keySpawn.lastEvent }));
+    await keyEvent('keydown', 'd', 'KeyD');
+    await sleep(80);
+    const dFail = await mb();
+    check('merge-board: D shortcut before the order is ready refuses with 订单还没凑齐 toast and no delivery', dFail.orders === '0' && dFail.coins === '0' && dFail.lastEvent === 'spawn' && dFail.toast.includes('订单还没凑齐') && dFail.toastOpen === true, JSON.stringify({ orders: dFail.orders, coins: dFail.coins, toast: dFail.toast }));
+
+    const preMerge = await mb();
+    const merged = await evalJson(`(() => {
+      const tiles = [...document.querySelectorAll('.mrb-tile--item')];
+      const groups = {};
+      for (const t of tiles) { const k = t.dataset.tier; (groups[k] = groups[k] || []).push(t.dataset.index); }
+      const tierKey = Object.keys(groups).filter((k) => groups[k].length >= 2).sort((a, b) => Number(a) - Number(b))[0];
+      if (tierKey === undefined) return { ok: false, snap: window.__mbSnap() };
+      const a = document.querySelector('.mrb-tile[data-index="' + groups[tierKey][0] + '"]');
+      const bIdx = groups[tierKey][1];
+      a.click();
+      const hint = document.querySelector('.mrb-tile.is-match')?.dataset.index ?? '';
+      const bEl = document.querySelector('.mrb-tile[data-index="' + bIdx + '"]');
+      bEl.click();
+      return { ok: true, tier: Number(tierKey), aIdx: groups[tierKey][0], bIdx, hint, snap: window.__mbSnap() };
+    })()`);
+    const mergedScoreGain = Number(merged.snap.score) - Number(preMerge.score);
+    check('merge-board: merging a same-tier pair awards points, logs a merge, clears selection and lowers tile count by one', merged.ok === true && merged.snap.lastEvent === 'merge' && merged.snap.merges === String(Number(preMerge.merges) + 1) && merged.snap.selected === '-1' && mergedScoreGain > 0 && merged.snap.scoreHud === merged.snap.score && merged.snap.items === preMerge.items - 1 && merged.hint !== '' && Number(merged.snap.maxTier) >= Number(preMerge.maxTier) && merged.snap.topTierHud !== '', JSON.stringify({ tier: merged.tier, hint: merged.hint, gain: mergedScoreGain, score: merged.snap.score, merges: merged.snap.merges, top: merged.snap.topTierHud }));
+    await sleep(150);
+    await shoot('b7-merge-board-02-merge.png');
+
+    const bot = await evaluate(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const stage = document.querySelector('#stage');
+      const chips = () => [...document.querySelectorAll('#order-items .mrb-chip')].map((c) => {
+        const parts = (c.querySelector('.mrb-chip__meta span')?.textContent ?? '0/0').split('/');
+        return { tier: Number(c.dataset.tier), have: Number(parts[0]) || 0, need: Number(parts[1]) || 0 };
+      });
+      const choose = () => {
+        const tiles = [...document.querySelectorAll('.mrb-tile--item')].map((t) => ({ idx: Number(t.dataset.index), tier: Number(t.dataset.tier) }));
+        const counts = new Array(9).fill(0);
+        const byTier = new Map();
+        for (const t of tiles) {
+          if (t.tier < 9) counts[t.tier] += 1;
+          if (!byTier.has(t.tier)) byTier.set(t.tier, []);
+          byTier.get(t.tier).push(t.idx);
+        }
+        // 生产计划：先把订单需求按 2:1 向下折算成各阶“想要的数量”，优先合出缺的那一阶。
+        const want = new Array(9).fill(0);
+        for (const c of chips()) { if (c.tier < 9) want[c.tier] += c.need; }
+        for (let t = 7; t >= 1; t -= 1) { if (counts[t] < want[t]) want[t - 1] += (want[t] - counts[t]) * 2; }
+        for (let t = 5; t >= 0; t -= 1) {
+          const arr = byTier.get(t) || [];
+          if (arr.length >= 2 && want[t + 1] > counts[t + 1]) return { pair: [arr[0], arr[1]] };
+        }
+        if (document.querySelector('.mrb-tile--empty') && Number(stage.dataset.energy) > 0) return { spawn: true };
+        for (let t = 0; t <= 5; t += 1) { const arr = byTier.get(t) || []; if (arr.length >= 2) return { pair: [arr[0], arr[1]] }; }
+        return null;
+      };
+      let steps = 0;
+      for (; steps < 180; steps += 1) {
+        if (stage.dataset.orderReady === '1') break;
+        const action = choose();
+        if (action?.pair) {
+          document.querySelector('.mrb-tile[data-index="' + action.pair[0] + '"]')?.click();
+          await sleep(20);
+          document.querySelector('.mrb-tile[data-index="' + action.pair[1] + '"]')?.click();
+          await sleep(34);
+        } else if (action?.spawn) {
+          document.querySelector('#btn-spawn')?.click();
+          await sleep(48);
+        } else {
+          await sleep(100);
+        }
+      }
+      return { ready: stage.dataset.orderReady === '1', steps, snap: window.__mbSnap() };
+    })()`);
+    console.log('  merge-board bot:', JSON.stringify({ ready: bot.ready, steps: bot.steps, score: bot.snap.score, merges: bot.snap.merges, orderReady: bot.snap.orderReady, chips: bot.snap.chips.map((c) => c.tier + ':' + c.have + '/' + c.need + (c.met ? '✓' : '')), deliver: bot.snap.deliverText }));
+    check('merge-board: scripted play completes the first busy order (all chips met, 交付 button enabled with reward)', bot.ready === true && bot.snap.orderReady === '1' && bot.snap.orderReadyClass === true && bot.snap.chips.length >= 1 && bot.snap.chips.every((c) => c.met === true && c.have >= c.need) && bot.snap.deliverDisabled === false && /^交付 \+\d+$/.test(bot.snap.deliverText), JSON.stringify({ steps: bot.steps, chips: bot.snap.chips, deliver: bot.snap.deliverText }));
+    await shoot('b7-merge-board-03-order-ready.png');
+
+    const beforeDel = await mb();
+    const reward = Number(beforeDel.deliverText.replace(/[^0-9]/g, ''));
+    await click('#btn-deliver');
+    await sleep(140);
+    const afterDel = await mb();
+    check('merge-board: 交付 consumes the order, grants coins + reward×3 score, advances 订单 #2 and resets ready state', afterDel.lastEvent === 'deliver' && afterDel.orders === String(Number(beforeDel.orders) + 1) && afterDel.order === String(Number(beforeDel.order) + 1) && Number(afterDel.coins) === Number(beforeDel.coins) + reward && Number(afterDel.score) === Number(beforeDel.score) + reward * 3 && afterDel.coinsHud === afterDel.coins && afterDel.ordersHud === afterDel.orders && afterDel.scoreHud === afterDel.score && afterDel.orderEyebrow === '订单 #' + (Number(beforeDel.order) + 1) && afterDel.orderReady === '0' && afterDel.orderReadyClass === false && afterDel.deliverDisabled === true && afterDel.deliverText === '待凑齐' && afterDel.toast.includes('订单 #' + beforeDel.order + ' 完成') && afterDel.toast.includes('+' + reward + ' 金币') && afterDel.toastOpen === true, JSON.stringify({ reward, coins: beforeDel.coins + '->' + afterDel.coins, score: beforeDel.score + '->' + afterDel.score, order: afterDel.order, toast: afterDel.toast }));
+    const mbBestRaw = await evaluate(`localStorage.getItem('games:merge-board:best:grand:bakery:busy')`);
+    let mbBest = null;
+    try { mbBest = JSON.parse(mbBestRaw)?.data ?? null; } catch { /* ignore */ }
+    check('merge-board: best record is saved to localStorage with the delivered score and shown in the score tooltip', mbBestRaw !== null && mbBest && mbBest.score === Number(afterDel.score) && mbBest.ordersDone === Number(afterDel.orders) && mbBest.maxTier === Number(afterDel.maxTier) && afterDel.scoreTitle === '历史最佳 ' + afterDel.score, JSON.stringify({ best: mbBest, title: afterDel.scoreTitle }));
+    await shoot('b7-merge-board-04-delivered.png');
+
+    const preUnlock = await mb();
+    await click('.mrb-tile--locked');
+    await sleep(100);
+    const afterUnlock = await mb();
+    check('merge-board: spending coins unlocks the first extra tile (coins −20, unlockedExtra 1, lock removed, unlock event)', Number(preUnlock.coins) >= 20 && afterUnlock.lastEvent === 'unlock' && afterUnlock.unlockedExtra === '1' && Number(afterUnlock.coins) === Number(preUnlock.coins) - 20 && afterUnlock.coinsHud === afterUnlock.coins && afterUnlock.locked === preUnlock.locked - 1 && afterUnlock.score === preUnlock.score && afterUnlock.toast.includes('已开启新格位') && afterUnlock.toast.includes('花费 20 金币') && afterUnlock.toastOpen === true, JSON.stringify({ coins: preUnlock.coins + '->' + afterUnlock.coins, locked: preUnlock.locked + '->' + afterUnlock.locked, extra: afterUnlock.unlockedExtra, toast: afterUnlock.toast }));
+
+    const savedScore = afterDel.score;
+    const savedBestRaw = mbBestRaw;
+    await key('r');
+    await sleep(120);
+    const again = await mb();
+    check('merge-board: R restarts a fresh busy/grand round while preserving the saved best score', again.score === '0' && again.coins === '0' && again.orders === '0' && again.merges === '0' && again.selected === '-1' && again.order === '1' && again.orderReady === '0' && again.unlockedExtra === '0' && again.lastEvent === 'ready' && again.items === b.items && again.locked === 6 && again.energy === '24' && again.scoreTitle === '历史最佳 ' + savedScore && (await evaluate(`localStorage.getItem('games:merge-board:best:grand:bakery:busy')`)) === savedBestRaw, JSON.stringify({ score: again.score, items: again.items, order: again.order, title: again.scoreTitle }));
+
+    await openGame(f);
+    await injectMb();
+    await sleep(140);
+    const restored = await mb();
+    check('merge-board: reopening restores the persisted best score with a fresh board', restored.score === '0' && restored.coins === '0' && restored.orders === '0' && restored.orderReady === '0' && restored.items === b.items && restored.locked === 6 && restored.scoreTitle === '历史最佳 ' + savedScore && restored.modeTag === b.modeTag && (await evaluate(`localStorage.getItem('games:merge-board:best:grand:bakery:busy')`)) === savedBestRaw, JSON.stringify({ title: restored.scoreTitle, items: restored.items, locked: restored.locked }));
+  }
+
+  // ---------- 103. merge-rush ----------
+  {
+    const f = exp['merge-rush'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'merge-rush');
+    const injectMr = () => evaluate(`(() => {
+      window.__mrSnap = () => {
+        const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+        const d = document.querySelector('#stage').dataset;
+        const chips = [...document.querySelectorAll('#order-items .mrz-chip')].map((c) => {
+          const parts = (c.querySelector('.mrz-chip__meta span')?.textContent ?? '0/0').split('/');
+          return { tier: Number(c.dataset.tier), have: Number(parts[0]) || 0, need: Number(parts[1]) || 0, met: c.classList.contains('is-met'), text: c.textContent };
+        });
+        const clock = document.querySelector('#clock-fill')?.parentElement;
+        return {
+          ...d,
+          tiles: document.querySelectorAll('#board .mrz-tile').length,
+          items: document.querySelectorAll('#board .mrz-tile--item').length,
+          empties: document.querySelectorAll('#board .mrz-tile--empty').length,
+          selectedTiles: document.querySelectorAll('#board .mrz-tile.is-selected').length,
+          matchTiles: document.querySelectorAll('#board .mrz-tile.is-match').length,
+          scoreHud: text('#score'), timeHud: text('#time'), ordersHud: text('#orders'), streakHud: text('#streak'),
+          orderEyebrow: text('#order-eyebrow'), orderReward: text('#order-reward'), orderHint: text('#order-hint'), streakChip: text('#streak-chip'), modeTagHud: text('#mode-tag'), spawnInterval: text('#spawn-interval'),
+          clockFillW: document.querySelector('#clock-fill')?.style.width ?? '',
+          clockUrgent: clock?.classList.contains('is-urgent') ?? false, clockLow: clock?.classList.contains('is-low') ?? false,
+          orderCardClass: document.querySelector('#order-card')?.className ?? '', toast: text('#toast'), toastOpen: document.querySelector('#toast')?.classList.contains('is-open') ?? false,
+          chips, storage: Object.keys(localStorage), scoreTitle: document.querySelector('#score')?.title ?? '',
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+          modalRestartText: text('#modal-restart'),
+        };
+      };
+      return true;
+    })()`);
+    await injectMr();
+    const mr = () => evalJson('window.__mrSnap()');
+    const b = await mr();
+    console.log('  merge-rush boot:', JSON.stringify({ modeTag: b.modeTag, duration: b.duration, difficulty: b.difficulty, tiles: b.tiles, items: b.items, time: b.timeHud, spawnInterval: b.spawnInterval, score: b.score, orders: b.orders, streak: b.streak, order: b.orderEyebrow }));
+    check('merge-rush: 90s/硬核 config boots with 4x4 board, 0.85s spawn label, 1:30 clock and HUD synced to stats', b.modeTag === '90 秒长局 · 高手' && b.difficulty === 'hard' && b.duration === '90' && b.modeTagHud === '90 秒长局 · 高手' && b.tiles === 16 && b.items >= 6 && b.items + b.empties === 16 && b.empties >= 1 && b.spawnInterval === '每 0.85 秒 +1' && b.timeHud === '1:30' && Number(b.order) >= 1 && b.maxStreak === '0' && b.modalOpen === '0' && b.status === 'playing' && b.scoreHud === b.score && b.ordersHud === b.orders && b.streakHud === 'x' + b.streak && b.scoreTitle === '历史最佳 0' && b.clockUrgent === false && b.clockLow === false, JSON.stringify({ modeTag: b.modeTag, items: b.items, empties: b.empties, time: b.timeHud, spawn: b.spawnInterval, score: b.score, orders: b.orders, streak: b.streak, order: b.order, clockW: b.clockFillW }));
+    check('merge-rush: order card shows 订单 #N, reward + bonus seconds, unmet chips, streak chip and auto-deliver hint', b.orderEyebrow === '订单 #' + b.order && /^\+\d+\+\d+(\.\d+)?秒$/.test(b.orderReward.replace(/\s+/g, '')) && b.chips.length >= 1 && b.chips.every((c) => c.tier >= 1 && c.need >= 1) && b.chips.some((c) => !c.met) && b.streakChip === '连击 x' + b.streak && (Number(b.streak) >= 1 ? b.orderHint === '下一单连击加成 +' + Math.min(50, Number(b.streak) * 10) + ' 分' : b.orderHint === '凑齐自动交付 · 连击越长加分越多'), JSON.stringify({ reward: b.orderReward, chips: b.chips, hint: b.orderHint, streak: b.streak }));
+    await shoot('b7-merge-rush-01-boot.png');
+
+    await key('r');
+    await sleep(100);
+    const fresh = await mr();
+    check('merge-rush: R resets a fresh 90s/硬核 round (clock back to 1:30, ready state, modal closed)', fresh.status === 'playing' && fresh.modalOpen === '0' && Number(fresh.timeLeftMs) >= 89500 && fresh.maxStreak === '0' && fresh.lastEvent === 'ready' && fresh.selected === '-1' && fresh.scoreTitle === '历史最佳 0' && fresh.clockUrgent === false && fresh.clockLow === false, JSON.stringify({ timeLeftMs: fresh.timeLeftMs, event: fresh.lastEvent, score: fresh.score, orders: fresh.orders }));
+
+    const sel = await evalJson(`(() => {
+      const tiles = [...document.querySelectorAll('.mrz-tile--item')];
+      const counts = {};
+      for (const t of tiles) counts[t.dataset.tier] = (counts[t.dataset.tier] || 0) + 1;
+      const pick = tiles.find((t) => counts[t.dataset.tier] >= 2) ?? tiles[0];
+      const idx = pick.dataset.index, tier = pick.dataset.tier;
+      const same = tiles.filter((t) => t.dataset.tier === tier && t.dataset.index !== idx).length;
+      pick.click();
+      return { idx, tier, same, snap: window.__mrSnap() };
+    })()`);
+    check('merge-rush: tapping a tile selects it and highlights every same-tier merge partner', sel.snap.selected === sel.idx && sel.snap.selectedTiles === 1 && sel.snap.matchTiles === sel.same && sel.same >= 1, JSON.stringify({ idx: sel.idx, tier: sel.tier, same: sel.same, matches: sel.snap.matchTiles }));
+    await key('Escape');
+    await sleep(60);
+    const desel = await mr();
+    check('merge-rush: Esc clears selection and match hints', desel.selected === '-1' && desel.selectedTiles === 0 && desel.matchTiles === 0, JSON.stringify({ selected: desel.selected, matches: desel.matchTiles }));
+
+    const moved = await evalJson(`(() => {
+      const src = document.querySelector('.mrz-tile--item');
+      const sIdx = src.dataset.index, tier = src.dataset.tier;
+      src.click();
+      const empty = document.querySelector('.mrz-tile--empty');
+      if (!empty) { return { skipped: true, snap: window.__mrSnap() }; }
+      const eIdx = empty.dataset.index;
+      empty.click();
+      const snap = window.__mrSnap();
+      const dest = document.querySelector('.mrz-tile[data-index="' + eIdx + '"]');
+      return { skipped: false, sIdx, eIdx, tier, snap, destTier: dest?.dataset.tier ?? '', destItem: dest?.classList.contains('mrz-tile--item') ?? false };
+    })()`);
+    if (moved.skipped) {
+      console.log('  merge-rush: no empty cell at this instant, skipped move sub-check');
+    } else {
+      check('merge-rush: tapping an empty cell moves the selected tile and clears selection', moved.snap.lastEvent === 'move' && moved.snap.selected === '-1' && moved.destItem === true && moved.destTier === moved.tier, JSON.stringify({ from: moved.sIdx, to: moved.eIdx, tier: moved.tier, event: moved.snap.lastEvent }));
+    }
+
+    // Clock/timer already ticking; confirm it runs and the auto-spawn progress cycles.
+    const clk1 = await mr();
+    await sleep(520);
+    const clk2 = await mr();
+    check('merge-rush: countdown clock decreases in real time while playing', clk2.status === 'playing' && Number(clk2.timeLeftMs) < Number(clk1.timeLeftMs) - 300 && clk2.timeLeftMs !== clk1.timeLeftMs, JSON.stringify({ before: clk1.timeLeftMs, after: clk2.timeLeftMs, hud: clk2.timeHud }));
+
+    const play1 = await evaluate(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const stage = document.querySelector('#stage');
+      const before = window.__mrSnap();
+      const startOrders = Number(stage.dataset.orders);
+      const parseChips = () => [...document.querySelectorAll('#order-items .mrz-chip')].map((c) => {
+        const parts = (c.querySelector('.mrz-chip__meta span')?.textContent ?? '0/0').split('/');
+        return { tier: Number(c.dataset.tier), have: Number(parts[0]) || 0, need: Number(parts[1]) || 0 };
+      });
+      const findPair = () => {
+        const tiles = [...document.querySelectorAll('.mrz-tile--item')].map((t) => ({ idx: Number(t.dataset.index), tier: Number(t.dataset.tier) }));
+        const byTier = new Map();
+        for (const t of tiles) { if (!byTier.has(t.tier)) byTier.set(t.tier, []); byTier.get(t.tier).push(t.idx); }
+        const need = {};
+        for (const c of parseChips()) need[c.tier] = c.need - c.have;
+        for (let t = 20; t >= 1; t -= 1) {
+          if ((need[t] || 0) > 0) { const arr = byTier.get(t - 1) || []; if (arr.length >= 2) return [arr[0], arr[1]]; }
+        }
+        const tiers = [...byTier.keys()].sort((a, b) => a - b);
+        for (const t of tiers) { const arr = byTier.get(t); if (t <= 1 && arr.length >= 2) return [arr[0], arr[1]]; }
+        for (const t of tiers) { const arr = byTier.get(t); if (arr.length >= 2) return [arr[0], arr[1]]; }
+        return null;
+      };
+      let steps = 0, pre = null, post = null, toast = '', orderCardClass = '', orderEyebrow = '', checkChips = [];
+      for (; steps < 160; steps += 1) {
+        if (Number(stage.dataset.orders) > startOrders) break;
+        const pair = findPair();
+        if (!pair) { await sleep(110); continue; }
+        document.querySelector('.mrz-tile[data-index="' + pair[0] + '"]')?.click();
+        await sleep(22);
+        const preSnap = { ...stage.dataset };
+        document.querySelector('.mrz-tile[data-index="' + pair[1] + '"]')?.click();
+        await sleep(70);
+        if (Number(stage.dataset.orders) > startOrders) {
+          pre = preSnap;
+          post = { ...stage.dataset };
+          toast = document.querySelector('#toast')?.textContent ?? '';
+          orderCardClass = document.querySelector('#order-card')?.className ?? '';
+          orderEyebrow = document.querySelector('#order-eyebrow')?.textContent ?? '';
+          checkChips = parseChips();
+          break;
+        }
+      }
+      return { delivered: post !== null, steps, before, pre, post, toast, orderCardClass, orderEyebrow, checkChips, snap: window.__mrSnap() };
+    })()`);
+    console.log('  merge-rush first delivery:', JSON.stringify({ delivered: play1.delivered, steps: play1.steps, before: play1.before && { score: play1.before.score, orders: play1.before.orders, order: play1.before.order }, pre: play1.pre && { score: play1.pre.score, orders: play1.pre.orders, merges: play1.pre.merges, time: play1.pre.timeLeftMs }, post: play1.post && { score: play1.post.score, orders: play1.post.orders, streak: play1.post.streak, maxStreak: play1.post.maxStreak, order: play1.post.order, time: play1.post.timeLeftMs, merges: play1.post.merges, topTier: play1.post.topTier }, toast: play1.toast }));
+    check('merge-rush: playing to a complete order auto-delivers it — orders/order id/streak/maxStreak rise, score grows, +time bonus added and toast announces the combo', play1.delivered === true && Number(play1.post.orders) >= Number(play1.before.orders) + 1 && Number(play1.post.order) > Number(play1.pre.order) && Number(play1.post.streak) >= 1 && Number(play1.post.maxStreak) === Number(play1.post.streak) && Number(play1.post.score) > Number(play1.pre.score) && Number(play1.post.merges) === Number(play1.pre.merges) + 1 && Number(play1.post.timeLeftMs) - Number(play1.pre.timeLeftMs) >= 500 && play1.toast.includes('订单完成 +') && play1.toast.includes('加时') && play1.orderCardClass.includes('is-delivered') && play1.orderEyebrow === '订单 #' + play1.post.order && play1.checkChips.length >= 1 && play1.snap.chips.length >= 1 && play1.snap.ordersHud === play1.post.orders && play1.snap.scoreHud === play1.post.score && play1.snap.streakHud === 'x' + play1.post.streak, JSON.stringify({ deltaTime: play1.delivered ? Number(play1.post.timeLeftMs) - Number(play1.pre.timeLeftMs) : null, streak: play1.post && play1.post.streak, maxStreak: play1.post && play1.post.maxStreak, toast: play1.toast, order: play1.orderEyebrow }));
+    await sleep(80);
+    await shoot('b7-merge-rush-02-delivered.png');
+
+    // Replay the 90s/hard export with duration rewritten to 30s so the final countdown + result modal can be exercised in real time.
+    const fastFile = join(outDir, 'batch2-exported-merge-rush-30.html');
+    let fastHtml = f.html;
+    check('merge-rush: exported html contains the baked 90s config before the 30s fast-path rewrite', fastHtml.includes('"duration":90') && fastHtml.includes('"difficulty":"hard"'), '');
+    fastHtml = fastHtml.replace('"duration":90', '"duration":30');
+    writeFileSync(fastFile, fastHtml, 'utf8');
+    const fastF = { ...f, file: fastFile };
+    await openGame(fastF);
+    await injectMr();
+    await sleep(120);
+    await evaluate(`(() => {
+      const stage = document.querySelector('#stage');
+      window.__mrzBotMerges = 0;
+      window.__mrzBotTicks = 0;
+      window.__mrzBotTimer = setInterval(() => {
+        if (!stage || stage.dataset.status !== 'playing' || stage.dataset.modalOpen === '1') return;
+        window.__mrzBotTicks += 1;
+        const sel = document.querySelector('.mrz-tile.is-selected');
+        if (sel) {
+          const m = document.querySelector('.mrz-tile.is-match');
+          if (m) { m.click(); window.__mrzBotMerges += 1; } else { sel.click(); }
+          return;
+        }
+        const tiles = [...document.querySelectorAll('.mrz-tile--item')].map((t) => ({ idx: Number(t.dataset.index), tier: Number(t.dataset.tier) }));
+        const byTier = new Map();
+        for (const t of tiles) { if (!byTier.has(t.tier)) byTier.set(t.tier, []); byTier.get(t.tier).push(t.idx); }
+        const tiers = [...byTier.keys()].sort((a, b) => a - b);
+        let pick = null;
+        for (const t of tiers) { const arr = byTier.get(t); if (t <= 1 && arr.length >= 2) { pick = [arr[0], arr[1]]; break; } }
+        if (!pick) for (const t of tiers) { const arr = byTier.get(t); if (arr.length >= 2) { pick = [arr[0], arr[1]]; break; } }
+        if (pick) document.querySelector('.mrz-tile[data-index="' + pick[0] + '"]')?.click();
+      }, 55);
+      return true;
+    })()`);
+    const fastBoot = await mr();
+    check('merge-rush: 30s/硬核 fast export boots with 30 秒冲刺 mode tag and a fresh 0:30 clock', fastBoot.duration === '30' && fastBoot.difficulty === 'hard' && fastBoot.modeTag === '30 秒冲刺 · 高手' && fastBoot.modeTagHud === '30 秒冲刺 · 高手' && fastBoot.status === 'playing' && Number(fastBoot.timeLeftMs) <= 30000 && Number(fastBoot.timeLeftMs) > 27000 && fastBoot.clockUrgent === false && fastBoot.clockLow === false, JSON.stringify({ modeTag: fastBoot.modeTag, timeLeft: fastBoot.timeLeftMs, timeHud: fastBoot.timeHud }));
+
+    await waitFor(`document.querySelector('#stage').dataset.status === 'playing' && Number(document.querySelector('#stage').dataset.timeLeftMs) <= 9700`, 28000, 'merge-rush urgent clock');
+    const urgent = await mr();
+    const botPlayed = await evalJson(`({ merges: window.__mrzBotMerges, ticks: window.__mrzBotTicks })`);
+    check('merge-rush: final 10 seconds flip the clock bar to .is-urgent while the bot keeps delivering orders', urgent.status === 'playing' && Number(urgent.timeLeftMs) <= 10000 && Number(urgent.timeLeftMs) > 4800 && urgent.clockUrgent === true && urgent.clockLow === false && urgent.timeHud === '0:' + String(Math.ceil(Number(urgent.timeLeftMs) / 1000)).padStart(2, '0') && botPlayed.merges >= 1 && botPlayed.ticks >= 5, JSON.stringify({ timeLeftMs: urgent.timeLeftMs, timeHud: urgent.timeHud, urgent: urgent.clockUrgent, low: urgent.clockLow, bot: botPlayed, score: urgent.score, orders: urgent.orders }));
+    await shoot('b7-merge-rush-03-urgent.png');
+
+    await waitFor(`document.querySelector('#stage').dataset.status === 'playing' && Number(document.querySelector('#stage').dataset.timeLeftMs) <= 4800`, 8000, 'merge-rush low clock');
+    const low = await mr();
+    check('merge-rush: final 5 seconds add .is-low to the countdown bar', low.status === 'playing' && Number(low.timeLeftMs) <= 5000 && low.clockUrgent === true && low.clockLow === true && low.timeHud === '0:0' + Math.ceil(Number(low.timeLeftMs) / 1000), JSON.stringify({ timeLeftMs: low.timeLeftMs, timeHud: low.timeHud, urgent: low.clockUrgent, low: low.clockLow }));
+
+    await waitFor(`document.querySelector('#stage').dataset.status === 'over'`, 8000, 'merge-rush over');
+    const overMid = await mr();
+    await waitFor(`document.querySelector('#stage').dataset.modalOpen === '1'`, 2500, 'merge-rush modal');
+    await evaluate(`(() => { clearInterval(window.__mrzBotTimer); return true; })()`);
+    const over = await mr();
+    const rushBestRaw = await evaluate(`localStorage.getItem('games:merge-rush:best:30:hard')`);
+    let rushBest = null;
+    try { rushBest = JSON.parse(rushBestRaw)?.data ?? null; } catch { /* ignore */ }
+    const expectedRushText = '交付 ' + over.orders + ' 单 · 合成 ' + over.merges + ' 次 · 最高连击 x' + over.maxStreak + ' · 最高阶「' + over.topTier + '」 · 新纪录！';
+    console.log('  merge-rush fast result:', JSON.stringify({ timeLeftMs: over.timeLeftMs, status: over.status, event: over.lastEvent, score: over.score, orders: over.orders, merges: over.merges, maxStreak: over.maxStreak, topTier: over.topTier, eyebrow: over.modalEyebrow, title: over.modalTitle, text: over.modalText, modalScore: over.modalScore, modalBest: over.modalBest, best: rushBest, midModal: overMid.modalOpen }));
+    check('merge-rush: clock expiry flips status to over, shows the result modal after 560ms with NEW RECORD, score/best and full summary', overMid.status === 'over' && overMid.lastEvent === 'over' && over.status === 'over' && over.modalOpen === '1' && over.modalEyebrow === 'NEW RECORD' && over.modalTitle === '刷新纪录！' && over.modalText === expectedRushText && !over.modalText.includes('已打卡') && over.modalScore === over.score && over.modalBest === over.score && Number(over.score) > 0 && Number(over.orders) >= 1 && Number(over.merges) >= 1 && Number(over.maxStreak) >= 1 && over.modalRestartText === '再来一局' && rushBest && rushBest.score === Number(over.score) && rushBest.ordersDone === Number(over.orders) && rushBest.maxStreak === Number(over.maxStreak) && rushBest.maxTier === Number(over.maxTier) && over.storage.some((k) => k.includes('merge-rush:best:30:hard')) && over.scoreTitle === '历史最佳 ' + over.score, JSON.stringify({ expected: expectedRushText, got: over.modalText, eyebrow: over.modalEyebrow, title: over.modalTitle, modalScore: over.modalScore, modalBest: over.modalBest, best: rushBest }));
+    await shoot('b7-merge-rush-04-result.png');
+
+    const restarted = await evalJson(`(() => { document.querySelector('#modal-restart').click(); const s = window.__mrSnap(); return s; })()`);
+    check('merge-rush: 再来一局 closes the modal, resets clock to ~0:30 and clears the round while keeping best in tooltip', restarted.status === 'playing' && restarted.modalOpen === '0' && Number(restarted.timeLeftMs) >= 29200 && restarted.maxStreak === '0' && restarted.lastEvent === 'ready' && restarted.clockLow === false && restarted.clockUrgent === false && restarted.scoreTitle === '历史最佳 ' + over.score && restarted.duration === '30' && restarted.difficulty === 'hard' && (await evaluate(`localStorage.getItem('games:merge-rush:best:30:hard')`)) === rushBestRaw, JSON.stringify({ timeLeftMs: restarted.timeLeftMs, modalOpen: restarted.modalOpen, score: restarted.score, title: restarted.scoreTitle }));
+
+    await openGame(fastF);
+    await injectMr();
+    await sleep(160);
+    const restored = await mr();
+    check('merge-rush: reloading the 30s export restores the saved best score into the score tooltip and localStorage', restored.status === 'playing' && restored.modalOpen === '0' && restored.scoreTitle === '历史最佳 ' + over.score && (await evaluate(`localStorage.getItem('games:merge-rush:best:30:hard')`)) === rushBestRaw && restored.duration === '30' && restored.modeTag === '30 秒冲刺 · 高手', JSON.stringify({ title: restored.scoreTitle, timeLeft: restored.timeLeftMs }));
+  }
+
+  // ---------- 104. physics-balance ----------
+  {
+    const f = exp['physics-balance'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'physics-balance');
+    const injectPb = () => evaluate(`(() => {
+      window.__pbSnap = () => {
+        const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+        const d = document.querySelector('#stage').dataset;
+        const modal = document.querySelector('#modal');
+        const canvas = document.querySelector('#canvas');
+        return {
+          ...d,
+          timeHud: text('#time'), gemsHud: text('#gems'), heartsHud: text('#hearts'), bestHud: text('#best'),
+          tipClass: document.querySelector('#ctrl-tip')?.className ?? '', tipText: text('#ctrl-tip'), hint: text('.hint'),
+          modalOpenClass: modal?.classList.contains('is-open') ?? false,
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalTime: text('#modal-time'), modalBest: text('#modal-best'), modalRestartText: text('#modal-restart'),
+          toast: text('#toast'), toastOpen: document.querySelector('#toast')?.classList.contains('is-open') ?? false,
+          storage: Object.keys(localStorage), canvasW: canvas?.width ?? 0, canvasH: canvas?.height ?? 0,
+        };
+      };
+      return true;
+    })()`);
+    await injectPb();
+    const pb = () => evalJson('window.__pbSnap()');
+    const b = await pb();
+    let probe = null;
+    try { probe = JSON.parse(b.vstage); } catch { /* ignore */ }
+    console.log('  physics-balance boot:', JSON.stringify({ modeTag: b.modeTag, level: b.level, control: b.control, gems: b.gemsHud, hearts: b.heartsHud, best: b.bestHud, ball: [b.ballX, b.ballY], vstageMode: b.vstageMode, canvas: [b.canvasW, b.canvasH], scale: probe && probe.scale, tip: b.tipClass }));
+    check('physics-balance: workshop/swift boots playing with 3 gems, 3 hearts, stationary ball at start and empty best', b.modeTag === '齿轮工坊 · 灵动' && b.level === 'workshop' && b.control === 'swift' && b.status === 'playing' && b.gems === '0' && b.gemsTotal === '3' && b.hearts === '3' && b.falls === '0' && b.ballX === '60.0' && b.ballY === '420.0' && b.tiltX === '0.00' && b.tiltY === '0.00' && b.lastEvent === 'ready' && b.modalOpen === '0' && b.gemsHud === '0/3' && b.heartsHud === '♥♥♥' && b.bestHud === '—' && Number(b.timeMs) >= 0 && Number(b.timeMs) < 4000, JSON.stringify({ modeTag: b.modeTag, ball: [b.ballX, b.ballY], gems: b.gemsHud, hearts: b.heartsHud, best: b.bestHud }));
+    check('physics-balance: VirtualStage contain probe exposes 360×520 logical world, safe rect, DPR-scaled canvas and visible control tip', b.vstageMode === 'contain' && probe && probe.mode === 'contain' && probe.logicalWidth === 360 && probe.logicalHeight === 520 && probe.scale > 0.9 && probe.scale <= 1.01 && probe.safeRect && probe.safeRect.x === 8 && probe.safeRect.y === 8 && probe.safeRect.w === 344 && probe.safeRect.h === 504 && b.canvasW >= 640 && b.canvasH >= 900 && Math.abs(b.canvasW / b.canvasH - 360 / 520) < 0.02 && !b.tipClass.includes('is-hidden') && b.tipText === '按住画面朝想去的方向拖动 · 松手即停' && b.hint.includes('方向键') && b.hint.includes('WASD'), JSON.stringify({ probe: probe && { scale: probe.scale, dpr: probe.pixelRatio, canvas: [b.canvasW, b.canvasH] }, tip: b.tipText }));
+    await shoot('b7-physics-balance-01-boot.png');
+
+    await keyEvent('keydown', 'ArrowDown', 'ArrowDown');
+    await sleep(190);
+    const kd1 = await pb();
+    await sleep(230);
+    const kd2 = await pb();
+    await shoot('b7-physics-balance-02-tilt.png');
+    await keyEvent('keyup', 'ArrowDown', 'ArrowDown');
+    await sleep(150);
+    const ku = await pb();
+    check('physics-balance: holding ↓ tilts fully down (tiltY 1.00), hides the tip and rolls the ball downward; releasing levels and stops tilt', kd1.tiltY === '1.00' && kd1.tiltX === '0.00' && kd1.tipClass.includes('is-hidden') && Number(kd1.ballY) > 424 && Number(kd2.ballY) > Number(kd1.ballY) && Number(kd2.ballY) <= 474 && ku.tiltY === '0.00' && ku.tiltX === '0.00' && Number(ku.ballY) >= Number(kd2.ballY) - 1.5 && ku.status === 'playing' && ku.hearts === '3', JSON.stringify({ down1: [kd1.ballY, kd1.tiltY], down2: [kd2.ballY, kd2.tiltY], up: [ku.ballY, ku.tiltY], tip: kd1.tipClass, hearts: ku.hearts }));
+
+    await key('r');
+    await sleep(130);
+    const fresh = await pb();
+    check('physics-balance: R resets the round (ball back to start, gems 0/3, hearts 3, tip visible, ready event)', fresh.status === 'playing' && fresh.gems === '0' && fresh.hearts === '3' && fresh.falls === '0' && fresh.ballX === '60.0' && fresh.ballY === '420.0' && fresh.tiltX === '0.00' && fresh.tiltY === '0.00' && fresh.lastEvent === 'ready' && fresh.modalOpen === '0' && !fresh.tipClass.includes('is-hidden') && fresh.gemsHud === '0/3' && fresh.heartsHud === '♥♥♥', JSON.stringify({ ball: [fresh.ballX, fresh.ballY], lastEvent: fresh.lastEvent, tip: fresh.tipClass }));
+
+    const dragged = await evaluate(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const stage = document.querySelector('#stage');
+      const toClient = (x, y) => {
+        const rect = stage.getBoundingClientRect();
+        const p = JSON.parse(stage.dataset.vstage);
+        return { x: rect.left + p.offsetX + x * p.scale, y: rect.top + p.offsetY + y * p.scale };
+      };
+      const c0 = toClient(180, 260);
+      const ev = (type, c) => stage.dispatchEvent(new PointerEvent(type, { clientX: c.x, clientY: c.y, pointerId: 41, pointerType: 'mouse', bubbles: true, cancelable: true }));
+      ev('pointerdown', c0);
+      const down = window.__pbSnap();
+      ev('pointermove', toClient(180 + 70, 260));
+      await sleep(110);
+      const right = window.__pbSnap();
+      ev('pointermove', toClient(180, 260 - 70));
+      await sleep(110);
+      const up = window.__pbSnap();
+      ev('pointerup', toClient(180, 260 - 70));
+      await sleep(110);
+      const end = window.__pbSnap();
+      return { down, right, up, end };
+    })()`);
+    check('physics-balance: pointer drag maps a +70px offset to tiltX 1.00 and −70px to tiltY −1.00, hides the tip on press and zeroes tilt on release', dragged.down.tiltX === '0.00' && dragged.down.tiltY === '0.00' && dragged.down.tipClass.includes('is-hidden') && dragged.right.tiltX === '1.00' && dragged.right.tiltY === '0.00' && dragged.up.tiltX === '0.00' && dragged.up.tiltY === '-1.00' && dragged.end.tiltX === '0.00' && dragged.end.tiltY === '0.00' && dragged.end.status === 'playing' && Number(dragged.right.ballX) > 60, JSON.stringify({ right: [dragged.right.tiltX, dragged.right.ballX, dragged.right.ballY], up: [dragged.up.tiltX, dragged.up.tiltY], end: [dragged.end.tiltX, dragged.end.tiltY] }));
+
+    await key('r');
+    await sleep(120);
+    const winRun = await evaluate(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const stage = document.querySelector('#stage');
+      const toClient = (x, y) => {
+        const rect = stage.getBoundingClientRect();
+        const p = JSON.parse(stage.dataset.vstage);
+        return { x: rect.left + p.offsetX + x * p.scale, y: rect.top + p.offsetY + y * p.scale };
+      };
+      const ev = (type, c) => stage.dispatchEvent(new PointerEvent(type, { clientX: c.x, clientY: c.y, pointerId: 43, pointerType: 'mouse', bubbles: true, cancelable: true }));
+      const c0 = toClient(180, 260);
+      ev('pointerdown', c0);
+      const waypoints = [
+        { x: 90, y: 300, r: 20, name: 'gem1' },
+        { x: 145, y: 190, r: 20, name: 'gem2' },
+        { x: 265, y: 133, r: 20, name: 'gem3' },
+        { x: 300, y: 116, r: 14, name: 'goal' },
+      ];
+      let wi = 0;
+      const log = [];
+      const t0 = performance.now();
+      while (performance.now() - t0 < 14000) {
+        const d = stage.dataset;
+        if (d.status !== 'playing') { log.push('status=' + d.status + ' at ' + Math.round(performance.now() - t0)); break; }
+        const bx = Number(d.ballX), by = Number(d.ballY);
+        if (wi < 3 && Number(d.gems) > wi) { wi = Number(d.gems); log.push('gems=' + d.gems + ' wp=' + wi + ' at ' + Math.round(performance.now() - t0)); }
+        const wp = waypoints[Math.min(wi, waypoints.length - 1)];
+        if (Math.hypot(wp.x - bx, wp.y - by) <= wp.r) {
+          log.push('near ' + wp.name + ' at ' + Math.round(performance.now() - t0));
+          if (wi < waypoints.length - 1) { wi += 1; continue; }
+        }
+        const tx = Math.max(-1, Math.min(1, (wp.x - bx) / 55));
+        const ty = Math.max(-1, Math.min(1, (wp.y - by) / 55));
+        ev('pointermove', toClient(180 + tx * 70, 260 + ty * 70));
+        await sleep(22);
+      }
+      ev('pointerup', toClient(180, 260));
+      await sleep(760);
+      return { log, snap: window.__pbSnap() };
+    })()`);
+    const win = winRun.snap;
+    console.log('  physics-balance win:', JSON.stringify({ log: winRun.log, status: win.status, gems: win.gems, hearts: win.hearts, falls: win.falls, lastEvent: win.lastEvent, modalOpen: win.modalOpen, eyebrow: win.modalEyebrow, title: win.modalTitle, text: win.modalText, modalTime: win.modalTime, modalBest: win.modalBest, bestHud: win.bestHud, timeMs: win.timeMs }));
+    const pbBestRaw = await evaluate(`localStorage.getItem('games:physics-balance:best:workshop:swift')`);
+    let pbBest = null;
+    try { pbBest = JSON.parse(pbBestRaw)?.data ?? null; } catch { /* ignore */ }
+    const pbModalSec = parseFloat(win.modalTime);
+    check('physics-balance: steering through all 3 stars into the goal wins at full hearts and opens the star-clear modal with NEW RECORD + best time', win.status === 'won' && win.gems === '3' && win.hearts === '3' && win.falls === '0' && win.lastEvent === 'win' && win.modalOpen === '1' && win.modalOpenClass === true && win.modalEyebrow === 'NEW RECORD' && win.modalTitle === '三星通关！' && win.modalText.startsWith('用时 ') && win.modalText.includes('收集星星 3/3') && win.modalText.includes('掉坑 0 次') && win.modalText.endsWith(' · 新纪录！') && win.modalTime === win.modalBest && win.modalTime.endsWith('s') && Number.isFinite(pbModalSec) && pbModalSec > 0 && win.bestHud === win.modalTime && win.gemsHud === '3/3' && win.heartsHud === '♥♥♥' && win.modalRestartText === '再来一局' && pbBest && pbBest.gems === 3 && pbBest.falls === 0 && pbBest.timeMs > 0 && Math.abs(pbBest.timeMs - pbModalSec * 1000) <= 80 && win.storage.some((k) => k.includes('physics-balance:best:workshop:swift')), JSON.stringify({ text: win.modalText, time: win.modalTime, best: win.modalBest, bestHud: win.bestHud, record: pbBest, log: winRun.log }));
+    await shoot('b7-physics-balance-03-win.png');
+
+    const afterWinRestart = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__pbSnap(); })()`);
+    check('physics-balance: 再来一局 after a win resets the level, hides the modal, restores the tip and keeps the best time', afterWinRestart.status === 'playing' && afterWinRestart.modalOpen === '0' && afterWinRestart.modalOpenClass === false && afterWinRestart.gems === '0' && afterWinRestart.hearts === '3' && afterWinRestart.falls === '0' && afterWinRestart.ballX === '60.0' && afterWinRestart.ballY === '420.0' && afterWinRestart.lastEvent === 'ready' && !afterWinRestart.tipClass.includes('is-hidden') && afterWinRestart.bestHud === win.modalTime && afterWinRestart.timeMs === '0' && (await evaluate(`localStorage.getItem('games:physics-balance:best:workshop:swift')`)) === pbBestRaw, JSON.stringify({ status: afterWinRestart.status, bestHud: afterWinRestart.bestHud, ball: [afterWinRestart.ballX, afterWinRestart.ballY], tip: afterWinRestart.tipClass }));
+
+    const loseRun = await evaluate(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const stage = document.querySelector('#stage');
+      const toClient = (x, y) => {
+        const rect = stage.getBoundingClientRect();
+        const p = JSON.parse(stage.dataset.vstage);
+        return { x: rect.left + p.offsetX + x * p.scale, y: rect.top + p.offsetY + y * p.scale };
+      };
+      const ev = (type, c) => stage.dispatchEvent(new PointerEvent(type, { clientX: c.x, clientY: c.y, pointerId: 47, pointerType: 'mouse', bubbles: true, cancelable: true }));
+      const log = [];
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
+        const before = Number(stage.dataset.falls);
+        const c0 = toClient(180, 260);
+        ev('pointerdown', c0);
+        const t0 = performance.now();
+        while (performance.now() - t0 < 7000) {
+          const d = stage.dataset;
+          if (d.status !== 'playing' || Number(d.falls) > before) break;
+          const bx = Number(d.ballX), by = Number(d.ballY);
+          const tx = Math.max(-1, Math.min(1, (300 - bx) / 55));
+          const ty = Math.max(-1, Math.min(1, (420 - by) / 55));
+          ev('pointermove', toClient(180 + tx * 70, 260 + ty * 70));
+          await sleep(22);
+        }
+        ev('pointerup', toClient(180, 260));
+        await sleep(460);
+        log.push('attempt ' + attempt + ': falls=' + stage.dataset.falls + ' hearts=' + stage.dataset.hearts + ' status=' + stage.dataset.status + ' event=' + stage.dataset.lastEvent);
+      }
+      await sleep(700);
+      return { log, snap: window.__pbSnap() };
+    })()`);
+    const lose = loseRun.snap;
+    console.log('  physics-balance lose:', JSON.stringify({ log: loseRun.log, status: lose.status, hearts: lose.hearts, falls: lose.falls, lastEvent: lose.lastEvent, eyebrow: lose.modalEyebrow, title: lose.modalTitle, text: lose.modalText, modalBest: lose.modalBest, bestHud: lose.bestHud }));
+    check('physics-balance: steering into the bottom-right pit three times drains all hearts into the OUT OF HEARTS modal while keeping the best time', lose.status === 'lost' && lose.hearts === '0' && lose.falls === '3' && lose.lastEvent === 'lost' && lose.modalOpen === '1' && lose.modalOpenClass === true && lose.modalEyebrow === 'OUT OF HEARTS' && lose.modalTitle === '别灰心，再来一次' && lose.modalText.startsWith('坚持了 ') && lose.modalText.includes('收集星星 0/3') && lose.modalText.includes('掉坑 3 次') && lose.modalText.includes('0/3') && lose.modalBest === win.modalTime && lose.bestHud === win.modalTime && lose.heartsHud === '♡♡♡' && lose.modalRestartText === '再来一局' && (await evaluate(`localStorage.getItem('games:physics-balance:best:workshop:swift')`)) === pbBestRaw, JSON.stringify({ text: lose.modalText, best: lose.modalBest, bestHud: lose.bestHud, fallen: lose.falls, heartsHud: lose.heartsHud, log: loseRun.log }));
+    await shoot('b7-physics-balance-04-lost.png');
+
+    await key('r');
+    await sleep(120);
+    const afterLoseRestart = await pb();
+    check('physics-balance: R after a loss restarts fresh at full hearts with best time retained', afterLoseRestart.status === 'playing' && afterLoseRestart.modalOpen === '0' && afterLoseRestart.modalOpenClass === false && afterLoseRestart.gems === '0' && afterLoseRestart.hearts === '3' && afterLoseRestart.falls === '0' && afterLoseRestart.lastEvent === 'ready' && afterLoseRestart.ballX === '60.0' && afterLoseRestart.ballY === '420.0' && !afterLoseRestart.tipClass.includes('is-hidden') && afterLoseRestart.bestHud === win.modalTime && afterLoseRestart.heartsHud === '♥♥♥', JSON.stringify({ status: afterLoseRestart.status, bestHud: afterLoseRestart.bestHud, hearts: afterLoseRestart.heartsHud }));
+
+    await openGame(f);
+    await injectPb();
+    await sleep(150);
+    const restored = await pb();
+    check('physics-balance: reopening restores the persisted best time into HUD and localStorage', restored.status === 'playing' && restored.modalOpen === '0' && restored.gems === '0' && restored.hearts === '3' && restored.falls === '0' && restored.lastEvent === 'ready' && restored.bestHud === win.modalTime && !restored.tipClass.includes('is-hidden') && restored.modeTag === '齿轮工坊 · 灵动' && (await evaluate(`localStorage.getItem('games:physics-balance:best:workshop:swift')`)) === pbBestRaw, JSON.stringify({ bestHud: restored.bestHud, storage: restored.storage, status: restored.status }));
+  }
+
+  // ---------- 105. arcade-pinball ----------
+  {
+    const f = exp['arcade-pinball'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'arcade-pinball');
+    const injectPin = () => evaluate(`(() => {
+      window.__pinSnap = () => {
+        const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+        const d = document.querySelector('#stage').dataset;
+        const modal = document.querySelector('#modal');
+        const canvas = document.querySelector('#canvas');
+        return {
+          ...d,
+          scoreHud: text('#score'), comboHud: text('#combo'), ballsHud: text('#balls'), hitsHud: text('#hits'),
+          scoreTitle: document.querySelector('#score')?.title ?? '', comboHot: document.querySelector('#combo')?.classList.contains('is-hot') ?? false,
+          tipClass: document.querySelector('#play-tip')?.className ?? '', tipText: text('#play-tip'), hint: text('.hint'),
+          modalOpenClass: modal?.classList.contains('is-open') ?? false,
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'), modalRestartText: text('#modal-restart'),
+          toast: text('#toast'), toastOpen: document.querySelector('#toast')?.classList.contains('is-open') ?? false,
+          storage: Object.keys(localStorage), canvasW: canvas?.width ?? 0, canvasH: canvas?.height ?? 0,
+        };
+      };
+      return true;
+    })()`);
+    await injectPin();
+    const pin = () => evalJson('window.__pinSnap()');
+    const b = await pin();
+    let probe = null;
+    try { probe = JSON.parse(b.vstage); } catch { /* ignore */ }
+    console.log('  arcade-pinball boot:', JSON.stringify({ modeTag: b.modeTag, table: b.table, difficulty: b.difficulty, score: b.score, balls: b.ballsHud, combo: b.comboHud, hits: b.hitsHud, ball: [b.ballX, b.ballY], canvas: [b.canvasW, b.canvasH], scale: probe && probe.scale }));
+    check('arcade-pinball: candy/hard table boots playing with 3 balls, 360×520 contain probe, HUD synced and visible control tip', b.modeTag === '糖果台 · 硬核 · 3 球' && b.table === 'candy' && b.difficulty === 'hard' && b.status === 'playing' && b.ballsTotal === '3' && Number(b.ballsLeft) >= 0 && Number(b.ballsLeft) <= 3 && b.modalOpen === '0' && b.vstageMode === 'contain' && probe && probe.mode === 'contain' && probe.logicalWidth === 360 && probe.logicalHeight === 520 && probe.scale > 0.9 && probe.scale <= 1.01 && b.canvasW >= 640 && b.canvasH >= 900 && Math.abs(b.canvasW / b.canvasH - 360 / 520) < 0.02 && b.ballsHud === b.ballsLeft + '/3' && b.scoreHud === b.score && b.comboHud === 'x' + b.combo && b.hitsHud === b.bumperHits && !b.tipClass.includes('is-hidden') && b.tipText.length > 0 && b.hint.includes('抬起挡板') && b.hint.includes('最高 x5') && b.scoreTitle === '历史最佳 0', JSON.stringify({ modeTag: b.modeTag, balls: b.ballsHud, score: b.score, combo: b.comboHud, tip: b.tipClass, tipText: b.tipText }));
+    await shoot('b7-arcade-pinball-01-boot.png');
+
+    const fresh = await evalJson(`(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true, cancelable: true })); return window.__pinSnap(); })()`);
+    check('arcade-pinball: R starts a clean round — score 0, 3/3 balls, ball at (180,110), flippers down, tip visible and ready event', fresh.status === 'playing' && fresh.score === '0' && fresh.ballsLeft === '3' && fresh.ballsTotal === '3' && fresh.combo === '0' && fresh.comboMs === '0' && fresh.maxCombo === '0' && fresh.bumperHits === '0' && fresh.kicks === '0' && fresh.ballIndex === '0' && fresh.ballX === '180.0' && fresh.ballY === '110.0' && fresh.flipperLeft === '0' && fresh.flipperRight === '0' && fresh.lastEvent === 'ready' && fresh.modalOpen === '0' && !fresh.tipClass.includes('is-hidden') && fresh.scoreHud === '0' && fresh.ballsHud === '3/3' && fresh.comboHud === 'x0' && fresh.hitsHud === '0' && fresh.scoreTitle === '历史最佳 0', JSON.stringify({ score: fresh.score, balls: fresh.ballsHud, ball: [fresh.ballX, fresh.ballY], lastEvent: fresh.lastEvent, tip: fresh.tipClass }));
+
+    const keys = await evalJson(`(() => {
+      const fire = (type, k) => { window.dispatchEvent(new KeyboardEvent(type, { key: k, bubbles: true, cancelable: true })); return window.__pinSnap(); };
+      const downL = fire('keydown', 'ArrowLeft');
+      const upL = fire('keyup', 'ArrowLeft');
+      const downD = fire('keydown', 'd');
+      const downSpace = fire('keydown', ' ');
+      const upD = fire('keyup', 'd');
+      const upSpace = fire('keyup', ' ');
+      const downL2 = fire('keydown', 'ArrowLeft');
+      window.dispatchEvent(new Event('blur'));
+      const blur = window.__pinSnap();
+      return { downL, upL, downD, downSpace, upD, upSpace, downL2, blur };
+    })()`);
+    check('arcade-pinball: A/← lifts the left flipper, D/→ the right, Space lifts both, releases drop each and window blur clears held keys', keys.downL.flipperLeft === '1' && keys.downL.flipperRight === '0' && keys.downL.tipClass.includes('is-hidden') && keys.upL.flipperLeft === '0' && keys.upL.flipperRight === '0' && keys.downD.flipperLeft === '0' && keys.downD.flipperRight === '1' && keys.downSpace.flipperLeft === '1' && keys.downSpace.flipperRight === '1' && keys.upD.flipperLeft === '1' && keys.upD.flipperRight === '1' && keys.upSpace.flipperLeft === '0' && keys.upSpace.flipperRight === '0' && keys.downL2.flipperLeft === '1' && keys.blur.flipperLeft === '0' && keys.blur.flipperRight === '0', JSON.stringify({ downL: [keys.downL.flipperLeft, keys.downL.flipperRight, keys.downL.tipClass], downD: [keys.downD.flipperLeft, keys.downD.flipperRight], space: [keys.downSpace.flipperLeft, keys.downSpace.flipperRight], upDWithSpace: [keys.upD.flipperLeft, keys.upD.flipperRight], upSpace: [keys.upSpace.flipperLeft, keys.upSpace.flipperRight], blur: [keys.blur.flipperLeft, keys.blur.flipperRight] }));
+
+    const ptrs = await evalJson(`(() => {
+      const stage = document.querySelector('#stage');
+      const rect = stage.getBoundingClientRect();
+      const ev = (type, id, fx) => stage.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'mouse', isPrimary: id === 31, clientX: rect.left + rect.width * fx, clientY: rect.top + rect.height * 0.55, bubbles: true, cancelable: true }));
+      ev('pointerdown', 31, 0.25);
+      const left = window.__pinSnap();
+      ev('pointerdown', 32, 0.75);
+      const both = window.__pinSnap();
+      ev('pointerup', 31, 0.25);
+      const rightOnly = window.__pinSnap();
+      ev('pointerup', 32, 0.75);
+      const released = window.__pinSnap();
+      return { left, both, rightOnly, released };
+    })()`);
+    check('arcade-pinball: multi-pointer halves control flippers independently (left half → left, right half → right, both → both, release → none)', ptrs.left.flipperLeft === '1' && ptrs.left.flipperRight === '0' && ptrs.both.flipperLeft === '1' && ptrs.both.flipperRight === '1' && ptrs.rightOnly.flipperLeft === '0' && ptrs.rightOnly.flipperRight === '1' && ptrs.released.flipperLeft === '0' && ptrs.released.flipperRight === '0', JSON.stringify({ left: [ptrs.left.flipperLeft, ptrs.left.flipperRight], both: [ptrs.both.flipperLeft, ptrs.both.flipperRight], rightOnly: [ptrs.rightOnly.flipperLeft, ptrs.rightOnly.flipperRight], released: [ptrs.released.flipperLeft, ptrs.released.flipperRight] }));
+
+    await waitFor(`document.querySelector('#stage').dataset.lastEvent === 'bumper' && Number(document.querySelector('#stage').dataset.bumperHits) >= 1`, 5000, 'pinball first bumper');
+    const bump1 = await pin();
+    console.log('  arcade-pinball first bumper:', JSON.stringify({ score: bump1.score, hits: bump1.bumperHits, combo: bump1.combo, comboMs: bump1.comboMs, maxCombo: bump1.maxCombo, balls: bump1.ballsHud, ball: [bump1.ballX, bump1.ballY] }));
+    check('arcade-pinball: the falling ball hits a bumper for positive score, raises bumperHits/combo and keeps HUD + combo timer in sync', bump1.status === 'playing' && Number(bump1.score) > 0 && Number(bump1.bumperHits) >= 1 && Number(bump1.combo) >= 1 && Number(bump1.comboMs) > 0 && Number(bump1.comboMs) <= 1600 && Number(bump1.maxCombo) >= 1 && bump1.scoreHud === bump1.score && bump1.hitsHud === bump1.bumperHits && bump1.comboHud === 'x' + bump1.combo && bump1.ballsHud === bump1.ballsLeft + '/3', JSON.stringify({ score: bump1.score, hits: bump1.bumperHits, combo: bump1.combo, comboMs: bump1.comboMs }));
+    await shoot('b7-arcade-pinball-02-bumper.png');
+
+    let bump2 = null;
+    try {
+      await waitFor(`Number(document.querySelector('#stage').dataset.combo) >= 2`, 6000, 'pinball combo 2');
+      bump2 = await pin();
+    } catch {
+      bump2 = null;
+    }
+    if (bump2) {
+      check('arcade-pinball: a second bumper within the 1.6s window raises the combo multiplier, maxCombo and lights the hot combo chip', bump2.status === 'playing' && Number(bump2.combo) >= 2 && Number(bump2.maxCombo) >= 2 && bump2.comboHud === 'x' + bump2.combo && bump2.comboHot === true && Number(bump2.score) > Number(bump1.score) && Number(bump2.bumperHits) > Number(bump1.bumperHits) && bump2.scoreHud === bump2.score && Number(bump2.comboMs) > 0, JSON.stringify({ score: bump1.score + '->' + bump2.score, combo: bump1.combo + '->' + bump2.combo, maxCombo: bump2.maxCombo, hot: bump2.comboHot, hits: bump2.bumperHits }));
+    } else {
+      check('arcade-pinball: a second bumper within the 1.6s window raises the combo multiplier, maxCombo and lights the hot combo chip', false, 'combo >= 2 not reached within 6s');
+    }
+    await sleep(120);
+    await shoot('b7-arcade-pinball-03-combo.png');
+
+    await waitFor(`document.querySelector('#stage').dataset.status === 'over'`, 20000, 'pinball over');
+    const overMid = await pin();
+    await waitFor(`document.querySelector('#stage').dataset.modalOpen === '1'`, 2500, 'pinball modal');
+    const over = await pin();
+    const pinBestRaw = await evaluate(`localStorage.getItem('games:arcade-pinball:best:candy:hard')`);
+    let pinBest = null;
+    try { pinBest = JSON.parse(pinBestRaw)?.data ?? null; } catch { /* ignore */ }
+    const expectedPinText = '撞柱 ' + over.bumperHits + ' 次 · 最高连击 x' + over.maxCombo + ' · 弹射 ' + over.kicks + ' 次 · 用球 3 颗 · 新纪录！';
+    console.log('  arcade-pinball result:', JSON.stringify({ status: over.status, event: over.lastEvent, balls: over.ballsHud, score: over.score, hits: over.bumperHits, maxCombo: over.maxCombo, kicks: over.kicks, eyebrow: over.modalEyebrow, title: over.modalTitle, text: over.modalText, modalScore: over.modalScore, modalBest: over.modalBest, best: pinBest, midModal: overMid.modalOpen }));
+    check('arcade-pinball: losing all 3 balls flips status over, then opens the result modal after 560ms with NEW RECORD, score/best and strike summary', overMid.status === 'over' && overMid.lastEvent === 'over' && over.status === 'over' && over.ballsLeft === '0' && over.ballsHud === '0/3' && over.modalOpen === '1' && over.modalOpenClass === true && over.modalEyebrow === 'NEW RECORD' && over.modalTitle === '刷新纪录！' && over.modalText === expectedPinText && over.modalScore === over.score && over.modalBest === over.score && Number(over.score) > 0 && Number(over.bumperHits) >= 1 && over.modalRestartText === '再来一局' && pinBest && pinBest.score === Number(over.score) && pinBest.maxCombo === Number(over.maxCombo) && pinBest.bumperHits === Number(over.bumperHits) && over.storage.some((k) => k.includes('arcade-pinball:best:candy:hard')) && over.scoreTitle === '历史最佳 ' + over.score, JSON.stringify({ expected: expectedPinText, got: over.modalText, eyebrow: over.modalEyebrow, title: over.modalTitle, modalScore: over.modalScore, modalBest: over.modalBest, best: pinBest, balls: over.ballsHud }));
+    await shoot('b7-arcade-pinball-04-result.png');
+
+    const pinRestart = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__pinSnap(); })()`);
+    check('arcade-pinball: 再来一局 closes the modal, restores 3/3 balls at (180,110), resets stats, shows the tip and keeps the best score', pinRestart.status === 'playing' && pinRestart.modalOpen === '0' && pinRestart.modalOpenClass === false && pinRestart.score === '0' && pinRestart.ballsLeft === '3' && pinRestart.bumperHits === '0' && pinRestart.kicks === '0' && pinRestart.combo === '0' && pinRestart.maxCombo === '0' && pinRestart.ballX === '180.0' && pinRestart.ballY === '110.0' && pinRestart.flipperLeft === '0' && pinRestart.flipperRight === '0' && pinRestart.lastEvent === 'ready' && !pinRestart.tipClass.includes('is-hidden') && pinRestart.scoreTitle === '历史最佳 ' + over.score && pinRestart.ballsHud === '3/3' && (await evaluate(`localStorage.getItem('games:arcade-pinball:best:candy:hard')`)) === pinBestRaw, JSON.stringify({ status: pinRestart.status, score: pinRestart.score, balls: pinRestart.ballsHud, ball: [pinRestart.ballX, pinRestart.ballY], title: pinRestart.scoreTitle }));
+
+    await openGame(f);
+    await injectPin();
+    await sleep(150);
+    const restored = await pin();
+    check('arcade-pinball: reopening restores the persisted best score into the tooltip and localStorage with a fresh 3-ball table', restored.status === 'playing' && restored.modalOpen === '0' && restored.ballsTotal === '3' && restored.ballsHud === restored.ballsLeft + '/3' && restored.scoreTitle === '历史最佳 ' + over.score && !restored.tipClass.includes('is-hidden') && restored.modeTag === '糖果台 · 硬核 · 3 球' && (await evaluate(`localStorage.getItem('games:arcade-pinball:best:candy:hard')`)) === pinBestRaw, JSON.stringify({ title: restored.scoreTitle, balls: restored.ballsHud, score: restored.score, status: restored.status }));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -11249,7 +11994,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 103 cards + phone preview fits', mob.cards === 103 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 107 cards + phone preview fits', mob.cards === 107 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

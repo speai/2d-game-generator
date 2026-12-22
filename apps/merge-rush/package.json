@@ -1,0 +1,21 @@
+{
+  "name": "@games/merge-rush",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4222 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/fx": "*",
+    "@games/kernel-merge-rush": "*",
+    "@games/merge": "*",
+    "@games/ui": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

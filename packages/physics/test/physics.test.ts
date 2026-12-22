@@ -155,4 +155,45 @@ describe('@games/physics', () => {
     expect(segmentRectHit(0, 0, 100, 0, rect).hit).toBe(false);
     expect(segmentRectHit(45, 45, 55, 55, rect)).toEqual({ hit: true, t: 0 });
   });
+
+  it('fixed bodies ignore gravity, walls and impulses', () => {
+    const world = createWorld({ left: 0, top: 0, right: 200, bottom: 200 }, { gravity: 600 });
+    const peg = addBody(world, { x: 100, y: 100, r: 20, fixed: true, restitution: 0.9, tag: 'bumper' });
+    const ball = addBody(world, { x: 100, y: 40, r: 10, vy: 300, restitution: 0.9 });
+    expect(peg.fixed).toBe(true);
+    expect(peg.invMass).toBe(0);
+    let bounced = false;
+    for (let i = 0; i < 60; i++) {
+      const res = stepWorld(world, 1 / 60);
+      if (res.collisions.length > 0) bounced = true;
+    }
+    expect(bounced).toBe(true);
+    expect(peg.x).toBe(100);
+    expect(peg.y).toBe(100);
+    expect(peg.vx).toBe(0);
+    expect(peg.vy).toBe(0);
+    expect(ball.y).toBeLessThan(100);
+  });
+
+  it('gravityX accelerates bodies sideways and respects damping', () => {
+    const world = createWorld({ left: 0, top: 0, right: 400, bottom: 400 }, { gravity: 0, gravityX: 500 });
+    const body = addBody(world, { x: 50, y: 50, r: 5 });
+    expect(world.gravityX).toBe(500);
+    stepWorld(world, 0.05);
+    expect(body.vx).toBeCloseTo(25, 5);
+    expect(body.x).toBeCloseTo(51.25, 5);
+    expect(body.x).toBeGreaterThan(50);
+    expect(body.vy).toBe(0);
+  });
+
+  it('supports a tilted board with a static bumper and zero base gravity', () => {
+    const tiltWorld = createWorld({ left: 0, top: 0, right: 300, bottom: 300 }, { gravity: 0, gravityX: -400 });
+    const ball = addBody(tiltWorld, { x: 150, y: 150, r: 8 });
+    stepWorld(tiltWorld, 0.05);
+    expect(ball.vx).toBeLessThan(0);
+    const still = createWorld({ left: 0, top: 0, right: 300, bottom: 300 }, { gravity: 0, gravityX: 0, damping: 3 });
+    const rest = addBody(still, { x: 150, y: 150, r: 8, vx: 120 });
+    for (let i = 0; i < 120; i++) stepWorld(still, 1 / 60);
+    expect(Math.abs(rest.vx)).toBeLessThan(15);
+  });
 });

@@ -1,0 +1,92 @@
+/* 平衡滚球 — 360×520 Canvas 球台 */
+
+.gbal .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gbal .stats--4 .stat {
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.gbal .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#hearts {
+  color: #e11d48;
+  letter-spacing: 1px;
+}
+
+#gems {
+  color: var(--accent-strong);
+}
+
+.gbal-stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gbal-stage {
+  position: relative;
+  width: min(100%, 380px, calc((100dvh - 214px) * 0.6923));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gbal-stage:active {
+  cursor: grabbing;
+}
+
+.gbal-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gbal-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 3.6%;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 82%, transparent);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: var(--shadow-1);
+  transition: opacity 180ms ease;
+}
+
+.gbal-tip.is-hidden {
+  opacity: 0;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .gbal-stage {
+    width: min(100%, 380px, calc((100dvh - 104px) * 0.6923));
+  }
+}
+@media (max-width: 430px) {
+  #app.g-app .brand__title { font-size: clamp(21px, 6.05vw, 27px); }
+}
+

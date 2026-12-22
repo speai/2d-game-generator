@@ -136,7 +136,11 @@ export type TemplateId =
   | 'rhythm-tap'
   | 'arcade-boxer'
   | 'arcade-claw'
-  | 'quiz-daily';
+  | 'quiz-daily'
+  | 'merge-board'
+  | 'merge-rush'
+  | 'physics-balance'
+  | 'arcade-pinball';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -254,6 +258,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'arcade-boxer': 'arcade',
   'arcade-claw': 'casual',
   'quiz-daily': 'quiz',
+  'merge-board': 'merge',
+  'merge-rush': 'merge',
+  'physics-balance': 'arcade',
+  'arcade-pinball': 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -361,6 +369,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'arcade-boxer': ['拳击', '反应', '闪避', '出拳', '连击', '快打', 'boxer'],
   'arcade-claw': ['抓娃娃', '娃娃机', '爪子', '毛绒', '玩偶', '图鉴', '收集', 'claw'],
   'quiz-daily': ['每日一题', '每日', '打卡', '冷知识', '题库', '连续', '问答', 'daily'],
+  'merge-board': ['合成', '合成棋盘', '订单', '经营', '小铺', '果园', '烘焙', '花坊', 'merge'],
+  'merge-rush': ['合成冲刺', '限时合成', '合成', '连击', '订单', '倒计时', '冲刺', 'merge'],
+  'physics-balance': ['平衡滚球', '滚球', '倾斜', '物理', '平衡', '拾星', '过关', 'balance'],
+  'arcade-pinball': ['弹珠台', '弹珠', '街机', '挡板', '连击', '弹柱', 'pinball', 'arcade'],
 };
 
 export interface ChoiceSpec {
@@ -4294,6 +4306,184 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ pack: a.topic }),
+  },
+  {
+    id: 'merge-board',
+    runtime: 'merge-board.js',
+    name: '合成小铺',
+    badge: '合成经营',
+    kernel: 'kernel-merge-board',
+    summary: '点两格相同物品合成高一阶，逐步解锁更多格子。完成订单赚金币、升级高阶物品，三种工坊主题各有七阶合成链，棋盘与订单节奏都能自由选择。',
+    features: [
+      '七阶合成链 × 三种工坊（果园 / 烘焙 / 花坊）',
+      '点选合成 + 能量产出 + 棋盘解锁 + 订单交付',
+      '4×4 / 4×5 棋盘 · 悠闲 / 忙碌订单节奏 · 本地最佳',
+    ],
+    defName: '合成小铺',
+    defTagline: '点选合成 · 订单经营',
+    defDescription:
+      '点按相同物品合成升级，接订单赚金币解锁新格子；在果园、烘焙或花坊工坊里经营自己的小铺。',
+    glyph: '合',
+    toneA: '#ffedd5',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'board',
+        label: '棋盘大小',
+        default: 'cozy',
+        choices: [
+          { value: 'cozy', label: '4×4 小摊', note: '16 格 · 解锁 4 格' },
+          { value: 'grand', label: '4×5 大铺', note: '20 格 · 解锁 6 格' },
+        ],
+      },
+      {
+        key: 'producer',
+        label: '工坊主题',
+        default: 'orchard',
+        choices: [
+          { value: 'orchard', label: '果园工坊', note: '种子一路合成丰收篮' },
+          { value: 'bakery', label: '烘焙工坊', note: '面团一路合成庆典蛋糕' },
+          { value: 'florist', label: '花坊工坊', note: '花种一路合成花艺礼盒' },
+        ],
+      },
+      {
+        key: 'orders',
+        label: '订单节奏',
+        default: 'casual',
+        choices: [
+          { value: 'casual', label: '悠闲订单', note: '能量恢复快 · 订单轻松' },
+          { value: 'busy', label: '忙碌订单', note: '订单要求更高 · 奖励更丰' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ board: a.board, producer: a.producer, orders: a.orders }),
+  },
+  {
+    id: 'merge-rush',
+    runtime: 'merge-rush.js',
+    name: '合成冲刺',
+    badge: '限时合成',
+    kernel: 'kernel-merge-rush',
+    summary: '30 / 60 / 90 秒限时合成：棋盘自动补货，凑齐订单即时交付并奖励加时，连续交付叠加热力连击。三档难度调整补给与订单要求，节奏越紧分数越高。',
+    features: [
+      '限时合成 + 自动补货 + 自动交付订单',
+      '连击奖励加时 · 三档难度 · 三档时长',
+      '最高分 / 最高连击 / 最高阶本地保存',
+    ],
+    defName: '合成冲刺',
+    defTagline: '限时合成 · 订单连击',
+    defDescription:
+      '在倒计时结束前不停合成、不停交付订单：连击越长加时越多，三档时长与三档难度任你挑战。',
+    glyph: '冲',
+    toneA: '#fce7f3',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'duration',
+        label: '每局时长',
+        default: '60',
+        choices: [
+          { value: '30', label: '30 秒冲刺', note: '快节奏短局' },
+          { value: '60', label: '60 秒标准', note: '均衡体验' },
+          { value: '90', label: '90 秒长局', note: '持久战' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '补货慢 · 订单宽松' },
+          { value: 'normal', label: '标准', note: '均衡' },
+          { value: 'hard', label: '高手', note: '补货快 · 订单更贪心' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ duration: Number(a.duration), difficulty: a.difficulty }),
+  },
+  {
+    id: 'physics-balance',
+    runtime: 'physics-balance.js',
+    name: '平衡滚球',
+    badge: '倾斜物理',
+    kernel: 'kernel-physics-balance',
+    summary: '拖动屏幕或按方向键倾斜关卡，用重力引导玻璃弹珠绕过圆桩与深坑，收集三颗星星后滚进终点旗。三张程序化关卡与两种操控手感，三颗心内完成挑战。',
+    features: [
+      '相对拖拽摇杆 + 方向键 / WASD 双操控',
+      '三张关卡（花园 / 齿轮工坊 / 云端栈道）',
+      '拾星 + 三心容错 + 计时最佳 · Canvas 程序化绘制',
+    ],
+    defName: '平衡滚球',
+    defTagline: '倾斜控球 · 拾星过洞',
+    defDescription:
+      '倾斜关卡让弹珠滚动起来：避开深坑、拾起三颗星星再抵达终点；稳一点或灵动一点，两种手感都能通关。',
+    glyph: '衡',
+    toneA: '#ccfbf1',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'stage',
+        label: '关卡场景',
+        default: 'garden',
+        choices: [
+          { value: 'garden', label: '花园漫步', note: '开阔花圃 · 入门' },
+          { value: 'workshop', label: '齿轮工坊', note: '巨大齿轮 · 进阶' },
+          { value: 'sky', label: '云端栈道', note: '自下而上 · 挑战' },
+        ],
+      },
+      {
+        key: 'control',
+        label: '操控手感',
+        default: 'steady',
+        choices: [
+          { value: 'steady', label: '稳步', note: '加速度低 · 阻尼大' },
+          { value: 'swift', label: '灵动', note: '响应更快 · 更滑' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ level: a.stage, control: a.control }),
+  },
+  {
+    id: 'arcade-pinball',
+    runtime: 'arcade-pinball.js',
+    name: '弹珠台',
+    badge: '街机弹珠',
+    kernel: 'kernel-arcade-pinball',
+    summary: '点左 / 右半屏或按 A / D、← / → 抬起双挡板，把金属弹珠弹向六颗发光弹柱。连续撞柱在 1.6 秒窗口内叠加最高 x5 连击，有限球数内挑战最高分。',
+    features: [
+      '左右挡板多指 / 键盘双操控 · 真实物理碰撞',
+      '两张台面（极光 / 糖果）× 三档难度与球数',
+      '连击倍率 + 倒计时条 + 最高分本地保存 · Canvas 程序化绘制',
+    ],
+    defName: '弹珠台',
+    defTagline: '双挡反弹 · 连击撞柱',
+    defDescription:
+      '点击左右半屏抬起挡板，把弹珠弹向发光弹柱；连续撞柱叠加连击倍率，用手头的球数冲击最高分。',
+    glyph: '弹',
+    toneA: '#c7d2fe',
+    toneB: '#1e1b4b',
+    options: [
+      {
+        key: 'table',
+        label: '台面',
+        default: 'aurora',
+        choices: [
+          { value: 'aurora', label: '极光台', note: '中央高分弹柱 · 左右对称星轨' },
+          { value: 'candy', label: '糖果台', note: '大号夹心弹柱 · 连击更值钱' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '5 球 · 重力更小' },
+          { value: 'normal', label: '标准', note: '4 球 · 均衡' },
+          { value: 'hard', label: '硬核', note: '3 球 · 重力更大' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ table: a.table, difficulty: a.difficulty }),
   },
 ];
 

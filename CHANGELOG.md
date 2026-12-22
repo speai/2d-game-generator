@@ -2,10 +2,27 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.30.0] - 2026-12-22
+
+### Added
+- **阶段 F 批次二十**：新增 4 个玩法模板与 4 个零第三方依赖内核——`merge-board`（合成小铺，`@games/kernel-merge-board` 11 单测，4×4 悠闲 / 4×5 大铺、果园 / 烘焙 / 花店三条七阶链、能量产出、锁格解锁、订单交付，端口 4275）、`merge-rush`（合成冲刺，`@games/kernel-merge-rush` 11 单测，30/60/90 秒自动交付、连击加分加时、三档难度，端口 4276）、`physics-balance`（平衡滚球，`@games/kernel-physics-balance` 10 单测，三关三心三星、倾斜拖动 / 键盘、Canvas 2D + `VirtualStage` 360×520，端口 4277）、`arcade-pinball`（弹珠台，`@games/kernel-arcade-pinball` 9 单测，极光 / 糖果两台面、6 根固定弹柱、双挡板线段碰撞、×5 连击，Canvas 2D + `VirtualStage` 360×520，端口 4278）；模板 103 → 107，Studio 107 卡。
+- **共用层补强**：新增零 DOM 合成链公共包 `@games/merge`（6 单测：三条原创七阶合成链与 `getMergeChain / canMerge / mergePoints / countTiers / rollOrder / orderTotal / orderProgress / isOrderComplete`）；扩展 `@games/physics`（+3 单测：`CircleBody.fixed` / `BodySpec.fixed` 固定刚体 `invMass=0`、`WorldOptions.gravityX` 横向重力，旧物理模板零回归）。
+- **示例与截图**：重导出全部 107 份 `examples/*.html`（新增 `merge-board-cream-grand-bakery-busy.html`、`merge-rush-sakura-90-hard.html`、`physics-balance-mint-workshop-swift.html`、`arcade-pinball-midnight-candy-hard.html`）；新增 `docs/screenshots/exported-merge-board.png`、`exported-merge-rush.png`、`exported-physics-balance.png`、`exported-arcade-pinball.png`（780×1688）与 `studio-04-templates-107.png`（1440×900），截图总计 139 张（109 exported + 27 Studio + 3 平台），全部收录 README。
+- **文档与合规**：新增 `docs/38-阶段F批次二十合成小铺合成冲刺平衡滚球弹珠台模板指南.md`；`docs/19 §5.17`、`docs/20 §6.16` 补记命名 / 素材准入；同步 README、docs 01/02/03/05/07/08/10/11/34、`docs/data/games-catalog.csv` 与 docs/06。
+
+### Fixed
+- 合成两作开局订单可能被起手牌直接满足导致「开局白送」：merge-board 起手改为 4 个一阶 + 4 个二阶（`maxTier` 从 1 起算），首单同 Rng 重摇最多 64 次；merge-rush 首单先重摇 24 次、必要时升一阶或回退 3 阶单物品兜底，并补单测断言任何难度 / 种子从 `score=0 / ordersDone=0 / streak=0` 起步。
+- 窄屏标题溢出：merge-board 与 physics-balance 的 6 字中文标题在 390 宽截断，补 `@media (max-width: 430px)` 标题字号夹取。
+- 全量适配审计发现的 merge-board 问题（4 处 flagged）：① 超矮横屏（480×320 / 568×320）右栏订单卡与控制区高度超出，`#btn-spawn` 越界——补 `@media (orientation: landscape) and (min-width: 480px) and (max-height: 360px)` 紧凑布局（隐藏 hint、压缩订单卡与控制区、显式投放右栏第 3/4 行）；② 缺 `#live-region` 导致 a11y 基线不通过——启动时调用 `ensureLiveRegion()`，并在合成 / 订单交付时 `announce()` 播报。
+- e2e 稳定性与测试脚本修复：新增四块每次 `openGame` 后重注入快照函数；`play1` 改直接 `await evaluate`（避免 `evalJson` 把 async Promise 序列化成 `{}`）；`arcade-grow` 等待 rAF 写入的日志后再判分，消除慢帧竞态；merge-board 改用按订单需求向下折算的计划型 bot；arcade-pinball 按空格 + D 同时按住状态断言双挡板；`merge-rush` 订单奖励正则与恢复注入同步修正。
+
+### Changed
+- 版本 0.30.0：packages 133（26 共用/平台 + 107 内核）、apps 108（107 模板 + studio）、examples 107、docs 38 篇、docs/screenshots 139 张；单测 **147 文件 1594/1594**；runtime 107 个合计 7991.5KB；Studio dist `index-D0H6_Luo.js` 238.47kB + `index-pQrT9kUj.css` 18.61kB（gzip 84.2KB / raw 251.1KB）；compliance PASS（1995 文本 / 107 examples / 115 外部依赖）；budget 0 fail / 3 warn；catalog P0 107 / P2 43 / P3 23（P0 823 cfg / 4,938 looks / 306 themes / 1,511,028 combos）；全量适配 **4612 次运行 0 flagged**（28 个 `VirtualStage` 探针）；e2e **2377/2377**；`dist-pages/` 329 文件 / 48.86 MB。
+
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（47 个）未开始；`@games/platform` 已通过平台桥接入全部 103 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（43 个）未开始；`@games/platform` 已通过平台桥接入全部 107 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#f3e7d3"/>
+  <circle cx="47" cy="17" r="10" fill="#ffffff" opacity="0.55"/>
+  <rect x="10" y="10" width="20" height="20" rx="6" fill="#4f8a4b"/>
+  <rect x="34" y="10" width="20" height="20" rx="6" fill="#d9534f"/>
+  <rect x="10" y="34" width="20" height="20" rx="6" fill="#c95f7c"/>
+  <rect x="34" y="34" width="20" height="20" rx="6" fill="#d98b3a"/>
+  <text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" font-family="system-ui, sans-serif" fill="#ffffff">芽</text>
+  <text x="44" y="25" text-anchor="middle" font-size="13" font-weight="800" font-family="system-ui, sans-serif" fill="#ffffff">果</text>
+  <text x="20" y="49" text-anchor="middle" font-size="13" font-weight="800" font-family="system-ui, sans-serif" fill="#ffffff">花</text>
+  <text x="44" y="49" text-anchor="middle" font-size="13" font-weight="800" font-family="system-ui, sans-serif" fill="#ffffff">篮</text>
+</svg>

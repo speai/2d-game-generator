@@ -93,7 +93,7 @@ export const GAMES = [
   ['C4-05', 'physics-cut', '切割解谜', '滑动切绳/切物，让目标按顺序落位', '关卡制', 'P → physics-cut', '物理内核 P · 关卡框架', '关卡包 3 × 时限 2', 'A', 'M', 'P2', 6, 2],
   ['C4-06', 'physics-screw', '螺丝解谜', '拧下螺丝拆板，按颜色/孔位规则解锁', '关卡制', 'P / A → physics-screw', '物理内核 · 关卡框架', '板型 3 × 难度 2', 'A', 'M', 'P2', 6, 2],
   ['C4-07', 'physics-ballblast', '数字球打砖块', '拖动瞄准发射，数字球碰撞减血，归零打碎', '关卡制', 'P / A → physics-ballblast', '物理内核 · 关卡框架', '模式 2 × 难度 3', 'A', 'M', 'P2', 6, 2],
-  ['C4-08', 'physics-balance', '平衡滚球', '倾斜/陀螺控制小球滚过迷宫机关', '关卡制', 'P → physics-balance', '物理内核 · 关卡框架', '关卡 3 × 操控 2', 'A', 'M', 'P2', 6, 2],
+  ['C4-08', 'physics-balance', '平衡滚球', '倾斜/拖拽控球，避开深坑拾星滚进终点', '关卡制', 'P → physics-balance', '@games/physics · @games/kernel-physics-balance', '关卡 3 × 操控 2', 'A', '—', 'P0', 6, 2],
   ['C4-09', 'arcade-slice', '切水果', '滑动切开飞出的物体，避开炸弹，连斩加分', '无尽 · 限时', 'A / P → arcade-slice', '物理内核（可选）· 关卡框架', '时长 3 × 炸弹率 2', 'S', 'M', 'P0', 6, 3],
   ['C4-10', 'physics-domino', '连锁机关', '摆多米诺/机关触发一链到底', '关卡制', 'P → physics-domino', '物理内核 · 关卡框架', '机关包 3', 'B', 'M', 'P3', 3, 1],
 
@@ -110,7 +110,7 @@ export const GAMES = [
   ['C5-10', 'arcade-grow', '大鱼吃小鱼', '吃小的变大，躲大的，限时成长', '无尽 · 限时', 'A → arcade-grow', '@games/drill · @games/kernel-arcade-grow', '时长 2 × 难度 3', 'A', '—', 'P0', 6, 3],
   ['C5-11', 'arcade-jet', '喷气飞行', '按住喷气上升、松开下落，穿水晶门缺口并吃金币，无尽或 45 秒冲刺', '无尽 · 限时', 'A → arcade-jet', '@games/motion · @games/kernel-jet', '速度 3 × 模式 2', 'A', '—', 'P0', 6, 3],
   ['C5-12', 'arcade-gravity', '重力翻转', '点击翻转重力，上下通道切换穿过障碍门，经典一命或三重护盾', '无尽 · 高分', 'A → arcade-gravity', '@games/motion · @games/kernel-gravity', '速度 3 × 模式 2', 'A', '—', 'P0', 6, 2],
-  ['C5-13', 'arcade-pinball', '弹珠台', '挡板弹射，撞击轨道得分，多球', '单局 · 高分', 'P → arcade-pinball', '物理内核 P', '台面 2 × 难度 3', 'A', 'M', 'P2', 6, 2],
+  ['C5-13', 'arcade-pinball', '弹珠台', '左右挡板弹射，撞柱连击，多球高分', '单局 · 高分', 'P → arcade-pinball', '@games/physics · @games/kernel-arcade-pinball', '台面 2 × 难度 3', 'A', '—', 'P0', 6, 2],
   ['C5-14', 'arcade-duo', '双人同屏对战', '同屏双人：坦克/弹球/顶球，本地双输入', '同屏双人', 'A + Duo → arcade-duo', '双输入映射', '玩法 3 × 局时 2', 'A', 'M', 'P2', 6, 3],
   ['C5-15', 'arcade-boxer', '反应拳击', '看提示左右闪避与出拳，反应与节奏判定', '无尽 · 限时', 'A / R → arcade-boxer', '@games/fx · @games/kernel-arcade-boxer', '难度 3 × 时长 2', 'A', 'S', 'P0', 6, 2],
 
@@ -125,14 +125,14 @@ export const GAMES = [
   ['C6-08', 'idle-war', '挂机推图', '配阵容自动推关，离线收资源', '挂机 · 长线', 'I + A → idle-war', '离线结算 · 战斗演示', '阵营 3 × 关卡 3', 'A', 'M', 'P2', 9, 3],
 
   // ================= C7 合成 Merge =================
-  ['C7-01', 'merge-board', '合成棋盘', '拖拽同级物品合成升级，交订单，开格，耗能量', '经营 · 长线', 'M → merge-board', '合成内核 M · 关卡框架', '棋盘 2 × 生成器 3 × 订单难度 2', 'S', 'M', 'P2', 12, 4],
+  ['C7-01', 'merge-board', '合成小铺', '点选合成升级，交订单，解锁新格，能量产出', '经营 · 长线', 'M → merge-board', '@games/merge · @games/kernel-merge-board', '棋盘 2 × 工坊 3 × 订单节奏 2', 'S', '—', 'P0', 12, 4],
   ['C7-02', 'merge-decor', '合成花园', '合成道具完成订单，装扮解锁区域', '经营 · 长线', 'M + I → merge-decor', '合成内核 · 离线结算', '区域 3 × 主题 2', 'A', 'L', 'P2', 6, 3],
   ['C7-03', 'merge-collect', '合成图鉴', '合成升级、收集图鉴、关卡掉落', '养成 · 长线', 'M → merge-collect', '合成内核', '图鉴 3 × 主题 2', 'A', 'L', 'P3', 6, 3],
   ['C7-04', 'merge-pet', '合成宠物', '两只宠物合成进化新形态', '养成', 'M → merge-pet', '合成内核', '系别 3 × 稀有度 2', 'A', 'M', 'P2', 6, 3],
   ['C7-05', 'merge-orders', '合成订单', '在棋盘合并数字完成限时订单', '关卡制', 'G / M → merge-orders', '@games/match · @games/kernel-merge-orders', '订单 3 × 棋盘 2', 'A', '—', 'P0', 6, 2],
   ['C7-06', 'merge-battle', '合成战斗', '合成武器提升战力，闯关打怪', '局内 · 养成', 'M + A → merge-battle', '合成内核 · @games/kit', '武器 3 × 关卡 3', 'A', 'M', 'P2', 9, 2],
   ['C7-07', 'merge-tycoon', '合成开店', '合成订单赚金币，开新店升级设备', '经营 · 长线', 'M + I → merge-tycoon', '合成内核 · 离线结算', '店铺 3', 'A', 'L', 'P3', 3, 2],
-  ['C7-08', 'merge-rush', '合成限时挑战', '60 秒内尽可能完成更多订单', '限时 · 高分', 'M → merge-board（模式）', '合成内核 M', '时长 3 × 难度 3', 'A', 'S', 'P2', 9, 2],
+  ['C7-08', 'merge-rush', '合成冲刺', '限时合并，自动补货，交付订单连击加时', '限时 · 高分', 'M → merge-rush', '@games/merge · @games/kernel-merge-rush', '时长 3 × 难度 3', 'A', '—', 'P0', 9, 2],
 
   // ================= C8 放置与点击 =================
   ['C8-01', 'idle-clicker', '点击放置', '点击赚币，买升级，自动产出，转生', '挂机 · 离线', 'I → idle-clicker', '放置内核 I · 离线结算', '主题 3 × 转生层 2 × 节奏 2', 'A', '—', 'P0', 12, 4],

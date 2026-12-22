@@ -1,0 +1,20 @@
+{
+  "id": "arcade-pinball",
+  "name": "弹珠台",
+  "tagline": "双挡反弹 · 连击撞柱",
+  "description": "点击左右半屏抬起挡板，把弹珠弹向发光弹柱。连续撞柱会叠加连击倍率，用有限球数冲击最高分。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "table": "aurora",
+    "difficulty": "normal"
+  }
+}

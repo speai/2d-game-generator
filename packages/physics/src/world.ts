@@ -34,6 +34,7 @@ export function createWorld(bounds: Bounds, options: WorldOptions = {}): Physics
   return {
     bounds: { ...bounds },
     gravity: options.gravity ?? 1800,
+    gravityX: Number.isFinite(options.gravityX) ? (options.gravityX as number) : 0,
     restitution: options.restitution ?? 0.18,
     wallRestitution: options.wallRestitution ?? options.restitution ?? 0.35,
     damping: Math.max(0, options.damping ?? 0),
@@ -45,18 +46,20 @@ export function createWorld(bounds: Bounds, options: WorldOptions = {}): Physics
 let nextBodyId = 1;
 
 export function addBody(world: PhysicsWorld, spec: BodySpec): CircleBody {
+  const fixed = spec.fixed === true;
   const mass = spec.mass && spec.mass > 0 ? spec.mass : 1;
   const body: CircleBody = {
     id: nextBodyId++,
     x: spec.x,
     y: spec.y,
-    vx: spec.vx ?? 0,
-    vy: spec.vy ?? 0,
+    vx: fixed ? 0 : (spec.vx ?? 0),
+    vy: fixed ? 0 : (spec.vy ?? 0),
     r: Math.max(0.5, spec.r),
     mass,
-    invMass: 1 / mass,
+    invMass: fixed ? 0 : 1 / mass,
     restitution: spec.restitution ?? world.restitution,
     onGround: false,
+    fixed,
     tag: spec.tag ?? '',
   };
   world.bodies.push(body);
@@ -73,6 +76,7 @@ function resolveWall(
   wallRestitution: number,
   events: WallEvent[],
 ): void {
+  if (body.fixed || body.invMass <= 0) return;
   if (body.x - body.r < bounds.left) {
     body.x = bounds.left + body.r;
     if (body.vx < 0) {
@@ -157,7 +161,9 @@ export function stepWorld(world: PhysicsWorld, dt: number): WorldStepResult {
 
   for (const b of world.bodies) {
     b.onGround = false;
+    if (b.fixed || b.invMass <= 0) continue;
     b.vy += world.gravity * step;
+    b.vx += world.gravityX * step;
     b.vx *= drag;
     b.vy *= drag;
     b.x += b.vx * step;

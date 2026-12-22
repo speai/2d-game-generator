@@ -118,6 +118,10 @@ const TEMPLATES = [
   { app: 'apps/arcade-boxer', out: 'apps/studio/public/runtimes/arcade-boxer.js' },
   { app: 'apps/arcade-claw', out: 'apps/studio/public/runtimes/arcade-claw.js' },
   { app: 'apps/quiz-daily', out: 'apps/studio/public/runtimes/quiz-daily.js' },
+  { app: 'apps/merge-board', out: 'apps/studio/public/runtimes/merge-board.js' },
+  { app: 'apps/merge-rush', out: 'apps/studio/public/runtimes/merge-rush.js' },
+  { app: 'apps/physics-balance', out: 'apps/studio/public/runtimes/physics-balance.js' },
+  { app: 'apps/arcade-pinball', out: 'apps/studio/public/runtimes/arcade-pinball.js' },
 ];
 
 const viteBin = [

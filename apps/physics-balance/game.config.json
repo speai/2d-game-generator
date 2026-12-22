@@ -1,0 +1,20 @@
+{
+  "id": "physics-balance",
+  "name": "平衡滚球",
+  "tagline": "倾斜控球 · 拾星过洞",
+  "description": "拖动画面或按方向键倾斜球台，让小球绕过弹柱与深坑，收集三颗星星后滚进终点圆环。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "level": "garden",
+    "control": "steady"
+  }
+}

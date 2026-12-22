@@ -122,6 +122,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'arcade-boxer': { name: 'Reflex Boxer', tagline: 'Dodge, punch, react to every cue', description: 'Dodge and punch on cue across three difficulties and 30 or 60 second runs.' },
   'arcade-claw': { name: 'Claw Machine', tagline: 'Time the claw, collect 12 toys', description: 'Swing the claw, drop on time and collect 12 original plush toys across three machines.' },
   'quiz-daily': { name: 'Daily Quiz', tagline: '5 daily questions & fun facts', description: 'Five questions a day from three decks, with instant facts, streaks and daily bests.' },
+  'merge-board': { name: 'Merge Shop', tagline: 'Merge items, fill cozy orders', description: 'Tap to merge matching items, spawn fresh stock and fill orders across three themed shops.' },
+  'merge-rush': { name: 'Merge Rush', tagline: 'Timed merges, combo orders', description: 'Merge items against the clock, auto-deliver orders and chain streaks for bonus seconds.' },
+  'physics-balance': { name: 'Balance Ball', tagline: 'Tilt to roll, gather stars, win', description: 'Tilt the board to guide a marble past pegs and pits, collect stars and reach the goal.' },
+  'arcade-pinball': { name: 'Pinball Table', tagline: 'Flip flippers, chain bumpers', description: 'Tap left or right to flip flippers, hit glowing bumpers and chain combos on two tables.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -215,6 +219,9 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   song: 'Track',
   machine: 'Machine',
   topic: 'Quiz pack',
+  producer: 'Workshop',
+  table: 'Table',
+  control: 'Handling',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -455,6 +462,23 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   稳定爪: 'Steady Claw',
   自然冷知识: 'Nature Facts',
   人文地理: 'World & Culture',
+  '4×4 小摊': '4x4 stall',
+  '4×5 大铺': '4x5 shop',
+  果园工坊: 'Orchard',
+  烘焙工坊: 'Bakery',
+  花坊工坊: 'Florist',
+  悠闲订单: 'Leisurely',
+  忙碌订单: 'Busy',
+  '30 秒冲刺': '30s sprint',
+  '60 秒标准': '60s standard',
+  '90 秒长局': '90s long',
+  花园漫步: 'Garden Walk',
+  齿轮工坊: 'Gear Workshop',
+  云端栈道: 'Sky Walkway',
+  稳步: 'Steady',
+  灵动: 'Agile',
+  极光台: 'Aurora Table',
+  糖果台: 'Candy Table',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {
