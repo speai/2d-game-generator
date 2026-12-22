@@ -141,3 +141,5 @@ export {
   setActivePlatform,
   type PlatformStorageAdapter,
 } from './platform';
+
+export { FxDomRenderer, applyFxShake } from './fx';

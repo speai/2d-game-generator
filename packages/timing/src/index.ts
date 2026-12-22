@@ -398,3 +398,254 @@ function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
   ctx.arcTo(x, y, x + w, y, rad);
   ctx.closePath();
 }
+
+// ---------------------------------------------------------------------------
+// Rhythm chart / accuracy / rank extensions (0.29.0)
+// Shared by `rhythm-tap` (4-lane tap + hold) and `arcade-boxer` (reaction cues).
+// Pure, deterministic, no DOM and no third-party dependencies.
+// ---------------------------------------------------------------------------
+
+export type RhythmRank = 'S' | 'A' | 'B' | 'C';
+
+export type RhythmNoteKind = 'tap' | 'hold';
+
+export interface RhythmNote {
+  id: number;
+  lane: number;
+  /** Absolute chart time (ms from chart start, including lead-in). */
+  atMs: number;
+  kind: RhythmNoteKind;
+  /** 0 for tap notes; hold duration in ms for hold notes. */
+  durationMs: number;
+}
+
+export interface RhythmChart {
+  bpm: number;
+  lanes: number;
+  bars: number;
+  leadInMs: number;
+  /** Time at which the chart can be considered finished (includes tail). */
+  durationMs: number;
+  seed: number;
+  notes: RhythmNote[];
+}
+
+export interface RhythmChartSpec {
+  bpm?: number;
+  bars?: number;
+  lanes?: number;
+  /** 0.15..1; controls how many eighth-note slots receive notes. */
+  density?: number;
+  /** 0..0.5; chance that an eligible beat becomes a hold note. */
+  holdChance?: number;
+  leadInMs?: number;
+  tailMs?: number;
+  seed?: number;
+}
+
+export interface RhythmJudgement {
+  grade: TimingGrade;
+  offsetMs: number;
+  quality: number;
+}
+
+function rhythmRand(seed: number): { value: number; state: number } {
+  const state = (seed + 0x6d2b79f5) >>> 0;
+  let t = state;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return { value: ((t ^ (t >>> 14)) >>> 0) / 4294967296, state };
+}
+
+/**
+ * Builds a deterministic original chart (no copyrighted melodies) from a seed.
+ * One note per chosen eighth-note slot; strong beats anchor each bar, holds
+ * occupy one beat and reserve their lane. Same spec → same notes on every device.
+ */
+export function buildRhythmChart(spec: RhythmChartSpec = {}): RhythmChart {
+  const bpm = clamp(Number.isFinite(spec.bpm) ? (spec.bpm as number) : 96, 50, 220);
+  const lanes = clamp(Math.floor(Number.isFinite(spec.lanes) ? (spec.lanes as number) : 4), 2, 6);
+  const bars = clamp(Math.floor(Number.isFinite(spec.bars) ? (spec.bars as number) : 8), 2, 48);
+  const density = clamp(Number.isFinite(spec.density) ? (spec.density as number) : 0.6, 0.15, 1);
+  const holdChance = clamp(Number.isFinite(spec.holdChance) ? (spec.holdChance as number) : 0.12, 0, 0.5);
+  const leadInMs = clamp(Number.isFinite(spec.leadInMs) ? (spec.leadInMs as number) : 2400, 600, 8000);
+  const tailMs = clamp(Number.isFinite(spec.tailMs) ? (spec.tailMs as number) : 1400, 300, 5000);
+  const seed = (Number.isFinite(spec.seed) ? Math.floor(spec.seed as number) : 1) >>> 0;
+  const beatMs = 60000 / bpm;
+  const stepMs = beatMs / 2;
+  const totalSteps = bars * 8;
+  const originMs = leadInMs + 600;
+  let rng = { value: 0, state: seed };
+  const notes: RhythmNote[] = [];
+  const busyUntil = new Array<number>(lanes).fill(0);
+  let prevLane = -1;
+  let id = 1;
+
+  const next = (): number => {
+    const r = rhythmRand(rng.state);
+    rng = r;
+    return r.value;
+  };
+
+  for (let step = 0; step < totalSteps; step += 1) {
+    const strong = step % 8 === 0;
+    const beat = step % 4 === 0;
+    const even = step % 2 === 0;
+    let chance: number;
+    if (strong) chance = 1;
+    else if (beat) chance = 0.78 + density * 0.22;
+    else if (even) chance = 0.28 + density * 0.6;
+    else chance = Math.max(0, density - 0.42) * 0.85;
+    if (next() >= chance) continue;
+
+    const atMs = originMs + step * stepMs;
+    const free = [] as number[];
+    for (let lane = 0; lane < lanes; lane += 1) {
+      if (busyUntil[lane]! <= atMs) free.push(lane);
+    }
+    if (free.length === 0) continue;
+    let pool = free;
+    if (free.length > 1 && prevLane >= 0) pool = free.filter((lane) => lane !== prevLane);
+    const lane = pool[Math.min(pool.length - 1, Math.floor(next() * pool.length))] ?? free[0]!;
+
+    const canHold = even && atMs + beatMs + 120 <= originMs + totalSteps * stepMs + 400;
+    const wantHold = canHold && next() < holdChance * (density >= 0.7 ? 1 : 0.72);
+    if (wantHold) {
+      notes.push({ id: id++, lane, atMs, kind: 'hold', durationMs: beatMs });
+      busyUntil[lane] = atMs + beatMs + 120;
+    } else {
+      notes.push({ id: id++, lane, atMs, kind: 'tap', durationMs: 0 });
+      busyUntil[lane] = atMs + Math.min(90, stepMs * 0.5);
+    }
+    prevLane = lane;
+  }
+
+  // Guarantee at least one note even for tiny custom specs.
+  if (notes.length === 0) notes.push({ id: id++, lane: 0, atMs: originMs, kind: 'tap', durationMs: 0 });
+  const durationMs = originMs + totalSteps * stepMs + tailMs;
+  return { bpm, lanes, bars, leadInMs, durationMs, seed, notes };
+}
+
+/** Absolute time (ms) when the final note (including a hold) ends. */
+export function chartEndMs(notes: readonly RhythmNote[]): number {
+  let max = 0;
+  for (const n of notes) {
+    const end = n.atMs + (n.kind === 'hold' ? Math.max(0, n.durationMs) : 0);
+    if (end > max) max = end;
+  }
+  return max;
+}
+
+/** Judges a tap at `nowMs` against a target note time. Non-finite offsets miss. */
+export function judgeTap(nowMs: number, targetMs: number, windows: TimingWindows = DEFAULT_WINDOWS): RhythmJudgement {
+  const offsetMs = Number.isFinite(nowMs) && Number.isFinite(targetMs) ? nowMs - targetMs : Number.POSITIVE_INFINITY;
+  const grade = judgeOffset(offsetMs, windows);
+  return { grade, offsetMs, quality: gradeQuality(grade) };
+}
+
+/** Progress 0..1 of an active hold between `startMs` and `endMs`. */
+export function holdProgress(startMs: number, endMs: number, nowMs: number): number {
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs || !Number.isFinite(nowMs)) return 0;
+  return clamp01((nowMs - startMs) / (endMs - startMs));
+}
+
+/**
+ * Grades a hold release against its scheduled end. Releasing more than
+ * `max(windows.ok, durationMs * 0.4)` early is a miss; otherwise the release
+ * offset is judged normally (late releases are judged by lateness too).
+ */
+export function judgeHoldRelease(
+  releaseMs: number,
+  endMs: number,
+  durationMs: number,
+  windows: TimingWindows = DEFAULT_WINDOWS,
+): RhythmJudgement {
+  const offsetMs = Number.isFinite(releaseMs) && Number.isFinite(endMs) ? releaseMs - endMs : Number.POSITIVE_INFINITY;
+  const dur = Number.isFinite(durationMs) ? Math.max(0, durationMs) : 0;
+  const earlyAllowance = Math.max(windows.ok, dur * 0.4);
+  if (Number.isFinite(offsetMs) && offsetMs < -earlyAllowance) {
+    return { grade: 'miss', offsetMs, quality: 0 };
+  }
+  const grade = judgeOffset(offsetMs, windows);
+  return { grade, offsetMs, quality: gradeQuality(grade) };
+}
+
+/** Returns the worse of two judgements by `GRADE_ORDER` (miss < ok < good < perfect). */
+export function worseGrade(a: TimingGrade, b: TimingGrade): TimingGrade {
+  const ia = GRADE_ORDER.indexOf(a);
+  const ib = GRADE_ORDER.indexOf(b);
+  return ia <= ib ? a : b;
+}
+
+export interface AccuracyState {
+  totalNotes: number;
+  judged: number;
+  counts: Record<TimingGrade, number>;
+  /** Sum of weights of judged notes. */
+  weightTotal: number;
+  /** Weighted multiplier sum (perfect = 1, good = 0.72, ok = 0.42, miss = 0). */
+  weightSum: number;
+  /** Current consecutive non-miss streak. */
+  combo: number;
+  bestCombo: number;
+}
+
+export function createAccuracyState(totalNotes = 0): AccuracyState {
+  const total = Number.isFinite(totalNotes) ? Math.max(0, Math.floor(totalNotes)) : 0;
+  return {
+    totalNotes: total,
+    judged: 0,
+    counts: { perfect: 0, good: 0, ok: 0, miss: 0 },
+    weightTotal: 0,
+    weightSum: 0,
+    combo: 0,
+    bestCombo: 0,
+  };
+}
+
+/** Records one judgement; ignores further records once `totalNotes` is reached. */
+export function recordAccuracy(state: AccuracyState, grade: TimingGrade, weight = 1): AccuracyState {
+  if (state.totalNotes > 0 && state.judged >= state.totalNotes) return state;
+  const w = Number.isFinite(weight) && weight > 0 ? weight : 1;
+  const counts = { ...state.counts, [grade]: state.counts[grade] + 1 };
+  const combo = grade === 'miss' ? 0 : state.combo + 1;
+  return {
+    totalNotes: state.totalNotes,
+    judged: state.judged + 1,
+    counts,
+    weightTotal: state.weightTotal + w,
+    weightSum: state.weightSum + w * GRADE_MULTIPLIER[grade],
+    combo,
+    bestCombo: Math.max(state.bestCombo, combo),
+  };
+}
+
+/** Weighted accuracy percentage rounded to one decimal (0 when nothing is judged). */
+export function accuracyPercent(state: AccuracyState): number {
+  if (state.weightTotal <= 0) return 0;
+  const pct = clamp((state.weightSum / state.weightTotal) * 100, 0, 100);
+  return Math.round(pct * 10) / 10;
+}
+
+export function isFullCombo(state: AccuracyState): boolean {
+  return state.judged > 0 && state.judged === state.totalNotes && state.counts.miss === 0;
+}
+
+export function isAllPerfect(state: AccuracyState): boolean {
+  return state.judged > 0 && state.judged === state.totalNotes && state.counts.perfect === state.judged;
+}
+
+/** S ≥ 95% (or all-perfect), A ≥ 85%, B ≥ 70%, otherwise C. */
+export function rankForAccuracy(percent: number, allPerfect = false): RhythmRank {
+  if (allPerfect) return 'S';
+  const p = Number.isFinite(percent) ? clamp(percent, 0, 100) : 0;
+  if (p >= 95) return 'S';
+  if (p >= 85) return 'A';
+  if (p >= 70) return 'B';
+  return 'C';
+}
+
+/** Convenience: rank directly from an accuracy state. */
+export function accuracyRank(state: AccuracyState): RhythmRank {
+  return rankForAccuracy(accuracyPercent(state), isAllPerfect(state));
+}

@@ -112,7 +112,7 @@ export const GAMES = [
   ['C5-12', 'arcade-gravity', '重力翻转', '点击翻转重力，上下通道切换穿过障碍门，经典一命或三重护盾', '无尽 · 高分', 'A → arcade-gravity', '@games/motion · @games/kernel-gravity', '速度 3 × 模式 2', 'A', '—', 'P0', 6, 2],
   ['C5-13', 'arcade-pinball', '弹珠台', '挡板弹射，撞击轨道得分，多球', '单局 · 高分', 'P → arcade-pinball', '物理内核 P', '台面 2 × 难度 3', 'A', 'M', 'P2', 6, 2],
   ['C5-14', 'arcade-duo', '双人同屏对战', '同屏双人：坦克/弹球/顶球，本地双输入', '同屏双人', 'A + Duo → arcade-duo', '双输入映射', '玩法 3 × 局时 2', 'A', 'M', 'P2', 6, 3],
-  ['C5-15', 'arcade-boxer', '节奏出拳/反应拳击', '看提示左右闪避与出拳，反应与节奏判定', '无尽 · 限时', 'A / R → arcade-boxer', '音频时钟（可选）', '难度 3 × 时长 2', 'A', 'S', 'P2', 6, 2],
+  ['C5-15', 'arcade-boxer', '反应拳击', '看提示左右闪避与出拳，反应与节奏判定', '无尽 · 限时', 'A / R → arcade-boxer', '@games/fx · @games/kernel-arcade-boxer', '难度 3 × 时长 2', 'A', 'S', 'P0', 6, 2],
 
   // ================= C6 塔防与轻策略 =================
   ['C6-01', 'tower-defense', '塔防', '放塔拦怪，沿路径走，波次与升级', '关卡 · 无尽', 'T（A 扩展）→ tower-defense', '@games/kit · 关卡框架', '地图 3 × 难度 3 × 塔数 2', 'S', 'M', 'P0', 18, 4],
@@ -198,7 +198,7 @@ export const GAMES = [
   ['C12-10', 'quiz-math', '速算闯关', '限时四则运算，连击加分', '关卡 · 无尽', 'Q → quiz-math', '@games/drill · @games/kernel-quiz-math', '难度 3 × 时限 2', 'B', '—', 'P0', 6, 3],
   ['C12-11', 'quiz-language', '外语学习闯关', '听音选词、拼写、翻译选择', '题库 · 关卡', 'Q → quiz-language', '问答内核 Q · 语音（可选）', '语种 3 × 难度 3', 'A', 'S', 'P2', 9, 3],
   ['C12-12', 'quiz-cards', '知识卡片', '翻卡记忆，间隔复习，选择题测验', '学习工具', 'Q → quiz-cards', '@games/drill · @games/kernel-quiz-cards', '卡组 3 × 模式 2', 'B', '—', 'P0', 6, 2],
-  ['C12-13', 'quiz-daily', '每日一题', '每天一题 + 连续打卡 + 冷知识', '每日挑战', 'Q → quiz-daily', '问答内核 Q · 每日挑战', '题库 3', 'B', 'S', 'P2', 3, 2],
+  ['C12-13', 'quiz-daily', '每日一题', '每天 5 题 + 连对加分 + 连续打卡 + 冷知识', '每日挑战', 'Q → quiz-daily', '@games/fx · @games/kernel-quiz-daily', '题库 3', 'B', 'S', 'P0', 3, 2],
   ['C12-14', 'quiz-typing', '打字练习', '看词/句打字，逐字对照，按句长与击键失误计分', '工具 · 关卡', 'Q → quiz-typing', '@games/drill · @games/kernel-quiz-typing', '模式 3 × 语言 2', 'B', '—', 'P0', 6, 2],
   ['C12-15', 'kids-literacy', '儿童识字', '图卡 + 发音 + 选择/描红', '儿童 · 关卡', 'Q → kids-literacy', '问答内核 Q · 语音（可选）· 关卡框架', '字集 3', 'B', 'S', 'P2', 3, 3],
   ['C12-16', 'kids-math', '儿童数学', '数数、加减、图形认知，大按钮无惩罚', '儿童 · 关卡', 'Q → kids-math', '@games/drill · @games/kernel-kids-math', '年龄 3', 'B', '—', 'P0', 3, 3],
@@ -228,12 +228,12 @@ export const GAMES = [
 
   // ================= C15 超休闲、解压与节奏 =================
   ['C15-01', 'rhythm-tiles', '下落式音游', '音符落到判定线时点击/长按，连击评级', '关卡 · 无尽', 'R（A 扩展）→ rhythm-tiles', '音频时钟 · 谱面包', '曲包 3 × 速度 3 × 模式 2', 'S', 'M', 'P2', 18, 4],
-  ['C15-02', 'rhythm-tap', '节奏点击', '跟节拍按键与长按，判定精准度', '关卡制', 'R → rhythm-tap', '音频时钟 · 谱面包', '曲目 3 × 难度 3', 'A', 'M', 'P2', 9, 3],
+  ['C15-02', 'rhythm-tap', '节奏点击', '跟节拍按键与长按，判定精准度', '关卡制', 'R → rhythm-tap', '@games/timing · @games/kernel-rhythm-tap', '曲目 3 × 难度 3', 'A', 'M', 'P0', 9, 3],
   ['C15-03', 'rhythm-piano', '节拍琴键', '四轨音符随原创五声曲目下落，按 A/S/D/F 或点按命中，连击加倍率', '节奏 · 高分', 'R → rhythm-piano', '@games/timing · @games/kernel-keys', '曲目 3 × 速度 3', 'A', 'S', 'P0', 9, 3],
   ['C15-04', 'rhythm-memory', '节奏记忆', '记下并复现音色序列，越来越长', '无尽 · 高分', 'R / Q → rhythm-memory', '现有底座', '音色 3 × 长度 2', 'B', 'S', 'P0', 6, 3],
   ['C15-05', 'casual-flip', '翻转瓶', '时机点按抛起瓶子，物理翻转落稳计分，经典十翻或无尽三命', '时机 · 高分', 'P → casual-flip', '@games/timing · @games/kernel-flip', '玩法 2 × 难度 3', 'A', 'S', 'P0', 6, 3],
   ['C15-06', 'arcade-gates', '数字门跑酷', '穿过 +/× 门改变人数，终点结算', '无尽 · 高分', 'A → arcade-gates', '@games/drill · @games/kernel-arcade-gates', '关卡 3 × 起点 2', 'A', '—', 'P0', 6, 3],
-  ['C15-07', 'arcade-claw', '抓娃娃机', '摆动爪子，时机抓取，收集图鉴', '单局 · 收集', 'A / J → arcade-claw', '现有底座', '机台 3 × 难度 2', 'A', 'S', 'P2', 6, 4],
+  ['C15-07', 'arcade-claw', '抓娃娃机', '摆动爪子，时机抓取，收集图鉴', '单局 · 收集', 'A / J → arcade-claw', '@games/fx · @games/kernel-arcade-claw', '机台 3 × 难度 2', 'A', 'S', 'P0', 6, 4],
   ['C15-08', 'gadget-fidget', '捏泡泡', '按材质捏爆整张气泡/云朵/泡沫，连击触发倍率', '解压 · 点击', 'Canvas → gadget-fidget', '@games/kernel-fidget', '材质 3 × 尺寸 2', 'A', 'S', 'P0', 9, 3],
   ['C15-09', 'gadget-scratch', '涂抹修复', '手指涂抹擦去雾气，逐步还原三幅原创场景，越快越好', '解压 · 涂抹', 'Canvas → gadget-scratch', '@games/brush · @games/kernel-scratch', '场景 3', 'A', 'S', 'P0', 9, 3],
   ['C15-10', 'grid-sort', '分类大师', '拖拽物品按颜色/形状分类，限时', '休闲', 'G → grid-sort', '@games/drill · @games/kernel-grid-sort', '规则 3 × 速度 2', 'B', '—', 'P0', 6, 2],

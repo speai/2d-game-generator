@@ -132,7 +132,11 @@ export type TemplateId =
   | 'arcade-grow'
   | 'arcade-gates'
   | 'idle-hatch'
-  | 'kids-math';
+  | 'kids-math'
+  | 'rhythm-tap'
+  | 'arcade-boxer'
+  | 'arcade-claw'
+  | 'quiz-daily';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -246,6 +250,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'arcade-gates': 'arcade',
   'idle-hatch': 'casual',
   'kids-math': 'quiz',
+  'rhythm-tap': 'arcade',
+  'arcade-boxer': 'arcade',
+  'arcade-claw': 'casual',
+  'quiz-daily': 'quiz',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -349,6 +357,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'arcade-gates': ['数字门', '跑酷', '车道', '加减乘除', '人群', '越多越好', 'gates'],
   'idle-hatch': ['开蛋', '孵化', '收集', '图鉴', '放置', '离线', 'hatch'],
   'kids-math': ['儿童', '数学', '口算', '数一数', '比多少', '加减法', '乘法', 'kids'],
+  'rhythm-tap': ['节奏', '音游', '四轨', '下落', '长按', '判定', '评级', 'rhythm'],
+  'arcade-boxer': ['拳击', '反应', '闪避', '出拳', '连击', '快打', 'boxer'],
+  'arcade-claw': ['抓娃娃', '娃娃机', '爪子', '毛绒', '玩偶', '图鉴', '收集', 'claw'],
+  'quiz-daily': ['每日一题', '每日', '打卡', '冷知识', '题库', '连续', '问答', 'daily'],
 };
 
 export interface ChoiceSpec {
@@ -4118,6 +4130,170 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ age: a.age }),
+  },
+  {
+    id: 'rhythm-tap',
+    runtime: 'rhythm-tap.js',
+    name: '节奏点击',
+    badge: '四轨音游',
+    kernel: 'kernel-rhythm-tap',
+    summary:
+      '四轨下落式音乐节奏游戏：跟着节拍用 A S D F 或方向键敲击，长条音符要按住到尾部。三首原创合成曲目（晨光 92 / 潮汐 104 / 星火 118 BPM）配三档难度，实时判定完美、不错、还行，曲终结算准确率、最高连击与 S–C 评级。',
+    features: [
+      '4 轨下落 · 点击 + 长按两种音符 · 实时三档判定',
+      '原创 3 首合成曲目 × 3 档难度（轻松 / 标准 / 挑战）',
+      'A S D F / 方向键 / 触屏按键均可游玩 · 本地最佳成绩与评级',
+    ],
+    defName: '节奏点击',
+    defTagline: '四轨音游 · 三曲三档 · 评级挑战',
+    defDescription:
+      '四轨下落式音乐节奏游戏：跟着节拍敲击与长按，长条音符按住到尾部；三首原创曲目与三档难度，实时判定完美、不错、还行，曲终结算准确率、最高连击与 S–C 评级。',
+    glyph: '拍',
+    toneA: '#e0e7ff',
+    toneB: '#4338ca',
+    options: [
+      {
+        key: 'song',
+        label: '曲目',
+        default: 'dawn',
+        choices: [
+          { value: 'dawn', label: '晨光', note: '轻快慢板 · 92 BPM' },
+          { value: 'tide', label: '潮汐', note: '均衡律动 · 104 BPM' },
+          { value: 'spark', label: '星火', note: '高速冲刺 · 118 BPM' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '4 轨 · 8 小节 · 宽松判定' },
+          { value: 'normal', label: '标准', note: '4 轨 · 9 小节 · 标准判定' },
+          { value: 'hard', label: '挑战', note: '4 轨 · 10 小节 · 严格判定' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ song: a.song, difficulty: a.difficulty }),
+  },
+  {
+    id: 'arcade-boxer',
+    runtime: 'arcade-boxer.js',
+    name: '反应拳击',
+    badge: '反应快打',
+    kernel: 'kernel-arcade-boxer',
+    summary:
+      '看提示条左闪、右闪或出拳：对手出招时按对动作才算命中，越接近提示中心伤害越高。三档难度与 30 / 60 秒快打，打空或按错会掉一颗心，三颗心掉光或时间结束定胜负，命中率、连击与平均反应都会计入结算。',
+    features: [
+      '三种提示：左闪 / 出拳 / 右闪 · 完美命中伤害 ×3',
+      '轻松 / 标准 / 挑战三档 · 30 秒快打 / 60 秒耐力',
+      '← → / A D 闪避 · 空格 / J 出拳 · 3 颗心 · 对手血条实时反馈',
+    ],
+    defName: '反应拳击',
+    defTagline: '看准提示 · 左闪右闪出拳 · 节奏反应拳击',
+    defDescription:
+      '看提示左右闪避与出拳，在节奏里打出完美连击：三档难度与 30 / 60 秒两档时长，打空或按错会掉心，三颗心掉光或时间结束定胜负。',
+    glyph: '拳',
+    toneA: '#ffe4e6',
+    toneB: '#be123c',
+    options: [
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '轻松', note: '对手 18 血 · 出招慢 · 宽窗口' },
+          { value: 'normal', label: '标准', note: '对手 24 血 · 均衡节奏 · 标准窗口' },
+          { value: 'hard', label: '挑战', note: '对手 30 血 · 出招快 · 严格窗口' },
+        ],
+      },
+      {
+        key: 'duration',
+        label: '时长',
+        default: '30',
+        choices: [
+          { value: '30', label: '30 秒', note: '快打一局 · 限时 30 秒' },
+          { value: '60', label: '60 秒', note: '耐力一局 · 限时 60 秒' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ difficulty: a.difficulty, duration: a.duration }),
+  },
+  {
+    id: 'arcade-claw',
+    runtime: 'arcade-claw.js',
+    name: '抓娃娃机',
+    badge: '时机抓取',
+    kernel: 'kernel-arcade-claw',
+    summary:
+      '摆动爪子看准时机落爪，抓取橱窗里的原创毛绒玩偶：越靠近娃娃判定越准，完美 / 不错 / 还行对应不同得分，首次抓到还有新发现加分。糖果乐园 / 森林小屋 / 星际补给三台机台共 12 只玩偶，每台 6 次机会，图鉴永久收集。',
+    features: [
+      '3 台原创机台 × 4 只毛绒玩偶 · 共 12 只图鉴',
+      '爪子左右摆动 · 完美 / 不错 / 还行三档判定 · 首抓新发现 +50',
+      '标准爪 / 稳定爪两种节奏 · 每台 6 次机会 · 图鉴本地保存',
+    ],
+    defName: '抓娃娃机',
+    defTagline: '摆动爪子看准时机 · 抓齐 12 只原创玩偶',
+    defDescription:
+      '摆动爪子看准时机落爪，抓取三台原创机台的 12 只毛绒玩偶；越靠近娃娃判定越准，首次抓到还有新发现加分，图鉴会自动保存。',
+    glyph: '抓',
+    toneA: '#fdf2f8',
+    toneB: '#ec4899',
+    options: [
+      {
+        key: 'machine',
+        label: '机台',
+        default: 'candy',
+        choices: [
+          { value: 'candy', label: '糖果乐园', note: '棉花糖兔 / 草莓熊 / 布丁猫 / 薄荷企鹅' },
+          { value: 'forest', label: '森林小屋', note: '松果松鼠 / 蘑菇刺猬 / 橡果鹿 / 蜂蜜浣熊' },
+          { value: 'space', label: '星际补给', note: '星云海豹 / 月牙狐 / 彗星蛙 / 极光鲸' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '爪力',
+        default: 'standard',
+        choices: [
+          { value: 'standard', label: '标准爪', note: '1.8 秒来回 · 标准判定' },
+          { value: 'steady', label: '稳定爪', note: '2.4 秒慢摆 · 更宽容错' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ machine: a.machine, mode: a.mode }),
+  },
+  {
+    id: 'quiz-daily',
+    runtime: 'quiz-daily.js',
+    name: '每日一题',
+    badge: '每日打卡',
+    kernel: 'kernel-quiz-daily',
+    summary:
+      '每天 5 道冷知识题，自然 / 生活 / 人文地理三套原创题库按日期轮换出题；答完立刻看到答案解析与冷知识，连对每题加分、最高 70 分，满分、优秀、不错、再接再厉四档评语。7 日打卡日历记录连续天数，今日最佳与榜单本地保存。',
+    features: [
+      '3 套原创题库 × 20 题（自然 / 生活 / 人文地理）',
+      '每天 5 题按日期确定性出题 · 连对每题 +2 分 · 满分 70',
+      '即时解析 + 冷知识 · 7 日连续打卡 · 今日最佳 / 榜单',
+    ],
+    defName: '每日一题',
+    defTagline: '每天 5 道冷知识 · 连对加分 · 连续打卡',
+    defDescription:
+      '每天 5 道冷知识题，三套原创题库按日期出题；答完立刻看解析与冷知识，连对每题加分，连续打卡与今日最佳自动记录。',
+    glyph: '日',
+    toneA: '#ccfbf1',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'topic',
+        label: '题库',
+        default: 'nature',
+        choices: [
+          { value: 'nature', label: '自然冷知识', note: '动物、植物与星空的小秘密' },
+          { value: 'life', label: '生活常识', note: '厨房、居家与安全实用题' },
+          { value: 'world', label: '人文地理', note: '山川、城市与历史的足迹' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pack: a.topic }),
   },
 ];
 

@@ -5,7 +5,7 @@
 ## [Unreleased]
 
 - 真机观察不在验收范围（验收以自动化门禁为准）；Android APK 构建需在带 Android Studio（JDK 17+ / Android SDK 36）的机器完成；iOS 工程生成与签名需 macOS。
-- 阶段 F 持续项：其余 P2 候选品类（51 个）未开始；`@games/platform` 已通过平台桥接入全部 99 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
+- 阶段 F 持续项：其余 P2 候选品类（47 个）未开始；`@games/platform` 已通过平台桥接入全部 103 模板，`packages/ui/src/mobile.ts` 仅保留纯 DOM 全屏壳/手势防护（有意边界）。
 - 阶段 G 可选生态：`@games/cloud` 客户端内核已交付但未接入 Studio/模板，未有托管后端；文档站、贡献者收录流程演练、主题市场与迁移工具未开始。
 - 商业上架前 CNIPA 官方商标近似检索与法务复核仍为 P2 项（见 `docs/19`、`docs/20`）。
 
@@ -25,6 +25,42 @@
 - **README 重写为项目门户**：在线生成器 / 在线试玩入口、91 个模板总览（6 分类表格 + 在线试玩链接）、核心数字、架构总览、快速开始、质量门禁、文档地图与边界；原有逐模板详情迁移至新增的 `docs/34-模板玩法速览.md`（总表 / 逐条玩法 / 示例清单 / 按批次截图）。
 - **在线试玩画廊 `/play/`**：新增 `scripts/build-play-index.ts`（`npm run play-index`，由 `build:pages` 末尾调用）——拷贝 91 份示例与 91 张实机截图，生成带搜索框与分类筛选的静态索引页 `dist-pages/play/index.html` 与 `manifest.json`；`scripts/build-pages.mjs` 写入 `CNAME`（`2dgame.specul.com`）与 `robots.txt`。`dist-pages/` 95 文件 6.77 MB → **281 文件 40.03 MB**。
 - **自定义域名**：GitHub Pages 绑定 `2dgame.specul.com`（`*.specul.com` 泛解析已指向 GitHub Pages）；根路径为 Studio 生成器 <https://2dgame.specul.com/>，`/play/` 为 91 个模板在线试玩 <https://2dgame.specul.com/play/>。
+
+## [0.29.0] - 2026-12-22
+
+阶段 F 批次十九：节奏点击 / 反应拳击 / 抓娃娃机 / 每日一题 + 共用层补强（`@games/fx` 确定性特效模拟、`@games/timing` 节奏扩展、`@games/ui` FxDomRenderer） + README 全量截图画廊（134 张）。
+
+### Added
+
+- **共用层**：新增零 DOM 确定性特效模拟包 `@games/fx`（13 单测）：`createFxState / burstFx / popFx / shakeFx / flashFx / stepFx / shakeOffset / isFxIdle`，6 个预设 `spark / confetti / coin / merge / hit / twinkle`，粒子硬上限 140、飘字上限 12，`motion=0` 或 `scale=0` 时跳过且不消耗随机数；扩展 `@games/timing`（+14 单测）：节奏谱面生成 `buildRhythmChart / chartEndMs`、点击与长按判定 `judgeTap / holdProgress / judgeHoldRelease / worseGrade`、加权准确率与 S–C 评级 `createAccuracyState / recordAccuracy / accuracyPercent / isFullCombo / isAllPerfect / rankForAccuracy / accuracyRank`；扩展 `@games/ui`：`FxDomRenderer` / `applyFxShake`。
+- **内核（零第三方依赖）**：`@games/kernel-rhythm-tap`（17 单测，四轨 A S D F / ←↓↑→ + 长按，三曲 92/104/118 BPM × 三档 8/9/10 小节，点击 100 / 长按 160，评级倍率 × 连击倍率最高 ×4，提前空按记 `empty`）、`@games/kernel-arcade-boxer`（15，左闪 / 右闪 / 出拳，三档 18/24/30 血与 1120/900/720ms 间隔，30/60 秒，3 心，完美 / 不错 / 还行 3/2/1，按错与超时计入 misses）、`@games/kernel-arcade-claw`（13，糖果乐园 / 森林小屋 / 星际补给三机台 × 12 只原创毛绒，标准爪 1800ms / 稳定爪 2400ms，100/70/40 + 新发现 50，6 次机会，图鉴跨局累计）、`@games/kernel-quiz-daily`（12，自然 / 生活 / 人文地理三套各 20 题共 60 题，按日期抽 5 题并洗牌，基础 10 / 连对 +2 / 单题最高 18 / 满分 70）。
+- **模板**：`rhythm-tap`（4271，午夜节拍，`midnight`，runtime 87.2KB / gzip 28.5KB）、`arcade-boxer`（4272，余烬拳台，`ember`，90.9KB / 28.9KB）、`arcade-claw`（4273，樱花抓抓乐，`sakura`，97.5KB / 31.0KB）、`quiz-daily`（4274，薄荷每日一题，`mint`，106.3KB / 38.6KB）；全部原创 DOM + 内联 SVG + CSS（`@games/fx` 粒子 / 飘字），无 Canvas / `VirtualStage`，零第三方素材；模板 99→103；英文通用名 `Rhythm Tap / Reflex Boxer / Claw Machine / Daily Quiz`。
+- **Studio 登记**：103 张模板卡、101 个通用 glyph（新增 拍 / 拳 / 抓 / 日）、分类 `arcade 27 / quiz 13 / casual 23 / all 103`、4 条英文文案与选项标签、4 段 e2e 实玩（98–101）。
+- **示例与截图**：全量重导出 103 份示例（新增 `rhythm-tap-midnight-tide-easy.html` 89.4KB、`arcade-boxer-ember-easy-30.html` 93.2KB、`arcade-claw-sakura-forest-steady.html` 99.8KB、`quiz-daily-mint-life.html` 108.7KB）；新增 4 张导出实玩截图（`exported-rhythm-tap.png`、`exported-arcade-boxer.png`、`exported-arcade-claw.png`、`exported-quiz-daily.png`，780×1688）与 `studio-04-templates-103.png`（1440×900），截图共 134 张；README「103 个模板一览」直接配图（105 张导出成品，点图即玩）+ 文末 29 张 Studio / 平台截图，`readme-gallery` 校验 134 张全收录。
+- **文档**：新增 `docs/37-阶段F批次十九节奏点击反应拳击抓娃娃机每日一题模板指南.md`；补记 `docs/19 §5.16`、`docs/20 §6.15`；同步 README / docs 01–03、05–08、10–11、34 与 `docs/06` 生成器清单。
+
+### Changed
+
+- `quiz-daily` 结算成绩单弹窗开启 `closeOnEscape: true`（Esc 可关闭）；`roundRecorded` 确保重开后不重复写最佳 / 连续打卡 / 榜单。
+- 目录清单：P0 已交付 103 / P2 47 / P3 23（rows 173）；P0 配置 790 / 配置×皮肤 4,740 / 题材包 296 / 组合 1,403,040；全量 173 模板 1,271 / 7,626 / 471 / 3,591,846；effortDays 439。
+- 包规模：`packages/` 128 = 25 共用/平台包 + 103 内核；`apps/` 104 = 103 模板 + Studio；`docs/` 37 篇。
+
+### Fixed
+
+- 每日一题结算弹窗原按 Esc 无法关闭 → `DialogController` 开启 `closeOnEscape`，重开前后重新注入快照 / 断言 `selected=-1`。
+- e2e 测试侧修正新 4 模板 24 条断言与实际 DOM/事件字段偏差（如 `#cue.is-active`、`swingPeriodMs`、选项 `aria-label` 中文冒号、`lastEvent=correct/done`）；`idle-hatch` 复开读档断言改为按 key 排序比较图鉴对象（避免 JSON 键序差异造成偶发误报）。
+
+### Gates（0.29.0 实测）
+
+- `npm run typecheck` 通过；`npm test` **142 文件 1544/1544**（新增 6 文件 84 条）。
+- `npm run build` 通过：103 runtime 合计 **7650.7KB** + 103 独立 app + Studio（`index-BShcvhlN.js` 231.35KB + `index-pQrT9kUj.css` 18.61KB；JS+CSS gzip 83.7KB / raw 250.0KB；预算口径 gzip 81.7KB / raw 244.1KB）。
+- `npm run budget` 0 fail / 3 warn（Studio JS+CSS gzip 81.7KB / raw 244.1KB；103 runtimes 合计 7650.7KB；103 示例全部 ≤700KB；warning 为 `2048.js` 627.2KB、runtimes 总量超 2560KB 建议线、`2048-midnight-4096.html` 629.1KB / TTI 1055ms；总量硬上限 8MB）。
+- `npm run adapt:smoke` **4440 次运行 0 flagged**（定向 4 app 172 runs 0 flagged）。
+- `npm run e2e:studio` **2269/2269**，0 console error / 未捕获异常。
+- `npm run compliance` PASS：1924 文本文件 / 103 examples / 115 外部依赖（MIT×107 / BSD-3-Clause×3 / ISC×3 / Apache-2.0×2），0 命中 0 警告。
+- `npm run build:pages` 通过：`dist-pages/` 317 文件 / 46.32 MB。
+- `npm run catalog` 无漂移（P0 103 / P2 47 / P3 23，rows 173）。
+
 
 ## [0.28.0] - 2026-12-22
 

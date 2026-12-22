@@ -114,6 +114,10 @@ const TEMPLATES = [
   { app: 'apps/arcade-gates', out: 'apps/studio/public/runtimes/arcade-gates.js' },
   { app: 'apps/idle-hatch', out: 'apps/studio/public/runtimes/idle-hatch.js' },
   { app: 'apps/kids-math', out: 'apps/studio/public/runtimes/kids-math.js' },
+  { app: 'apps/rhythm-tap', out: 'apps/studio/public/runtimes/rhythm-tap.js' },
+  { app: 'apps/arcade-boxer', out: 'apps/studio/public/runtimes/arcade-boxer.js' },
+  { app: 'apps/arcade-claw', out: 'apps/studio/public/runtimes/arcade-claw.js' },
+  { app: 'apps/quiz-daily', out: 'apps/studio/public/runtimes/quiz-daily.js' },
 ];
 
 const viteBin = [

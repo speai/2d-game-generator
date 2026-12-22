@@ -1,0 +1,20 @@
+{
+  "id": "rhythm-tap",
+  "name": "节奏点击",
+  "tagline": "四轨下落 · 长按音符 · 三曲三档 · 评级挑战",
+  "description": "四轨下落式音乐节奏游戏：跟着节拍用 A S D F 或方向键敲击，长按音符要按住到尾部。原创合成三首曲目（晨光 92 BPM / 潮汐 104 BPM / 星火 118 BPM）与三档难度，实时判定完美、不错、还行，曲终给出准确率、最高连击与 S–C 评级。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "song": "dawn",
+    "difficulty": "normal"
+  }
+}

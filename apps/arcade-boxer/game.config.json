@@ -1,0 +1,20 @@
+{
+  "id": "arcade-boxer",
+  "name": "反应拳击",
+  "tagline": "看准提示 · 左闪右闪出拳 · 节奏反应拳击",
+  "description": "看提示左右闪避与出拳，在节奏里打出完美连击，30 / 60 秒快打三档难度。",
+  "defaultTheme": "ember",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "difficulty": "normal",
+    "duration": "30"
+  }
+}

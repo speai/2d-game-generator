@@ -1,0 +1,390 @@
+/* 节奏点击 — 四轨下落音符 */
+
+.rht .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rht .stats--4 .stat {
+  padding: 8px 10px;
+}
+
+.rht .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+  font-variant-numeric: tabular-nums;
+}
+
+.rht-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 22px;
+}
+
+.rht-tag {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.rht-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent-strong, var(--accent));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rht-progress {
+  flex: 0 0 auto;
+  min-width: 34px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-dim);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rht-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.rht-arena {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(120% 60% at 50% 100%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate(calc(var(--fx-sx, 0) * 1px), calc(var(--fx-sy, 0) * 1px)) rotate(calc(var(--fx-rot, 0) * 1deg));
+  will-change: transform;
+}
+
+.rht-lanes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  z-index: 1;
+}
+
+.rht-lane {
+  position: relative;
+  min-width: 0;
+  border-right: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+  --lane: #a78bfa;
+}
+.rht-lane:last-child {
+  border-right: 0;
+}
+.rht-lane--0,
+.rht-note--l0,
+.rht-key--0 {
+  --lane: #a78bfa;
+}
+.rht-lane--1,
+.rht-note--l1,
+.rht-key--1 {
+  --lane: #38bdf8;
+}
+.rht-lane--2,
+.rht-note--l2,
+.rht-key--2 {
+  --lane: #fbbf24;
+}
+.rht-lane--3,
+.rht-note--l3,
+.rht-key--3 {
+  --lane: #f472b6;
+}
+
+.rht-lane__rail {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 10%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.rht-lane__hit {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 90%;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lane) 46%, var(--surface));
+  opacity: 0.6;
+  transition: opacity 0.08s ease, transform 0.08s ease;
+}
+
+.rht-lane.is-down .rht-lane__hit {
+  opacity: 1;
+  transform: translateY(-50%) scaleY(1.9);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--lane) 70%, transparent);
+}
+.rht-lane.is-down {
+  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--lane) 13%, transparent) 100%);
+}
+
+.rht-hitline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 90%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 34%, transparent) 18%, color-mix(in srgb, var(--text) 34%, transparent) 82%, transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.rht-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.rht-note {
+  position: absolute;
+  pointer-events: none;
+  will-change: top;
+  --lane: #a78bfa;
+}
+
+.rht-note--tap {
+  width: clamp(40px, 12vw, 52px);
+  transform: translate(-50%, -50%);
+}
+
+.rht-note--hold {
+  width: clamp(32px, 9.6vw, 42px);
+  transform: translateX(-50%);
+}
+
+.rht-note__body {
+  position: absolute;
+  inset: 0 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--lane) 68%, var(--surface));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lane) 26%, transparent), color-mix(in srgb, var(--lane) 66%, transparent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--lane) 28%, transparent);
+}
+
+.rht-note__cap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(24px, 7vw, 30px);
+  border-radius: 12px;
+  color: #fff;
+  font-size: clamp(14px, 4vw, 17px);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lane) 80%, #fff), var(--lane));
+  box-shadow:
+    0 4px 12px color-mix(in srgb, var(--lane) 42%, transparent),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.rht-note--hold .rht-note__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.rht-note--active {
+  width: clamp(38px, 11vw, 48px);
+  transform: translate(-50%, -100%);
+  border-radius: 13px;
+  border: 1px solid var(--lane);
+  background: color-mix(in srgb, var(--lane) 20%, var(--surface));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--lane) 45%, transparent);
+  overflow: hidden;
+  z-index: 4;
+}
+
+.rht-note__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lane) 50%, transparent), var(--lane));
+  opacity: 0.82;
+}
+
+.rht-note--active .rht-note__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+
+.rht-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rht-keys {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.rht-key {
+  min-width: 0;
+  min-height: 50px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--lane) 42%, var(--border));
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--lane) 26%, var(--border));
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.06s ease;
+}
+
+.rht-key__arrow {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+  color: color-mix(in srgb, var(--lane) 64%, var(--text));
+}
+
+.rht-key__letter {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.rht-key.is-down {
+  transform: translateY(2px) scale(0.98);
+  background: color-mix(in srgb, var(--lane) 22%, var(--surface));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--lane) 34%, var(--border));
+}
+
+.rht-tip {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 6px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+@media (max-height: 660px) {
+  .rht-wrap {
+    gap: 6px;
+  }
+  .rht-arena {
+    border-radius: 18px;
+  }
+  .rht-keys {
+    gap: 6px;
+  }
+  .rht-key {
+    min-height: 46px;
+    border-radius: 14px;
+  }
+  .rht-tip {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .rht-key {
+    min-height: 44px;
+  }
+  .rht-key__arrow {
+    font-size: 17px;
+  }
+  .rht-key__letter {
+    display: none;
+  }
+  .rht-arena {
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 340px) {
+  .rht-tag {
+    max-width: 86px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rht-key__arrow {
+    font-size: 16px;
+  }
+  .rht .stats--4 {
+    gap: 5px;
+  }
+  .rht .stats--4 .stat {
+    padding: 7px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rht-key,
+  .rht-lane__hit {
+    transition: none;
+  }
+  .rht-note {
+    will-change: auto;
+  }
+}

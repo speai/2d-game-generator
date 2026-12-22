@@ -12,7 +12,7 @@
 // Exit code 0 only if every check passes.
 
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { crc32 as zlibCrc32 } from 'node:zlib';
@@ -1346,6 +1346,52 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'ember',
     name: '炉火算术',
   },
+  {
+    id: 'rhythm-tap',
+    chip: '节奏点击',
+    defCfg: '"game":{"song":"dawn","difficulty":"normal"}',
+    tweaks: [
+      ['song', 'tide'],
+      ['difficulty', 'easy'],
+    ],
+    cfg: '"game":{"song":"tide","difficulty":"easy"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '午夜节拍',
+  },
+  {
+    id: 'arcade-boxer',
+    chip: '反应拳击',
+    defCfg: '"game":{"difficulty":"normal","duration":"30"}',
+    tweaks: [['difficulty', 'easy']],
+    cfg: '"game":{"difficulty":"easy","duration":"30"}',
+    skin: 'ember',
+    theme: 'ember',
+    name: '余烬拳台',
+  },
+  {
+    id: 'arcade-claw',
+    chip: '抓娃娃机',
+    defCfg: '"game":{"machine":"candy","mode":"standard"}',
+    tweaks: [
+      ['machine', 'forest'],
+      ['mode', 'steady'],
+    ],
+    cfg: '"game":{"machine":"forest","mode":"steady"}',
+    skin: 'sakura',
+    theme: 'sakura',
+    name: '樱花抓抓乐',
+  },
+  {
+    id: 'quiz-daily',
+    chip: '每日一题',
+    defCfg: '"game":{"pack":"nature"}',
+    tweaks: [['topic', 'life']],
+    cfg: '"game":{"pack":"life"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '薄荷每日一题',
+  },
 ];
 
 async function main() {
@@ -1501,12 +1547,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math'];
-  check('99 template cards online', init.tplCards === 99, String(init.tplCards));
-  check('template ids include all 99', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math', 'rhythm-tap', 'arcade-boxer', 'arcade-claw', 'quiz-daily'];
+  check('103 template cards online', init.tplCards === 103, String(init.tplCards));
+  check('template ids include all 103', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('97 generic art tiles with glyphs', init.genericArt === 97 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算', JSON.stringify(init.glyphs));
+  check('101 generic art tiles with glyphs', init.genericArt === 101 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算拍拳抓日', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1573,7 +1619,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 3, arcade: 25, puzzle: 30, board: 7, quiz: 12, casual: 22, all: 99 };
+  const CAT_WANT = { merge: 3, arcade: 27, puzzle: 30, board: 7, quiz: 13, casual: 23, all: 103 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1584,7 +1630,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (3/25/30/7/12/22/99)', catsOk);
+  check('picker: each category filters to the right templates (3/27/30/7/13/23/103)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1605,7 +1651,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 99 cards', (await countCards()) === 99);
+  check('picker: clearing search restores 103 cards', (await countCards()) === 103);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1742,7 +1788,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 99,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 103,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -10507,7 +10553,7 @@ async function main() {
     await evaluate(hchInject);
     const re = await hch();
     console.log('  idle-hatch restored:', JSON.stringify({ taps: re.taps, hatches: re.hatches, incubator: re.incubator, coins: re.coins, savedCoins: saved.coins, power: re.collectionPower, rate: re.rate, status: re.statusText }));
-    check('idle-hatch: reopening the page restores taps, hatches, incubator, power, book and coins (plus offline earnings if away > 4s)', re.taps === saved.taps && re.hatches === saved.hatches && re.upgrades === '1' && re.incubator === '1' && re.collectionPower === saved.collectionPower && JSON.stringify(re.book) === JSON.stringify(saved.book) && re.owned === saved.owned && re.lastEvent === '' && re.reveal === '0' && re.revealVisible === false && re.revealAria === 'true' && re.warmBtnText === '轻敲暖蛋 +16' && re.rate === saved.rate && re.rateHud === '+' + saved.rate && re.upgradeCost === '40' && re.upgradeSub === '40 金币' && re.warmth === '0' && Number(re.coins) >= Number(saved.coins) - 0.011 && (re.statusText === '轻敲暖蛋，攒满温暖就破壳' || re.statusText.startsWith('离线收益 +')) && re.powerHud === saved.collectionPower && re.hatchesHud === saved.hatches && re.modeTag === '星空蛋 · 稀有蛋' && re.cells.every((c, i) => c.owned === saved.cells[i].owned && c.count === saved.cells[i].count) && re.storage.some((k) => k.includes('idle-hatch:save:star:rare')), JSON.stringify({ taps: [saved.taps, re.taps], hatches: [saved.hatches, re.hatches], coins: [saved.coins, re.coins], rate: re.rate, status: re.statusText, book: re.book }));
+    check('idle-hatch: reopening the page restores taps, hatches, incubator, power, book and coins (plus offline earnings if away > 4s)', re.taps === saved.taps && re.hatches === saved.hatches && re.upgrades === '1' && re.incubator === '1' && re.collectionPower === saved.collectionPower && JSON.stringify(Object.keys(re.book).sort().map((k) => [k, re.book[k]])) === JSON.stringify(Object.keys(saved.book).sort().map((k) => [k, saved.book[k]])) && re.owned === saved.owned && re.lastEvent === '' && re.reveal === '0' && re.revealVisible === false && re.revealAria === 'true' && re.warmBtnText === '轻敲暖蛋 +16' && re.rate === saved.rate && re.rateHud === '+' + saved.rate && re.upgradeCost === '40' && re.upgradeSub === '40 金币' && re.warmth === '0' && Number(re.coins) >= Number(saved.coins) - 0.011 && (re.statusText === '轻敲暖蛋，攒满温暖就破壳' || re.statusText.startsWith('离线收益 +')) && re.powerHud === saved.collectionPower && re.hatchesHud === saved.hatches && re.modeTag === '星空蛋 · 稀有蛋' && re.cells.every((c, i) => c.owned === saved.cells[i].owned && c.count === saved.cells[i].count) && re.storage.some((k) => k.includes('idle-hatch:save:star:rare')), JSON.stringify({ taps: [saved.taps, re.taps], hatches: [saved.hatches, re.hatches], coins: [saved.coins, re.coins], rate: re.rate, status: re.statusText, book: re.book }));
     await shoot('b6-idle-hatch-04-restored.png');
 
     const rst = await evalJson(`(() => { document.querySelector('#btn-restart').click(); return window.__hchSnap(); })()`);
@@ -10677,6 +10723,506 @@ async function main() {
     check('kids-math: R restarts another fresh round and keeps the best score', rKey.status === 'playing' && rKey.index === '0' && rKey.score === '0' && rKey.correct === '0' && rKey.wrong === '0' && rKey.streak === '0' && rKey.best === '93' && rKey.bestHud === '93' && rKey.modalOpen === '0' && rKey.questionId === 'q1' && rKey.lastEvent === '' && rKey.progress === '1/10' && cleanOptions(rKey) && expectedFor(rKey).val === rKey.options[Number(rKey.answer)].option, JSON.stringify({ status: rKey.status, index: rKey.index, score: rKey.score, best: rKey.best, modalOpen: rKey.modalOpen }));
   }
 
+  // ---------- 98. rhythm-tap ----------
+  {
+    const f = exp['rhythm-tap'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'rhythm-tap');
+    await evaluate(`(() => {
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      window.__rtSnap = () => {
+        const d = document.querySelector('#stage').dataset;
+        return {
+          status: d.status, endedReason: d.endedReason, song: d.song, difficulty: d.difficulty, timeMs: d.timeMs, durationMs: d.durationMs, progress: d.progress,
+          score: d.score, combo: d.combo, maxCombo: d.maxCombo, accuracy: d.accuracy, rank: d.rank, judged: d.judged, totalNotes: d.totalNotes,
+          lastEvent: d.lastEvent, lastNoteId: d.lastNoteId, lastLane: d.lastLane, lastGrade: d.lastGrade, lastOffsetMs: d.lastOffsetMs, lastPoints: d.lastPoints, lastAuto: d.lastAuto,
+          laneHeld: d.laneHeld, noteCount: d.noteCount, pendingCount: d.pendingCount, nextId: d.nextId, nextAt: d.nextAt, nextLane: d.nextLane, nextKind: d.nextKind, nextDur: d.nextDur,
+          activeHolds: d.activeHolds, best: d.best, modalOpen: d.modalOpen, modeTag: d.modeTag, bpm: d.bpm,
+          scoreHud: text('#score'), comboHud: text('#combo'), accHud: text('#accuracy'), bestHud: text('#best'), statusText: text('#status'), progressHud: text('#progress'),
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+          noteDom: document.querySelectorAll('#notes-layer .rht-note').length,
+          laneDown: [...document.querySelectorAll('#arena .rht-lane.is-down')].map((b) => b.dataset.lane),
+          keyDown: [...document.querySelectorAll('#keys .rht-key.is-down')].map((b) => b.dataset.lane),
+          storage: Object.keys(localStorage),
+        };
+      };
+      return true;
+    })()`);
+    const rt = () => evalJson('window.__rtSnap()');
+    const kbd = (type, k, code) =>
+      evaluate(`window.dispatchEvent(new KeyboardEvent(${JSON.stringify(type)}, { key: ${JSON.stringify(k)}, code: ${JSON.stringify(code)}, bubbles: true, cancelable: true })); true`);
+    const LANE_KEYS = [['a', 'KeyA'], ['s', 'KeyS'], ['d', 'KeyD'], ['f', 'KeyF']];
+    const b = await rt();
+    console.log('  rhythm-tap boot:', JSON.stringify({ song: b.song, difficulty: b.difficulty, modeTag: b.modeTag, bpm: b.bpm, total: b.totalNotes, durationMs: b.durationMs, statusText: b.statusText }));
+    check('rhythm-tap: tide/easy boots playing with 26 notes, 104 BPM and an empty HUD', b.status === 'playing' && b.endedReason === '' && b.song === 'tide' && b.difficulty === 'easy' && b.totalNotes === '26' && b.judged === '0' && b.score === '0' && b.combo === '0' && b.best === '0' && b.modeTag === '潮汐 · 轻松' && b.bpm === '104' && b.scoreHud === '0' && b.comboHud === '0' && b.bestHud === '0' && b.accHud === '0.0%' && Number(b.timeMs) >= 0 && Number(b.timeMs) < 2500 && /^\d{1,2}%$/.test(b.progressHud) && Number(b.progressHud.replace('%', '')) <= 10 && b.noteCount === '0' && b.pendingCount === '26' && b.modalOpen === '0' && b.statusText === '音符到达判定线时敲击，长条音符要按住', JSON.stringify({ status: b.status, timeMs: b.timeMs, progressHud: b.progressHud, pendingCount: b.pendingCount, statusText: b.statusText }));
+    check('rhythm-tap: song length sits in the 22–25s tide/easy range', Number(b.durationMs) >= 22000 && Number(b.durationMs) <= 25000, b.durationMs);
+
+    // pressing a lane while no note is near the hit line emits an empty tap without wasting a judge
+    await kbd('keydown', LANE_KEYS[3][0], LANE_KEYS[3][1]);
+    await kbd('keyup', LANE_KEYS[3][0], LANE_KEYS[3][1]);
+    await sleep(90);
+    const e0 = await rt();
+    check('rhythm-tap: an early F press emits empty, keeps lastLane/best at 0 and clears key-down state', e0.lastEvent === 'empty' && e0.lastLane === '0' && e0.judged === '0' && e0.score === '0' && e0.best === '0' && e0.lastGrade === '' && e0.lastPoints === '0' && e0.laneHeld === '0000' && e0.laneDown.length === 0 && e0.keyDown.length === 0, JSON.stringify({ lastEvent: e0.lastEvent, lastLane: e0.lastLane, judged: e0.judged, laneHeld: e0.laneHeld }));
+
+    let firstHit = null;
+    let secondHit = null;
+    let holdSnap = null;
+    let holdStartSnap = null;
+    let tapCount = 0;
+    let holding = -1;
+    let holdEndMs = 0;
+    for (let i = 0; i < 5000; i += 1) {
+      const s = await rt();
+      if (s.status === 'done' || s.modalOpen === '1') break;
+      if (holding >= 0) {
+        if (holdEndMs > 0 && Number(s.timeMs) >= holdEndMs - 50) {
+          const [hk, hc] = LANE_KEYS[holding];
+          await kbd('keyup', hk, hc);
+          holding = -1;
+          holdEndMs = 0;
+          await sleep(40);
+          holdSnap = await rt();
+        }
+        await sleep(6);
+        continue;
+      }
+      if (s.nextAt !== '') {
+        const remain = Number(s.nextAt) - Number(s.timeMs);
+        if (remain >= -35 && remain <= 75) {
+          const lane = Number(s.nextLane);
+          const [k, code] = LANE_KEYS[lane];
+          if (s.nextKind === 'hold') {
+            await kbd('keydown', k, code);
+            holding = lane;
+            holdEndMs = Number(s.nextAt) + Number(s.nextDur);
+            await sleep(45);
+            holdStartSnap = await rt();
+            await shoot('b6-rhythm-tap-02-hold.png');
+          } else {
+            await kbd('keydown', k, code);
+            await sleep(22);
+            await kbd('keyup', k, code);
+            await sleep(42);
+            const after = await rt();
+            tapCount += 1;
+            if (!firstHit) firstHit = after;
+            else if (!secondHit) secondHit = after;
+            if (tapCount === 2) await shoot('b6-rhythm-tap-01-hits.png');
+          }
+        }
+      }
+      await sleep(6);
+    }
+    await sleep(120);
+    const fin = await rt();
+    console.log('  rhythm-tap play:', JSON.stringify({ first: firstHit && { lane: firstHit.lastLane, grade: firstHit.lastGrade, offset: firstHit.lastOffsetMs, points: firstHit.lastPoints, score: firstHit.score, combo: firstHit.combo }, second: secondHit && { lane: secondHit.lastLane, grade: secondHit.lastGrade, score: secondHit.score, combo: secondHit.combo }, holdStart: holdStartSnap && { event: holdStartSnap.lastEvent, lane: holdStartSnap.lastLane, held: holdStartSnap.laneHeld, active: holdStartSnap.activeHolds, laneDown: holdStartSnap.laneDown, keyDown: holdStartSnap.keyDown }, hold: holdSnap && { event: holdSnap.lastEvent, grade: holdSnap.lastGrade, points: holdSnap.lastPoints, combo: holdSnap.combo, laneHeld: holdSnap.laneHeld }, fin: { status: fin.status, score: fin.score, rank: fin.rank, accuracy: fin.accuracy, maxCombo: fin.maxCombo, judged: fin.judged, modal: fin.modalOpen } }));
+    check('rhythm-tap: the first lane tap hits a tap note for positive points, combo 1 and a fresh judged count', firstHit && firstHit.lastEvent === 'hit' && firstHit.lastGrade !== '' && firstHit.lastGrade !== 'miss' && Number(firstHit.lastPoints) > 0 && Number(firstHit.score) === Number(firstHit.lastPoints) && firstHit.combo === '1' && firstHit.judged === '1' && firstHit.maxCombo === '1' && firstHit.laneHeld === '0000', JSON.stringify(firstHit));
+    check('rhythm-tap: the second hit extends the combo and grows the score', secondHit && secondHit.lastEvent === 'hit' && Number(secondHit.combo) >= 1 && Number(secondHit.score) > Number(firstHit.score) && Number(secondHit.judged) === Number(firstHit.judged) + 1, JSON.stringify(secondHit));
+    check('rhythm-tap: pressing the hold note enters hold-start, lights the lane and keeps the hold active', holdStartSnap && holdStartSnap.lastEvent === 'hold-start' && holdStartSnap.laneHeld === '0100' && holdStartSnap.activeHolds.startsWith('1:') && holdStartSnap.laneDown.includes('1') && holdStartSnap.keyDown.includes('1') && Number(holdStartSnap.lastPoints) >= 0, JSON.stringify(holdStartSnap && { ev: holdStartSnap.lastEvent, held: holdStartSnap.laneHeld, active: holdStartSnap.activeHolds, laneDown: holdStartSnap.laneDown }));
+    check('rhythm-tap: releasing at the tail registers hold-end, clears the hold and adds hold points', holdSnap && holdSnap.lastEvent === 'hold-end' && holdSnap.lastGrade !== 'miss' && Number(holdSnap.lastPoints) > 0 && holdSnap.laneHeld === '0000' && holdSnap.activeHolds === '' && holdSnap.laneDown.length === 0 && holdSnap.keyDown.length === 0, JSON.stringify(holdSnap && { ev: holdSnap.lastEvent, grade: holdSnap.lastGrade, pts: holdSnap.lastPoints, held: holdSnap.laneHeld, active: holdSnap.activeHolds }));
+    check('rhythm-tap: the 26-note chart finishes into a complete result modal with rank, accuracy, saved best and a new record', fin.status === 'done' && fin.endedReason === 'complete' && fin.lastEvent === 'done' && fin.judged === fin.totalNotes && fin.pendingCount === '0' && fin.modalOpen === '1' && Number(fin.score) > 0 && fin.best === fin.score && fin.bestHud === fin.score && fin.modalScore === fin.score && fin.modalBest === fin.score && fin.modalEyebrow === fin.rank + ' RANK' && /^[SABC]$/.test(fin.rank) && fin.accHud === fin.accuracy + '%' && fin.modalText.includes('潮汐 · 轻松难度') && fin.modalText.includes('准确率 ' + fin.accuracy + '%') && fin.modalText.includes('新纪录！') && fin.storage.some((k) => k.includes('rhythm-tap:best:tide:easy')), JSON.stringify({ status: fin.status, reason: fin.endedReason, score: fin.score, best: fin.best, rank: fin.rank, accuracy: fin.accuracy, judged: fin.judged, total: fin.totalNotes, modalOpen: fin.modalOpen, eyebrow: fin.modalEyebrow, modalText: fin.modalText }));
+    await shoot('b6-rhythm-tap-03-result.png');
+
+    const restarted = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__rtSnap(); })()`);
+    check('rhythm-tap: 再来一局 deals a fresh tide/easy chart, clears the round and keeps the best score', restarted.status === 'playing' && restarted.endedReason === '' && restarted.modalOpen === '0' && restarted.song === 'tide' && restarted.difficulty === 'easy' && restarted.score === '0' && restarted.combo === '0' && restarted.maxCombo === '0' && restarted.judged === '0' && restarted.pendingCount === '26' && restarted.best === fin.score && restarted.bestHud === fin.score && restarted.lastEvent === '', JSON.stringify({ status: restarted.status, score: restarted.score, best: restarted.best, judged: restarted.judged }));
+
+    await key('r');
+    await sleep(90);
+    const rKey = await rt();
+    check('rhythm-tap: R restarts another fresh round and keeps the best score', rKey.status === 'playing' && rKey.modalOpen === '0' && rKey.score === '0' && rKey.combo === '0' && rKey.judged === '0' && rKey.best === fin.score && rKey.bestHud === fin.score && rKey.pendingCount === '26' && rKey.lastEvent === '', JSON.stringify({ status: rKey.status, score: rKey.score, best: rKey.best, judged: rKey.judged }));
+  }
+
+  // ---------- 99. arcade-boxer ----------
+  {
+    const f = exp['arcade-boxer'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'arcade-boxer');
+    await evaluate(`(() => {
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      window.__bxSnap = () => {
+        const d = document.querySelector('#stage').dataset;
+        return {
+          status: d.status, endedReason: d.endedReason, won: d.won, difficulty: d.difficulty, duration: d.duration, totalMs: d.totalMs, timeMs: d.timeMs, remainingMs: d.remainingMs, progress: d.progress,
+          score: d.score, best: d.best, combo: d.combo, maxCombo: d.maxCombo, accuracy: d.accuracy, opponentHp: d.opponentHp, opponentMaxHp: d.opponentMaxHp, hpPct: d.hpPct,
+          hearts: d.hearts, maxHearts: d.maxHearts, cueActive: d.cueActive, cueKind: d.cueKind, cueLabel: d.cueLabel, cueAtMs: d.cueAtMs, cueRemainMs: d.cueRemainMs, cueWindowMs: d.cueWindowMs,
+          lastEvent: d.lastEvent, lastCueId: d.lastCueId, lastAction: d.lastAction, lastActionLabel: d.lastActionLabel, lastKind: d.lastKind, lastGrade: d.lastGrade, lastOffsetMs: d.lastOffsetMs, lastPoints: d.lastPoints, lastDamage: d.lastDamage, lastAuto: d.lastAuto,
+          lastHearts: d.lastHearts, lastOpponentHp: d.lastOpponentHp, hits: d.hits, misses: d.misses, wrongs: d.wrongs, perfects: d.perfects, goods: d.goods, oks: d.oks, cuesSpawned: d.cuesSpawned, modalOpen: d.modalOpen, modeTag: d.modeTag,
+          scoreHud: text('#score'), comboHud: text('#combo'), accHud: text('#accuracy'), bestHud: text('#best'), statusText: text('#status'), timerHud: text('#timer'),
+          hpNum: text('#hp-num'), hpNow: document.querySelector('#hp-track')?.getAttribute('aria-valuenow') ?? '', hpPctCss: document.querySelector('#hp-fill')?.style.width ?? '',
+          heartsAria: document.querySelector('#hearts')?.getAttribute('aria-label') ?? '', heartLost: [...document.querySelectorAll('#hearts .box-heart')].filter((e) => e.classList.contains('is-lost')).length,
+          cueArrow: text('#cue-arrow'), cueText: text('#cue-text'), cueTimer: text('#cue-timer'), cueOn: document.querySelector('#cue')?.classList.contains('is-active') ?? false,
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+          actionButtons: [...document.querySelectorAll('.box-act')].map((b) => b.dataset.action), storage: Object.keys(localStorage),
+        };
+      };
+      return true;
+    })()`);
+    const bx = () => evalJson('window.__bxSnap()');
+    const bkd = (type, k, code) =>
+      evaluate(`window.dispatchEvent(new KeyboardEvent(${JSON.stringify(type)}, { key: ${JSON.stringify(k)}, code: ${JSON.stringify(code)}, bubbles: true, cancelable: true })); true`);
+    const ACTION_KEYS = { 'dodge-left': ['a', 'KeyA'], 'dodge-right': ['d', 'KeyD'], punch: [' ', 'Space'] };
+    const CUE_ARROW = { 'dodge-left': '←', 'dodge-right': '→', punch: '✦' };
+    const GRADE_DMG = { perfect: 3, good: 2, ok: 1 };
+    const waitCue = async (afterSpawned) => {
+      for (let i = 0; i < 1200; i += 1) {
+        const s = await bx();
+        if (s.cueActive === '1' && s.cueKind !== '' && Number(s.cuesSpawned) > afterSpawned) return s;
+        if (s.status !== 'playing') return s;
+        await sleep(8);
+      }
+      return null;
+    };
+    const waitCueGone = async () => {
+      for (let i = 0; i < 300; i += 1) {
+        const s = await bx();
+        if (s.cueActive === '0') return s;
+        await sleep(10);
+      }
+      return await bx();
+    };
+    const b = await bx();
+    console.log('  arcade-boxer boot:', JSON.stringify({ status: b.status, difficulty: b.difficulty, duration: b.duration, hp: b.opponentHp, hearts: b.hearts, modeTag: b.modeTag, timer: b.timerHud, hpNum: b.hpNum, buttons: b.actionButtons }));
+    check('arcade-boxer: easy/30 boots playing with 18 HP, 3 hearts, 30s on the clock and a clean HUD', b.status === 'playing' && b.endedReason === '' && b.difficulty === 'easy' && b.duration === '30' && b.totalMs === '30000' && b.opponentHp === '18' && b.opponentMaxHp === '18' && b.hearts === '3' && b.maxHearts === '3' && b.score === '0' && b.combo === '0' && b.accuracy === '0.0' && b.best === '0' && b.hits === '0' && b.misses === '0' && b.wrongs === '0' && b.cueActive === '0' && b.modalOpen === '0' && b.modeTag === '轻松 · 30 秒快打' && b.scoreHud === '0' && b.hpNum === '18' && b.hpNow === '100' && b.heartsAria === '剩余 3 颗心' && b.heartLost === 0 && b.timerHud.startsWith('30') && JSON.stringify(b.actionButtons) === JSON.stringify(['dodge-left', 'punch', 'dodge-right']), JSON.stringify(b));
+
+    const c1 = await waitCue(0);
+    console.log('  arcade-boxer cue 1:', JSON.stringify(c1 && { kind: c1.cueKind, label: c1.cueLabel, arrow: c1.cueArrow, text: c1.cueText, remain: c1.cueRemainMs, window: c1.cueWindowMs, on: c1.cueOn, spawned: c1.cuesSpawned }));
+    check('arcade-boxer: the first cue spawns with matching label, arrow, timer and lit cue card', c1 && c1.cueActive === '1' && ['dodge-left', 'dodge-right', 'punch'].includes(c1.cueKind) && c1.cueLabel === (c1.cueKind === 'punch' ? '出拳' : c1.cueKind === 'dodge-left' ? '左闪' : '右闪') && c1.cueArrow === CUE_ARROW[c1.cueKind] && c1.cueText === c1.cueLabel && c1.cueWindowMs === '980' && Number(c1.cueRemainMs) > 0 && c1.cueOn === true && c1.cuesSpawned === '1', JSON.stringify(c1 && { kind: c1.cueKind, label: c1.cueLabel, arrow: c1.cueArrow, remain: c1.cueRemainMs, on: c1.cueOn }));
+    await shoot('b6-arcade-boxer-01-cue.png');
+
+    const [k1, code1] = ACTION_KEYS[c1.cueKind];
+    await bkd('keydown', k1, code1);
+    await bkd('keyup', k1, code1);
+    await sleep(90);
+    const h1 = await bx();
+    const dmg1 = GRADE_DMG[h1.lastGrade] ?? 0;
+    console.log('  arcade-boxer hit 1:', JSON.stringify({ event: h1.lastEvent, action: h1.lastAction, kind: h1.lastKind, grade: h1.lastGrade, offset: h1.lastOffsetMs, points: h1.lastPoints, dmg: h1.lastDamage, hp: h1.opponentHp, combo: h1.combo, score: h1.score, acc: h1.accuracy, status: h1.statusText }));
+    const expPct1 = ((18 - dmg1) / 18 * 100).toFixed(1);
+    check('arcade-boxer: pressing the matching key on cue lands a hit with graded damage, HP drop, score and combo 1', h1.lastEvent === 'hit' && h1.lastAction === c1.cueKind && h1.lastKind === c1.cueKind && h1.lastActionLabel === c1.cueLabel && ['perfect', 'good', 'ok'].includes(h1.lastGrade) && dmg1 >= 1 && h1.lastDamage === String(dmg1) && h1.opponentHp === String(18 - dmg1) && h1.lastOpponentHp === h1.opponentHp && h1.lastPoints === String(100) && h1.score === h1.lastPoints && h1.combo === '1' && h1.maxCombo === '1' && h1.hits === '1' && h1.misses === '0' && h1.wrongs === '0' && h1.lastAuto === '0' && h1.cueActive === '0' && h1.scoreHud === h1.score && h1.hpNum === h1.opponentHp && h1.hpPct === expPct1 && h1.hpNow === String(Math.round(Number(expPct1))) && h1.hpPctCss === expPct1 + '%', JSON.stringify(h1));
+
+    // next cue: tap the on-screen action button (pointerdown path)
+    const c2 = await waitCue(1);
+    check('arcade-boxer: a second cue spawns after the first hit with cueActive and a fresh cue id', c2 && c2.cueActive === '1' && c2.cueKind !== '' && Number(c2.cuesSpawned) === 2 && c2.lastEvent === 'spawn' && c2.lastCueId === '2' && c2.lastKind === c2.cueKind, JSON.stringify(c2 && { kind: c2.cueKind, spawned: c2.cuesSpawned, active: c2.cueActive, lastEvent: c2.lastEvent, lastCueId: c2.lastCueId }));
+    await evaluate(`(() => { const b = document.querySelector('.box-act[data-action="${c2.cueKind}"]'); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, pointerId: 7, pointerType: 'touch', isPrimary: true })); b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, pointerId: 7, pointerType: 'touch', isPrimary: true })); return true; })()`);
+    await sleep(90);
+    const h2 = await bx();
+    const dmg2 = GRADE_DMG[h2.lastGrade] ?? 0;
+    console.log('  arcade-boxer button hit 2:', JSON.stringify({ event: h2.lastEvent, action: h2.lastAction, grade: h2.lastGrade, dmg: h2.lastDamage, hp: h2.opponentHp, combo: h2.combo, score: h2.score, hits: h2.hits }));
+    check('arcade-boxer: tapping the matching on-screen action button hits with pointerdown, extends combo and lowers HP again', h2.lastEvent === 'hit' && h2.lastAction === c2.cueKind && dmg2 >= 1 && h2.opponentHp === String(18 - dmg1 - dmg2) && h2.combo === '2' && h2.maxCombo === '2' && h2.hits === '2' && Number(h2.score) === Number(h2.lastPoints) + Number(h1.score) && h2.lastAuto === '0', JSON.stringify(h2));
+
+    // third cue: deliberately press a wrong action → wrong, lose a heart, combo resets
+    const c3 = await waitCue(2);
+    const wrongKind = c3.cueKind === 'punch' ? 'dodge-left' : 'punch';
+    const [wk, wcode] = ACTION_KEYS[wrongKind];
+    await bkd('keydown', wk, wcode);
+    await bkd('keyup', wk, wcode);
+    await sleep(90);
+    const w1 = await bx();
+    console.log('  arcade-boxer wrong:', JSON.stringify({ expected: c3.cueKind, pressed: wrongKind, event: w1.lastEvent, hearts: w1.hearts, lastHearts: w1.lastHearts, combo: w1.combo, wrongs: w1.wrongs, status: w1.statusText, heartLost: w1.heartLost }));
+    check('arcade-boxer: a wrong action on cue reports wrong, drops one heart, resets the combo and updates the hearts HUD', w1.lastEvent === 'wrong' && w1.lastAction === wrongKind && w1.lastKind === c3.cueKind && w1.hearts === '2' && w1.lastHearts === '2' && w1.heartLost === 1 && w1.heartsAria === '剩余 2 颗心' && w1.combo === '0' && w1.maxCombo === '2' && w1.wrongs === '1' && w1.misses === '1' && w1.cueActive === '0' && w1.lastPoints === '0' && w1.opponentHp === h2.opponentHp && w1.statusText.includes('按错了') && w1.statusText.includes('2 颗心'), JSON.stringify(w1));
+
+    // fourth cue: let it time out → miss, lose another heart, auto flag set
+    const c4 = await waitCue(3);
+    check('arcade-boxer: a fourth cue spawns with hearts at 2 and combo reset', c4 && c4.cueActive === '1' && c4.hearts === '2' && c4.combo === '0', JSON.stringify(c4 && { kind: c4.cueKind, hearts: c4.hearts, combo: c4.combo }));
+    let m1 = null;
+    for (let i = 0; i < 260; i += 1) {
+      const s = await bx();
+      if (s.lastEvent === 'miss') { m1 = s; break; }
+      await sleep(20);
+    }
+    console.log('  arcade-boxer miss:', JSON.stringify(m1 && { event: m1.lastEvent, auto: m1.lastAuto, hearts: m1.hearts, lastHearts: m1.lastHearts, misses: m1.misses, combo: m1.combo, status: m1.statusText, heartLost: m1.heartLost }));
+    check('arcade-boxer: timing out a cue reports an auto miss, drops a second heart and keeps the combo at 0', m1 && m1.lastEvent === 'miss' && m1.lastAuto === '1' && m1.lastKind === c4.cueKind && m1.hearts === '1' && m1.lastHearts === '1' && m1.heartLost === 2 && m1.heartsAria === '剩余 1 颗心' && m1.misses === '2' && m1.wrongs === '1' && m1.combo === '0' && m1.lastPoints === '0' && m1.cueActive === '0' && m1.statusText.includes('1 颗心'), JSON.stringify(m1));
+
+    // final stretch: hit every remaining cue with a perfect-timed key press until KO win
+    let guard = 0;
+    let hitLog = [];
+    while (guard < 400) {
+      guard += 1;
+      const s = await bx();
+      if (s.status !== 'playing' || s.modalOpen === '1') break;
+      if (s.cueActive === '1' && s.cueKind !== '') {
+        const [k, code] = ACTION_KEYS[s.cueKind];
+        await bkd('keydown', k, code);
+        await bkd('keyup', k, code);
+        await sleep(75);
+        const after = await bx();
+        hitLog.push({ kind: s.cueKind, event: after.lastEvent, grade: after.lastGrade, dmg: after.lastDamage, hp: after.opponentHp, combo: after.combo, score: after.score, status: after.status });
+        if (after.lastEvent !== 'hit') break;
+      }
+      await sleep(8);
+    }
+    await sleep(200);
+    const ko = await bx();
+    console.log('  arcade-boxer ko:', JSON.stringify({ hits: hitLog.length, status: ko.status, reason: ko.endedReason, won: ko.won, score: ko.score, best: ko.best, hp: ko.opponentHp, combo: ko.maxCombo, accuracy: ko.accuracy, modalOpen: ko.modalOpen, eyebrow: ko.modalEyebrow, title: ko.modalTitle, text: ko.modalText }));
+    const hitOkAll = hitLog.length >= 4 && hitLog.every((h) => (h.event === 'hit' || (h.event === 'done' && h.status === 'done' && h.hp === '0')) && h.grade === 'perfect' && h.dmg === '3');
+    const h1Perfect = h1.lastGrade === 'perfect';
+    const h2Perfect = h2.lastGrade === 'perfect';
+    const expPerfects = hitLog.length + (h1Perfect ? 1 : 0) + (h2Perfect ? 1 : 0);
+    const expGoods = (h1Perfect ? 0 : 1) + (h2Perfect ? 0 : 1);
+    const expOks = (h1Perfect || h1.lastGrade === 'good' ? 0 : 1) + (h2Perfect || h2.lastGrade === 'good' ? 0 : 1);
+    const expHits = 2 + hitLog.length;
+    check('arcade-boxer: every remaining cue is hit on beat for 3 perfect damage until the opponent HP reaches 0', hitOkAll && ko.opponentHp === '0' && ko.hpNum === '0' && ko.hpNow === '0' && ko.hpPct === '0.0', JSON.stringify(hitLog));
+    check('arcade-boxer: KO win opens the KO WIN modal with full stats, new record, saved best and 30s format copy', ko.status === 'done' && ko.endedReason === 'ko-win' && ko.won === '1' && ko.lastEvent === 'done' && ko.modalOpen === '1' && ko.modalEyebrow === 'KO WIN' && ko.modalTitle === 'KO！漂亮取胜' && ko.modalScore === ko.score && ko.modalBest === ko.best && ko.best === ko.score && ko.bestHud === ko.score && ko.modalText.startsWith('轻松难度 · 30 秒快打 · 对手剩余 0/18 血') && ko.modalText.includes('被击中 2') && ko.modalText.includes('最高连击 ' + ko.maxCombo) && ko.modalText.includes('准确率 ' + ko.accuracy + '%') && ko.modalText.includes('新纪录！') && ko.hearts === '1' && ko.lastHearts === '1' && ko.perfects === String(expPerfects) && ko.goods === String(expGoods) && ko.oks === String(expOks) && ko.misses === '2' && ko.wrongs === '1' && ko.hits === String(expHits) && ko.scoreHud === ko.score && ko.bestHud === ko.score && ko.storage.some((k) => k.includes('arcade-boxer:best:easy:30')), JSON.stringify({ status: ko.status, reason: ko.endedReason, score: ko.score, best: ko.best, perfects: ko.perfects, goods: ko.goods, oks: ko.oks, hits: ko.hits, misses: ko.misses, wrongs: ko.wrongs, modal: ko.modalOpen, eyebrow: ko.modalEyebrow, text: ko.modalText }));
+    await shoot('b6-arcade-boxer-03-ko.png');
+
+    const restarted = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__bxSnap(); })()`);
+    check('arcade-boxer: 再来一局 resets HP, hearts, score and clock while keeping the KO best score', restarted.status === 'playing' && restarted.endedReason === '' && restarted.won === '0' && restarted.modalOpen === '0' && restarted.score === '0' && restarted.best === ko.score && restarted.opponentHp === '18' && restarted.hearts === '3' && restarted.combo === '0' && restarted.hits === '0' && restarted.misses === '0' && restarted.wrongs === '0' && restarted.cueActive === '0' && restarted.lastEvent === '' && restarted.heartLost === 0 && restarted.bestHud === ko.score && restarted.scoreHud === '0' && restarted.modeTag === '轻松 · 30 秒快打', JSON.stringify({ status: restarted.status, score: restarted.score, best: restarted.best, hp: restarted.opponentHp, hearts: restarted.hearts }));
+
+    await key('r');
+    await sleep(90);
+    const rKey = await bx();
+    check('arcade-boxer: R restarts another fresh round and keeps the best score', rKey.status === 'playing' && rKey.modalOpen === '0' && rKey.score === '0' && rKey.best === ko.score && rKey.opponentHp === '18' && rKey.hearts === '3' && rKey.cueActive === '0' && rKey.lastEvent === '', JSON.stringify({ status: rKey.status, score: rKey.score, best: rKey.best, hp: rKey.opponentHp }));
+  }
+
+  // ---------- 100. arcade-claw ----------
+  {
+    const f = exp['arcade-claw'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'arcade-claw');
+    await evaluate(`(() => {
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      window.__clwSnap = () => {
+        const d = document.querySelector('#stage').dataset;
+        return {
+          status: d.status, phase: d.phase, endedReason: d.endedReason, machine: d.machine, mode: d.mode, timeMs: d.timeMs, swingMs: d.swingMs, swingPeriodMs: d.swingPeriodMs,
+          clawX: d.clawX, clawPct: d.clawPct, dropActive: d.dropActive, dropProgress: d.dropProgress, dropSlot: d.dropSlot, dropGrade: d.dropGrade, dropX: d.dropX,
+          triesLeft: d.triesLeft, triesTotal: d.triesTotal, caught: d.caught, score: d.score, best: d.best, dexOwned: d.dexOwned, dexTotal: d.dexTotal, newThisRound: d.newThisRound,
+          targetSlot: d.targetSlot, slots: d.slots, lastEvent: d.lastEvent, lastGrade: d.lastGrade, lastPrizeId: d.lastPrizeId, lastPrizeName: d.lastPrizeName, lastIsNew: d.lastIsNew, lastPoints: d.lastPoints, lastCount: d.lastCount, lastDropX: d.lastDropX, lastDistance: d.lastDistance,
+          zoneHalf: d.zoneHalf, modalOpen: d.modalOpen, modeTag: d.modeTag,
+          scoreHud: text('#score'), caughtHud: text('#caught'), triesHud: text('#tries'), bestHud: text('#best'), statusText: text('#status'), dexCountHud: text('#dex-count'),
+          machineName: text('#machine-name'), machineSub: text('#machine-sub'), modeTagText: text('#mode-tag'), tip: text('.clw-tip'),
+          dexChips: [...document.querySelectorAll('#dex-items .clw-dex__item')].map((el) => ({ prize: el.dataset.prize, name: el.querySelector('.clw-dex__name')?.textContent ?? '', count: el.querySelector('.clw-dex__count')?.textContent ?? '', n: el.dataset.count, owned: el.classList.contains('is-owned'), title: el.title })),
+          cursor: document.querySelector('#claw')?.style.left ?? '', cursorTransform: document.querySelector('#claw')?.style.transform ?? '',
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+          storage: Object.keys(localStorage),
+        };
+      };
+      return true;
+    })()`);
+    const clw = () => evalJson('window.__clwSnap()');
+    const ckd = (type) => evaluate(`window.dispatchEvent(new KeyboardEvent(${JSON.stringify(type)}, { key: ' ', code: 'Space', bubbles: true, cancelable: true })); true`);
+    const pressSpace = async () => { await ckd('keydown'); await ckd('keyup'); };
+    const waitEvent = async (events, tries) => {
+      for (let i = 0; i < tries * 5; i += 1) {
+        const s = await clw();
+        if (events.includes(s.lastEvent)) return s;
+        await sleep(20);
+      }
+      return await clw();
+    };
+    const aimAt = async (targetX, half) => {
+      for (let i = 0; i < 600; i += 1) {
+        const s = await clw();
+        if (s.phase === 'aim' && s.dropActive === '0' && Math.abs(Number(s.clawX) - targetX) <= half) return s;
+        await sleep(4);
+      }
+      return await clw();
+    };
+    const b = await clw();
+    console.log('  arcade-claw boot:', JSON.stringify({ machine: b.machine, mode: b.mode, modeTag: b.modeTag, machineName: b.machineName, machineSub: b.machineSub, swing: b.swingPeriodMs, zone: b.zoneHalf, dexOwned: b.dexOwned, dexTotal: b.dexTotal, chips: b.dexChips.map((c) => c.name), slots: b.slots }));
+    check('arcade-claw: forest/steady boots in aim with 6 tries, 4-dex forest cabinet, 2400ms swing and 0.078 zone', b.status === 'playing' && b.phase === 'aim' && b.endedReason === '' && b.machine === 'forest' && b.mode === 'steady' && b.triesLeft === '6' && b.triesTotal === '6' && b.caught === '0' && b.score === '0' && b.best === '0' && b.dexOwned === '0' && b.dexTotal === '4' && b.swingPeriodMs === '2400' && Number(b.swingMs) >= 0 && Number(b.swingMs) < 2400 && b.zoneHalf === '0.078' && b.dropActive === '0' && b.modalOpen === '0' && b.modeTag === '森林小屋 · 稳定爪' && b.modeTagText === '森林小屋 · 稳定爪' && b.machineName === '森林小屋' && b.machineSub === '林间伙伴' && b.scoreHud === '0' && b.caughtHud === '0' && b.triesHud === '6/6' && b.bestHud === '0' && b.dexCountHud === '图鉴 0/4' && b.tip.includes('一局 6 次机会'), JSON.stringify({ ...b, storage: undefined }));
+    check('arcade-claw: forest dex lists four original plushies as unowned and six slots are live', JSON.stringify(b.dexChips.map((c) => c.name)) === JSON.stringify(['松果松鼠', '蘑菇刺猬', '橡果鹿', '蜂蜜浣熊']) && b.dexChips.every((c) => !c.owned && c.count === '—' && c.n === '0' && c.prize.startsWith('forest-')) && b.slots.split('|').length === 6 && b.cursor !== '', JSON.stringify({ chips: b.dexChips, slots: b.slots, cursor: b.cursor }));
+
+    // drop 1: slot 0 (0.14) → 松果松鼠, perfect, new +150
+    const a1 = await aimAt(0.14, 0.006);
+    const x1 = Number(a1.clawX);
+    await pressSpace();
+    await sleep(60);
+    const d1 = await clw();
+    const c1 = await waitEvent(['catch', 'miss'], 30);
+    await sleep(120);
+    const k1 = await clw();
+    console.log('  arcade-claw drop 1:', JSON.stringify({ aimX: x1, dropSlot: d1.dropSlot, dropGrade: d1.dropGrade, dropX: d1.dropX, progress: d1.dropProgress, event: k1.lastEvent, grade: k1.lastGrade, prize: k1.lastPrizeName, isNew: k1.lastIsNew, points: k1.lastPoints, score: k1.score, caught: k1.caught, triesLeft: k1.triesLeft, dexOwned: k1.dexOwned, eventAt: c1.lastEvent, chip0: k1.dexChips[0], status: k1.statusText }));
+    check('arcade-claw: Space drops the claw on slot 0, locks a perfect grade and spends one try', d1.phase === 'drop' && d1.dropActive === '1' && d1.dropSlot === '0' && d1.dropGrade === 'perfect' && Number(d1.dropProgress) >= 0 && Number(d1.dropProgress) <= 1 && k1.lastDropX === d1.dropX && k1.lastDistance === Math.abs(Number(k1.lastDropX) - 0.14).toFixed(4) && Number(k1.lastDistance) <= 0.032, JSON.stringify({ d1: { phase: d1.phase, slot: d1.dropSlot, grade: d1.dropGrade, x: d1.dropX }, lastDropX: k1.lastDropX, lastDistance: k1.lastDistance }));
+    check('arcade-claw: catching the first forest plushie scores 150 (100 + 50 new), updates caught/dex and unlocks chip 1', k1.lastEvent === 'catch' && k1.lastGrade === 'perfect' && k1.lastPrizeName === '松果松鼠' && k1.lastPrizeId === 'forest-squirrel' && k1.lastIsNew === '1' && k1.lastPoints === '150' && k1.lastCount === '1' && k1.score === '150' && k1.caught === '1' && k1.triesLeft === '5' && k1.dexOwned === '1' && k1.dexTotal === '4' && k1.newThisRound === '1' && k1.phase === 'aim' && k1.scoreHud === '150' && k1.caughtHud === '1' && k1.triesHud === '5/6' && k1.dexCountHud === '图鉴 1/4' && k1.dexChips[0].owned === true && k1.dexChips[0].count === '×1' && k1.dexChips[0].n === '1' && k1.dexChips[1].owned === false && k1.statusText === '抓到 松果松鼠！+150 · 新发现' && k1.storage.some((k) => k.includes('arcade-claw:collection:forest')), JSON.stringify({ ev: k1.lastEvent, grade: k1.lastGrade, name: k1.lastPrizeName, pts: k1.lastPoints, score: k1.score, dex: k1.dexOwned, tries: k1.triesLeft, status: k1.statusText }));
+    await shoot('b6-arcade-claw-01-catch.png');
+
+    // drop 2: slot 2 (0.46) → 蘑菇刺猬, new +150
+    const a2 = await aimAt(0.46, 0.006);
+    await pressSpace();
+    await sleep(60);
+    const d2 = await clw();
+    const c2 = await waitEvent(['catch', 'miss'], 30);
+    await sleep(120);
+    const k2 = await clw();
+    console.log('  arcade-claw drop 2:', JSON.stringify({ aimX: a2.clawX, slot: d2.dropSlot, event: k2.lastEvent, grade: k2.lastGrade, prize: k2.lastPrizeName, isNew: k2.lastIsNew, points: k2.lastPoints, score: k2.score, caught: k2.caught, triesLeft: k2.triesLeft, dexOwned: k2.dexOwned, status: k2.statusText }));
+    check('arcade-claw: a second timed drop on slot 2 catches the new 蘑菇刺猬 for 150 more and moves the dex to 2/4', k2.lastEvent === 'catch' && k2.lastPrizeName === '蘑菇刺猬' && k2.lastPrizeId === 'forest-hedgehog' && k2.lastIsNew === '1' && k2.lastPoints === '150' && k2.score === '300' && k2.caught === '2' && k2.triesLeft === '4' && k2.dexOwned === '2' && k2.newThisRound === '2' && k2.dexChips[1].owned === true && k2.dexChips[1].count === '×1' && k2.dexCountHud === '图鉴 2/4' && k2.statusText === '抓到 蘑菇刺猬！+150 · 新发现' && JSON.stringify(k2.dexChips.map((c) => c.owned)) === JSON.stringify([true, true, false, false]), JSON.stringify({ ev: k2.lastEvent, name: k2.lastPrizeName, score: k2.score, dex: k2.dexOwned, chips: k2.dexChips.map((c) => [c.name, c.owned, c.count]) }));
+
+    // drop 3: aim at a gap between uncaught slots → miss, no points, one try spent
+    const uncaughtX = (slotsStr) => slotsStr.split('|').map((part) => part.split(',')).filter((p) => p[2] === '0').map((p) => Number(p[0]));
+    let gap = null;
+    for (let i = 0; i < 900; i += 1) {
+      const s = await clw();
+      if (s.phase === 'aim' && s.dropActive === '0') {
+        const xs = uncaughtX(s.slots);
+        const x = Number(s.clawX);
+        const nearest = Math.min(...xs.map((u) => Math.abs(u - x)));
+        if (nearest > 0.095 && x > 0.2 && x < 0.8) { gap = { s, nearest }; break; }
+      }
+      await sleep(4);
+    }
+    await pressSpace();
+    await sleep(60);
+    const d3 = await clw();
+    await waitEvent(['catch', 'miss'], 30);
+    await sleep(120);
+    const k3 = await clw();
+    console.log('  arcade-claw drop 3 miss:', JSON.stringify({ gapX: gap && gap.s.clawX, nearest: gap && gap.nearest, slot: d3.dropSlot, event: k3.lastEvent, grade: k3.lastGrade, distance: k3.lastDistance, score: k3.score, caught: k3.caught, triesLeft: k3.triesLeft, status: k3.statusText }));
+    check('arcade-claw: dropping into a gap misses for 0 points, keeps the score and spends one of the six tries', gap !== null && k3.lastEvent === 'miss' && k3.lastGrade === 'miss' && k3.lastPoints === '0' && k3.score === '300' && k3.caught === '2' && k3.triesLeft === '3' && k3.dexOwned === '2' && Number(k3.lastDistance) > 0.078 && k3.statusText === '扑空了，还剩 3 次机会' && k3.scoreHud === '300' && k3.triesHud === '3/6', JSON.stringify({ ev: k3.lastEvent, distance: k3.lastDistance, score: k3.score, caught: k3.caught, tries: k3.triesLeft, status: k3.statusText }));
+
+    // spend the last 3 tries quickly (duplicates / misses both fine), then wait for the delayed result modal
+    for (let t = 0; t < 3; t += 1) {
+      for (let i = 0; i < 400; i += 1) {
+        const s = await clw();
+        if (s.phase === 'aim' && s.dropActive === '0') break;
+        if (s.phase === 'done' || s.status === 'done') break;
+        await sleep(15);
+      }
+      await pressSpace();
+      await sleep(1100);
+    }
+    await waitFor(`document.querySelector('#stage')?.dataset.modalOpen === '1'`, 4000, 'claw result modal');
+    await sleep(120);
+    const fin = await clw();
+    const expectedScore = String(k3.score);
+    console.log('  arcade-claw result:', JSON.stringify({ status: fin.status, phase: fin.phase, triesLeft: fin.triesLeft, caught: fin.caught, score: fin.score, best: fin.best, dexOwned: fin.dexOwned, newThisRound: fin.newThisRound, modalOpen: fin.modalOpen, eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, storage: fin.storage }));
+    check('arcade-claw: after six drops the round ends in done with the delayed result modal, score/best sync and saved best', fin.status === 'done' && fin.phase === 'done' && fin.endedReason === 'done' && fin.triesLeft === '0' && fin.modalOpen === '1' && fin.modalScore === fin.score && fin.modalBest === fin.best && fin.best === fin.score && fin.bestHud === fin.score && fin.scoreHud === fin.score && Number(fin.score) >= Number(expectedScore) && fin.dexOwned === String(fin.dexChips.filter((c) => c.owned).length) && fin.modalEyebrow === fin.dexOwned + '/4 图鉴' && fin.statusText.startsWith('本局结束：抓到 ' + fin.caught + ' 只') && fin.modalText.includes('森林小屋 · 稳定爪 · 本局抓到 ' + fin.caught + ' 只 · 得分 ' + fin.score + ' · 新发现 ' + fin.newThisRound + ' 只 · 图鉴 ' + fin.dexOwned + '/4 · 新纪录！') && fin.storage.some((k) => k.includes('arcade-claw:best:forest:steady')) && fin.storage.some((k) => k.includes('arcade-claw:collection:forest')), JSON.stringify({ status: fin.status, caught: fin.caught, score: fin.score, best: fin.best, dex: fin.dexOwned, modalOpen: fin.modalOpen, eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText }));
+    await shoot('b6-arcade-claw-02-result.png');
+    const dexBefore = fin.dexOwned;
+    const bestBefore = fin.best;
+
+    const restarted = await evalJson(`(() => { document.querySelector('#modal-restart').click(); return window.__clwSnap(); })()`);
+    check('arcade-claw: 再抓一局 resets tries/caught/score while keeping the best score and saved dex', restarted.status === 'playing' && restarted.phase === 'aim' && restarted.endedReason === '' && restarted.modalOpen === '0' && restarted.triesLeft === '6' && restarted.caught === '0' && restarted.score === '0' && restarted.best === bestBefore && restarted.bestHud === bestBefore && restarted.dexOwned === dexBefore && restarted.newThisRound === '0' && restarted.lastEvent === '' && restarted.slots.split('|').every((p) => p.endsWith(',0')) && JSON.stringify(restarted.dexChips.map((c) => c.owned)) === JSON.stringify(fin.dexChips.map((c) => c.owned)) && restarted.dexChips.filter((c) => c.owned).length === Number(dexBefore), JSON.stringify({ status: restarted.status, tries: restarted.triesLeft, score: restarted.score, best: restarted.best, dex: restarted.dexOwned, slots: restarted.slots }));
+
+    await key('r');
+    await sleep(90);
+    const rKey = await clw();
+    check('arcade-claw: R restarts a fresh round and keeps the best score and dex', rKey.status === 'playing' && rKey.phase === 'aim' && rKey.modalOpen === '0' && rKey.triesLeft === '6' && rKey.score === '0' && rKey.caught === '0' && rKey.best === bestBefore && rKey.dexOwned === dexBefore && rKey.lastEvent === '', JSON.stringify({ status: rKey.status, score: rKey.score, best: rKey.best, dex: rKey.dexOwned }));
+  }
+
+  // ---------- 101. quiz-daily ----------
+  {
+    const f = exp['quiz-daily'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'quiz-daily');
+    const injectQdSnap = () => evaluate(`(() => {
+      const text = (sel) => document.querySelector(sel)?.textContent ?? '';
+      window.__qdSnap = () => {
+        const d = document.querySelector('#stage').dataset;
+        const fb = document.querySelector('#feedback');
+        return {
+          status: d.status, endedReason: d.endedReason, day: d.day, pack: d.pack, packName: d.packName, index: d.index, questionNo: d.questionNo, total: d.total, questionId: d.questionId, answered: d.answered, selected: d.selected,
+          lastEvent: d.lastEvent, lastCorrect: d.lastCorrect, lastChoice: d.lastChoice, lastAnswer: d.lastAnswer, lastPoints: d.lastPoints, lastStreak: d.lastStreak, roundStreak: d.roundStreak, maxStreak: d.maxStreak,
+          score: d.score, correct: d.correct, wrong: d.wrong, accuracy: d.accuracy, verdict: d.verdict, best: d.best, todayBest: d.todayBest, streakCurrent: d.streakCurrent, streakBest: d.streakBest, streakDoneToday: d.streakDoneToday, streakTotal: d.streakTotal,
+          recorded: d.recorded, summaryOpen: d.summaryOpen, modalOpen: d.modalOpen, boardCount: d.boardCount, boardBest: d.boardBest, boardRank: d.boardRank, boardIsBest: d.boardIsBest, newRecord: d.newRecord, firstToday: d.firstToday,
+          optionsHidden: d.optionsHidden, feedbackVisible: d.feedbackVisible, nextVisible: d.nextVisible, nextLabel: d.nextLabel, modeTag: d.modeTag, dateLabel: d.dateLabel,
+          scoreHud: text('#score'), streakHud: text('#streak-run'), bestHud: text('#best'), daysHud: text('#streak-days'), packTag: text('#pack-tag'), statusText: text('#status'), dateText: text('#date-label'),
+          qIndex: text('#q-index'), qPackSub: text('#q-pack-sub'), question: text('#question'),
+          options: [...document.querySelectorAll('#options .qzd-opt')].map((b) => ({ choice: b.dataset.choice, key: b.querySelector('.qzd-opt__key')?.textContent ?? '', text: b.querySelector('.qzd-opt__text')?.textContent ?? '', disabled: b.disabled, aria: b.getAttribute('aria-label') ?? '' })),
+          optionsHiddenDom: document.querySelector('#options')?.hidden ?? true,
+          fbHidden: fb?.hidden ?? true, fbCorrect: fb?.classList.contains('is-correct') ?? false, fbWrong: fb?.classList.contains('is-wrong') ?? false,
+          fbIcon: text('#fb-icon'), fbTitle: text('#fb-title'), fbDetail: text('#fb-detail'), fbExplain: text('#fb-explain'), fbFact: text('#fb-fact'),
+          nextHiddenDom: document.querySelector('#next-btn')?.hidden ?? true, nextText: text('#next-btn'),
+          calendar: [...document.querySelectorAll('#calendar .qzd-day')].map((el) => ({ cls: el.className, today: el.classList.contains('is-today'), done: el.classList.contains('is-done'), wk: el.querySelector('.qzd-day__wk')?.textContent ?? '', num: el.querySelector('.qzd-day__num')?.textContent ?? '', dot: el.querySelector('.qzd-day__dot')?.textContent ?? '', title: el.title })),
+          modalEyebrow: text('#modal-eyebrow'), modalTitle: text('#modal-title'), modalText: text('#modal-text'), modalScore: text('#modal-score'), modalBest: text('#modal-best'),
+          storage: Object.keys(localStorage),
+        };
+      };
+      return true;
+    })()`);
+    await injectQdSnap();
+    const qd = () => evalJson('window.__qdSnap()');
+    // The exporter shuffles option order per day, so resolve the right option text from the original question bank.
+    const quizSrc = readFileSync(join(repo, 'packages/kernel-quiz-daily/src/questions.ts'), 'utf8');
+    const QUIZ_ANSWERS = new Map();
+    for (const m of quizSrc.matchAll(/\{\s*id:\s*'[^']+',\s*q:\s*'([^']+)',\s*options:\s*\[([^\]]+)\],\s*answer:\s*(\d+)/g)) {
+      const opts = [...m[2].matchAll(/'([^']*)'/g)].map((x) => x[1]);
+      QUIZ_ANSWERS.set(m[1], opts[Number(m[3])]);
+    }
+    console.log('  quiz-daily parsed answers:', QUIZ_ANSWERS.size);
+    const rightChoice = (s) => {
+      const answerText = QUIZ_ANSWERS.get(s.question);
+      return s.options.findIndex((o) => o.text === answerText);
+    };
+    const b = await qd();
+    const today = b.day;
+    console.log('  quiz-daily boot:', JSON.stringify({ day: today, pack: b.pack, packName: b.packName, date: b.dateLabel, statusText: b.statusText, question: b.question, options: b.options.map((o) => o.key + ':' + o.text), calendar: b.calendar.length }));
+    check('quiz-daily: life pack boots on question 1 of 5 with four clean A–D options and empty stats', b.status === 'playing' && b.endedReason === '' && /^\d{4}-\d{2}-\d{2}$/.test(today) && b.pack === 'life' && b.packName === '生活常识' && b.index === '0' && b.questionNo === '1' && b.total === '5' && b.questionId !== '' && b.question !== '' && b.answered === '0' && b.selected === '-1' && b.score === '0' && b.correct === '0' && b.wrong === '0' && b.roundStreak === '0' && b.maxStreak === '0' && b.best === '0' && b.todayBest === '0' && b.streakCurrent === '0' && b.streakBest === '0' && b.streakDoneToday === '0' && b.recorded === '0' && b.modalOpen === '0' && b.packTag === '生活常识' && b.qPackSub === '厨房、居家与安全实用题' && b.qIndex === '第 1/5 题' && b.dateText === b.dateLabel && /^\d{1,2} 月 \d{1,2} 日$/.test(b.dateLabel) && b.statusText === '每天 5 题：答对 10 分起，连对每题再 +2 分' && b.scoreHud === '0' && b.streakHud === '0' && b.bestHud === '0' && b.daysHud === '0天' && b.calendar.length === 7 && b.calendar[6].today === true && b.calendar.every((c) => !c.done) && b.options.length === 4 && b.options.every((o, i) => o.choice === String(i) && o.key === 'ABCD'[i] && o.text !== '' && o.disabled === false && o.aria === '选项 ' + 'ABCD'[i] + '：' + o.text) && b.optionsHidden === '0' && b.optionsHiddenDom === false && b.feedbackVisible === '0' && b.fbHidden === true && b.nextVisible === '0' && b.nextHiddenDom === true && b.modeTag !== '', JSON.stringify({ day: today, pack: b.pack, dateLabel: b.dateLabel, q: b.question, opts: b.options.map((o) => o.text), selected: b.selected, daysHud: b.daysHud }));
+
+// deterministic run: answer all five correctly (10 + 12 + 14 + 16 + 18 = 70)
+    const idx1 = rightChoice(b);
+    check('quiz-daily: question 1 resolves against the original bank and has four clean options', idx1 >= 0 && idx1 <= 3 && b.options[idx1].text === QUIZ_ANSWERS.get(b.question), JSON.stringify({ idx1, question: b.question, answerText: QUIZ_ANSWERS.get(b.question) }));
+    await evaluate(`window.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(String(idx1 + 1))}, code: 'Digit' + ${idx1 + 1}, bubbles: true, cancelable: true })); true`);
+    await sleep(90);
+    const a1 = await qd();
+    check('quiz-daily: pressing number ' + (idx1 + 1) + ' answers Q1 correctly, reveals ✓ feedback, disables options and shows 下一题 →', a1.answered === '1' && a1.selected === String(idx1) && a1.lastEvent === 'correct' && a1.lastCorrect === '1' && a1.lastChoice === String(idx1) && a1.lastAnswer === String(idx1) && a1.lastPoints === '10' && a1.roundStreak === '1' && a1.maxStreak === '1' && a1.score === '10' && a1.correct === '1' && a1.wrong === '0' && a1.scoreHud === '10' && a1.streakHud === '1' && a1.feedbackVisible === '1' && a1.fbHidden === false && a1.fbCorrect === true && a1.fbWrong === false && a1.optionsHidden === '1' && a1.optionsHiddenDom === true && a1.options.every((o) => o.disabled === true) && a1.nextVisible === '1' && a1.nextHiddenDom === false && a1.nextLabel === 'next' && a1.nextText === '下一题 →' && a1.modalOpen === '0' && a1.recorded === '0' && a1.statusText === '答对了！+10 分' && a1.fbTitle === '答对了！+10 分' && a1.fbIcon === '✓' && a1.fbDetail === '答案：' + 'ABCD'[idx1] + '. ' + a1.options[idx1].text && a1.fbExplain !== '' && a1.fbExplain !== a1.fbDetail && a1.fbFact !== '' && a1.fbFact !== a1.fbExplain && a1.options[idx1].aria === '选项 ' + 'ABCD'[idx1] + '：' + a1.options[idx1].text && a1.options[idx1].key === 'ABCD'[idx1], JSON.stringify({ selected: a1.selected, title: a1.fbTitle, detail: a1.fbDetail, explain: a1.fbExplain, fact: a1.fbFact, status: a1.statusText }));
+    await shoot('b6-quiz-daily-01-answer.png');
+
+    let prev = a1;
+    const expectedTitles = ['答对了！+10 分', '答对了！+12 分 · 连对 2', '答对了！+14 分 · 连对 3', '答对了！+16 分 · 连对 4', '答对了！+18 分 · 连对 5'];
+    for (let qi = 1; qi < 5; qi += 1) {
+      const q = await evalJson(`(() => { document.querySelector('#next-btn').click(); return window.__qdSnap(); })()`);
+      check(`quiz-daily: 下一题 advances to question ${qi + 1} with fresh options and a cleared feedback panel`, q.status === 'playing' && q.index === String(qi) && q.questionNo === String(qi + 1) && q.answered === '0' && q.selected === '-1' && q.questionId !== prev.questionId && q.question !== '' && q.optionsHidden === '0' && q.optionsHiddenDom === false && q.options.every((o, i) => o.choice === String(i) && o.text !== '' && o.disabled === false) && q.feedbackVisible === '0' && q.fbHidden === true && q.nextVisible === '0' && q.nextHiddenDom === true && q.qIndex === '第 ' + (qi + 1) + '/5 题' && q.score === String(qi * 10 + qi * (qi - 1)) && q.correct === String(qi) && q.wrong === '0' && q.roundStreak === String(qi) && q.maxStreak === String(qi), JSON.stringify({ index: q.index, id: q.questionId, title: q.fbTitle, optionsHidden: q.optionsHidden, nextHidden: q.nextVisible, streak: q.roundStreak, best: q.maxStreak, selected: q.selected }));
+      const idx = rightChoice(q);
+      if (qi === 1) {
+        await evaluate(`window.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify('abcd'[idx])}, code: 'Key' + ${JSON.stringify('ABCD'[idx])}, bubbles: true, cancelable: true })); true`);
+        await sleep(90);
+      } else {
+        await evaluate(`(() => { document.querySelector('.qzd-opt[data-choice="${idx}"]').click(); return true; })()`);
+        await sleep(70);
+      }
+      const a = await qd();
+      const expPts = 10 + 2 * qi;
+      const expScore = (qi + 1) * 10 + (qi + 1) * qi;
+      console.log(`  quiz-daily Q${qi + 1} answer:`, JSON.stringify({ idx, points: a.lastPoints, score: a.score, streak: a.roundStreak, max: a.maxStreak, title: a.fbTitle }));
+      check(`quiz-daily: Q${qi + 1} (${qi === 1 ? 'letter key ' + 'ABCD'[idx] : 'click option ' + idx}) is correct for +${expPts} → score ${expScore}, streak ${qi + 1}`, a.answered === '1' && a.index === String(qi) && a.lastEvent === (qi < 4 ? 'correct' : 'done') && a.lastCorrect === '1' && a.selected === String(idx) && a.lastChoice === String(idx) && a.lastAnswer === String(idx) && a.lastPoints === String(expPts) && a.roundStreak === String(qi + 1) && a.lastStreak === String(qi + 1) && a.maxStreak === String(qi + 1) && a.score === String(expScore) && a.scoreHud === String(expScore) && a.correct === String(qi + 1) && a.wrong === '0' && a.streakHud === String(qi + 1) && a.feedbackVisible === '1' && a.fbHidden === false && a.fbCorrect === true && a.fbWrong === false && a.fbTitle === expectedTitles[qi] && a.fbDetail === '答案：' + 'ABCD'[idx] + '. ' + a.options[idx].text && a.fbExplain !== '' && a.fbFact !== '' && a.statusText === expectedTitles[qi] && a.optionsHidden === '1' && a.nextVisible === '1' && (qi < 4 ? a.status === 'playing' && a.nextLabel === 'next' && a.nextText === '下一题 →' && a.modalOpen === '0' : a.status === 'done' && a.endedReason === 'complete' && a.lastEvent === 'done' && a.nextLabel === 'result' && a.nextText === '查看成绩 →' && a.modalOpen === '0' && a.recorded === '0'), JSON.stringify({ idx, ok: a.lastCorrect, pts: a.lastPoints, score: a.score, correct: a.correct, wrong: a.wrong, streak: a.roundStreak, max: a.maxStreak, title: a.fbTitle, status: a.status, lastEvent: a.lastEvent }));
+      prev = a;
+    }
+    const lastQ = prev;
+    check('quiz-daily: after the fifth answer the round is done, the button says 查看成绩 → and the result modal waits for a click', lastQ.status === 'done' && lastQ.endedReason === 'complete' && lastQ.lastEvent === 'done' && lastQ.index === '4' && lastQ.answered === '1' && lastQ.nextLabel === 'result' && lastQ.nextText === '查看成绩 →' && lastQ.modalOpen === '0' && lastQ.recorded === '0' && lastQ.score === '70' && lastQ.correct === '5' && lastQ.wrong === '0' && lastQ.roundStreak === '5' && lastQ.maxStreak === '5' && lastQ.accuracy === '100' && lastQ.verdict === '满分' && lastQ.qIndex === '第 5/5 题', JSON.stringify({ status: lastQ.status, correct: lastQ.correct, score: lastQ.score, modalOpen: lastQ.modalOpen, recorded: lastQ.recorded }));
+    await shoot('b6-quiz-daily-02-q5.png');
+
+    const res = await evalJson(`(() => { document.querySelector('#next-btn').click(); return window.__qdSnap(); })()`);
+    await sleep(140);
+    const fin = await qd();
+    const expectedText = fin.dateLabel + ' · 生活常识 · 答对 5/5 · 最高连对 5 · 今日打卡成功，连续 1 天（最长 1 天） · 刷新今日最佳！ · 今日榜第 1 名';
+    console.log('  quiz-daily result:', JSON.stringify({ modalOpen: res.modalOpen, recorded: res.recorded, best: res.best, todayBest: res.todayBest, boardCount: res.boardCount, boardRank: res.boardRank, streak: res.streakCurrent, daysHud: res.daysHud, eyebrow: res.modalEyebrow, title: res.modalTitle, text: res.modalText, status: res.statusText, calendar: res.calendar.map((c) => c.done), storage: res.storage }));
+    check('quiz-daily: 查看成绩 opens the result modal, records a perfect 70/70 once and persists streak + leaderboard', fin.status === 'done' && fin.modalOpen === '1' && fin.recorded === '1' && fin.summaryOpen === '1' && fin.modalEyebrow === '满分 · 70/70' && fin.modalTitle === '满分！全答对啦' && fin.modalScore === '70' && fin.modalBest === '70' && fin.best === '70' && fin.todayBest === '70' && fin.bestHud === '70' && fin.boardCount === '1' && fin.boardBest === '70' && fin.boardRank === '1' && fin.boardIsBest === '1' && fin.newRecord === '1' && fin.firstToday === '1' && fin.streakCurrent === '1' && fin.streakBest === '1' && fin.streakDoneToday === '1' && fin.streakTotal === '1' && fin.daysHud === '1天' && fin.verdict === '满分' && fin.statusText === '今日成绩：70/70 分 · 满分' && fin.calendar.length === 7 && fin.calendar[6].today === true && fin.calendar[6].done === true && fin.calendar[6].dot === '✓' && fin.calendar[6].num !== '' && fin.calendar.filter((c) => c.done).length === 1 && fin.storage.some((k) => k.includes('quiz-daily:streak')) && fin.storage.some((k) => k.includes('quiz-daily:leaderboard:life:daily:' + today)), JSON.stringify({ recorded: fin.recorded, verdict: fin.verdict, score: fin.score, best: fin.best, rank: fin.boardRank, newRecord: fin.newRecord, streak: fin.streakCurrent, calendar: fin.calendar.map((c) => c.done) }));
+    check('quiz-daily: result copy summarises date, pack, perfect answers, max streak, check-in, record and board rank', fin.modalText === expectedText && !fin.modalText.includes('今日已打卡'), JSON.stringify({ got: fin.modalText, want: expectedText }));
+    await shoot('b6-quiz-daily-03-result.png');
+
+    await evaluate(`(() => { const modal = document.querySelector('#modal'); const target = document.activeElement && modal?.contains(document.activeElement) ? document.activeElement : modal; target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true })); return true; })()`);
+    await sleep(160);
+    const esc = await qd();
+    check('quiz-daily: Esc closes the result modal while keeping the recorded score, best and streak', esc.modalOpen === '0' && esc.recorded === '1' && esc.score === '70' && esc.best === '70' && esc.todayBest === '70' && esc.streakCurrent === '1' && esc.streakDoneToday === '1' && esc.boardCount === '1' && esc.nextVisible === '1' && esc.nextLabel === 'result' && esc.daysHud === '1天' && esc.calendar[6].done === true, JSON.stringify({ modalOpen: esc.modalOpen, recorded: esc.recorded, boardCount: esc.boardCount }));
+    await evaluate(`document.querySelector('#next-btn').click(); true`);
+    await sleep(160);
+    const reopen = await qd();
+    check('quiz-daily: reopening the result does not submit a second leaderboard entry or change the modal stats', reopen.modalOpen === '1' && reopen.recorded === '1' && reopen.boardCount === '1' && reopen.modalScore === '70' && reopen.modalBest === '70' && reopen.modalText === fin.modalText && reopen.streakCurrent === '1' && reopen.firstToday === '1' && reopen.calendar.filter((c) => c.done).length === 1, JSON.stringify({ modalOpen: reopen.modalOpen, boardCount: reopen.boardCount, firstToday: reopen.firstToday, text: reopen.modalText }));
+    await evaluate(`(() => { const modal = document.querySelector('#modal'); const target = document.activeElement && modal?.contains(document.activeElement) ? document.activeElement : modal; target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true })); return true; })()`);
+    await sleep(120);
+
+    await key('r');
+    await sleep(100);
+    const again = await qd();
+    check('quiz-daily: R restarts a fresh round, clears score/index and keeps today best, streak and board entry', again.modalOpen === '0' && again.status === 'playing' && again.endedReason === '' && again.index === '0' && again.questionNo === '1' && again.answered === '0' && again.selected === '-1' && again.score === '0' && again.scoreHud === '0' && again.correct === '0' && again.wrong === '0' && again.roundStreak === '0' && again.maxStreak === '0' && again.optionsHidden === '0' && again.feedbackVisible === '0' && again.nextVisible === '0' && again.best === '70' && again.todayBest === '70' && again.bestHud === '70' && again.streakCurrent === '1' && again.streakDoneToday === '1' && again.daysHud === '1天' && again.boardCount === '1' && again.boardBest === '70' && again.recorded === '0' && again.calendar[6].done === true && again.statusText === '每天 5 题：答对 10 分起，连对每题再 +2 分' && again.questionId !== '', JSON.stringify({ status: again.status, index: again.index, score: again.score, best: again.best, streak: again.streakCurrent, recorded: again.recorded, board: again.boardCount, selected: again.selected }));
+
+    await openGame(f);
+    await sleep(140);
+    await injectQdSnap();
+    const re = await qd();
+    console.log('  quiz-daily restored:', JSON.stringify({ status: re.status, index: re.index, best: re.best, todayBest: re.todayBest, streak: re.streakCurrent, doneToday: re.streakDoneToday, boardCount: re.boardCount, boardBest: re.boardBest, calendar: re.calendar.map((c) => c.done), storage: re.storage.filter((k) => k.includes('quiz-daily')) }));
+    check('quiz-daily: reopening restores today best, streak 1/1, recorded calendar mark and the single leaderboard entry', re.status === 'playing' && re.index === '0' && re.answered === '0' && re.score === '0' && re.best === '70' && re.todayBest === '70' && re.bestHud === '70' && re.streakCurrent === '1' && re.streakBest === '1' && re.streakDoneToday === '1' && re.streakTotal === '1' && re.daysHud === '1天' && re.boardCount === '1' && re.boardBest === '70' && re.calendar[6].done === true && re.calendar[6].dot === '✓' && re.calendar.filter((c) => c.done).length === 1 && re.pack === 'life' && re.day === today, JSON.stringify({ best: re.best, todayBest: re.todayBest, streak: re.streakCurrent, boardCount: re.boardCount, calendar: re.calendar.map((c) => c.done) }));
+
+    await key('r');
+    await sleep(100);
+    const rKey = await qd();
+    check('quiz-daily: R restarts a fresh round after reload while keeping the persisted best', rKey.status === 'playing' && rKey.index === '0' && rKey.score === '0' && rKey.answered === '0' && rKey.best === '70' && rKey.streakCurrent === '1' && rKey.boardCount === '1' && rKey.optionsHidden === '0' && rKey.nextVisible === '0', JSON.stringify({ status: rKey.status, score: rKey.score, best: rKey.best, streak: rKey.streakCurrent, boardCount: rKey.boardCount }));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -10703,7 +11249,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 99 cards + phone preview fits', mob.cards === 99 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 103 cards + phone preview fits', mob.cards === 103 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

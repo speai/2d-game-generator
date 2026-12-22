@@ -118,6 +118,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'arcade-gates': { name: 'Number Gates', tagline: 'Pick gates that grow your crowd', description: 'Switch lanes to pass add, minus, times or divide gates; grow your crowd through 10 gates.' },
   'idle-hatch': { name: 'Egg Hatch', tagline: 'Warm eggs, hatch, collect, idle', description: 'Tap to warm eggs, hatch 12 original creatures and spend idle coins on upgrades.' },
   'kids-math': { name: 'Kids Math', tagline: 'Counting, add, subtract, times', description: 'Counting, comparing, add, subtract and multiply for ages 3 to 8, with instant tips.' },
+  'rhythm-tap': { name: 'Rhythm Tap', tagline: 'Four-lane rhythm taps and holds', description: 'Tap and hold falling notes on three tracks and three difficulties; earn an S to C rank.' },
+  'arcade-boxer': { name: 'Reflex Boxer', tagline: 'Dodge, punch, react to every cue', description: 'Dodge and punch on cue across three difficulties and 30 or 60 second runs.' },
+  'arcade-claw': { name: 'Claw Machine', tagline: 'Time the claw, collect 12 toys', description: 'Swing the claw, drop on time and collect 12 original plush toys across three machines.' },
+  'quiz-daily': { name: 'Daily Quiz', tagline: '5 daily questions & fun facts', description: 'Five questions a day from three decks, with instant facts, streaks and daily bests.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -208,6 +212,9 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   pool: 'Egg pool',
   rarity: 'Egg quality',
   age: 'Age',
+  song: 'Track',
+  machine: 'Machine',
+  topic: 'Quiz pack',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -438,6 +445,16 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   '3–4 岁': 'Ages 3–4',
   '5–6 岁': 'Ages 5–6',
   '7–8 岁': 'Ages 7–8',
+  潮汐: 'Tide',
+  星火: 'Spark',
+  '30 秒': '30 seconds',
+  糖果乐园: 'Candy Land',
+  森林小屋: 'Forest Cabin',
+  星际补给: 'Star Supply',
+  标准爪: 'Standard Claw',
+  稳定爪: 'Steady Claw',
+  自然冷知识: 'Nature Facts',
+  人文地理: 'World & Culture',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

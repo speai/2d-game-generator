@@ -1,6 +1,6 @@
 /**
  * 同步 README 截图：
- *  1. 「99 个模板一览」每个分类表（<!-- AUTO:templates:start/end -->）：
+ *  1. 「全部模板一览」每个分类表（<!-- AUTO:templates:start/end -->）：
  *     从 apps/studio/src/catalog.ts + examples/ 自动生成「截图 | 模板 | 玩法 | 试玩」四列，
  *     把 docs/screenshots/exported-*.png 直接配到对应模板旁；截图与「▶ 在线玩」都指向该模板的在线示例。
  *  2. 「生成器 Studio 与平台截图」（<!-- AUTO:gallery:start/end -->）：
@@ -86,6 +86,14 @@ const SUMMARY_OVERRIDES: Record<string, string> = {
     '轻敲暖蛋攒满温暖就会破壳，随机孵化出普通、稀有或史诗品质的小动物并进入图鉴；每只新生物每秒自动产出金币，用来升级孵化器敲得更快、产得更多。三种蛋池、两档蛋质，进度自动保存并结算离线收益（上限 8 小时）。',
   'kids-math':
     '为 3–8 岁孩子设计的分龄数学练习：3–4 岁数一数、比多少，5–6 岁 10 以内加减，7–8 岁 20 以内加减、表内乘法和填空。每题都有图示、即时讲解和连对加分，答完 10 题给出成绩单。',
+  'rhythm-tap':
+    '四轨下落式音游：跟着节拍点按 A / S / D / F（或点击、触屏四键）击打落下的音符，长按音符要按住到尾部再松开。三首原创曲目（晨光 92 BPM / 潮汐 104 BPM / 星火 118 BPM）× 三档难度，判定分完美 / 不错 / 还行 / 错过，结算给出 S–C 评级、准确率与最高连击，最佳成绩自动保存。',
+  'arcade-boxer':
+    '看准提示做动作：左闪 / 右闪 / 出拳（方向键、A/D + 空格或直接点底部三个动作键），在判定窗口内及时响应就能出拳命中。反应越准伤害越高（完美 3 / 不错 2 / 还行 1），按错或被击中都扣一颗心，3 颗心归零即被 KO；三档难度 × 30/60 秒两档时长，打倒对手或时间到按剩余血量判定胜负。',
+  'arcade-claw':
+    '摆动的爪子对准玩偶时按下落爪（空格或触屏按钮），爪心越贴近玩偶判定越高（完美 100 / 不错 70 / 还行 40，首次收集再 +50）。三台原创机台（糖果乐园 / 森林小屋 / 星际补给）各 4 只原创毛绒玩偶，一局 6 次机会，抓到即入图鉴并永久保存；标准爪与稳定爪两种摆动节奏，越往后越考验时机。',
+  'quiz-daily':
+    '每天 5 道四选一题（数字 1–4 或 A–D 键作答），从自然冷知识 / 生活常识 / 人文地理三套原创题库按日期抽取，顺序每天刷新。每题给出解析与冷知识，答对从 10 分起、连对每题再 +2 分（单题最高 18 分、满分 70）；答完查看成绩即完成今日打卡，累计连续天数与今日最佳，并写入本机每日排行榜。',
 };
 
 function esc(s: string): string {
@@ -162,7 +170,7 @@ for (const file of allFiles) {
   }
 }
 
-// ---------- 1) 生成「99 个模板一览」表格（内嵌截图） ----------
+// ---------- 1) 生成「全部模板一览」表格（内嵌截图） ----------
 const tplOut: string[] = [];
 let exportedUsed = 0;
 const templatesWithoutShot: string[] = [];
@@ -211,7 +219,7 @@ const studioTotal = studioFeature.length + evolution.length;
 out.push(START);
 out.push('');
 out.push(
-  `> 本区块由 \`npm run readme-gallery\` 自动生成：\`docs/screenshots/\` 共 **${allFiles.length} 张**——其中 **${exportedUsed} 张**导出成品实玩图已直接配在上方 [99 个模板一览](#99-个模板一览) 的每个模板旁（点图即玩），下面展示 **${studioTotal + otherShots.length + exportedUnmatched.length} 张**生成器 Studio（${studioTotal} 张）与平台/独立版（${otherShots.length + exportedUnmatched.length} 张）截图，一张不落。`,
+  `> 本区块由 \`npm run readme-gallery\` 自动生成：\`docs/screenshots/\` 共 **${allFiles.length} 张**——其中 **${exportedUsed} 张**导出成品实玩图已直接配在上方 [${TEMPLATES.length} 个模板一览](#${TEMPLATES.length}-个模板一览) 的每个模板旁（点图即玩），下面展示 **${studioTotal + otherShots.length + exportedUnmatched.length} 张**生成器 Studio（${studioTotal} 张）与平台/独立版（${otherShots.length + exportedUnmatched.length} 张）截图，一张不落。`,
 );
 out.push('');
 

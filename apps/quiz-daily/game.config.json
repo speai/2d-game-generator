@@ -1,0 +1,19 @@
+{
+  "id": "quiz-daily",
+  "name": "每日一题",
+  "tagline": "每天 5 道冷知识 · 连对加分 · 连续打卡",
+  "description": "每天 5 道冷知识题，三套原创题库、连对加分、解析与冷知识、7 日连续打卡。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pack": "nature"
+  }
+}
