@@ -1,6 +1,6 @@
 {
   "appId": "com.example.gameshell",
-  "appName": "OpenGame2D Shell",
+  "appName": "2D Game Generator Shell",
   "version": "1.0.0",
   "orientation": "unspecified",
   "themeColor": "#0c0f15"

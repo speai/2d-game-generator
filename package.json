@@ -1,5 +1,5 @@
 {
-  "name": "opengame2d",
+  "name": "2d-game-generator",
   "version": "0.26.0",
   "private": true,
   "type": "module",

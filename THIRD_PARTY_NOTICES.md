@@ -5,7 +5,7 @@
 
 ## 1. 本项目自有内容
 
-除非另有说明，本仓库中的源代码、文档、测试、模板设计、SVG 图标（`apps/*/public/*.svg`、`platforms/capacitor/resources/*.svg`）与原创四格品牌图标/启动图均以 **MIT License** 授权，版权归 OpenGame2D Contributors 所有，全文见仓库根目录 `LICENSE`。
+除非另有说明，本仓库中的源代码、文档、测试、模板设计、SVG 图标（`apps/*/public/*.svg`、`platforms/capacitor/resources/*.svg`）与原创四格品牌图标/启动图均以 **MIT License** 授权，版权归 2D Game Generator Contributors 所有，全文见仓库根目录 `LICENSE`。
 
 - 原创品牌标志：深色圆角方底 + 四枚暖色圆角方块（用于 `apps/studio/public/favicon.svg`、Capacitor Android 启动图标与启动图）。
 - `docs/screenshots/` 下的 54 张截图为本项目自身界面在本地构建产物上的截图，用于文档说明；截图中出现的系统 emoji 字形由操作系统字体在渲染时提供，仓库未打包任何第三方图片、照片、插画、音频或字体文件。
