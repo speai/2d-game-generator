@@ -1,0 +1,20 @@
+{
+  "id": "quiz-language",
+  "name": "外语闯关",
+  "tagline": "英日法三语 · 听音拼写闯关",
+  "description": "从英语、日语罗马字、法语三门外语里任选一门，8 题一轮、3 颗心。看词选义、看义选词、听音选词与字母拼写四种题型交替出现，连击越高得分越多。",
+  "defaultTheme": "sakura",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "lang": "en",
+    "difficulty": "normal"
+  }
+}

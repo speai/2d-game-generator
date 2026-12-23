@@ -36,6 +36,32 @@ export interface BodySpec {
   tag?: string;
 }
 
+export interface SegmentSpec {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  /** Collision thickness radius around the line (default 0 = thin bar). */
+  r?: number;
+  restitution?: number;
+  tag?: string;
+}
+
+export interface SegmentBody extends Required<Omit<SegmentSpec, 'tag'>> {
+  id: number;
+  tag: string;
+}
+
+export interface SegmentHitEvent {
+  id: number;
+  segmentId: number;
+  impact: number;
+  x: number;
+  y: number;
+  nx: number;
+  ny: number;
+}
+
 export interface WorldOptions {
   gravity?: number;
   /** Horizontal gravity (px/s²); lets a board tilt accelerate bodies sideways. */
@@ -56,6 +82,8 @@ export interface PhysicsWorld {
   damping: number;
   iterations: number;
   bodies: CircleBody[];
+  /** Static line/capsule colliders (pins, ramps, cup walls). */
+  segments: SegmentBody[];
 }
 
 export interface WallEvent {
@@ -78,6 +106,7 @@ export interface CircleCollisionEvent {
 export interface WorldStepResult {
   wallHits: WallEvent[];
   collisions: CircleCollisionEvent[];
+  segmentHits: SegmentHitEvent[];
 }
 
 export interface ProjectileSpec {

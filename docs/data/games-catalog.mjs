@@ -87,7 +87,7 @@ export const GAMES = [
 
   // ================= C4 物理弹射与解谜 =================
   ['C4-01', 'physics-fruit-merge', '水果罐罐', '点击投放圆体，同类碰撞合成更大水果，越线判负', '无尽 · 高分', 'P（圆体+合成表）→ physics-fruit-merge', '物理内核 P · 关卡框架', '水果阶数 2 × 初始线高 3 × 重力 2', 'S', '—', 'P0', 12, 4],
-  ['C4-02', 'physics-pin', '拔针解谜', '拔插销让小球避开障碍落到目标槽', '关卡制', 'P → physics-pin', '物理内核 P · 关卡框架', '关卡包 3 × 槽位 2', 'A', 'M', 'P2', 6, 3],
+  ['C4-02', 'physics-pin', '拔针解谜', '拔插销让小球避开障碍落到目标槽', '关卡制', 'P → physics-pin', '物理内核 P · 关卡框架', '关卡包 3 × 槽位 2', 'A', 'M', 'P0', 6, 3],
   ['C4-03', 'physics-slingshot', '弹弓抛射', '拖拽蓄力抛射，击中目标/建筑', '关卡制', 'P → physics-slingshot', '物理内核 P · 关卡框架', '章节 3 × 难度 2', 'A', 'M', 'P0', 6, 4],
   ['C4-04', 'physics-draw', '画线物理', '画线/画桥引导物体安全到达终点', '关卡制', 'P → physics-draw', '物理内核 P · 关卡框架', '关卡包 3 × 笔触限制 2', 'A', 'M', 'P2', 6, 2],
   ['C4-05', 'physics-cut', '切割解谜', '滑动切绳/切物，让目标按顺序落位', '关卡制', 'P → physics-cut', '物理内核 P · 关卡框架', '关卡包 3 × 时限 2', 'A', 'M', 'P2', 6, 2],
@@ -105,7 +105,7 @@ export const GAMES = [
   ['C5-05', 'arcade-dodge', '穿越缝隙', '点击/空格拍翼穿过管道缝隙，飞得越远分越高', '无尽 · 高分', 'A → arcade-dodge', '现有底座', '难度 轻松/标准/硬核', 'A', '—', 'P0', 3, 5],
   ['C5-06', 'arcade-snake', '贪吃蛇', '吃食物变长，撞墙/撞自己结束', '无尽 · 高分', 'A → arcade-snake', '现有底座', '棋盘 16/20/24 × 速度 慢/标准/快 × 边界 撞墙/穿墙', 'S', '—', 'P0', 18, 4],
   ['C5-07', 'arcade-survivor', '弹幕生存', '走位 + 自动攻击，升级三选一，波次清怪', '局内 Roguelike', 'A + Rg → arcade-survivor', '@games/roguelike · @games/kit', '角色 3 × 关卡 3 × 武器池 2', 'S', 'M', 'P2', 18, 3],
-  ['C5-08', 'arcade-platformer', '平台跳跃', '跑跳平台，踩敌，收集，到达终点', '关卡制', 'A → arcade-platformer', '@games/kit · 关卡框架', '关卡 3 × 角色 2', 'A', 'M', 'P2', 6, 3],
+  ['C5-08', 'arcade-platformer', '平台跳跃', '跑跳平台，踩敌，收集，到达终点', '关卡制', 'A → arcade-platformer', '@games/kit · 关卡框架', '关卡 3 × 角色 2', 'A', 'M', 'P0', 6, 3],
   ['C5-09', 'arcade-twin-stick', '双摇杆射击', '左摇杆移动，右摇杆瞄准射击，清房', '关卡 · 无尽', 'A → arcade-twin-stick', '@games/kit · 关卡框架', '武器 3 × 难度 3', 'A', 'M', 'P2', 9, 3],
   ['C5-10', 'arcade-grow', '大鱼吃小鱼', '吃小的变大，躲大的，限时成长', '无尽 · 限时', 'A → arcade-grow', '@games/drill · @games/kernel-arcade-grow', '时长 2 × 难度 3', 'A', '—', 'P0', 6, 3],
   ['C5-11', 'arcade-jet', '喷气飞行', '按住喷气上升、松开下落，穿水晶门缺口并吃金币，无尽或 45 秒冲刺', '无尽 · 限时', 'A → arcade-jet', '@games/motion · @games/kernel-jet', '速度 3 × 模式 2', 'A', '—', 'P0', 6, 3],
@@ -196,7 +196,7 @@ export const GAMES = [
   ['C12-08', 'quiz-hanzi', '汉字找茬', '形近字找不同，偏旁组合成新字', '关卡制', 'Q → quiz-hanzi', '@games/lexicon · @games/drill · @games/kernel-quiz-hanzi', '题库 3 × 难度 2', 'A', '—', 'P0', 6, 3],
   ['C12-09', 'quiz-brain', '脑筋急转弯', '反常识题目，选择或输入答案', '关卡制', 'Q → quiz-brain', '问答内核 Q · 关卡框架', '题库 3', 'B', 'S', 'P2', 3, 2],
   ['C12-10', 'quiz-math', '速算闯关', '限时四则运算，连击加分', '关卡 · 无尽', 'Q → quiz-math', '@games/drill · @games/kernel-quiz-math', '难度 3 × 时限 2', 'B', '—', 'P0', 6, 3],
-  ['C12-11', 'quiz-language', '外语学习闯关', '听音选词、拼写、翻译选择', '题库 · 关卡', 'Q → quiz-language', '问答内核 Q · 语音（可选）', '语种 3 × 难度 3', 'A', 'S', 'P2', 9, 3],
+  ['C12-11', 'quiz-language', '外语学习闯关', '听音选词、拼写、翻译选择', '题库 · 关卡', 'Q → quiz-language', '问答内核 Q · 语音（可选）', '语种 3 × 难度 3', 'A', 'S', 'P0', 9, 3],
   ['C12-12', 'quiz-cards', '知识卡片', '翻卡记忆，间隔复习，选择题测验', '学习工具', 'Q → quiz-cards', '@games/drill · @games/kernel-quiz-cards', '卡组 3 × 模式 2', 'B', '—', 'P0', 6, 2],
   ['C12-13', 'quiz-daily', '每日一题', '每天 5 题 + 连对加分 + 连续打卡 + 冷知识', '每日挑战', 'Q → quiz-daily', '@games/fx · @games/kernel-quiz-daily', '题库 3', 'B', 'S', 'P0', 3, 2],
   ['C12-14', 'quiz-typing', '打字练习', '看词/句打字，逐字对照，按句长与击键失误计分', '工具 · 关卡', 'Q → quiz-typing', '@games/drill · @games/kernel-quiz-typing', '模式 3 × 语言 2', 'B', '—', 'P0', 6, 2],
@@ -215,7 +215,7 @@ export const GAMES = [
   ['C13-07', 'story-chat', '聊天谜案', '聊天对话里问线索，集齐证据后指认真相', '剧情章节', 'S → story-chat', '@games/narrative · @games/kernel-story-chat', '案件 2 × 提示 2', 'A', 'S', 'P0', 4, 3],
 
   // ================= C14 体育与竞速 =================
-  ['C14-01', 'arcade-racer', '2D 赛车', '俯视或横版躲车流，氮气加速，冲圈速', '无尽 · 关卡', 'A / P → arcade-racer', '@games/kit · 关卡框架', '赛道 3 × 车 2 × 难度 2', 'A', 'M', 'P2', 12, 3],
+  ['C14-01', 'arcade-racer', '2D 赛车', '俯视或横版躲车流，氮气加速，冲圈速', '无尽 · 关卡', 'A / P → arcade-racer', '@games/kit · 关卡框架', '赛道 3 × 车 2 × 难度 2', 'A', 'M', 'P0', 12, 3],
   ['C14-02', 'arcade-bike', '2D 摩托/单车', '坡道平衡与翻转，冲最远距离', '关卡 · 无尽', 'A → arcade-bike', '物理内核（可选）', '赛道 3 × 车 2', 'A', 'M', 'P2', 6, 2],
   ['C14-03', 'physics-pool', '台球', '拖拽蓄力击球，借库边反弹把 6 / 10 颗目标球全部打进袋口', '单局挑战 · 清台', 'P → physics-pool', '@games/aim · @games/kernel-pool', '目标球数 2 × 辅助线 2', 'A', 'M', 'P0', 4, 2],
   ['C14-04', 'physics-hoop', '投篮', '拖拽抛物线投篮，篮板/篮筐物理', '无尽 · 关卡', 'P → physics-hoop', '物理内核 P', '距离 3 × 模式 2', 'A', 'S', 'P0', 6, 3],

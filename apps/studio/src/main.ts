@@ -52,6 +52,7 @@ interface StudioState {
   lang: ExportLang;
   query: string;
   category: TemplateCategory | 'all';
+  favOnly: boolean;
 }
 
 function randomSuffix(): string {
@@ -102,10 +103,23 @@ root.innerHTML = /* html */ `
         <div><h2 id="step1-title">先选一个玩法</h2><p>每个模板 = 一个独立玩法内核 + 一套完整手机 UI；共 <b id="tpl-total">${TEMPLATES.length}</b> 个在线，后面会持续往上加。</p></div>
       </div>
       <div class="tpl-tools">
-        <label class="search" for="tpl-search">
-          <span class="search__icon" aria-hidden="true">⌕</span>
-          <input id="tpl-search" class="input search__input" type="search" placeholder="搜玩法：推箱入位 / 成语 / 五子棋 / AI …" autocomplete="off" spellcheck="false" />
-        </label>
+        <div class="tpl-bar">
+          <label class="search" for="tpl-search">
+            <span class="search__icon" aria-hidden="true">⌕</span>
+            <input id="tpl-search" class="input search__input" type="search" placeholder="搜玩法：推箱入位 / 成语 / 五子棋 / AI …（按 / 聚焦）" autocomplete="off" spellcheck="false" />
+            <kbd class="search__kbd" aria-hidden="true">/</kbd>
+          </label>
+          <div class="tpl-bar__actions">
+            <button type="button" class="tpl-act tpl-act--primary" id="tpl-random" title="从当前筛选结果里随机挑一个玩法">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+              <span>随机一个</span>
+            </button>
+            <button type="button" class="tpl-act" id="tpl-fav-toggle" aria-pressed="false" title="只看我收藏的玩法">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>
+              <span>收藏夹</span> <b id="tpl-fav-n">0</b>
+            </button>
+          </div>
+        </div>
         <div id="tpl-cats" class="cats" role="group" aria-label="玩法分类"></div>
       </div>
       <div id="tpl-grid" class="tpl-grid"></div>
@@ -247,6 +261,9 @@ const tplGrid = qs<HTMLDivElement>('#tpl-grid');
 const tplSearch = qs<HTMLInputElement>('#tpl-search');
 const tplCats = qs<HTMLDivElement>('#tpl-cats');
 const tplEmpty = qs<HTMLParagraphElement>('#tpl-empty');
+const tplRandomBtn = qs<HTMLButtonElement>('#tpl-random');
+const tplFavToggle = qs<HTMLButtonElement>('#tpl-fav-toggle');
+const tplFavN = qs<HTMLElement>('#tpl-fav-n');
 const optionsEl = qs<HTMLDivElement>('#options');
 const skinsEl = qs<HTMLDivElement>('#skins');
 const nameInput = qs<HTMLInputElement>('#in-name');
@@ -305,6 +322,7 @@ const studio: StudioState = {
   lang: 'zh',
   query: '',
   category: 'all',
+  favOnly: false,
 };
 
 function suggestId(): string {
@@ -430,7 +448,36 @@ function templateArt(id: TemplateId): string {
   return `<span class="tpl__art tpl__art--generic" style="--art-a:${t.toneA};--art-b:${t.toneB}" aria-hidden="true"><b>${t.glyph}</b></span>`;
 }
 
+const FAV_STORE_KEY = 'studio:favs:v1';
+
+function loadFavs(): TemplateId[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FAV_STORE_KEY) ?? '[]');
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set<string>();
+    return raw.filter((x): x is TemplateId => {
+      if (typeof x !== 'string' || seen.has(x) || !TEMPLATES.some((t) => t.id === x)) return false;
+      seen.add(x);
+      return true;
+    });
+  } catch {
+    return [];
+  }
+}
+
+function saveFavs(): void {
+  try {
+    localStorage.setItem(FAV_STORE_KEY, JSON.stringify(favs));
+  } catch {
+    /* storage unavailable (private mode) — favourites stay in memory */
+  }
+}
+
+let favs: TemplateId[] = loadFavs();
+const FAV_STAR_PATH = 'M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z';
+
 function matchesFilter(t: TemplateSpec): boolean {
+  if (studio.favOnly && !favs.includes(t.id)) return false;
   if (studio.category !== 'all' && TEMPLATE_CATEGORY[t.id] !== studio.category) return false;
   const q = studio.query.trim().toLowerCase();
   if (!q) return true;
@@ -442,9 +489,15 @@ function matchesFilter(t: TemplateSpec): boolean {
 
 function renderCats(): void {
   tplCats.innerHTML = CATEGORIES.map((c) => {
-    const active = studio.category === c.id;
+    const active = !studio.favOnly && studio.category === c.id;
     return `<button type="button" class="cat${active ? ' is-active' : ''}" data-cat="${c.id}" aria-pressed="${active}">${c.label}</button>`;
   }).join('');
+}
+
+function syncFavControls(): void {
+  tplFavN.textContent = String(favs.length);
+  tplFavToggle.classList.toggle('is-active', studio.favOnly);
+  tplFavToggle.setAttribute('aria-pressed', String(studio.favOnly));
 }
 
 function renderTemplates(): void {
@@ -452,12 +505,19 @@ function renderTemplates(): void {
   const cards = visible
     .map((t) => {
       const active = t.id === studio.templateId;
-      return `<button type="button" class="tpl${active ? ' is-active' : ''}" data-tpl="${t.id}" aria-pressed="${active}">
+      const fav = favs.includes(t.id);
+      return `<div class="tpl-cell${active ? ' is-active' : ''}">
+      <button type="button" class="tpl${active ? ' is-active' : ''}" data-tpl="${t.id}" aria-pressed="${active}">
       ${templateArt(t.id)}
       <span class="tpl__head"><span class="tpl__name">${t.name}</span><span class="tpl__badge">${t.badge}</span></span>
       <span class="tpl__summary">${t.summary}</span>
       <span class="tpl__feats">${t.features.map((f) => `<span>${f}</span>`).join('')}</span>
-    </button>`;
+    </button>
+      <button type="button" class="tpl__fav${fav ? ' is-fav' : ''}" data-fav="${t.id}" aria-pressed="${fav}" aria-label="${fav ? '取消收藏' : '收藏'} ${t.name}" title="${fav ? '取消收藏' : '收藏这个玩法'}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${FAV_STAR_PATH}"/></svg>
+        <span class="tpl__fav-text">${fav ? '已收藏' : '收藏'}</span>
+      </button>
+    </div>`;
     })
     .join('');
 
@@ -475,7 +535,17 @@ function renderTemplates(): void {
     <div class="tpl-soon"><span class="tpl-soon__label">模板在路上</span><div class="tpl-soon__items">${soon}</div></div>`
       : '';
   tplEmpty.hidden = visible.length > 0;
+  if (visible.length === 0) {
+    const msg =
+      studio.favOnly && favs.length === 0
+        ? '收藏夹还是空的：点玩法卡片左上角的星标，把常用的模板收进来。'
+        : studio.favOnly
+          ? '收藏的玩法里没有匹配当前关键词的，换个关键词或重置筛选试试。'
+          : '没找到匹配的玩法，换个关键词或切回「全部」试试。';
+    tplEmpty.innerHTML = `${msg} <button type="button" class="tpl-empty__reset" id="tpl-reset">重置筛选</button>`;
+  }
   renderCats();
+  syncFavControls();
 }
 
 // ---------- rendering: options ----------
@@ -706,6 +776,7 @@ function applyShare(payload: SharePayload): boolean {
   studio.query = typeof payload.q === 'string' ? payload.q.slice(0, 60) : '';
   const cat = typeof payload.k === 'string' ? payload.k : 'all';
   studio.category = CATEGORIES.some((c) => c.id === cat) ? (cat as TemplateCategory | 'all') : 'all';
+  studio.favOnly = false;
   tplSearch.value = studio.query;
   langSelect.value = studio.lang;
   renderTemplates();
@@ -1007,6 +1078,7 @@ function applyImportedConfig(raw: unknown): string | null {
   studio.query = typeof st.query === 'string' ? st.query.slice(0, 60) : '';
   const cat = typeof st.category === 'string' ? st.category : 'all';
   studio.category = CATEGORIES.some((c) => c.id === cat) ? (cat as TemplateCategory | 'all') : 'all';
+  studio.favOnly = false;
   studio.logoDataUrl = typeof obj.logoDataUrl === 'string' ? obj.logoDataUrl : null;
   studio.lang = st.lang === 'en' ? 'en' : 'zh';
   langSelect.value = studio.lang;
@@ -1097,16 +1169,78 @@ tplCats.addEventListener('click', (event) => {
   const btn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-cat]') : null;
   if (!btn) return;
   const cat = btn.dataset.cat as TemplateCategory | 'all' | undefined;
-  if (!cat || cat === studio.category) return;
+  if (!cat) return;
+  if (cat === studio.category && !studio.favOnly) return;
   studio.category = cat;
+  studio.favOnly = false;
   renderTemplates();
 });
 
 tplGrid.addEventListener('click', (event) => {
+  const favBtn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-fav]') : null;
+  if (favBtn) {
+    event.stopPropagation();
+    const id = favBtn.dataset.fav as TemplateId | undefined;
+    if (!id) return;
+    const i = favs.indexOf(id);
+    if (i === -1) favs.push(id);
+    else favs.splice(i, 1);
+    saveFavs();
+    renderTemplates();
+    return;
+  }
   const btn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-tpl]') : null;
   if (!btn) return;
   const id = btn.dataset.tpl as TemplateId | undefined;
   if (id) selectTemplate(id);
+});
+
+tplRandomBtn.addEventListener('click', () => {
+  const pool = TEMPLATES.filter(matchesFilter);
+  const candidates = pool.length > 1 ? pool.filter((t) => t.id !== studio.templateId) : pool;
+  const list = candidates.length > 0 ? candidates : TEMPLATES;
+  const pick = list[Math.floor(Math.random() * list.length)] as TemplateSpec;
+  if (studio.favOnly && !favs.includes(pick.id)) studio.favOnly = false;
+  if (studio.category !== 'all' && TEMPLATE_CATEGORY[pick.id] !== studio.category) studio.category = 'all';
+  selectTemplate(pick.id);
+  if (pick.id === studio.templateId) renderTemplates();
+  const activeCard = tplGrid.querySelector<HTMLElement>(`.tpl[data-tpl="${pick.id}"]`);
+  activeCard?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  activeCard?.focus({ preventScroll: true });
+});
+
+tplFavToggle.addEventListener('click', () => {
+  studio.favOnly = !studio.favOnly;
+  renderTemplates();
+});
+
+tplEmpty.addEventListener('click', (event) => {
+  const btn = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('#tpl-reset') : null;
+  if (!btn) return;
+  studio.query = '';
+  studio.category = 'all';
+  studio.favOnly = false;
+  tplSearch.value = '';
+  renderTemplates();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+  const target = event.target;
+  const typing =
+    target instanceof HTMLElement &&
+    (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable || target.closest('dialog[open]') !== null);
+  if (event.key === '/' && !typing && document.querySelector('dialog[open]') === null) {
+    event.preventDefault();
+    tplSearch.focus();
+    tplSearch.select();
+    return;
+  }
+  if (event.key === 'Escape' && target === tplSearch && tplSearch.value !== '') {
+    studio.query = '';
+    tplSearch.value = '';
+    renderTemplates();
+  }
 });
 
 optionsEl.addEventListener('click', (event) => {

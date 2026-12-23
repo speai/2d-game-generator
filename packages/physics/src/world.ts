@@ -9,7 +9,10 @@ import type {
   PredictOptions,
   Projectile,
   ProjectileSpec,
+  SegmentBody,
   SegmentHit,
+  SegmentHitEvent,
+  SegmentSpec,
   TrajectoryPoint,
   WallEvent,
   WorldOptions,
@@ -40,7 +43,37 @@ export function createWorld(bounds: Bounds, options: WorldOptions = {}): Physics
     damping: Math.max(0, options.damping ?? 0),
     iterations: Math.max(1, Math.floor(options.iterations ?? 4)),
     bodies: [],
+    segments: [],
   };
+}
+
+let nextSegmentId = 1;
+
+/** Add a static line/capsule collider (pin, ramp, cup wall). Segments never move. */
+export function addSegment(world: PhysicsWorld, spec: SegmentSpec): SegmentBody {
+  const seg: SegmentBody = {
+    id: nextSegmentId++,
+    x1: spec.x1,
+    y1: spec.y1,
+    x2: spec.x2,
+    y2: spec.y2,
+    r: Math.max(0, spec.r ?? 0),
+    restitution: spec.restitution ?? world.restitution,
+    tag: spec.tag ?? '',
+  };
+  world.segments.push(seg);
+  return seg;
+}
+
+export function removeSegment(world: PhysicsWorld, segmentId: number): boolean {
+  const idx = world.segments.findIndex((s) => s.id === segmentId);
+  if (idx < 0) return false;
+  world.segments.splice(idx, 1);
+  return true;
+}
+
+export function clearSegments(world: PhysicsWorld): void {
+  world.segments.length = 0;
 }
 
 let nextBodyId = 1;
@@ -149,12 +182,52 @@ function resolvePair(
   collisions.push({ a: a.id, b: b.id, impact, x: cx, y: cy });
 }
 
+function resolveSegment(body: CircleBody, seg: SegmentBody, events: SegmentHitEvent[]): void {
+  if (body.fixed || body.invMass <= 0) return;
+  const cp = closestPointOnSegment(body.x, body.y, seg.x1, seg.y1, seg.x2, seg.y2);
+  let dx = body.x - cp.x;
+  let dy = body.y - cp.y;
+  const minDist = body.r + seg.r;
+  let dist = Math.hypot(dx, dy);
+  if (dist >= minDist) return;
+  if (dist < 1e-6) {
+    const sx = seg.x2 - seg.x1;
+    const sy = seg.y2 - seg.y1;
+    const len = Math.hypot(sx, sy) || 1;
+    dx = -sy / len;
+    dy = sx / len;
+    if (dy > 0) {
+      dx = -dx;
+      dy = -dy;
+    }
+    dist = 1;
+  }
+  const nx = dx / dist;
+  const ny = dy / dist;
+  const push = minDist - dist;
+  body.x += nx * push;
+  body.y += ny * push;
+  const vn = body.vx * nx + body.vy * ny;
+  if (vn >= 0) {
+    if (ny < -0.55) body.onGround = true;
+    return;
+  }
+  const impact = -vn;
+  const restitution = impact < REST_SPEED ? 0 : Math.min(body.restitution, seg.restitution);
+  body.vx -= (1 + restitution) * vn * nx;
+  body.vy -= (1 + restitution) * vn * ny;
+  if (ny < -0.55) body.onGround = true;
+  if (impact > REST_SPEED) {
+    events.push({ id: body.id, segmentId: seg.id, impact, x: cp.x, y: cp.y, nx, ny });
+  }
+}
+
 /**
  * Advances the world by `dt` seconds using semi-implicit Euler and a few
  * position/impulse relaxation iterations. Deterministic for a fixed body order.
  */
 export function stepWorld(world: PhysicsWorld, dt: number): WorldStepResult {
-  const result: WorldStepResult = { wallHits: [], collisions: [] };
+  const result: WorldStepResult = { wallHits: [], collisions: [], segmentHits: [] };
   if (!(dt > 0)) return result;
   const step = Math.min(dt, 0.05);
   const drag = world.damping > 0 ? 1 / (1 + world.damping * step) : 1;
@@ -178,6 +251,9 @@ export function stepWorld(world: PhysicsWorld, dt: number): WorldStepResult {
       }
     }
     for (const b of world.bodies) resolveWall(b, world.bounds, world.wallRestitution, iter === 0 ? result.wallHits : []);
+    for (const seg of world.segments) {
+      for (const b of world.bodies) resolveSegment(b, seg, iter === 0 ? result.segmentHits : []);
+    }
   }
 
   return result;

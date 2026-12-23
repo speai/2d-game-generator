@@ -12,6 +12,12 @@
   display: none !important;
 }
 
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Visually hidden but available to assistive tech (live region, skip labels). */
 .sr-only {
   position: absolute !important;

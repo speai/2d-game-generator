@@ -177,6 +177,10 @@ const GAMES = [
   ['merge-rush', 'merge-rush', '#stage'],
   ['physics-balance', 'physics-balance', '#stage'],
   ['arcade-pinball', 'arcade-pinball', '#stage'],
+  ['quiz-language', 'quiz-language', '#stage'],
+  ['arcade-racer', 'arcade-racer', '#stage'],
+  ['arcade-platformer', 'arcade-platformer', '#stage'],
+  ['physics-pin', 'physics-pin', '#stage'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
@@ -455,6 +459,9 @@ const VSTAGE_SPECS = new Map([
   ['grid-columns', { w: 360, h: 520 }],
   ['physics-balance', { w: 360, h: 520 }],
   ['arcade-pinball', { w: 360, h: 520 }],
+  ['arcade-racer', { w: 360, h: 640 }],
+  ['arcade-platformer', { w: 360, h: 520 }],
+  ['physics-pin', { w: 360, h: 520 }],
 ]);
 const VSTAGE_GAMES = new Set(VSTAGE_SPECS.keys());
 

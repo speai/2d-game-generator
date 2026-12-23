@@ -1,0 +1,201 @@
+/* 云阶跳跃 — 360×520 Canvas 横版平台跳跃 */
+
+.gpl .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gpl .stats--4 .stat {
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.gpl .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#score {
+  color: var(--accent-strong);
+}
+
+#hearts {
+  color: #e11d48;
+  letter-spacing: 1px;
+}
+
+#coins {
+  color: #d97706;
+}
+
+.gpl-stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gpl-stage {
+  position: relative;
+  width: min(100%, 380px, calc((100dvh - 276px) * 0.6923));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gpl-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gpl-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4%;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 84%, transparent);
+  color: var(--bg);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: var(--shadow-1);
+  transition: opacity 180ms ease;
+}
+
+.gpl-tip.is-hidden {
+  opacity: 0;
+}
+
+.gpl-controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.gpl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 50px;
+  min-width: 64px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 16px);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-1), inset 0 -2px 0 color-mix(in srgb, var(--border) 80%, transparent);
+  transition: transform var(--dur-fast, 120ms) var(--ease-out, ease), filter var(--dur-fast, 120ms) ease;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gpl-btn svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.gpl-btn--steer {
+  width: 68px;
+  padding: 0;
+}
+
+.gpl-btn--jump {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 156px;
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
+  color: var(--accent-ink, #1b1405);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  letter-spacing: 1px;
+}
+
+.gpl-btn--jump.is-pressed {
+  background: linear-gradient(180deg, var(--accent-strong) 0%, var(--accent) 100%);
+  filter: brightness(1.04);
+}
+
+.gpl-btn.is-pressed,
+.gpl-btn:active {
+  transform: translateY(1px) scale(0.965);
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .gpl-stage {
+    width: min(100%, 400px, calc((100dvh - 104px) * 0.6923));
+  }
+
+  #app.gpl > .gpl-controls {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: center;
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    gap: 6px;
+  }
+
+  .gpl-btn {
+    min-width: 0;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .gpl-btn--steer {
+    flex: 0 0 48px;
+    width: 48px;
+  }
+
+  .gpl-btn--jump {
+    flex: 1 1 auto;
+    max-width: none;
+    font-size: 14px;
+    padding: 0 8px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 520px) {
+  .gpl-btn {
+    height: 40px;
+  }
+
+  .gpl-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 430px) {
+  #app.gpl .brand__title {
+    font-size: clamp(21px, 6.05vw, 27px);
+  }
+}

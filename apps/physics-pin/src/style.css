@@ -1,0 +1,98 @@
+/* 拔针解谜 — 360×520 Canvas 物理解谜 */
+
+.gpp .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gpp .stats--4 .stat {
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.gpp .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#stars {
+  color: #d97706;
+}
+
+#hearts {
+  color: #e11d48;
+  letter-spacing: 1px;
+}
+
+#score {
+  color: var(--accent-strong);
+}
+
+.gpp-stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gpp-stage {
+  position: relative;
+  width: min(100%, 400px, calc((100dvh - 214px) * 0.6923));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: manipulation;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gpp-stage.is-pin {
+  cursor: pointer;
+}
+
+.gpp-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gpp-tip {
+  position: absolute;
+  left: 50%;
+  top: 8.4%;
+  transform: translateX(-50%);
+  max-width: 82%;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 84%, transparent);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: var(--shadow-1);
+  transition: opacity 180ms ease;
+}
+
+.gpp-tip.is-hidden {
+  opacity: 0;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .gpp-stage {
+    width: min(100%, 400px, calc((100dvh - 104px) * 0.6923));
+  }
+}
+
+@media (max-width: 430px) {
+  #app.gpp .brand__title {
+    font-size: clamp(21px, 6.05vw, 27px);
+  }
+}

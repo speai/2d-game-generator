@@ -122,6 +122,10 @@ const TEMPLATES = [
   { app: 'apps/merge-rush', out: 'apps/studio/public/runtimes/merge-rush.js' },
   { app: 'apps/physics-balance', out: 'apps/studio/public/runtimes/physics-balance.js' },
   { app: 'apps/arcade-pinball', out: 'apps/studio/public/runtimes/arcade-pinball.js' },
+  { app: 'apps/quiz-language', out: 'apps/studio/public/runtimes/quiz-language.js' },
+  { app: 'apps/arcade-racer', out: 'apps/studio/public/runtimes/arcade-racer.js' },
+  { app: 'apps/arcade-platformer', out: 'apps/studio/public/runtimes/arcade-platformer.js' },
+  { app: 'apps/physics-pin', out: 'apps/studio/public/runtimes/physics-pin.js' },
 ];
 
 const viteBin = [

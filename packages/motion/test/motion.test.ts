@@ -4,9 +4,11 @@ import {
   clamp,
   clamp01,
   gapWindow,
+  integrateSpeed,
   overlap1D,
   stepBodyY,
   stepPingPong,
+  stepRun,
   weightedCenter,
   windAt,
 } from '../src/index';
@@ -171,5 +173,23 @@ describe('@games/motion', () => {
     expect(g.min).toBeGreaterThanOrEqual(20);
     expect(g.max).toBeLessThanOrEqual(80);
     expect(g.max - g.min).toBeCloseTo(60, 6);
+  });
+
+  it('integrates speed with acceleration and clamps to bounds', () => {
+    expect(integrateSpeed(0, 300, 1000, 0, 500)).toBe(300);
+    expect(integrateSpeed(450, 300, 1000, 0, 500)).toBe(500);
+    expect(integrateSpeed(200, -300, 1000, 50, 500)).toBe(50);
+    expect(integrateSpeed(100, -50, 500, 0, 400)).toBe(75);
+    expect(integrateSpeed(Number.NaN, 100, 100, 0, 100)).toBe(10);
+  });
+
+  it('steps horizontal run speed with acceleration, friction and frame-rate independence', () => {
+    let vx = 0;
+    for (let i = 0; i < 30; i++) vx = stepRun(vx, 1, 1200, 900, 1000 / 60, 180);
+    expect(vx).toBeCloseTo(180, 5);
+    expect(stepRun(0, -1, 1200, 900, 1000 / 60, 180)).toBeCloseTo(-20, 5);
+    expect(stepRun(150, 0, 1200, 900, 1000 / 60, 180)).toBeCloseTo(135, 5);
+    expect(stepRun(-30, 0, 1200, 900, 1000 / 60, 180)).toBeCloseTo(-15, 5);
+    expect(stepRun(50, 0, 1200, 900, 0, 180)).toBe(50);
   });
 });

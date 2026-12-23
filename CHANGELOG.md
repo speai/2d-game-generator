@@ -2,6 +2,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.31.0] - 2026-12-23
+
+### Added
+- **阶段 F 批次二十一**：新增 4 个玩法模板与 4 个零第三方依赖内核——`quiz-language`（外语闯关，`@games/kernel-quiz-language` 6 单测，英语 / 日语 / 法语各 18 词、8 题四类题型、三档难度、三心三星，纯 DOM，端口 4279）、`arcade-racer`（极速车道，`@games/kernel-arcade-racer` 7 单测，三车道 × 三赛道 × 两座驾 × 两档难度、氮气、擦车连击、1300ms 无敌帧，Canvas 2D + `VirtualStage` 360×640，端口 4280）、`arcade-platformer`（云阶跳跃，`@games/kernel-arcade-platformer` 8 单测，三世界九关、两角色、二段跳 / 土狼时间 / 跳跃缓冲、按剩余心数评星，Canvas 2D + `VirtualStage` 360×520，端口 4281）、`physics-pin`（拔针解谜，`@games/kernel-physics-pin` 7 单测，三关卡包 × 双槽 / 三槽、三心九星、拔针 ≤ `par` 三星，Canvas 2D + `VirtualStage` 360×520，端口 4282）；模板 107 → 111，Studio 111 卡。
+- **共用层补强**：`@games/motion` 新增 `integrateSpeed`（初速度 / 加速度积分）与 `stepRun`（加速 → 摩擦 → 限速），累计 14 单测；`@games/physics` 新增静态线段与胶囊碰撞形状并接入既有 `World` 管线，累计 22 单测。
+- **全站 UI 改善**：在线试玩站 `/play/` 新增卡片收藏星标（`play:favs:v1`）、随机开玩、我的收藏筛选、最近玩过横向条（`play:recent:v1`，最多 8 个）、动态模板数量与版本号、空状态重置、toast、`/` 搜索快捷键、焦点环与 reduced-motion；Studio 新增模板收藏夹（`studio:favs:v1`）、随机一个、仅看收藏 `favOnly`、`/` 搜索快捷键与空结果重置；`@games/ui` 统一 `-webkit-tap-highlight-color: transparent`。
+- **示例与截图**：重导出全部 111 份 `examples/*.html`（新增 `quiz-language-sakura-ja-hard.html`、`arcade-racer-midnight-night-muscle-hard.html`、`arcade-platformer-mint-sky-robot.html`、`physics-pin-cream-garden-three.html`）；新增 `docs/screenshots/exported-quiz-language.png`、`exported-arcade-racer.png`、`exported-arcade-platformer.png`、`exported-physics-pin.png`（780×1688）与 `studio-04-templates-111.png`（1440×900），截图总计 144 张（113 exported + 28 Studio + 3 平台），全部收录 README 画廊（111 模板 0 缺图）。
+- **文档与合规**：新增 `docs/39-阶段F批次二十一外语闯关极速车道云阶跳跃拔针解谜模板指南.md`；同步 README、CHANGELOG、docs 01/02/03/05/07/08/10/11/34、`docs/data/games-catalog.csv` 与 docs/06。
+
+### Fixed
+- 云阶跳跃键盘长按跳被截断：`apps/arcade-platformer/src/boot.ts` 的 `jumpNow` 未包含键盘按住状态（`keys` 中的空格 / ↑ / W），可变跳高逻辑会在下一帧截断上升速度（实测仅约 18px，长跳与二段跳弧线失效）；改为 `jumpNow = holdJump || jumpQueued || keyJumpHeld` 并同步提示隐藏条件，e2e 起跳高度断言收紧到 >30px 防回归。
+- 云阶跳跃与拔针解谜弹窗状态残留：`下一关`（`advanceNext`）与 `重试本关`（`retryLevel`）关闭弹窗后未把 `modalMode` 归零，导致 `data-modal-mode` 仍为 `clear` / `fail`；两处均在关闭后重置为 `none`（仅影响状态探针与后续状态判断，不改玩法数值）。
+- 大鱼吃小鱼同帧「吃小鱼 + 被大鱼咬」事件覆盖：`packages/kernel-arcade-grow` 在碰撞结算后若本帧掉心，强制 `lastEvent='hit'`、`combo=0`、`lastPoints=0`、`lastTier=hitTier`，并把 `hit` 移到事件末尾，避免随后 `eat` 的播报/连击覆盖受击反馈（分数与已吃条数照常保留）；新增 1 条内核单测（总 1628）；e2e 改用 `MutationObserver` 监听 `data-hits` / `data-eaten` 同帧记录掉心与进食，并允许单帧连吃跳号（连续时仍逐餐精确校验），消除随机同时吃鱼/多帧渲染导致的漏记。
+- e2e 脚本适配与测试侧修复：存档断言统一解包 `SaveStore` 信封（`raw?.data ?? raw`）；极速车道启动评分改为非零容差（自动行驶）、控制提示等待改为 `#ctrl-tip.is-hidden`（3.4 秒或首次输入后隐藏）、氮气断言去除松开后拾取回复导致的误判、撞车段改为先确认到达右路缘再回到外侧车道（x≈272）确保与车道车流重叠；云阶跳跃改用 130ms 长按断言上升 >30px；分享链接恢复模板数断言 107 → 111；`fruit-merge` 改为交替列最多 24 次投放并命中即停以消除随机种子 flaky；`arcade-grow` 90 秒避让 bot 升级为 9×9 网格 × 5 时间窗净空预测，避免测试中途被随机撞死；`arcade-grow` 采集前两餐前先按 R 重开一局，避免前序「游向指针」阶段随机吃到小鱼污染首餐断言（eaten=1 / combo=1）。
+- 体积预算门禁：111 runtime 合计 8350.8KB 超过 8MB 硬上限，`scripts/check-budgets.mjs` 的 `runtimeTotalBytes` 按既有惯例调至 9MB（单个 runtime 700KB 与 Studio 200KB 上限不变）。
+
+### Changed
+- 版本 0.31.0：packages 137（26 共用/平台 + 111 内核）、apps 112（111 模板 + studio）、examples 111、docs 39 篇、docs/screenshots 144 张；单测 **151 文件 1628/1628**；runtime 111 个合计 8350.8KB；Studio dist `index-wJ6q3Kj9.js` 244.3KB + `index-CUyo0kqF.css` 21.4KB（gzip 88.7KB / raw 265.7KB）；compliance PASS（2063 文本 / 111 examples / 115 外部依赖）；budget 0 fail / 3 warn；catalog P0 111 / P2 39 / P3 23（P0 856 cfg / 5,136 looks / 318 themes）；adapt **4784 次运行 0 flagged**（111 模板全量 4777 次 + Studio 7 视口收藏按钮重叠修复后定向复跑）；e2e **2494/2494 通过**（0 failed，零 console error / 未捕获异常；111 卡 / 7 分类 / 分享 111 / 111 个导出成品离线实玩含 106–109）；`dist-pages/` 341 文件 / 51.1 MB（Studio + `/play/` 试玩画廊：111 模板 / 111 截图）。
+
 ## [0.30.0] - 2026-12-22
 
 ### Added

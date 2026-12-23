@@ -448,6 +448,22 @@ function tickAction(state: StateArcadeGrow, rawMs: number): ResultArcadeGrow {
     }
   }
 
+  // 同一帧既吃到小鱼又被大鱼咬到：受击优先——连击归零、最后事件保持 hit，并把 hit 移到事件末尾，
+  // 避免 eat 的播报/连击覆盖受击反馈（分数与已吃条数照常保留）。
+  if (hits > state.hits) {
+    combo = 0;
+    comboMs = 0;
+    lastEvent = 'hit';
+    lastPoints = 0;
+    lastTier = hitTier;
+    lastCombo = 0;
+    const hitIndex = events.indexOf('hit');
+    if (hitIndex >= 0 && hitIndex !== events.length - 1) {
+      events.splice(hitIndex, 1);
+      events.push('hit');
+    }
+  }
+
   let rngState = state.rngState;
   let nextId = state.nextId;
   let spawned = 0;

@@ -140,7 +140,11 @@ export type TemplateId =
   | 'merge-board'
   | 'merge-rush'
   | 'physics-balance'
-  | 'arcade-pinball';
+  | 'arcade-pinball'
+  | 'quiz-language'
+  | 'arcade-racer'
+  | 'arcade-platformer'
+  | 'physics-pin';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -262,6 +266,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'merge-rush': 'merge',
   'physics-balance': 'arcade',
   'arcade-pinball': 'arcade',
+  'quiz-language': 'quiz',
+  'arcade-racer': 'arcade',
+  'arcade-platformer': 'arcade',
+  'physics-pin': 'puzzle',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -373,6 +381,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'merge-rush': ['合成冲刺', '限时合成', '合成', '连击', '订单', '倒计时', '冲刺', 'merge'],
   'physics-balance': ['平衡滚球', '滚球', '倾斜', '物理', '平衡', '拾星', '过关', 'balance'],
   'arcade-pinball': ['弹珠台', '弹珠', '街机', '挡板', '连击', '弹柱', 'pinball', 'arcade'],
+  'quiz-language': ['外语', '英语', '日语', '法语', '单词', '背单词', '听音', '拼写', 'language', 'quiz'],
+  'arcade-racer': ['赛车', '竞速', '车道', '躲车', '氮气', '车流', 'racer', 'racing'],
+  'arcade-platformer': ['平台跳跃', '跳跃', '马里奥', '横版', '踩怪', '闯关', 'platformer', 'jump'],
+  'physics-pin': ['拔针', '拔插销', '拉针', '落球', '物理解谜', '彩球', 'pin', 'pull'],
 };
 
 export interface ChoiceSpec {
@@ -4484,6 +4496,184 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ table: a.table, difficulty: a.difficulty }),
+  },
+  {
+    id: 'quiz-language',
+    runtime: 'quiz-language.js',
+    name: '外语闯关',
+    badge: '多语听写',
+    kernel: 'kernel-quiz-language',
+    summary: '英语、日语、法语三语各 18 个高频词，每轮 8 题混合看词选义、看义选词、听音辨词与拼写。连击叠加得分倍率，三颗心答错扣一星，支持本机语音朗读，随时磨耳朵。',
+    features: [
+      '英语 / 日语 / 法语三语种 · 各 18 个生活高频词',
+      '选义 / 选词 / 听音 / 拼写四类题型 · 三档难度',
+      '连击倍率 + 三心 + 3 星评星 + 最佳成绩本地保存 · 键盘 1-4 与字母直答',
+    ],
+    defName: '外语闯关',
+    defTagline: '英日法三语 · 听音拼写',
+    defDescription:
+      '从看词选义到听音拼写，四类题型混合出题，每轮 8 题；连击越高分越多，三颗心内拿下三星。',
+    glyph: '语',
+    toneA: '#fbcfe8',
+    toneB: '#be185d',
+    options: [
+      {
+        key: 'lang',
+        label: '语种',
+        default: 'en',
+        choices: [
+          { value: 'en', label: '英语', note: '18 个高频生活词 · en-US' },
+          { value: 'ja', label: '日语', note: '18 个假名词 · 带罗马字' },
+          { value: 'fr', label: '法语', note: '18 个基础词 · 带音标' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'easy', label: '启蒙', note: '选义为主 · 基础分 100' },
+          { value: 'normal', label: '进阶', note: '混合听音与拼写 · 基础分 125' },
+          { value: 'hard', label: '挑战', note: '拼写更多 · 基础分 150' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ lang: a.lang, difficulty: a.difficulty }),
+  },
+  {
+    id: 'arcade-racer',
+    runtime: 'arcade-racer.js',
+    name: '极速车道',
+    badge: '三车道竞速',
+    kernel: 'kernel-arcade-racer',
+    summary: '三条车道里连续变道躲避车流，擦着车身掠过还能叠连击分。按住氮气冲刺提速，金币与擦车补充氮气；三条主题赛道、两台手感不同的车与两档难度，冲击最远里程与最高分。',
+    features: [
+      '三车道变道 + 按住氮气冲刺 · 拖屏 / 按钮 / 键盘三操控',
+      '三条主题赛道 × 两台座驾（小钢炮 / 肌肉车）× 两档难度',
+      '擦车连击 + 金币拾心 + 车损无敌帧 + 最佳成绩保存 · Canvas 程序化绘制',
+    ],
+    defName: '极速车道',
+    defTagline: '三车道躲避 · 氮气冲刺',
+    defDescription:
+      '在车流里灵活变道、擦车得分、攒满氮气一冲到底；三条主题赛道与两台座驾等你刷新纪录。',
+    glyph: '速',
+    toneA: '#fde68a',
+    toneB: '#b45309',
+    options: [
+      {
+        key: 'track',
+        label: '赛道',
+        default: 'city',
+        choices: [
+          { value: 'city', label: '晨光街道', note: '楼影与路灯 · 均衡车流' },
+          { value: 'coast', label: '海岸公路', note: '海风与棕榈 · 车距更松' },
+          { value: 'night', label: '霓虹夜路', note: '灯带与车灯 · 车流更密' },
+        ],
+      },
+      {
+        key: 'car',
+        label: '座驾',
+        default: 'hatch',
+        choices: [
+          { value: 'hatch', label: '小钢炮', note: '车身紧凑 · 好钻缝' },
+          { value: 'muscle', label: '肌肉车', note: '极速更高 · 车身稍宽' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        label: '难度',
+        default: 'normal',
+        choices: [
+          { value: 'normal', label: '畅行', note: '标准车流 · 氮气更耐用' },
+          { value: 'hard', label: '极速', note: '更快更密 · 得分 ×1.3' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ track: a.track, car: a.car, difficulty: a.difficulty }),
+  },
+  {
+    id: 'arcade-platformer',
+    runtime: 'arcade-platformer.js',
+    name: '云阶跳跃',
+    badge: '横版跳跃',
+    kernel: 'kernel-arcade-platformer',
+    summary: '奔跑、起跳、踩扁巡逻怪，跳过断桥与尖刺，收集金币并抵达终点风车旗。三个世界各三关的手工路线：风铃旅人轻盈跑跳，弹簧机甲能在空中再跳一次。',
+    features: [
+      '三套世界 × 三关手工关卡（晨露草原 / 回声矿洞 / 云端浮岛）',
+      '风铃旅人与弹簧机甲 · 二段跳 + 土狼时间 + 跳跃缓冲',
+      '踩敌 / 金币 / 过关评星 + 进度条与最佳得分保存 · Canvas 程序化绘制',
+    ],
+    defName: '云阶跳跃',
+    defTagline: '三世界平台跳跃 · 踩敌跳刺',
+    defDescription:
+      '跑过浮桥、跳过尖刺、踩扁巡逻怪，在三个世界的九条路线里一路冲向终点风车旗。',
+    glyph: '跳',
+    toneA: '#bbf7d0',
+    toneB: '#15803d',
+    options: [
+      {
+        key: 'world',
+        label: '世界',
+        default: 'meadow',
+        choices: [
+          { value: 'meadow', label: '晨露草原', note: '暖阳草坡 · 入门' },
+          { value: 'cavern', label: '回声矿洞', note: '晶石矿道 · 敌人更快' },
+          { value: 'sky', label: '云端浮岛', note: '高空遗迹 · 节奏最紧' },
+        ],
+      },
+      {
+        key: 'hero',
+        label: '角色',
+        default: 'runner',
+        choices: [
+          { value: 'runner', label: '风铃旅人', note: '跑得快 · 跳得高' },
+          { value: 'robot', label: '弹簧机甲', note: '可二段跳 · 容错更高' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ world: a.world, hero: a.hero }),
+  },
+  {
+    id: 'physics-pin',
+    runtime: 'physics-pin.js',
+    name: '拔针解谜',
+    badge: '拔针物理',
+    kernel: 'kernel-physics-pin',
+    summary: '轻点插销，彩球便沿着斜导板滑进同色槽位：留住导板、拔掉挡路的横杆，让每颗球各归其位。三个关卡包各三关，双槽与三槽两种布局，拔得越省星越多，三颗心用完结束挑战。',
+    features: [
+      '三关包（齿轮工坊 / 暖阳花园 / 星港舱室）× 双槽 / 三槽',
+      '圆刚体 + 静态线段碰撞物理 · 悬停高亮与「导板别拔」防误触提示',
+      '拔针计步评星 + 三心容错 + 最佳得分保存 · Canvas 程序化绘制',
+    ],
+    defName: '拔针解谜',
+    defTagline: '拔插销 · 留住斜导板',
+    defDescription:
+      '轻点插销松开彩球，让每颗球沿导板滑进同色槽位：别动斜导板，拔掉挡路的横杆，三颗心内通关。',
+    glyph: '销',
+    toneA: '#fde68a',
+    toneB: '#b45309',
+    options: [
+      {
+        key: 'pack',
+        label: '关卡包',
+        default: 'workshop',
+        choices: [
+          { value: 'workshop', label: '齿轮工坊', note: '木箱与齿轮 · 从导板开始学起' },
+          { value: 'garden', label: '暖阳花园', note: '花架与藤蔓 · 拆掉挡路的横杆' },
+          { value: 'cosmos', label: '星港舱室', note: '失重与灯环 · 三层机关连解' },
+        ],
+      },
+      {
+        key: 'slots',
+        label: '槽位模式',
+        default: 'two',
+        choices: [
+          { value: 'two', label: '双槽', note: '两颗球 · 节奏轻快' },
+          { value: 'three', label: '三槽', note: '三颗球 · 机关全开' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pack: a.pack, slots: a.slots }),
   },
 ];
 

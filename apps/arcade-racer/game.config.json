@@ -1,0 +1,21 @@
+{
+  "id": "arcade-racer",
+  "name": "极速车道",
+  "tagline": "三车道躲避 · 氮气冲刺",
+  "description": "俯视三车道高速：自动加速，左右连续变道，躲开车流与卡车、擦车加分、吃金币补氮气。三条主题赛道、两辆手感不同的车与两档难度自由组合，三颗心撞完即结算。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "track": "city",
+    "car": "hatch",
+    "difficulty": "normal"
+  }
+}

@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   addBody,
+  addSegment,
   ballisticPoint,
+  clearSegments,
   closestPointOnSegment,
   createProjectile,
+  removeSegment,
   createWorld,
   normalizeBounds,
   predictTrajectory,
@@ -195,5 +198,44 @@ describe('@games/physics', () => {
     const rest = addBody(still, { x: 150, y: 150, r: 8, vx: 120 });
     for (let i = 0; i < 120; i++) stepWorld(still, 1 / 60);
     expect(Math.abs(rest.vx)).toBeLessThan(15);
+  });
+
+  it('lets a ball rest on a static pin segment and emits a segment hit', () => {
+    const world = createWorld({ left: 0, top: 0, right: 360, bottom: 520 }, { gravity: 1400, restitution: 0.1 });
+    const pin = addSegment(world, { x1: 100, y1: 200, x2: 260, y2: 200, r: 3, tag: 'pin' });
+    const ball = addBody(world, { x: 180, y: 150, r: 12, restitution: 0.1 });
+    let hits = 0;
+    for (let i = 0; i < 180; i++) {
+      const res = stepWorld(world, 1 / 60);
+      hits += res.segmentHits.filter((h) => h.segmentId === pin.id).length;
+    }
+    expect(ball.y).toBeLessThanOrEqual(200 - 12 - 3 + 0.6);
+    expect(ball.y).toBeGreaterThan(180);
+    expect(Math.abs(ball.vy)).toBeLessThan(40);
+    expect(hits).toBeGreaterThan(0);
+    expect(world.segments.length).toBe(1);
+  });
+
+  it('removes a pin segment so a resting ball falls through', () => {
+    const world = createWorld({ left: 0, top: 0, right: 360, bottom: 520 }, { gravity: 1400, restitution: 0.1 });
+    const pin = addSegment(world, { x1: 100, y1: 200, x2: 260, y2: 200, r: 3 });
+    const ball = addBody(world, { x: 180, y: 170, r: 12, restitution: 0.1 });
+    for (let i = 0; i < 60; i++) stepWorld(world, 1 / 60);
+    const restingY = ball.y;
+    expect(removeSegment(world, pin.id)).toBe(true);
+    expect(removeSegment(world, pin.id)).toBe(false);
+    for (let i = 0; i < 60; i++) stepWorld(world, 1 / 60);
+    expect(ball.y).toBeGreaterThan(restingY + 30);
+    clearSegments(world);
+    expect(world.segments.length).toBe(0);
+  });
+
+  it('deflects a ball along an angled capsule segment', () => {
+    const world = createWorld({ left: 0, top: 0, right: 360, bottom: 520 }, { gravity: 0, restitution: 0.1 });
+    addSegment(world, { x1: 80, y1: 160, x2: 240, y2: 240, r: 4 });
+    const ball = addBody(world, { x: 160, y: 180, r: 10, vx: 0, vy: 100, restitution: 0.1 });
+    for (let i = 0; i < 40; i++) stepWorld(world, 1 / 60);
+    expect(ball.vx).toBeGreaterThan(20);
+    expect(ball.y).toBeLessThan(280);
   });
 });

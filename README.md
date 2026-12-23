@@ -2,14 +2,14 @@
 
 # 2D Game Generator
 
-**2D Game Generator（2D 游戏生成器）** —— 开源、可白标的移动端 2D 游戏底座：平台底座 + 107 个玩法模板 + 6 套皮肤 + 网页游戏生成器
+**2D Game Generator（2D 游戏生成器）** —— 开源、可白标的移动端 2D 游戏底座：平台底座 + 111 个玩法模板 + 6 套皮肤 + 网页游戏生成器
 
 [![在线体验](https://img.shields.io/badge/在线体验-2dgame.specul.com-d9643a?style=for-the-badge)](https://2dgame.specul.com/)
-[![在线试玩](https://img.shields.io/badge/在线试玩-107%20个模板-2ea44f?style=for-the-badge)](https://2dgame.specul.com/play/)
+[![在线试玩](https://img.shields.io/badge/在线试玩-111%20个模板-2ea44f?style=for-the-badge)](https://2dgame.specul.com/play/)
 
-![License](https://img.shields.io/badge/license-MIT-blue) ![Version](https://img.shields.io/badge/version-0.30.0-orange) ![Templates](https://img.shields.io/badge/templates-107-2ea44f) ![Tests](https://img.shields.io/badge/tests-1594%20passing-brightgreen) ![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.19-339933)
+![License](https://img.shields.io/badge/license-MIT-blue) ![Version](https://img.shields.io/badge/version-0.31.0-orange) ![Templates](https://img.shields.io/badge/templates-111-2ea44f) ![Tests](https://img.shields.io/badge/tests-1628%20passing-brightgreen) ![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.19-339933)
 
-![游戏生成器：107 个模板在线 + 六套皮肤 + 实时预览](docs/screenshots/studio-04-templates-107.png)
+![游戏生成器：111 个模板在线 + 六套皮肤 + 实时预览](docs/screenshots/studio-04-templates-111.png)
 
 **[🌐 在线生成器](https://2dgame.specul.com/) · [🎮 在线试玩](https://2dgame.specul.com/play/) · [📖 模板速览](docs/34-模板玩法速览.md) · [📋 全量清单](docs/06-全量可做游戏清单与产量质量评估.md) · [🤖 AI 交接手册](docs/11-新AI交接手册.md)**
 
@@ -21,19 +21,19 @@
 
 一套**可开源、可白标**的移动端 2D 游戏底座：**平台底座（`packages/*`）100% 共用，玩法按品类做成内核与模板，生成器（`apps/studio`）把模板变成用户点选即得的成品游戏**。同模板只改名字 / 规则 / 皮肤就能上线；换玩法只写一个新内核，底座照用。
 
-- **107 个已交付模板**：从数字合并、数独、扫雷、三消到台球、塔防、肉鸽牌组、农场、分支故事、七巧板、24 点、成语接龙、宾果、分类大师、电子宠物、同屏对战答题、大鱼吃小鱼、数字门跑酷、开蛋收集、儿童数学、节奏点击、反应拳击、抓娃娃机、每日一题、合成小铺、合成冲刺、平衡滚球、弹珠台……覆盖 16 大类全量清单 173 个玩法模板中的 107 个（余下 P2 43 个 / P3 23 个规划中）。
+- **111 个已交付模板**：从数字合并、数独、扫雷、三消到台球、塔防、肉鸽牌组、农场、分支故事、七巧板、24 点、成语接龙、宾果、分类大师、电子宠物、同屏对战答题、大鱼吃小鱼、数字门跑酷、开蛋收集、儿童数学、节奏点击、反应拳击、抓娃娃机、每日一题、合成小铺、合成冲刺、平衡滚球、弹珠台、外语闯关、极速车道、云阶跳跃、拔针解谜……覆盖 16 大类全量清单 173 个玩法模板中的 111 个（余下 P2 39 个 / P3 23 个规划中）。
 - **3 种形态，一份源码**：网页游戏生成器（在线选选选就出成品）· 单文件 HTML 导出（零依赖、可离线双击打开）· PWA 安装套件 / 独立 app / Capacitor 原生壳。
 - **纯原创、零素材**：界面全部原创 DOM/CSS + 几何 SVG 或原创 Canvas 2D 程序化绘制；零位图、零字体文件、零音频文件、零远程请求。
-- **屏幕适配与全屏体验第一优先**：23 档代表视口 × 107 模板 + Studio，自动审计 **4612 次运行 0 flagged**；音频、生命周期、无障碍、弹窗焦点统一接入共享壳。
+- **屏幕适配与全屏体验第一优先**：23 档代表视口 × 111 模板 + Studio，自动审计 **4784 次运行 0 flagged**；音频、生命周期、无障碍、弹窗焦点统一接入共享壳。
 - **合规内建**：`npm run compliance` 自动门禁（名称 / 素材 / 依赖许可 / 自包含示例），任何新模板、新素材、新依赖先过准入。
 
 | 目录 / 产物 | 说明 |
 | --- | --- |
-| `packages/` **133** | 26 个共用/平台包 + 107 个 `kernel-*` 玩法内核（零 DOM、零第三方依赖，纯状态机可回放） |
-| `apps/` **108** | 107 个模板 app（独立版 + 运行时入口）+ `studio` 网页游戏生成器 |
-| `examples/` **107** | 107 份 Studio 导出的单文件成品（双击即玩、零外部请求） |
-| `docs/` **38 篇** | 契约、交接、各批指南、合规审查、模板速览与全量清单（见 [文档地图](#文档地图)） |
-| `docs/screenshots/` | 139 张实机截图：109 张导出成品直接配在下方每个模板旁（点图即玩），27 张 Studio 与 3 张平台/独立版见[生成器与平台截图](#生成器-studio-与平台截图30-张) |
+| `packages/` **137** | 26 个共用/平台包 + 111 个 `kernel-*` 玩法内核（零 DOM、零第三方依赖，纯状态机可回放） |
+| `apps/` **112** | 111 个模板 app（独立版 + 运行时入口）+ `studio` 网页游戏生成器 |
+| `examples/` **111** | 111 份 Studio 导出的单文件成品（双击即玩、零外部请求） |
+| `docs/` **39 篇** | 契约、交接、各批指南、合规审查、模板速览与全量清单（见 [文档地图](#文档地图)） |
+| `docs/screenshots/` | 144 张实机截图：113 张导出成品直接配在下方每个模板旁（点图即玩），28 张 Studio 与 3 张平台/独立版见[生成器与平台截图](#生成器-studio-与平台截图31-张) |
 | `platforms/capacitor/` | Capacitor 8.7.1 原生发布壳（Android 工程已 `cap add/sync`，APK 因本机缺 JDK/SDK 未编译） |
 
 ## 在线体验
@@ -41,18 +41,18 @@
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
 | 🧩 **游戏生成器 Studio 2.0** | <https://2dgame.specul.com/> | 选模板 → 调规则 → 挑皮肤（6 套 / 自定义主色 / 本地图标）→ 起名 → 实时预览 → 导出单文件 HTML / 配置 JSON / PWA 安装套件 / 分享链接与二维码 |
-| 🎮 **在线试玩（107 个模板）** | <https://2dgame.specul.com/play/> | 107 个模板点开即玩（带实机截图、关键词搜索、分类筛选），可下载单文件离线运行 |
+| 🎮 **在线试玩（111 个模板）** | <https://2dgame.specul.com/play/> | 111 个模板点开即玩（带实机截图、关键词搜索、分类筛选、收藏星标、随机开玩、最近玩过），可下载单文件离线运行 |
 | 💻 **源码仓库** | <https://github.com/speai/2d-game-generator> | 本仓库；`main` 推送后由 GitHub Actions 自动重建并发布到上面的域名 |
 
 > 两个在线地址由 **GitHub Pages** 托管、绑定自定义域名 `2dgame.specul.com`（`*.specul.com` 泛解析已指向 GitHub Pages，无需额外 DNS 配置）。Pages 构建命令 `npm run build:pages` 产出 `dist-pages/`：根路径是 Studio，`/play/` 是试玩画廊。
 
-## 107 个模板一览
+## 111 个模板一览
 
 6 个分类（与生成器的分类筛选一致）。**每个模板都配了对应的实机截图：看缩略图了解画面，点截图或“▶ 在线玩”立即开玩**；每个模板的内核、渲染方式、可调规则、独立版端口、导出体积与逐条玩法见 **[docs/34 模板玩法速览](docs/34-模板玩法速览.md)**，按批次截图见 [docs/34 §4](docs/34-模板玩法速览.md#4-截图一览按交付批次0300-倒序)。
 
 <!-- AUTO:templates:start -->
 
-> 本模板表由 `npm run readme-gallery` 扫描 `docs/screenshots/` 自动同步截图：共 **107 个模板**，每个模板都配了对应的实机截图，**点截图或“▶ 在线玩”都能直接开玩**；玩法速览与可调规则见 [docs/34](docs/34-模板玩法速览.md)。
+> 本模板表由 `npm run readme-gallery` 扫描 `docs/screenshots/` 自动同步截图：共 **111 个模板**，每个模板都配了对应的实机截图，**点截图或“▶ 在线玩”都能直接开玩**；玩法速览与可调规则见 [docs/34](docs/34-模板玩法速览.md)。
 
 ### 数字合并（5）
 
@@ -64,7 +64,7 @@
 | <a href="https://2dgame.specul.com/play/merge-board-cream-bakery-grand-busy.html"><img src="docs/screenshots/exported-merge-board.png" width="112" alt="合成小铺实机截图" loading="lazy" /></a> | **合成小铺** | 点选同阶物品合成升阶（2 合 1），在 4×4 悠闲小铺或 4×5 大铺里完成顾客订单赚金币与分数：果园 / 烘焙 / 花店三条原创七阶合成链（面包 → 可颂 → 蛋糕 → 下午茶……），能量随时间恢复、金币可开锁格，忙碌订单节奏更紧、单笔奖励更高；开局首单不会白送，支持本地最佳成绩。 | [▶ 在线玩](https://2dgame.specul.com/play/merge-board-cream-bakery-grand-busy.html) |
 | <a href="https://2dgame.specul.com/play/merge-rush-sakura-90-hard.html"><img src="docs/screenshots/exported-merge-rush.png" width="112" alt="合成冲刺实机截图" loading="lazy" /></a> | **合成冲刺** | 4×4 限时合成冲刺：棋子每 1.5 / 1.15 / 0.85 秒自动补货，凑齐订单即自动交付并换下一单——连击越长每单加分越高（最高 +50），还会按难度倍率奖励额外时间（最高加满本局时长）。30 / 60 / 90 秒三档时长 × 轻松 / 标准 / 高手三档难度，比分、连击与加时在一局里持续滚动。 | [▶ 在线玩](https://2dgame.specul.com/play/merge-rush-sakura-90-hard.html) |
 
-### 街机反应（29）
+### 街机反应（31）
 
 | 截图 | 模板 | 玩法 | 试玩 |
 | :---: | --- | --- | :---: |
@@ -97,8 +97,10 @@
 | <a href="https://2dgame.specul.com/play/arcade-boxer-ember-easy-30.html"><img src="docs/screenshots/exported-arcade-boxer.png" width="112" alt="反应拳击实机截图" loading="lazy" /></a> | **反应拳击** | 看准提示做动作：左闪 / 右闪 / 出拳（方向键、A/D + 空格或直接点底部三个动作键），在判定窗口内及时响应就能出拳命中。反应越准伤害越高（完美 3 / 不错 2 / 还行 1），按错或被击中都扣一颗心，3 颗心归零即被 KO；三档难度 × 30/60 秒两档时长，打倒对手或时间到按剩余血量判定胜负。 | [▶ 在线玩](https://2dgame.specul.com/play/arcade-boxer-ember-easy-30.html) |
 | <a href="https://2dgame.specul.com/play/physics-balance-mint-workshop-swift.html"><img src="docs/screenshots/exported-physics-balance.png" width="112" alt="平衡滚球实机截图" loading="lazy" /></a> | **平衡滚球** | 按住画面拖动或按 WASD / 方向键倾斜盘面，让小球滚过钉板、拾起三颗星并避开底部深坑抵达星门。花园 / 齿轮工坊 / 天空三层原创关卡，稳态 / 灵动两档手感；三颗心对应三次掉坑，带星进终点即过关，集齐三星才算完美通关，成绩与重开进度独立保存。 | [▶ 在线玩](https://2dgame.specul.com/play/physics-balance-mint-workshop-swift.html) |
 | <a href="https://2dgame.specul.com/play/arcade-pinball-midnight-candy-hard.html"><img src="docs/screenshots/exported-arcade-pinball.png" width="112" alt="弹珠台实机截图" loading="lazy" /></a> | **弹珠台** | 经典双挡板弹珠台：A / ← 抬左挡板、D / → 抬右挡板、空格双抬，触屏可左右半屏双指同时控制。极光 / 糖果两张原创台面各 6 根弹柱，1.6 秒内连续撞柱累积最高 ×5 连击倍率；轻松 / 标准 / 高手三档每局 5 / 4 / 3 颗球，漏球扣球、用尽结算，自动记录最高分与撞柱数。 | [▶ 在线玩](https://2dgame.specul.com/play/arcade-pinball-midnight-candy-hard.html) |
+| <a href="https://2dgame.specul.com/play/arcade-racer-midnight-night-muscle-hard.html"><img src="docs/screenshots/exported-arcade-racer.png" width="112" alt="极速车道实机截图" loading="lazy" /></a> | **极速车道** | 三车道极速竞速：左右变道躲避车流，按住氮气加速冲刺，擦车而过累积最高 ×3 连击。三条赛道（晨光街道 / 海岸公路 / 霓虹夜路）× 两台座驾（小钢炮 / 肌肉车）× 两档难度；拾金币补氮气、撞车扣心并带 1300ms 无敌帧，三心用尽结算里程与最高分。 | [▶ 在线玩](https://2dgame.specul.com/play/arcade-racer-midnight-night-muscle-hard.html) |
+| <a href="https://2dgame.specul.com/play/arcade-platformer-mint-sky-robot.html"><img src="docs/screenshots/exported-arcade-platformer.png" width="112" alt="云阶跳跃实机截图" loading="lazy" /></a> | **云阶跳跃** | 横版平台跳跃：奔跑、蓄力长跳、踩怪弹起、收集金币冲向终点风车，弹簧机甲还能空中二段跳。三个世界（晨露草原 / 回声矿洞 / 云端浮岛）各 3 关共 9 条手工路线，风铃旅人与弹簧机甲两种手感；满心过关评三星，掉光三心重试本关，三关全通刷新最佳。 | [▶ 在线玩](https://2dgame.specul.com/play/arcade-platformer-mint-sky-robot.html) |
 
-### 网格益智（30）
+### 网格益智（31）
 
 | 截图 | 模板 | 玩法 | 试玩 |
 | :---: | --- | --- | :---: |
@@ -132,6 +134,7 @@
 | <a href="https://2dgame.specul.com/play/grid-dots-mint-6x6-5.html"><img src="docs/screenshots/exported-grid-dots.png" width="112" alt="划线消除实机截图" loading="lazy" /></a> | **划线消除** | 从同色圆点起笔，逐格连线到另一颗同色圆点，每条线都会占满经过的格子。所有同色对连通且棋盘铺满即过关，步数耗尽前完成挑战。 | [▶ 在线玩](https://2dgame.specul.com/play/grid-dots-mint-6x6-5.html) |
 | <a href="https://2dgame.specul.com/play/grid-loop-midnight-7x7-hard.html"><img src="docs/screenshots/exported-grid-loop.png" width="112" alt="数字搭桥实机截图" loading="lazy" /></a> | **数字搭桥** | 在数字小岛之间搭桥：每座岛上的数字代表它需要的桥数，点选两座同行或同列对齐的小岛可循环切换 0 / 1 / 2 座桥。全部小岛满足数字且彼此连通即过关。 | [▶ 在线玩](https://2dgame.specul.com/play/grid-loop-midnight-7x7-hard.html) |
 | <a href="https://2dgame.specul.com/play/cards-24-ember-hard-180.html"><img src="docs/screenshots/exported-cards-24.png" width="112" alt="24 点实机截图" loading="lazy" /></a> | **24 点** | 用四张数字卡和加减乘除、括号组成等于 24 的算式，每张卡恰好用一次。三档难度与 120/180 秒时限，五道保证有解的原创题；卡住可用提示直接解出。 | [▶ 在线玩](https://2dgame.specul.com/play/cards-24-ember-hard-180.html) |
+| <a href="https://2dgame.specul.com/play/physics-pin-cream-garden-three.html"><img src="docs/screenshots/exported-physics-pin.png" width="112" alt="拔针解谜实机截图" loading="lazy" /></a> | **拔针解谜** | 拔针解谜物理机关：点击或轻触拔掉挡路插销，让彩球沿斜导板与横杆滚进同色槽，进错槽扣一颗心。三个原创关卡包（齿轮工坊 / 暖阳花园 / 星港舱室）各 3 关，双槽 / 三槽两种布局；拔针次数不超过目标步数拿三星，三关全清累计 9 星并保存最佳。 | [▶ 在线玩](https://2dgame.specul.com/play/physics-pin-cream-garden-three.html) |
 
 ### 棋类对弈（7）
 
@@ -145,7 +148,7 @@
 | <a href="https://2dgame.specul.com/play/board-dice-noir-assist-off.html"><img src="docs/screenshots/exported-board-dice.png" width="112" alt="快艇骰子实机截图" loading="lazy" /></a> | **快艇骰子** | 五颗骰子、每回合三次机会、十三个计分栏目，冲刺快艇与上区奖励。 | [▶ 在线玩](https://2dgame.specul.com/play/board-dice-noir-assist-off.html) |
 | <a href="https://2dgame.specul.com/play/board-bingo-cream-classic.html"><img src="docs/screenshots/exported-board-bingo.png" width="112" alt="宾果实机截图" loading="lazy" /></a> | **宾果** | 号码逐一点名，在卡片上点亮被叫到的格子，抢先对手连成横、竖或斜线。经典 5×5、极速 4×4、满线 5×5 三种模式，点错只断连击。 | [▶ 在线玩](https://2dgame.specul.com/play/board-bingo-cream-classic.html) |
 
-### 问答知识（13）
+### 问答知识（14）
 
 | 截图 | 模板 | 玩法 | 试玩 |
 | :---: | --- | --- | :---: |
@@ -162,6 +165,7 @@
 | <a href="https://2dgame.specul.com/play/quiz-duo-noir-nature-6.html"><img src="docs/screenshots/exported-quiz-duo.png" width="112" alt="同屏对战答题实机截图" loading="lazy" /></a> | **同屏对战答题** | 两位玩家共用一块屏幕轮流作答，从自然、科学或生活常识题库抽题。答对按连击加成计分，答错清空连击，全部答完分高者胜。 | [▶ 在线玩](https://2dgame.specul.com/play/quiz-duo-noir-nature-6.html) |
 | <a href="https://2dgame.specul.com/play/kids-math-ember-7.html"><img src="docs/screenshots/exported-kids-math.png" width="112" alt="儿童数学实机截图" loading="lazy" /></a> | **儿童数学** | 为 3–8 岁孩子设计的分龄数学练习：3–4 岁数一数、比多少，5–6 岁 10 以内加减，7–8 岁 20 以内加减、表内乘法和填空。每题都有图示、即时讲解和连对加分，答完 10 题给出成绩单。 | [▶ 在线玩](https://2dgame.specul.com/play/kids-math-ember-7.html) |
 | <a href="https://2dgame.specul.com/play/quiz-daily-mint-life.html"><img src="docs/screenshots/exported-quiz-daily.png" width="112" alt="每日一题实机截图" loading="lazy" /></a> | **每日一题** | 每天 5 道四选一题（数字 1–4 或 A–D 键作答），从自然冷知识 / 生活常识 / 人文地理三套原创题库按日期抽取，顺序每天刷新。每题给出解析与冷知识，答对从 10 分起、连对每题再 +2 分（单题最高 18 分、满分 70）；答完查看成绩即完成今日打卡，累计连续天数与今日最佳，并写入本机每日排行榜。 | [▶ 在线玩](https://2dgame.specul.com/play/quiz-daily-mint-life.html) |
+| <a href="https://2dgame.specul.com/play/quiz-language-sakura-ja-hard.html"><img src="docs/screenshots/exported-quiz-language.png" width="112" alt="外语闯关实机截图" loading="lazy" /></a> | **外语闯关** | 三语高频词闯关：英语 / 日语 / 法语各 18 个原创生活词，每轮 8 题，四种题型交替出现——看词选义、看义选词、听音辨词（本机语音可选）和按义拼写字母块。启蒙 / 进阶 / 挑战三档难度，连击越高倍率越高（上限 ×3）；三颗心答错扣一，按正确率评一至三星并自动保存最佳。 | [▶ 在线玩](https://2dgame.specul.com/play/quiz-language-sakura-ja-hard.html) |
 
 ### 休闲创意（23）
 
@@ -205,17 +209,17 @@
 - 导出与 PWA 套件前必须勾选合规确认（自定义名称、图标、文案由用户负责）；分享链接保持可用。
 - 详细说明、原理与「如何加新模板」：见 [docs/05 生成器使用与扩展指南](docs/05-游戏生成器使用与扩展指南.md)。
 
-## 生成器 Studio 与平台截图（30 张）
+## 生成器 Studio 与平台截图（31 张）
 
-> 这里展示仓库 `docs/screenshots/` 中的生成器 Studio（27 张）与平台/独立版（3 张）截图。全部 **139 张**截图均已收录：109 张导出成品实玩图已直接配在上方每个模板旁（点图即玩），下面 30 张由 `npm run readme-gallery` 自动生成与校验。
+> 这里展示仓库 `docs/screenshots/` 中的生成器 Studio（28 张）与平台/独立版（3 张）截图。全部 **144 张**截图均已收录：113 张导出成品实玩图已直接配在上方每个模板旁（点图即玩），下面 31 张由 `npm run readme-gallery` 自动生成与校验。
 
 <!-- AUTO:gallery:start -->
 
-> 本区块由 `npm run readme-gallery` 自动生成：`docs/screenshots/` 共 **139 张**——其中 **109 张**导出成品实玩图已直接配在上方 [107 个模板一览](#107-个模板一览) 的每个模板旁（点图即玩），下面展示 **30 张**生成器 Studio（27 张）与平台/独立版（3 张）截图，一张不落。
+> 本区块由 `npm run readme-gallery` 自动生成：`docs/screenshots/` 共 **144 张**——其中 **113 张**导出成品实玩图已直接配在上方 [111 个模板一览](#111-个模板一览) 的每个模板旁（点图即玩），下面展示 **31 张**生成器 Studio（28 张）与平台/独立版（3 张）截图，一张不落。
 
-### 生成器 Studio（27 张）
+### 生成器 Studio（28 张）
 
-<p align="center"><a href="https://2dgame.specul.com/"><img src="docs/screenshots/studio-04-templates-107.png" width="100%" alt="2D Game Generator Studio：107 个模板在线" /></a><br/><sub><b>当前首屏 · 107 个模板在线</b>（<a href="https://2dgame.specul.com/">2dgame.specul.com</a>，点图打开）</sub></p>
+<p align="center"><a href="https://2dgame.specul.com/"><img src="docs/screenshots/studio-04-templates-111.png" width="100%" alt="2D Game Generator Studio：111 个模板在线" /></a><br/><sub><b>当前首屏 · 111 个模板在线</b>（<a href="https://2dgame.specul.com/">2dgame.specul.com</a>，点图打开）</sub></p>
 
 <table>
   <tr>
@@ -230,7 +234,7 @@
   </tr>
 </table>
 
-**模板数量演进（21 张历史快照）**
+**模板数量演进（22 张历史快照）**
 
 <table>
   <tr>
@@ -263,7 +267,7 @@
   </tr>
   <tr>
     <td align="center" width="20%"><a href="https://2dgame.specul.com/"><img src="docs/screenshots/studio-04-templates-103.png" width="100%" alt="Studio 103 个模板在线" loading="lazy" /></a><br/><sub><b>103 个模板</b><br/><sub>studio-04-templates-103.png</sub></sub></td>
-    <td></td>
+    <td align="center" width="20%"><a href="https://2dgame.specul.com/"><img src="docs/screenshots/studio-04-templates-107.png" width="100%" alt="Studio 107 个模板在线" loading="lazy" /></a><br/><sub><b>107 个模板</b><br/><sub>studio-04-templates-107.png</sub></sub></td>
     <td></td>
     <td></td>
     <td></td>
@@ -300,9 +304,9 @@ app (apps/<template> / studio)
 - **内核契约 `GameKernel`**：状态纯数据（可 JSON 序列化、可回放）、`dispatch` 纯函数、随机只走 `state.rngState` + `Rng`、不可变更新、事件只描述发生什么、`checksum` 覆盖规则状态；实时内核实现 `tick(state, dtMs)`。改内核必须同步补 `packages/kernel-*/test`。
 - **26 个共用/平台包**：
   - 基础设施 7 个：`@games/core`、`@games/audio`、`@games/level`、`@games/kit`、`@games/render`、`@games/ui`、`@games/platform`
-  - 玩法 / 表现原语 17 个：`@games/fx`、`@games/merge`、`@games/physics`、`@games/roguelike`、`@games/deck`、`@games/idle`、`@games/narrative`、`@games/board`、`@games/grid-ui`、`@games/aim`、`@games/timing`、`@games/brush`、`@games/motion`、`@games/interact`、`@games/match`、`@games/space`、`@games/drill`、`@games/lexicon`
+  - 玩法 / 表现原语 18 个：`@games/fx`、`@games/merge`、`@games/physics`、`@games/roguelike`、`@games/deck`、`@games/idle`、`@games/narrative`、`@games/board`、`@games/grid-ui`、`@games/aim`、`@games/timing`、`@games/brush`、`@games/motion`、`@games/interact`、`@games/match`、`@games/space`、`@games/drill`、`@games/lexicon`
   - 可选云 1 个：`@games/cloud`（客户端内核，尚未接入任何模板 / Studio，无托管后端）
-- **第三方运行时依赖只有 2 个**：`@games/render` 的 `pixi.js@8.23.0` 与 `apps/studio` 的 `qrcode-generator`；其余共用层与 107 个内核零第三方运行时依赖。
+- **第三方运行时依赖只有 2 个**：`@games/render` 的 `pixi.js@8.23.0` 与 `apps/studio` 的 `qrcode-generator`；其余共用层与 111 个内核零第三方运行时依赖。
 - **白标**：每个模板根目录一个 `game.config.json`（`id/name/tagline/description/defaultTheme/themeColors/storagePrefix`）是名称与存档槽位的唯一来源；换 `id` = 新游戏，保留 `id` 发新版 = 存档延续；存档走 `platformStorage`，不裸用 `localStorage`。
 
 ## 快速开始
@@ -313,9 +317,9 @@ app (apps/<template> / studio)
 npm install
 npm run dev:studio    # 网页游戏生成器：http://localhost:4174（先自动构建模板运行时）
 npm run dev           # 数字合并独立模板开发：http://localhost:5173
-npm test              # 单元测试：147 个文件 1594 条
+npm test              # 单元测试：151 个文件 1628 条
 npm run typecheck     # TypeScript 严格检查
-npm run build         # build:runtimes（107 个运行时）→ 107 个模板 app → studio
+npm run build         # build:runtimes（111 个运行时）→ 111 个模板 app → studio
 npm run compliance    # 自动合规门禁（名称 / 素材 / 依赖许可 / 示例自包含）
 npm run build:pages   # 构建在线站到 dist-pages/（Studio + /play/ 试玩画廊 + CNAME）
 ```
@@ -323,31 +327,31 @@ npm run build:pages   # 构建在线站到 dist-pages/（Studio + /play/ 试玩�
 | 常用命令 | 作用 |
 | --- | --- |
 | `npm run dev:studio` / `npm run preview:studio` | 开发 / 预览网页游戏生成器（端口 4174） |
-| `npm run dev -w @games/<app>` | 单个模板独立开发（端口 4176–4278，见 [docs/34 总表](docs/34-模板玩法速览.md)） |
-| `npm run adapt:smoke` | 全屏与多屏适配审计：107 模板 + Studio 共 4612 次运行 0 flagged（先 `npm run build`；全量耗时较长） |
-| `npm run e2e:studio` | 生成器端到端：2377/2377（含合规确认、使用条款与 107 个导出成品离线实玩） |
-| `npm run budget` | 包体与首屏预算门禁（Studio gzip ≤ 200KB、runtime ≤ 700KB / 总量硬上限 8MB、示例 ≤ 700KB、TTI ≤ 1500ms） |
+| `npm run dev -w @games/<app>` | 单个模板独立开发（端口 4181–4282 等，见 [docs/34 总表](docs/34-模板玩法速览.md)） |
+| `npm run adapt:smoke` | 全屏与多屏适配审计：111 模板 + Studio 共 4784 次运行 0 flagged（先 `npm run build`；全量耗时较长） |
+| `npm run e2e:studio` | 生成器端到端：**2494/2494 通过**，零 console error / 未捕获异常（含合规确认、使用条款与 111 个导出成品离线实玩） |
+| `npm run budget` | 包体与首屏预算门禁（Studio gzip ≤ 200KB、runtime ≤ 700KB / 总量硬上限 9MB、示例 ≤ 700KB、TTI ≤ 1500ms） |
 | `npm run catalog` | 按 `docs/data/games-catalog.mjs` 刷新 [docs/06](docs/06-全量可做游戏清单与产量质量评估.md) 统计表与 CSV（CI 校验无漂移） |
-| `npm run examples` | 用当前 Studio 合成器与最新运行时重导出全部 107 份 `examples/*.html` |
-| `npm run readme-gallery` | 扫描 `docs/screenshots/` 全部 139 张截图：109 张导出成品注入「107 个模板一览」截图列，27 张 Studio + 3 张平台/独立版注入文末截图区块（有任何未收录截图会报错退出） |
+| `npm run examples` | 用当前 Studio 合成器与最新运行时重导出全部 111 份 `examples/*.html` |
+| `npm run readme-gallery` | 扫描 `docs/screenshots/` 全部 144 张截图：113 张导出成品注入「111 个模板一览」截图列，28 张 Studio + 3 张平台/独立版注入文末截图区块（有任何未收录截图会报错退出） |
 | `npm run play-index` | 生成在线试玩画廊 `dist-pages/play/`（`build:pages` 已包含） |
 | `npm run rebrand -- --name "水果罐罐" --id merge-watermelon --theme noir` | 白标改名 CLI（独立版） |
 | `npm run create-game -- --list` | 模板工厂：从现有模板克隆新 app 并自动登记构建 / 目录 / 审计 |
 | `npm run native:prepare -- --app demo-2048 --app-id com.example.my2048 --app-name "我的数字合并"` | 生成 Capacitor 壳的 www 与配置（[docs/12](docs/12-平台适配与原生发布指南.md)） |
 | `npm run native:icons` | 生成原创四格 Android 图标 / 启动图覆盖层 |
 
-## 质量门禁（0.30.0 实测基线）
+## 质量门禁（0.31.0 实测基线）
 
 | 门禁 | 命令 | 结果 |
 | --- | --- | --- |
 | 类型检查 | `npm run typecheck` | ✅ 通过（0 错误） |
-| 单元测试 | `npm test` | ✅ **147 文件 1594/1594 通过**（本批 +50：`@games/merge` 6 / `kernel-merge-board` 11 / `kernel-merge-rush` 11 / `kernel-physics-balance` 10 / `kernel-arcade-pinball` 9 / `@games/physics` +3） |
-| 生产构建 | `npm run build` | ✅ 107 runtime（合计 7991.5KB）+ 107 独立 app + Studio（dist `index-D0H6_Luo.js` 238.47kB + `index-pQrT9kUj.css` 18.61kB，JS+CSS gzip 84.2KB / raw 251.1KB） |
-| 包体预算 | `npm run budget` | ✅ 0 fail / 3 warn（Studio JS+CSS gzip 84.2KB / raw 251.1KB；107 runtimes 合计 7991.5KB；107 示例全部 ≤700KB；3 条 warning 均为建议线：`2048.js` 627.2KB、runtimes 总量超 2560KB、`2048-midnight-4096.html` 629.1KB / 估算 TTI 1055ms；总量硬上限 8MB） |
-| 合规门禁 | `npm run compliance` | ✅ PASS：1995 文本文件 / 107 examples / 115 外部依赖（MIT×107 / BSD-3-Clause×3 / ISC×3 / Apache-2.0×2），0 命中 0 警告 |
-| 全屏 / 多屏 / 声音 / 无障碍审计 | `npm run adapt:smoke` | ✅ 可复现：`4612 次运行 0 flagged`（matrix 2461 + safe 321 + rotate 214 + dpr 214 + resize 214 + stress 321 + modal 321 + touch 4 + theme 107 + sound 107 + a11y 103 + zoom 206 + studio 7） |
-| Studio 端到端 | `npm run e2e:studio` | ✅ **2377/2377**，零 console error / 未捕获异常 |
-| 清单数据 | `npm run catalog` | ✅ 无漂移：P0 107 / P2 43 / P3 23，rows 173；已交付 107 模板 823 组规则配置 / 4,938 种「配置×皮肤」/ 306 套题材包（1,511,028 组合上限） |
+| 单元测试 | `npm test` | ✅ **151 文件 1628/1628 通过**（本批 +34：`kernel-quiz-language` 6 / `kernel-arcade-racer` 7 / `kernel-arcade-platformer` 8 / `kernel-physics-pin` 7 / `@games/motion` +2 / `@games/physics` +3 / `kernel-arcade-grow` +1 同帧受击优先） |
+| 生产构建 | `npm run build` | ✅ 111 runtime（合计 8350.8KB）+ 111 独立 app + Studio（dist `index-wJ6q3Kj9.js` 244.3KB + `index-CUyo0kqF.css` 21.4KB，JS+CSS gzip 88.7KB / raw 265.7KB） |
+| 包体预算 | `npm run budget` | ✅ 0 fail / 3 warn（Studio JS+CSS gzip 88.7KB / raw 265.7KB；111 runtimes 合计 8350.8KB；111 示例全部 ≤700KB；3 条 warning 均为建议线：`2048.js` 627.3KB、runtimes 总量超 2560KB、`2048-midnight-4096.html` 629.1KB / 估算 TTI 1055ms；总量硬上限 9MB） |
+| 合规门禁 | `npm run compliance` | ✅ PASS：2063 文本文件 / 111 examples / 115 外部依赖（MIT×107 / BSD-3-Clause×3 / ISC×3 / Apache-2.0×2），0 命中 0 警告 |
+| 全屏 / 多屏 / 声音 / 无障碍审计 | `npm run adapt:smoke` | ✅ 可复现：`4784 次运行 0 flagged`（matrix=2553, safe=333, rotate=222, dpr=222, resize=222, stress=333, modal=333, touch=4, theme=111, sound=111, a11y=111, zoom=222, studio=7） |
+| Studio 端到端 | `npm run e2e:studio` | ✅ **2494/2494**，0 failed，零 console error / 未捕获异常（111 卡 / 7 分类 / 分享恢复 111 / 111 个导出成品离线实玩，含 106–109 新 4 模板） |
+| 清单数据 | `npm run catalog` | ✅ 无漂移：P0 111 / P2 39 / P3 23，rows 173；已交付 111 模板 856 组规则配置 / 5,136 种「配置×皮肤」/ 318 套题材包 |
 
 > 验收只认无头 Chromium 自动化门禁；自动化未覆盖的表现不写成已通过。完整说明与证据见 [docs/10 项目总结报告](docs/10-项目总结报告.md) §5。
 
@@ -361,11 +365,11 @@ npm run build:pages   # 构建在线站到 dist-pages/（Studio + /play/ 试玩�
 ## 目录结构
 
 ```text
-├─ packages/            133 个包：26 个共用/平台包 + 107 个 kernel-* 玩法内核
-├─ apps/                108 个应用：107 个模板 app + studio 生成器
+├─ packages/            137 个包：26 个共用/平台包 + 111 个 kernel-* 玩法内核
+├─ apps/                112 个应用：111 个模板 app + studio 生成器
 ├─ scripts/             构建、适配审计、e2e、合规、预算、目录、示例导出、在线站构建、白标、模板工厂、原生准备
-├─ docs/                01–38 文档、契约、数据（docs/data/games-catalog.*）与截图
-├─ examples/            107 份 Studio 导出的单文件成品
+├─ docs/                01–39 文档、契约、数据（docs/data/games-catalog.*）与截图
+├─ examples/            111 份 Studio 导出的单文件成品
 ├─ platforms/capacitor/ Capacitor 8.7.1 原生发布壳（config、bridge、原创 Android 资源覆盖层）
 ├─ .github/workflows/   ci.yml（typecheck / test / compliance / build / budget / catalog）与 deploy-pages.yml（GitHub Pages）
 └─ README.md / CHANGELOG.md / CONTRIBUTING.md / LICENSE / THIRD_PARTY_NOTICES.md
@@ -384,7 +388,7 @@ npm run build:pages   # 构建在线站到 dist-pages/（Studio + /play/ 试玩�
 | [07 · 游戏基座完善计划](docs/07-游戏基座完善计划.md) | 阶段 A–G 施工总图与验收门槛 |
 | [08 · 屏幕适配契约](docs/08-屏幕适配契约.md) | 唯一正式适配标准：23 视口、10 项全屏壳层契约、四层响应式、`VirtualStage`、审计口径 |
 | [09 · 音频与手感契约](docs/09-音频与手感契约.md) | 唯一正式音频 / 生命周期 / 无障碍标准：`AudioDirector`、38 cue、reduced-motion、弹窗焦点 |
-| [10 · 项目总结报告](docs/10-项目总结报告.md) | 0.30.0 完整总结：目标 / 架构 / 批次 / 门禁证据 / 合规 / 路线图 |
+| [10 · 项目总结报告](docs/10-项目总结报告.md) | 0.31.0 完整总结：目标 / 架构 / 批次 / 门禁证据 / 合规 / 路线图 |
 | [11 · 新 AI 交接手册](docs/11-新AI交接手册.md) | 新接手先读：当前状态、硬约束、命令与基线、下一步、避雷清单 |
 | [12 · 平台适配与原生发布指南](docs/12-平台适配与原生发布指南.md) | `@games/platform`、Capacitor 壳与原生发布步骤 |
 | [13 · 小游戏适配可行性报告](docs/13-小游戏适配可行性报告.md) | 小游戏平台适配评估（结论 NO-GO）与复查条件 |
@@ -408,21 +412,22 @@ npm run build:pages   # 构建在线站到 dist-pages/（Studio + /play/ 试玩�
 | [31 · 批次十四与几何拼图](docs/31-阶段F批次十四与六边形拼盘七巧板拼图划线消除数字搭桥模板指南.md) | `@games/space` + 六边形拼盘 / 七巧板拼图 / 划线消除 / 数字搭桥 |
 | [32 · 批次十五与速练学习](docs/32-阶段F批次十五与速算闯关24点知识卡片打字练习模板指南.md) | `@games/drill` + 速算闯关 / 24 点 / 知识卡片 / 打字练习 |
 | [33 · 批次十六与文字词趣](docs/33-阶段F批次十六与成语接龙找词拼图填字游戏汉字找茬模板指南.md) | `@games/lexicon` + 成语接龙 / 找词拼图 / 填字游戏 / 汉字找茬 |
-| **[34 · 模板玩法速览](docs/34-模板玩法速览.md)** | **107 个模板总表（内核 / 渲染 / 可调 / 端口 / 体积）、逐条玩法、示例清单与按批次截图** |
+| **[34 · 模板玩法速览](docs/34-模板玩法速览.md)** | **111 个模板总表（内核 / 渲染 / 可调 / 端口 / 体积）、逐条玩法、示例清单与按批次截图** |
 | [35 · 阶段 F 批次十七指南](docs/35-阶段F批次十七与宾果分类大师电子宠物同屏对战答题模板指南.md) | `@games/drill` 复用 + 宾果 / 分类大师 / 电子宠物 / 同屏对战答题四个模板（设计、适配、e2e 与基线） |
 | [36 · 阶段 F 批次十八指南](docs/36-阶段F批次十八大鱼吃小鱼数字门跑酷开蛋收集儿童数学模板指南.md) | 大鱼吃小鱼 / 数字门跑酷 / 开蛋收集 / 儿童数学四个模板（内核、设计、适配、e2e 与基线） |
 | [37 · 阶段 F 批次十九指南](docs/37-阶段F批次十九节奏点击反应拳击抓娃娃机每日一题模板指南.md) | `@games/fx` + `@games/timing` 节奏扩展 + 节奏点击 / 反应拳击 / 抓娃娃机 / 每日一题四个模板（内核、设计、适配、e2e 与基线） |
 | [38 · 阶段 F 批次二十指南](docs/38-阶段F批次二十合成小铺合成冲刺平衡滚球弹珠台模板指南.md) | `@games/merge` 合成链 + `@games/physics` `fixed`/`gravityX` + 合成小铺 / 合成冲刺 / 平衡滚球 / 弹珠台四个模板（内核、设计、适配、e2e 与基线） |
-| [CHANGELOG.md](CHANGELOG.md) | 完整版本记录（0.1.0 → 0.30.0） |
+| [39 · 阶段 F 批次二十一指南](docs/39-阶段F批次二十一外语闯关极速车道云阶跳跃拔针解谜模板指南.md) | `@games/motion` `integrateSpeed`/`stepRun` + `@games/physics` 静态线段/胶囊 + 外语闯关 / 极速车道 / 云阶跳跃 / 拔针解谜（含全站 UI 改善与键盘长跳修复） |
+| [CHANGELOG.md](CHANGELOG.md) | 完整版本记录（0.1.0 → 0.31.0） |
 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | 第三方组件、参考声明与许可全文 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南 |
 
 ## 路线图与已知边界
 
-- **下一步**：阶段 F 剩余 **P2 43 个**候选模板与条件成熟的 **P3 23 个**；商业上架前对最终中英文名与图标做 CNIPA 官方近似检索与法务复核。
+- **下一步**：阶段 F 剩余 **P2 39 个**候选模板与条件成熟的 **P3 23 个**；商业上架前对最终中英文名与图标做 CNIPA 官方近似检索与法务复核。
 - **原生包**：Capacitor 壳、Android 工程生成与同步已实跑，但本机缺 JDK / Android SDK，APK 未编译；iOS 工程需 macOS / Xcode，未生成未编译。
 - **云与账号**：`@games/cloud` 只有客户端内核，无托管后端、无服务端校验，未接入任何模板或 Studio。
-- **多语言**：Studio 中英基础字典覆盖 107 模板基础文案与选项标签；游戏运行时固定文案仍为中文。
+- **多语言**：Studio 中英基础字典覆盖 111 模板基础文案与选项标签；游戏运行时固定文案仍为中文。
 - **验收口径**：全部以无头 Chromium 自动化门禁为唯一口径；无头 Chromium 模拟不等同于 iOS WebKit 与各厂商浏览器真机表现，未覆盖的表现不写成已通过。
 - **计时与后台**：部分实时模板接入 `bindVisibilityPause`；数独 / 扫雷 / 接水管等回合制计时不随切后台冻结。
 

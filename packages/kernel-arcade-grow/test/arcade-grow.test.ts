@@ -242,6 +242,32 @@ describe('kernel-arcade-grow', () => {
     expect(third.hits).toBe(2);
   });
 
+  it('lets a hit override a same-tick meal so the combo resets and hit stays the last event', () => {
+    const s = createStateArcadeGrow({ difficulty: 'easy' });
+    const prey = preyOf(s);
+    const pred = predatorOf(s);
+    const staged: StateArcadeGrow = {
+      ...s,
+      combo: 1,
+      comboMs: 900,
+      bestCombo: 1,
+      fish: s.fish.map((f) =>
+        f.id === prey.id || f.id === pred.id ? { ...f, x: s.player.x, y: s.player.y, vx: 0, vy: 0 } : f,
+      ),
+    };
+    const res = dispatchArcadeGrow(staged, { type: 'tick', ms: 16 });
+    expect(res.events).toContain('eat');
+    expect(res.events[res.events.length - 1]).toBe('hit');
+    expect(res.state.eaten).toBe(1);
+    expect(res.state.score).toBeGreaterThan(0);
+    expect(res.state.hits).toBe(1);
+    expect(res.state.lives).toBe(2);
+    expect(res.state.combo).toBe(0);
+    expect(res.state.lastEvent).toBe('hit');
+    expect(res.state.lastPoints).toBe(0);
+    expect(res.state.invulnMs).toBeGreaterThan(GROW_INVULN_MS - 40);
+  });
+
   it('ends the round with a hit once hearts run out', () => {
     const s = createStateArcadeGrow({ difficulty: 'easy' });
     const pred = predatorOf(s);

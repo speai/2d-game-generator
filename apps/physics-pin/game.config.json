@@ -1,0 +1,20 @@
+{
+  "id": "physics-pin",
+  "name": "拔针解谜",
+  "tagline": "拔插销让小球避开障碍 · 三包九关",
+  "description": "物理解谜：三颗彩色小球停在插销上，轻点插销让它松开，小球会沿斜导板滑进同色槽位。别碰斜导板，横在前面的挡板才是该拔的；三个关卡包各三关，拔得越省星越多，三颗心用完挑战结束。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pack": "workshop",
+    "slots": "two"
+  }
+}

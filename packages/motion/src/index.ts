@@ -189,3 +189,39 @@ export function gapWindow(
   }
   return { center, min: center - g / 2, max: center + g / 2 };
 }
+/** 一维速度积分：按加速度推进并限制在 [minSpeed, maxSpeed]（用于赛车/冲刺/传送带等）。 */
+export function integrateSpeed(
+  speed: number,
+  accel: number,
+  dtMs: number,
+  minSpeed = 0,
+  maxSpeed = Number.POSITIVE_INFINITY,
+): number {
+  const lo = Number.isFinite(minSpeed) ? minSpeed : 0;
+  const hi = Number.isFinite(maxSpeed) && maxSpeed >= lo ? maxSpeed : lo;
+  const dt = Math.max(0, dtMs) / 1000;
+  const next = (Number.isFinite(speed) ? speed : 0) + (Number.isFinite(accel) ? accel : 0) * dt;
+  return clamp(next, lo, hi);
+}
+
+/**
+ * 平台跳跃/俯视移动的水平速度步进：有方向输入时向目标速度加速，
+ * 松开时按摩擦减速；帧率无关（dt 以毫秒传入）。
+ */
+export function stepRun(
+  vx: number,
+  moveDir: number,
+  accel: number,
+  friction: number,
+  dtMs: number,
+  maxSpeed: number,
+): number {
+  const dt = Math.max(0, dtMs) / 1000;
+  const cap = Math.max(0, maxSpeed);
+  const dir = clamp(moveDir, -1, 1);
+  if (Math.abs(dir) < 0.01) {
+    return approach(Number.isFinite(vx) ? vx : 0, 0, Math.max(0, friction) * dt);
+  }
+  const target = dir * cap;
+  return approach(Number.isFinite(vx) ? vx : 0, target, Math.max(0, accel) * dt);
+}

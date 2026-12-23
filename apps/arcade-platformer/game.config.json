@@ -1,0 +1,20 @@
+{
+  "id": "arcade-platformer",
+  "name": "云阶跳跃",
+  "tagline": "三世界横版跳跃 · 踩敌跳刺",
+  "description": "横版平台跳跃：晨露草原、回声矿洞、云端浮岛三套世界各三关，每关一条手工搭建的浮桥路线。跳过断桥与尖刺、踩扁巡逻怪、收集金币，抵达终点风车旗过关；风铃旅人跑得快跳得高，弹簧机甲能二段跳。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "world": "meadow",
+    "hero": "runner"
+  }
+}
