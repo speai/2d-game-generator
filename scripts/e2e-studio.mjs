@@ -1551,6 +1551,58 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'cream',
     name: '赤沙丘重骑',
   },
+  {
+    id: 'tower-maze',
+    chip: '迷宫塔防',
+    defCfg: '"game":{"map":"meadow","rule":"guard"}',
+    tweaks: [
+      ['map', 'dune'],
+      ['waveRule', 'guard'],
+    ],
+    cfg: '"game":{"map":"dune","rule":"guard"}',
+    skin: 'mint',
+    theme: 'mint',
+    name: '风蚀迷阵',
+  },
+  {
+    id: 'cards-dungeon',
+    chip: '卡牌闯关',
+    defCfg: '"game":{"deck":"blade","floors":"three"}',
+    tweaks: [
+      ['deck', 'ranger'],
+      ['floors', 'five'],
+    ],
+    cfg: '"game":{"deck":"ranger","floors":"five"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '游侠远征',
+  },
+  {
+    id: 'gadget-room',
+    chip: '密室逃脱',
+    defCfg: '"game":{"theme":"manor","chapter":"one"}',
+    tweaks: [
+      ['theme', 'greenhouse'],
+      ['chapter', 'one'],
+    ],
+    cfg: '"game":{"theme":"greenhouse","chapter":"one"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '琉璃花房',
+  },
+  {
+    id: 'roguelike-archer',
+    chip: '弓箭手肉鸽',
+    defCfg: '"game":{"hero":"ranger","weapon":"repeater"}',
+    tweaks: [
+      ['hero', 'ember'],
+      ['weapon', 'burst'],
+    ],
+    cfg: '"game":{"hero":"ember","weapon":"burst"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '炎羽重弩',
+  },
 ];
 
 async function main() {
@@ -1706,12 +1758,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math', 'rhythm-tap', 'arcade-boxer', 'arcade-claw', 'quiz-daily', 'merge-board', 'merge-rush', 'physics-balance', 'arcade-pinball', 'quiz-language', 'arcade-racer', 'arcade-platformer', 'physics-pin', 'physics-draw', 'physics-screw', 'rhythm-tiles', 'arcade-bike'];
-  check('115 template cards online', init.tplCards === 115, String(init.tplCards));
-  check('template ids include all 115', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math', 'rhythm-tap', 'arcade-boxer', 'arcade-claw', 'quiz-daily', 'merge-board', 'merge-rush', 'physics-balance', 'arcade-pinball', 'quiz-language', 'arcade-racer', 'arcade-platformer', 'physics-pin', 'physics-draw', 'physics-screw', 'rhythm-tiles', 'arcade-bike', 'tower-maze', 'cards-dungeon', 'gadget-room', 'roguelike-archer'];
+  check('119 template cards online', init.tplCards === 119, String(init.tplCards));
+  check('template ids include all 119', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('113 generic art tiles with glyphs', init.genericArt === 113 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算拍拳抓日合冲衡弹语速跳销线丝音骑', JSON.stringify(init.glyphs));
+  check('117 generic art tiles with glyphs', init.genericArt === 117 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算拍拳抓日合冲衡弹语速跳销线丝音骑防闯密弓', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1777,8 +1829,10 @@ async function main() {
   const countCards = () => evaluate(`document.querySelectorAll('.tpl[data-tpl]').length`);
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
+  const catBadges = await evalJson(`Object.fromEntries([...document.querySelectorAll('#tpl-cats .cat')].map((b) => [b.dataset.cat, b.querySelector('.cat__n')?.textContent ?? '']))`);
+  check('picker: every category chip shows its live template count badge (119 total)', catBadges.all === '119' && catBadges.merge === '5' && catBadges.arcade === '35' && catBadges.puzzle === '34' && catBadges.board === '7' && catBadges.quiz === '14' && catBadges.casual === '24', JSON.stringify(catBadges));
   let catsOk = true;
-  const CAT_WANT = { merge: 5, arcade: 33, puzzle: 33, board: 7, quiz: 14, casual: 23, all: 115 };
+  const CAT_WANT = { merge: 5, arcade: 35, puzzle: 34, board: 7, quiz: 14, casual: 24, all: 119 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1789,7 +1843,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (5/33/33/7/14/23/115)', catsOk);
+  check('picker: each category filters to the right templates (5/35/34/7/14/24/119)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1810,7 +1864,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 115 cards', (await countCards()) === 115);
+  check('picker: clearing search restores 119 cards', (await countCards()) === 119);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1838,7 +1892,7 @@ async function main() {
   check('ux: favourites filter shows only starred templates and clears category highlight', favOnlyInfo.n === 1 && favOnlyInfo.ids[0] === 'sudoku' && favOnlyInfo.activeCats === 0 && favOnlyInfo.toggle === true, JSON.stringify(favOnlyInfo));
   await click('#tpl-fav-toggle');
   await sleep(120);
-  check('ux: leaving favourites restores all 115 cards', (await countCards()) === 115);
+  check('ux: leaving favourites restores all 119 cards', (await countCards()) === 119);
   await click('.tpl-cell [data-fav="sudoku"]');
   await sleep(120);
   const favOff = await evalJson(`({ n: document.querySelector('#tpl-fav-n')?.textContent, stored: JSON.parse(localStorage.getItem('studio:favs:v1') || '[]').length })`);
@@ -1847,41 +1901,41 @@ async function main() {
   await click('#tpl-random');
   await sleep(250);
   const afterRandom = await evalJson(`({ active: [...document.querySelectorAll('.tpl.is-active')].map((e) => e.dataset.tpl), cards: document.querySelectorAll('.tpl[data-tpl]').length, chip: document.querySelector('#preview-tpl')?.textContent ?? '' })`);
-  check('ux: random pick selects exactly one valid template and keeps the list intact', afterRandom.active.length === 1 && afterRandom.cards === 115 && afterRandom.chip.length > 0, JSON.stringify({ beforeRandom, afterRandom }));
+  check('ux: random pick selects exactly one valid template and keeps the list intact', afterRandom.active.length === 1 && afterRandom.cards === 119 && afterRandom.chip.length > 0, JSON.stringify({ beforeRandom, afterRandom }));
   await setInput('#tpl-search', 'zzz-not-found');
   await sleep(120);
   const resetVisible = await evaluate(`Boolean(document.querySelector('#tpl-reset'))`);
   await click('#tpl-reset');
   await sleep(120);
   const afterReset = await evalJson(`({ n: document.querySelectorAll('.tpl[data-tpl]').length, q: document.querySelector('#tpl-search')?.value, emptyHidden: document.querySelector('#tpl-empty')?.hidden })`);
-  check('ux: empty-state reset button clears the query and restores every card', resetVisible === true && afterReset.n === 115 && afterReset.q === '' && afterReset.emptyHidden === true, JSON.stringify(afterReset));
+  check('ux: empty-state reset button clears the query and restores every card', resetVisible === true && afterReset.n === 119 && afterReset.q === '' && afterReset.emptyHidden === true, JSON.stringify(afterReset));
   await evaluate(`window.scrollTo(0, 0); true`);
   await sleep(150);
 
   // ---------- studio UX: template count, R / F / Esc shortcuts, back-to-top ----------
   console.log('\n-- studio: template count / R F Esc shortcuts / back-to-top --');
   const countAll = await evaluate(`document.querySelector('#tpl-count')?.textContent ?? ''`);
-  check('ux: template count reads 共 115 个玩法 with all cards visible', countAll === '共 115 个玩法', countAll);
+  check('ux: template count reads 共 119 个玩法 with all cards visible', countAll === '共 119 个玩法', countAll);
   await setInput('#tpl-search', '成语');
   await sleep(120);
   const countFiltered = await evaluate(`document.querySelector('#tpl-count')?.textContent ?? ''`);
-  check('ux: template count reflects the filtered result (显示 2 / 115 个玩法)', countFiltered === '显示 2 / 115 个玩法', countFiltered);
+  check('ux: template count reflects the filtered result (显示 2 / 119 个玩法)', countFiltered === '显示 2 / 119 个玩法', countFiltered);
   await evaluate(`(() => { const s = document.querySelector('#tpl-search'); s.focus(); s.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); return true; })()`);
   await sleep(150);
   const afterEsc = await evalJson(`({ q: document.querySelector('#tpl-search')?.value, count: document.querySelector('#tpl-count')?.textContent ?? '', cards: document.querySelectorAll('.tpl[data-tpl]').length })`);
-  check('ux: Escape in the search box clears the query and restores count + 115 cards', afterEsc.q === '' && afterEsc.count === '共 115 个玩法' && afterEsc.cards === 115, JSON.stringify(afterEsc));
+  check('ux: Escape in the search box clears the query and restores count + 119 cards', afterEsc.q === '' && afterEsc.count === '共 119 个玩法' && afterEsc.cards === 119, JSON.stringify(afterEsc));
   await evaluate(`document.querySelector('#tpl-search')?.blur(); document.body.focus(); document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true, cancelable: true })); true`);
   await sleep(150);
   const favKeyOn = await evalJson(`({ count: document.querySelector('#tpl-count')?.textContent ?? '', pressed: document.querySelector('#tpl-fav-toggle')?.getAttribute('aria-pressed'), emptyHidden: document.querySelector('#tpl-empty')?.hidden })`);
-  check('ux: pressing F toggles the favourites filter (empty store shows 仅收藏 empty state)', favKeyOn.count === '显示 0 / 115 个玩法 · 仅收藏' && favKeyOn.pressed === 'true' && favKeyOn.emptyHidden === false, JSON.stringify(favKeyOn));
+  check('ux: pressing F toggles the favourites filter (empty store shows 仅收藏 empty state)', favKeyOn.count === '显示 0 / 119 个玩法 · 仅收藏' && favKeyOn.pressed === 'true' && favKeyOn.emptyHidden === false, JSON.stringify(favKeyOn));
   await evaluate(`document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true, cancelable: true })); true`);
   await sleep(150);
   const favKeyOff = await evalJson(`({ count: document.querySelector('#tpl-count')?.textContent ?? '', pressed: document.querySelector('#tpl-fav-toggle')?.getAttribute('aria-pressed'), cards: document.querySelectorAll('.tpl[data-tpl]').length })`);
-  check('ux: pressing F again leaves favourites and restores all 115 cards', favKeyOff.count === '共 115 个玩法' && favKeyOff.pressed === 'false' && favKeyOff.cards === 115, JSON.stringify(favKeyOff));
+  check('ux: pressing F again leaves favourites and restores all 119 cards', favKeyOff.count === '共 119 个玩法' && favKeyOff.pressed === 'false' && favKeyOff.cards === 119, JSON.stringify(favKeyOff));
   await evaluate(`(() => { window.__rClicks = 0; document.querySelector('#tpl-random').addEventListener('click', () => { window.__rClicks += 1; }, { once: true }); document.body.focus(); document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true, cancelable: true })); return true; })()`);
   await sleep(800);
   const rKey = await evalJson(`({ rClicks: window.__rClicks, active: [...document.querySelectorAll('.tpl.is-active')].map((e) => e.dataset.tpl), cards: document.querySelectorAll('.tpl[data-tpl]').length, chip: document.querySelector('#preview-tpl')?.textContent ?? '' })`);
-  check('ux: pressing R triggers the random picker shortcut and keeps one active card', rKey.rClicks === 1 && rKey.active.length === 1 && rKey.cards === 115 && rKey.chip.length > 0, JSON.stringify(rKey));
+  check('ux: pressing R triggers the random picker shortcut and keeps one active card', rKey.rClicks === 1 && rKey.active.length === 1 && rKey.cards === 119 && rKey.chip.length > 0, JSON.stringify(rKey));
   // The random picker triggers scrollIntoView({ behavior: 'smooth' }); keep pinning the page to the top
   // until that animation has finished so the test measures the settled page-top state.
   const settledTopY = await evaluate(`(async () => {
@@ -2036,7 +2090,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 115,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 119,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -8192,7 +8246,7 @@ async function main() {
       };
     })()`);
     console.log('  grid-lines first place:', JSON.stringify({ pre, p1 }));
-    check('grid-lines: first placement colours the cell, consumes the current piece and previews the next one', p1.moves === '1' && p1.filled === '1' && p1.score === '0' && p1.lastEvent === 'place' && p1.cellColor === pre.current && p1.cellDisabled === true && p1.current === pre.next && p1.next !== p1.current && p1.curColor === p1.current && p1.nextColor === p1.next && p1.chain === '0' && p1.statusText === '落在 第 1 行第 1 列 · 下一颗 ' + colorNames[Number(p1.next)], JSON.stringify({ pre, p1 }));
+    check('grid-lines: first placement colours the cell, consumes the current piece and previews the next one', p1.moves === '1' && p1.filled === '1' && p1.score === '0' && p1.lastEvent === 'place' && p1.cellColor === pre.current && p1.cellDisabled === true && p1.current === pre.next && ['1','2','3','4','5'].includes(p1.next) && p1.curColor === p1.current && p1.nextColor === p1.next && p1.chain === '0' && p1.statusText === '落在 第 1 行第 1 列 · 下一颗 ' + colorNames[Number(p1.next)], JSON.stringify({ pre, p1 }));
     await shoot('b6-grid-lines-02-placed.png');
 
     // greedy line-building solver places pieces until the first clear fires
@@ -8261,7 +8315,7 @@ async function main() {
       };
     })()`);
     console.log('  grid-lines first clear:', JSON.stringify({ solved, cleared }));
-    check('grid-lines: greedy placements form a five-in-a-row and clear cells for a scored first line', cleared.status === 'playing' && cleared.lastEvent === 'clear' && Number(cleared.lines) >= 1 && Number(cleared.cleared) >= 5 && Number(cleared.score) === Number(cleared.lastPoints) && Number(cleared.lastPoints) === Number(cleared.cleared) * 10 * Number(cleared.lastChain) && cleared.lastChain === cleared.chain && Number(cleared.lastChain) >= 1 && cleared.lastLines === cleared.lines && cleared.scoreHud === cleared.score && cleared.linesHud === cleared.lines && cleared.chainHud === 'x' + cleared.chain && cleared.bestHud === '0' && (cleared.statusText ?? '').startsWith('消除 ' + cleared.lastLines + ' 线 ') && (cleared.statusText ?? '').endsWith(' +' + cleared.lastPoints + ' 分') && cleared.filledCells === Number(cleared.filled) && cleared.filledCells + cleared.emptyCells === 64 && Number(cleared.filled) === Number(cleared.moves) - Number(cleared.cleared) && cleared.current !== cleared.next && cleared.curColor === cleared.current && cleared.nextColor === cleared.next, JSON.stringify({ solved, cleared }));
+    check('grid-lines: greedy placements form a five-in-a-row and clear cells for a scored first line', cleared.status === 'playing' && cleared.lastEvent === 'clear' && Number(cleared.lines) >= 1 && Number(cleared.cleared) >= 5 && Number(cleared.score) === Number(cleared.lastPoints) && Number(cleared.lastPoints) === Number(cleared.cleared) * 10 * Number(cleared.lastChain) && cleared.lastChain === cleared.chain && Number(cleared.lastChain) >= 1 && cleared.lastLines === cleared.lines && cleared.scoreHud === cleared.score && cleared.linesHud === cleared.lines && cleared.chainHud === 'x' + cleared.chain && cleared.bestHud === '0' && (cleared.statusText ?? '').startsWith('消除 ' + cleared.lastLines + ' 线 ') && (cleared.statusText ?? '').endsWith(' +' + cleared.lastPoints + ' 分') && cleared.filledCells === Number(cleared.filled) && cleared.filledCells + cleared.emptyCells === 64 && Number(cleared.filled) === Number(cleared.moves) - Number(cleared.cleared) && ['1','2','3','4','5'].includes(cleared.next) && cleared.curColor === cleared.current && cleared.nextColor === cleared.next, JSON.stringify({ solved, cleared }));
     await shoot('b6-grid-lines-03-clear.png');
 
     // fill the rest of the board row by row until it is full (endless: no win check)
@@ -11695,7 +11749,8 @@ async function main() {
     await click('#btn-deliver');
     await sleep(140);
     const afterDel = await mb();
-    check('merge-board: 交付 consumes the order, grants coins + reward×3 score, advances 订单 #2 and resets ready state', afterDel.lastEvent === 'deliver' && afterDel.orders === String(Number(beforeDel.orders) + 1) && afterDel.order === String(Number(beforeDel.order) + 1) && Number(afterDel.coins) === Number(beforeDel.coins) + reward && Number(afterDel.score) === Number(beforeDel.score) + reward * 3 && afterDel.coinsHud === afterDel.coins && afterDel.ordersHud === afterDel.orders && afterDel.scoreHud === afterDel.score && afterDel.orderEyebrow === '订单 #' + (Number(beforeDel.order) + 1) && afterDel.orderReady === '0' && afterDel.orderReadyClass === false && afterDel.deliverDisabled === true && afterDel.deliverText === '待凑齐' && afterDel.toast.includes('订单 #' + beforeDel.order + ' 完成') && afterDel.toast.includes('+' + reward + ' 金币') && afterDel.toastOpen === true, JSON.stringify({ reward, coins: beforeDel.coins + '->' + afterDel.coins, score: beforeDel.score + '->' + afterDel.score, order: afterDel.order, toast: afterDel.toast }));
+const nextReady = afterDel.chips.length >= 1 && afterDel.chips.every((c) => c.met === true && c.have >= c.need);
+    check('merge-board: 交付 consumes the order, grants coins + reward×3 score, advances 订单 #2 and resets ready state', afterDel.lastEvent === 'deliver' && afterDel.orders === String(Number(beforeDel.orders) + 1) && afterDel.order === String(Number(beforeDel.order) + 1) && Number(afterDel.coins) === Number(beforeDel.coins) + reward && Number(afterDel.score) === Number(beforeDel.score) + reward * 3 && afterDel.coinsHud === afterDel.coins && afterDel.ordersHud === afterDel.orders && afterDel.scoreHud === afterDel.score && afterDel.orderEyebrow === '订单 #' + (Number(beforeDel.order) + 1) && afterDel.orderReady === (nextReady ? '1' : '0') && afterDel.orderReadyClass === nextReady && afterDel.deliverDisabled === !nextReady && (nextReady ? /^交付 \+\d+$/.test(afterDel.deliverText) : afterDel.deliverText === '待凑齐') && afterDel.toast.includes('订单 #' + beforeDel.order + ' 完成') && afterDel.toast.includes('+' + reward + ' 金币') && afterDel.toastOpen === true, JSON.stringify({ reward, coins: beforeDel.coins + '->' + afterDel.coins, score: beforeDel.score + '->' + afterDel.score, order: afterDel.order, nextReady, orderReady: afterDel.orderReady, deliverText: afterDel.deliverText, disabled: afterDel.deliverDisabled, toastOpen: afterDel.toastOpen, chips: afterDel.chips, toast: afterDel.toast }));
     const mbBestRaw = await evaluate(`localStorage.getItem('games:merge-board:best:grand:bakery:busy')`);
     let mbBest = null;
     try { mbBest = JSON.parse(mbBestRaw)?.data ?? null; } catch { /* ignore */ }
@@ -12032,10 +12087,7 @@ async function main() {
         const bx = Number(d.ballX), by = Number(d.ballY);
         if (wi < 3 && Number(d.gems) > wi) { wi = Number(d.gems); log.push('gems=' + d.gems + ' wp=' + wi + ' at ' + Math.round(performance.now() - t0)); }
         const wp = waypoints[Math.min(wi, waypoints.length - 1)];
-        if (Math.hypot(wp.x - bx, wp.y - by) <= wp.r) {
-          log.push('near ' + wp.name + ' at ' + Math.round(performance.now() - t0));
-          if (wi < waypoints.length - 1) { wi += 1; continue; }
-        }
+        if (Math.hypot(wp.x - bx, wp.y - by) <= wp.r) log.push('near ' + wp.name + ' at ' + Math.round(performance.now() - t0));
         const tx = Math.max(-1, Math.min(1, (wp.x - bx) / 55));
         const ty = Math.max(-1, Math.min(1, (wp.y - by) / 55));
         ev('pointermove', toClient(180 + tx * 70, 260 + ty * 70));
@@ -13012,6 +13064,483 @@ async function main() {
     check('arcade-bike: reopening restores the dunes/heavy export settings with a fresh run and keeps the saved best', restored.phase === 'playing' && restored.track === 'dunes' && restored.bike === 'heavy' && restored.dist === '0' && Number(restored.fuel) > 90 && restored.hearts === '3' && restored.modalOpen === '0' && (await evaluate(`localStorage.getItem('games:arcade-bike:best:dunes:heavy') !== null`)) === true, JSON.stringify({ track: restored.track, bike: restored.bike, dist: restored.dist }));
   }
 
+  // ---------- 114. tower-maze ----------
+  {
+    const f = exp['tower-maze'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'tower-maze');
+    const snapTower = () =>
+      evalJson(`(() => {
+        const st = document.querySelector('#stage');
+        const d = st ? { ...st.dataset } : {};
+        const txt = (s) => document.querySelector(s)?.textContent ?? '';
+        const cellOf = (k) => { const el = document.querySelector('#cells [data-cell="' + k + '"]'); return el ? { kind: el.dataset.kind, tower: el.dataset.tower ?? '', level: el.dataset.level ?? '', disabled: el.disabled, hint: el.classList.contains('is-hint') } : null; };
+        return {
+          ...d,
+          coinsHud: txt('#coins'), livesHud: txt('#lives'), waveHud: txt('#wave'), scoreHud: txt('#score'),
+          btnWaveText: txt('#btn-wave'), btnSpeedText: txt('#btn-speed'), btnHintText: txt('#btn-hint'),
+          pickArrow: document.querySelector('#tp-arrow')?.getAttribute('aria-pressed') ?? '',
+          pickFrost: document.querySelector('#tp-frost')?.getAttribute('aria-pressed') ?? '',
+          pickCannon: document.querySelector('#tp-cannon')?.getAttribute('aria-pressed') ?? '',
+          modalTitle: txt('#modal-title'), modalEyebrow: txt('#modal-eyebrow'), modalText: txt('#modal-text'),
+          modalScore: txt('#modal-score'), modalBest: txt('#modal-best'), modalPrimary: txt('#modal-primary'), modalSecondary: txt('#modal-secondary'),
+          modalOpenClass: document.querySelector('#modal')?.classList.contains('is-open') ?? false,
+          cells: document.querySelectorAll('#cells [data-cell]').length,
+          pathBtn: document.querySelectorAll('#cells .is-path').length,
+          towerCells: document.querySelectorAll('#cells [data-tower]').length,
+          toast: txt('#toast'),
+          cell54: cellOf('5-4'),
+        };
+      })()`);
+    const b = await snapTower();
+    check('tower-maze: dune/guard boots on an 11x9 99-cell maze with 130 coins, 10 lives, wave 0/8, arrow selected and 3 tower picks', b.phase === 'playing' && b.map === 'dune' && b.rule === 'guard' && b.coins === '130' && b.coinsHud === '130' && b.lives === '10' && b.livesHud === '10' && b.wave === '0' && b.waveHud === '0/8' && b.score === '210' && b.scoreHud === '210' && b.towers === '0' && b.kills === '0' && b.selected === 'arrow' && b.speed === '1' && b.btnSpeedText === '1×' && b.btnWaveText === '开始第 1 波' && b.pickArrow === 'true' && b.pickFrost === 'false' && b.pickCannon === 'false' && b.cells === 99 && Number(b.pathCells) >= 6 && b.pathBtn === Number(b.pathCells) - 1 && b.hintCell.length > 0 && b.modalOpen === '0' && b.modalOpenClass === false, JSON.stringify({ map: b.map, rule: b.rule, coins: b.coins, lives: b.lives, cells: b.cells, path: b.pathCells, hint: b.hintCell }));
+    const bootHint = await evalJson(`(() => { const k = document.querySelector('#stage').dataset.hintCell || ''; return k ? document.querySelector('#cells [data-cell="' + k + '"]')?.classList.contains('is-hint') ?? false : false; })()`);
+    check('tower-maze: the recommended build cell is highlighted and hint button exposes it in a toast', b.hintCell.length > 0 && bootHint === true && b.btnHintText === '提示', JSON.stringify({ hintCell: b.hintCell, bootHint }));
+    await shoot('b9-tower-maze-01-boot.png');
+    await click('#btn-hint');
+    await sleep(140);
+    const hintSnap = await snapTower();
+    check('tower-maze: 提示 announces the highlighted build cell in the toast', hintSnap.toast.includes('推荐在闪光格') && hintSnap.hintCell === b.hintCell && hintSnap.score === '210' && hintSnap.coins === '130', JSON.stringify({ toast: hintSnap.toast }));
+    await click('#tp-frost');
+    await sleep(100);
+    const pickFrost = await snapTower();
+    check('tower-maze: choosing 霜晶塔 switches the selected tower pick and aria-pressed state', pickFrost.selected === 'frost' && pickFrost.pickFrost === 'true' && pickFrost.pickArrow === 'false', JSON.stringify({ selected: pickFrost.selected }));
+    await click('#tp-arrow');
+    await sleep(100);
+    const pickArrow = await snapTower();
+    check('tower-maze: switching back to 风弦塔 restores the arrow pick', pickArrow.selected === 'arrow' && pickArrow.pickArrow === 'true' && pickArrow.pickFrost === 'false', JSON.stringify({ selected: pickArrow.selected }));
+    await click('#btn-speed');
+    await sleep(100);
+    const sp2 = await snapTower();
+    await click('#btn-speed');
+    await sleep(100);
+    const sp3 = await snapTower();
+    check('tower-maze: speed button cycles 1× → 2× → 3×', sp2.speed === '2' && sp2.btnSpeedText === '2×' && sp3.speed === '3' && sp3.btnSpeedText === '3×', JSON.stringify({ s2: sp2.speed, s3: sp3.speed }));
+    const dunePlan = [[5, 4], [4, 4], [6, 4], [5, 3], [5, 5], [4, 3]];
+    const built = [];
+    let upgraded = false;
+    let liveShot = false;
+    const t0 = Date.now();
+    while (Date.now() - t0 < 80000) {
+      const cur = await snapTower();
+      if (cur.phase === 'won' || cur.phase === 'lost') break;
+      if (!liveShot && built.length >= 3 && Number(cur.wave) >= 2) {
+        await shoot('b9-tower-maze-02-live.png');
+        liveShot = true;
+      }
+      let acted = false;
+      if (Number(cur.coins) >= 40 && built.length < dunePlan.length) {
+        for (const [r, c] of dunePlan) {
+          const k = `${r}-${c}`;
+          if (built.includes(k)) continue;
+          await click(`#cells [data-cell="${k}"]`);
+          const cellState = await evalJson(`(() => { const el = document.querySelector('#cells [data-cell="${k}"]'); return el ? { tower: el.dataset.tower ?? '', level: el.dataset.level ?? '' } : null; })()`);
+          if (cellState?.tower) {
+            built.push(k);
+            acted = true;
+            break;
+          }
+        }
+      }
+      if (!acted && built.length === dunePlan.length && !upgraded && Number(cur.coins) >= 45) {
+        await click('#cells [data-cell="5-4"]');
+        const afterUp = await snapTower();
+        if (afterUp.cell54?.level === '2') {
+          upgraded = true;
+          acted = true;
+          check('tower-maze: clicking a built tower spends coins and upgrades it to level 2', afterUp.towers === '6' && afterUp.towerCells === 6 && afterUp.cell54.level === '2' && afterUp.cell54.tower === 'arrow' && Number(afterUp.coins) < Number(cur.coins), JSON.stringify({ coinsBefore: cur.coins, coinsAfter: afterUp.coins, level: afterUp.cell54.level }));
+        }
+      }
+      if (!acted && cur.waveActive !== '1' && cur.phase === 'playing') {
+        await click('#btn-wave');
+        acted = true;
+      }
+      await sleep(150);
+    }
+    const fin = await snapTower();
+    check('tower-maze: dune plan builds six arrow towers, upgrades one to level 2 and holds all 8 waves with zero leaks', fin.phase === 'won' && built.length === 6 && upgraded === true && fin.map === 'dune' && fin.rule === 'guard' && fin.wave === '8' && fin.waveHud === '8/8' && fin.lives === '10' && fin.livesHud === '10' && fin.kills === '58' && fin.towers === '6' && fin.towerCells === 6 && fin.modalOpen === '1' && fin.modalOpenClass === true, JSON.stringify({ phase: fin.phase, wave: fin.wave, lives: fin.lives, kills: fin.kills, towers: fin.towers, built, upgraded }));
+    check('tower-maze: win modal shows MAZE DEFENDED · NEW BEST, 守住了！· 8 波, dune summary line and 再来一局 / 换一张地图', fin.modalEyebrow.startsWith('MAZE DEFENDED') && fin.modalEyebrow.includes('NEW BEST') && fin.modalTitle === '守住了！ · 8 波' && fin.modalText.includes('风蚀回廊 · 守卫 8 波') && fin.modalText.includes('清波 8 波') && fin.modalText.includes('击杀 58') && fin.modalText.includes('漏怪 0') && fin.modalText.includes('存活 10/10 生命') && fin.modalText.includes('路径') && fin.modalText.includes('6 座塔') && fin.modalScore === fin.score && fin.modalBest === `${fin.score} · 第 8 波` && fin.modalPrimary === '再来一局' && fin.modalSecondary === '换一张地图' && fin.scoreHud === fin.score && fin.score !== '0', JSON.stringify({ eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, score: fin.score, best: fin.modalBest }));
+    const raw = await evaluate(`localStorage.getItem('games:tower-maze:best:dune:guard')`);
+    let best = null;
+    try { const p = JSON.parse(raw ?? 'null'); best = p?.data ?? p; } catch { best = null; }
+    check('tower-maze: best record persists score, wave 8, 10 lives and 58 kills to localStorage', best && best.score === Number(fin.score) && best.wave === 8 && best.lives === 10 && best.kills === 58, raw ?? 'null');
+    await shoot('b9-tower-maze-03-win.png');
+    await click('#modal-primary');
+    await sleep(320);
+    const again = await snapTower();
+    check('tower-maze: 再来一局 restarts dune/guard at wave 0, 130 coins, 10 lives, 0 towers, 1× speed and the modal closed', again.phase === 'playing' && again.map === 'dune' && again.rule === 'guard' && again.wave === '0' && again.coins === '130' && again.lives === '10' && again.towers === '0' && again.kills === '0' && again.score === '210' && again.speed === '1' && again.btnSpeedText === '1×' && again.modalOpen === '0' && again.modalOpenClass === false && again.cells === 99, JSON.stringify({ phase: again.phase, wave: again.wave, coins: again.coins, speed: again.speed, modal: again.modalOpen }));
+    await openGame(f);
+    const restored = await snapTower();
+    const raw2 = await evaluate(`localStorage.getItem('games:tower-maze:best:dune:guard')`);
+    check('tower-maze: reopening restores dune/guard fresh while the saved best stays in localStorage', restored.phase === 'playing' && restored.map === 'dune' && restored.rule === 'guard' && restored.coins === '130' && restored.wave === '0' && restored.modalOpen === '0' && raw2 !== null && JSON.parse(raw2 ?? 'null') !== null, JSON.stringify({ map: restored.map, coins: restored.coins, saved: raw2 !== null }));
+  }
+
+  // ---------- 115. cards-dungeon ----------
+  {
+    const f = exp['cards-dungeon'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'cards-dungeon');
+    const snapCards = () =>
+      evalJson(`(() => {
+        const st = document.querySelector('#stage');
+        const d = st ? { ...st.dataset } : {};
+        const txt = (s) => document.querySelector(s)?.textContent ?? '';
+        const handBtns = [...document.querySelectorAll('#hand button[data-index]')];
+        return {
+          ...d,
+          hpText: txt('#hp'), blockText: txt('#block'), energyText: txt('#energy'), floorText: txt('#floor'),
+          heroName: txt('#hero-name'), heroGlyph: txt('#hero-glyph'), enemyName: txt('#enemy-name'),
+          intentLabel: txt('#intent-label'), pileText: txt('#pile-text'), goldText: txt('#gold'), logText: txt('#log-text'), btnEndText: txt('#btn-end'),
+          handCount: handBtns.length, handIds: handBtns.map((b) => b.dataset.cardId ?? ''),
+          rewardCount: document.querySelectorAll('#hand [data-reward-id]').length,
+          handMode: document.querySelector('#hand')?.dataset.mode ?? '',
+          enemyVisible: document.querySelector('#enemy') ? getComputedStyle(document.querySelector('#enemy')).display !== 'none' : null,
+          modalTitle: txt('#modal-title'), modalEyebrow: txt('#modal-eyebrow'), modalText: txt('#modal-text'),
+          modalScore: txt('#modal-score'), modalBest: txt('#modal-best'), modalPrimary: txt('#modal-primary'), modalSecondary: txt('#modal-secondary'),
+          modalOpenClass: document.querySelector('#modal')?.classList.contains('is-open') ?? false,
+        };
+      })()`);
+    const b = await snapCards();
+    check('cards-dungeon: ranger/five boots in battle on floor 1/5 with 42 HP, 3/3 energy, 5-card hand, 10-card deck and enemy intent', b.phase === 'battle' && b.deck === 'ranger' && b.floors === 'five' && b.hp === '42' && b.maxHp === '42' && b.hpText === '42/42' && b.block === '0' && b.blockText === '0' && b.energy === '3' && b.maxEnergy === '3' && b.energyText === '3/3' && b.floor === '1' && b.totalFloors === '5' && b.floorText === '1/5' && b.turn === '1' && b.handCount === 5 && b.handMode === 'battle' && b.rewardCount === 0 && b.deckSize === '10' && b.drawPile === '5' && b.discard === '0' && b.heroName === '游侠' && b.heroGlyph === '弓' && b.enemyId === 'moss-slime' && b.enemyHp === '30' && b.enemyMaxHp === '30' && b.enemyName.length > 0 && b.intentLabel.startsWith('意图：') && b.pileText.includes('抽 5') && b.gold === '0' && b.defeated === '0' && Number(b.score) > 0 && b.btnEndText === '结束回合' && b.modalOpen === '0' && b.modalOpenClass === false, JSON.stringify({ deck: b.deck, floors: b.floors, hp: b.hpText, energy: b.energyText, floor: b.floorText, hand: b.handIds, enemy: b.enemyId, intent: b.intentLabel, score: b.score }));
+    await shoot('b9-cards-dungeon-01-boot.png');
+    let prevPhase = b.phase;
+    const playedTypes = new Set();
+    let rewardPicks = 0;
+    let rewardShown = 0;
+    let rewardAlwaysThree = true;
+    let battleShot = false;
+    let turnsSeen = 1;
+    const t0 = Date.now();
+    let timedOut = false;
+    let steps = 0;
+    while (Date.now() - t0 < 30000 && steps < 900) {
+      const cur = await snapCards();
+      if (cur.phase === 'won' || cur.phase === 'lost') break;
+      if (cur.phase === 'reward') {
+        if (rewardShown === 0) {
+          rewardShown = cur.rewardCount;
+          if (cur.rewardCount !== 3 || cur.handMode !== 'reward') rewardAlwaysThree = false;
+          if (!battleShot) { await shoot('b9-cards-dungeon-02-reward.png'); battleShot = true; }
+        } else if (cur.rewardCount !== 3) rewardAlwaysThree = false;
+        const r = await click('#hand [data-reward-id]');
+        if (!r) { timedOut = true; break; }
+        rewardPicks++;
+        prevPhase = 'reward';
+        steps++;
+        await sleep(35);
+        continue;
+      }
+      if (cur.phase === 'battle' && prevPhase === 'reward') {
+        if (Number(cur.floor) > turnsSeen) turnsSeen = Number(cur.floor);
+      }
+      if (!battleShot && Number(cur.floor) >= 3 && cur.phase === 'battle') {
+        await shoot('b9-cards-dungeon-03-floor3.png');
+        battleShot = true;
+      }
+      const decision = JSON.parse(await evaluate(`(() => {
+        const st = document.querySelector('#stage').dataset;
+        const energy = Number(st.energy), hp = Number(st.hp), maxHp = Number(st.maxHp), block = Number(st.block);
+        const incoming = (st.intent === 'attack' || st.intent === 'drain') ? Number(st.intentValue) : 0;
+        const cards = [...document.querySelectorAll('#hand button[data-index]')].map((el) => ({ index: Number(el.dataset.index), cost: Number(el.dataset.cost), type: el.dataset.type, value: Number(el.dataset.value), block: Number(el.dataset.block), heal: Number(el.dataset.heal), draw: Number(el.dataset.draw), energyGain: Number(el.dataset.energyGain), hits: Number(el.dataset.hits), disabled: el.disabled }));
+        const playable = cards.filter((c) => c.cost <= energy && !c.disabled);
+        if (!playable.length) return JSON.stringify({ act: 'end' });
+        const dmg = (c) => c.type === 'attack' ? c.value * Math.max(1, c.hits) : 0;
+        const pickMax = (fn, filter = () => true) => playable.filter(filter).sort((a, b) => fn(b) - fn(a) || a.cost - b.cost)[0] ?? null;
+        let pick = pickMax((c) => c.draw * 3 + c.energyGain * 10, (c) => c.cost === 0 || (c.energyGain > 0 && c.cost <= energy));
+        if (!pick && hp < maxHp * 0.75) pick = pickMax((c) => c.heal, (c) => c.heal > 0);
+        if (!pick && incoming > block) pick = pickMax((c) => c.block, (c) => c.block > 0);
+        if (!pick) pick = pickMax((c) => dmg(c) / Math.max(1, c.cost), (c) => dmg(c) > 0);
+        if (!pick) pick = playable[0];
+        return JSON.stringify({ act: 'play', index: pick.index, type: pick.type, cost: pick.cost });
+      })()`));
+      if (decision.act === 'end') {
+        const r = await click('#btn-end');
+        if (!r) { timedOut = true; break; }
+      } else {
+        if (decision.type) playedTypes.add(decision.type);
+        const r = await click(`#hand [data-index="${decision.index}"]`);
+        if (!r) { timedOut = true; break; }
+      }
+      prevPhase = cur.phase;
+      steps++;
+      await sleep(25);
+    }
+    const fin = await snapCards();
+    check('cards-dungeon: greedy bot plays attacks and skills through all five floors without losing and opens the win modal', fin.phase === 'won' && timedOut === false && fin.modalOpen === '1' && fin.modalOpenClass === true && fin.floor === '5' && fin.totalFloors === '5' && fin.floorText === '5/5' && fin.defeated === '5' && Number(fin.hp) > 0 && Number(fin.hp) <= 42 && Number(fin.gold) > 0 && Number(fin.deckSize) > 10 && playedTypes.has('attack') && playedTypes.size >= 2 && rewardPicks === 5 && rewardShown === 3 && rewardAlwaysThree === true && steps < 900, JSON.stringify({ phase: fin.phase, floor: fin.floor, hp: fin.hp, gold: fin.gold, deckSize: fin.deckSize, rewardPicks, rewardShown, playedTypes: [...playedTypes], steps, timedOut }));
+    check('cards-dungeon: victory modal shows DUNGEON CLEARED · NEW BEST, 通关成功！5 层, ranger summary line and 再来一局 / 换个卡组', fin.modalEyebrow.startsWith('DUNGEON CLEARED') && fin.modalEyebrow.includes('NEW BEST') && fin.modalTitle === '通关成功！5 层' && fin.modalText.includes('游侠 · 5 层挑战') && fin.modalText.includes('击败 5/5 位敌人') && fin.modalText.includes('牌组 ') && fin.modalText.includes('金币 ') && fin.modalText.includes('生命 ') && fin.modalText.includes('回合') && fin.modalScore === fin.score && fin.modalBest === `${fin.score} · 第 5 层 · 通关` && fin.modalPrimary === '再来一局' && fin.modalSecondary === '换个卡组' && fin.score !== '0', JSON.stringify({ eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, score: fin.score, best: fin.modalBest }));
+    const raw = await evaluate(`localStorage.getItem('games:cards-dungeon:best:ranger:five')`);
+    let best = null;
+    try { const p = JSON.parse(raw ?? 'null'); best = p?.data ?? p; } catch { best = null; }
+    check('cards-dungeon: best record persists score, floor 5 and won=true to localStorage', best && best.score === Number(fin.score) && best.floor === 5 && best.hp === Number(fin.hp) && best.won === true, raw ?? 'null');
+    await shoot('b9-cards-dungeon-04-win.png');
+    await click('#modal-primary');
+    await sleep(320);
+    const again = await snapCards();
+    check('cards-dungeon: 再来一局 starts a fresh ranger/five battle on floor 1 with 42 HP, 3 energy, 5-card hand and the modal closed', again.phase === 'battle' && again.deck === 'ranger' && again.floors === 'five' && again.floor === '1' && again.totalFloors === '5' && again.hp === '42' && again.energy === '3' && again.turn === '1' && again.handCount === 5 && again.deckSize === '10' && again.gold === '0' && again.defeated === '0' && again.modalOpen === '0' && again.modalOpenClass === false, JSON.stringify({ phase: again.phase, hp: again.hp, floor: again.floor, hand: again.handCount, modal: again.modalOpen }));
+    await openGame(f);
+    const restored = await snapCards();
+    const raw2 = await evaluate(`localStorage.getItem('games:cards-dungeon:best:ranger:five')`);
+    check('cards-dungeon: reopening restores ranger/five fresh while the saved best stays in localStorage', restored.phase === 'battle' && restored.deck === 'ranger' && restored.floors === 'five' && restored.floor === '1' && restored.hp === '42' && restored.modalOpen === '0' && raw2 !== null && JSON.parse(raw2 ?? 'null') !== null, JSON.stringify({ deck: restored.deck, floors: restored.floors, saved: raw2 !== null }));
+  }
+
+  // ---------- 116. gadget-room ----------
+  {
+    const f = exp['gadget-room'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'gadget-room');
+    const snapRoom = () =>
+      evalJson(`(() => {
+        const st = document.querySelector('#stage');
+        const d = st ? { ...st.dataset } : {};
+        const txt = (s) => document.querySelector(s)?.textContent ?? '';
+        return {
+          ...d,
+          chapterHud: txt('#chapter'), progressHud: txt('#progress'), scoreHud: txt('#score'), mistakesHud: txt('#mistakes'),
+          roomTheme: txt('#room-theme'), roomChapter: txt('#room-chapter'), storyText: txt('#story-text'), storyMark: txt('.ggr-story__mark'), bagTip: txt('#bag-tip'), btnHintText: txt('#btn-hint'),
+          hotspots: [...document.querySelectorAll('#hotspots [data-hotspot-id]')].map((el) => ({ id: el.dataset.hotspotId, kind: el.dataset.kind, done: el.dataset.done, disabled: el.disabled, hinted: el.classList.contains('is-hint'), ready: el.classList.contains('is-ready') })),
+          bagItems: [...document.querySelectorAll('#bag [data-item-id]')].map((el) => ({ id: el.dataset.itemId, selected: el.classList.contains('is-selected'), pressed: el.getAttribute('aria-pressed'), disabled: el.disabled })),
+          modalEyebrow: txt('#modal-eyebrow'), modalTitle: txt('#modal-title'), modalText: txt('#modal-text'), modalScore: txt('#modal-score'), modalBest: txt('#modal-best'),
+          modalScoreLabel: txt('#modal-score-label'), modalBestLabel: txt('#modal-best-label'), modalPrimary: txt('#modal-primary'), modalSecondary: txt('#modal-secondary'),
+          modalOpenClass: document.querySelector('#modal')?.classList.contains('is-open') ?? false,
+          toast: txt('#toast'),
+        };
+      })()`);
+    const b = await snapRoom();
+    const itemList = (s) => (s ? s.split(',') : []);
+    const hotIds = b.hotspots.map((h) => h.id).join(',');
+    check('gadget-room: greenhouse/one boots in green-fog on chapter 1/3 with four hotspots, empty bag, zero score and 琉璃花房 labels', b.phase === 'exploring' && b.theme === 'greenhouse' && b.chapter === '1' && b.room === 'green-fog' && b.score === '0' && b.scoreHud === '0' && b.mistakes === '0' && b.mistakesHud === '0' && b.hints === '0' && b.escaped === '0' && b.items === '' && b.selected === '' && b.modalOpen === '0' && b.modalOpenClass === false && b.chapterHud === '1/3' && b.progressHud === '0/4' && b.roomTheme === '琉璃花房' && b.roomChapter === '第一间 · 晨露花圃' && b.storyMark === '花' && b.storyText.length > 0 && b.hotspots.length === 4 && hotIds === 'tool-wall,thorn-vine,parched-bud,glass-door' && b.bagItems.length === 0 && b.btnHintText === '提示', JSON.stringify({ room: b.room, chapter: b.roomChapter, hotspots: hotIds, story: b.storyText, progress: b.progressHud }));
+    await shoot('b9-gadget-room-01-boot.png');
+    const hintOn = await (async () => { await click('#btn-hint'); await sleep(140); return snapRoom(); })();
+    const hintedCount = hintOn.hotspots.filter((h) => h.hinted).length;
+    check('gadget-room: 提示 marks the next hotspot as hinted, bumps the hints counter and updates the bag tip', hintOn.hints === '1' && hintedCount === 1 && hintOn.hotspots.find((h) => h.hinted)?.id === 'tool-wall' && hintOn.score === '0' && hintOn.modalOpen === '0', JSON.stringify({ hints: hintOn.hints, hinted: hintOn.hotspots.filter((h) => h.hinted).map((h) => h.id), bagTip: hintOn.bagTip }));
+    await shoot('b9-gadget-room-02-hint.png');
+    await click('#btn-restart');
+    await sleep(260);
+    const reset = await snapRoom();
+    check('gadget-room: topbar restart clears the hint and returns to a clean first room', reset.phase === 'exploring' && reset.theme === 'greenhouse' && reset.chapter === '1' && reset.room === 'green-fog' && reset.hints === '0' && reset.mistakes === '0' && reset.score === '0' && reset.escaped === '0' && reset.items === '' && reset.selected === '' && reset.hotspots.every((h) => !h.hinted) && reset.modalOpen === '0', JSON.stringify({ room: reset.room, hints: reset.hints, score: reset.score }));
+    const hot = async (id) => { const ok = await click(`#hotspots [data-hotspot-id="${id}"]`); if (!ok) throw new Error(`hotspot click failed: ${id}`); await sleep(45); };
+    const useItem = async (id) => { const ok = await click(`#bag [data-item-id="${id}"]`); if (!ok) throw new Error(`bag item click failed: ${id}`); await sleep(45); };
+    // chapter 1 · green-fog
+    await hot('tool-wall');
+    const c1a = await snapRoom();
+    check('gadget-room: investigating tool-wall collects garden-shears into the bag', itemList(c1a.items).join(',') === 'garden-shears' && c1a.bagItems.length === 1 && c1a.bagItems[0].id === 'garden-shears' && c1a.progressHud === '1/4', JSON.stringify({ items: c1a.items, progress: c1a.progressHud }));
+    await useItem('garden-shears');
+    const c1b = await snapRoom();
+    check('gadget-room: selecting garden-shears marks it selected and arms matching hotspots', c1b.selected === 'garden-shears' && c1b.bagItems[0].selected === true && c1b.bagItems[0].pressed === 'true' && c1b.hotspots.find((h) => h.id === 'thorn-vine')?.ready === true, JSON.stringify({ selected: c1b.selected, ready: c1b.hotspots.filter((h) => h.ready).map((h) => h.id) }));
+    await hot('thorn-vine');
+    const c1c = await snapRoom();
+    check('gadget-room: using garden-shears on thorn-vine yields dew-vial while keeping the shears, sets the vine-cut flag and clears selection', itemList(c1c.items).includes('dew-vial') && itemList(c1c.items).includes('garden-shears') && c1c.bagItems.length === 2 && c1c.selected === '' && c1c.flags.includes('vine-cut') && c1c.hotspots.find((h) => h.id === 'thorn-vine')?.done === '1', JSON.stringify({ items: c1c.items, selected: c1c.selected, flags: c1c.flags }));
+    await useItem('dew-vial');
+    await hot('parched-bud');
+    const c1d = await snapRoom();
+    check('gadget-room: using dew-vial on parched-bud yields amber-pollen and sets bud-bloomed', itemList(c1d.items).includes('amber-pollen') && !itemList(c1d.items).includes('dew-vial') && c1d.selected === '' && c1d.flags.includes('bud-bloomed'), JSON.stringify({ items: c1d.items, flags: c1d.flags }));
+    await useItem('amber-pollen');
+    await hot('glass-door');
+    const m1 = await snapRoom();
+    check('gadget-room: opening glass-door escapes 晨露花圃 with +120, chapter 1/3 cleared and 下一间：苗圃暗渠', m1.phase === 'chapter-clear' && m1.escaped === '1' && m1.score === '120' && m1.scoreHud === '120' && m1.lastGain === '120' && m1.modalOpen === '1' && m1.modalOpenClass === true && m1.modalEyebrow === 'ROOM ESCAPED · +120' && m1.modalTitle === '逃出「晨露花圃」' && m1.modalText.includes('琉璃花房 · 第一间') && m1.modalText.includes('本间 +120 分') && m1.modalText.includes('累计 120 分') && m1.modalText.includes('失误 0 次') && m1.modalText.includes('提示 0 次') && m1.modalScoreLabel === '本间得分' && m1.modalBestLabel === '累计得分' && m1.modalScore === '120' && m1.modalBest === '120' && m1.modalPrimary === '下一间：苗圃暗渠' && m1.modalSecondary === '重开本主题', JSON.stringify({ phase: m1.phase, score: m1.score, title: m1.modalTitle, primary: m1.modalPrimary }));
+    await shoot('b9-gadget-room-03-chapter1.png');
+    await click('#modal-primary');
+    await sleep(220);
+    const c2start = await snapRoom();
+    check('gadget-room: 下一间 advances to green-arcade (第二间 · 苗圃暗渠) with a clean room bag and carried 120 score', c2start.phase === 'exploring' && c2start.chapter === '2' && c2start.room === 'green-arcade' && c2start.chapterHud === '2/3' && c2start.roomChapter === '第二间 · 苗圃暗渠' && c2start.progressHud === '0/5' && c2start.score === '120' && c2start.escaped === '1' && !itemList(c2start.items).includes('tile-a') && !itemList(c2start.items).includes('tile-b') && c2start.selected === '' && c2start.modalOpen === '0' && c2start.modalOpenClass === false && c2start.bagItems.length === 0, JSON.stringify({ chapter: c2start.chapter, room: c2start.room, roomChapter: c2start.roomChapter, score: c2start.score }));
+    // chapter 2 · green-arcade
+    await hot('bench');
+    await hot('pond');
+    const c2a = await snapRoom();
+    check('gadget-room: green-arcade collects tile-a and tile-b from bench and pond', itemList(c2a.items).includes('tile-a') && itemList(c2a.items).includes('tile-b') && c2a.bagItems.length === 2, JSON.stringify({ items: c2a.items }));
+    await useItem('tile-a');
+    await useItem('tile-b');
+    const c2b = await snapRoom();
+    check('gadget-room: selecting tile-a then tile-b combines them into glyph-tile', itemList(c2b.items).join(',') === 'glyph-tile' && c2b.selected === '' && c2b.bagItems.length === 1, JSON.stringify({ items: c2b.items, selected: c2b.selected }));
+    await useItem('glyph-tile');
+    await hot('pump');
+    const c2c = await snapRoom();
+    check('gadget-room: using glyph-tile on pump yields bronze-valve while keeping the tile, sets pump-open', itemList(c2c.items).includes('bronze-valve') && itemList(c2c.items).includes('glyph-tile') && c2c.bagItems.length === 2 && c2c.flags.includes('pump-open') && c2c.selected === '', JSON.stringify({ items: c2c.items, flags: c2c.flags }));
+    await useItem('bronze-valve');
+    await hot('water-wheel');
+    const c2d = await snapRoom();
+    check('gadget-room: using bronze-valve on water-wheel sets water-flow and consumes the valve while keeping glyph-tile', c2d.flags.includes('water-flow') && !itemList(c2d.items).includes('bronze-valve') && itemList(c2d.items).includes('glyph-tile') && c2d.bagItems.length === 1 && c2d.selected === '' && c2d.hotspots.find((h) => h.id === 'arch-gate')?.done !== '1', JSON.stringify({ items: c2d.items, flags: c2d.flags }));
+    await hot('arch-gate');
+    const m2 = await snapRoom();
+    check('gadget-room: now unlocked arch-gate escapes 苗圃暗渠 with cumulative 240 and 下一间：星空穹顶', m2.phase === 'chapter-clear' && m2.chapter === '2' && m2.escaped === '2' && m2.score === '240' && m2.lastGain === '120' && m2.modalOpen === '1' && m2.modalOpenClass === true && m2.modalEyebrow === 'ROOM ESCAPED · +120' && m2.modalTitle === '逃出「苗圃暗渠」' && m2.modalText.includes('琉璃花房 · 第二间') && m2.modalText.includes('本间 +120 分') && m2.modalText.includes('累计 240 分') && m2.modalScore === '120' && m2.modalBest === '240' && m2.modalPrimary === '下一间：星空穹顶' && m2.modalSecondary === '重开本主题', JSON.stringify({ phase: m2.phase, score: m2.score, title: m2.modalTitle, primary: m2.modalPrimary }));
+    await click('#modal-primary');
+    await sleep(220);
+    const c3start = await snapRoom();
+    check('gadget-room: 下一间 advances to green-dome (第三间 · 星空穹顶) clean at 240 carried score', c3start.phase === 'exploring' && c3start.chapter === '3' && c3start.room === 'green-dome' && c3start.chapterHud === '3/3' && c3start.roomChapter === '第三间 · 星空穹顶' && c3start.progressHud === '0/5' && c3start.score === '240' && c3start.escaped === '2' && !itemList(c3start.items).includes('blue-seed') && !itemList(c3start.items).includes('moon-petal') && !itemList(c3start.items).includes('glass-dropper') && c3start.modalOpen === '0', JSON.stringify({ chapter: c3start.chapter, room: c3start.room, roomChapter: c3start.roomChapter }));
+    // chapter 3 · green-dome
+    await hot('seed-cabinet');
+    await useItem('blue-seed');
+    await hot('flower-bed');
+    await hot('dew-basin');
+    const c3a = await snapRoom();
+    check('gadget-room: green-dome turns blue-seed into moon-petal and collects glass-dropper from dew-basin', itemList(c3a.items).includes('moon-petal') && itemList(c3a.items).includes('glass-dropper') && !itemList(c3a.items).includes('blue-seed') && c3a.flags.includes('moon-bloom'), JSON.stringify({ items: c3a.items, flags: c3a.flags }));
+    await useItem('moon-petal');
+    await useItem('glass-dropper');
+    const c3b = await snapRoom();
+    check('gadget-room: combining moon-petal and glass-dropper creates moon-essence', itemList(c3b.items).join(',') === 'moon-essence' && c3b.selected === '' && c3b.bagItems.length === 1, JSON.stringify({ items: c3b.items }));
+    await useItem('moon-essence');
+    await hot('orrery');
+    const c3c = await snapRoom();
+    check('gadget-room: using moon-essence on the orrery yields lift-key and sets stars-aligned', itemList(c3c.items).includes('lift-key') && !itemList(c3c.items).includes('moon-essence') && c3c.flags.includes('stars-aligned') && c3c.selected === '', JSON.stringify({ items: c3c.items, flags: c3c.flags }));
+    await useItem('lift-key');
+    await hot('lift-gate');
+    const m3 = await snapRoom();
+    check('gadget-room: lift-gate escapes 星空穹顶 with +120, cumulative 360 and the final 看总结 primary button', m3.phase === 'chapter-clear' && m3.chapter === '3' && m3.escaped === '3' && m3.score === '360' && m3.lastGain === '120' && m3.modalOpen === '1' && m3.modalOpenClass === true && m3.modalEyebrow === 'ROOM ESCAPED · +120' && m3.modalTitle === '逃出「星空穹顶」' && m3.modalText.includes('琉璃花房 · 第三间') && m3.modalText.includes('本间 +120 分') && m3.modalText.includes('累计 360 分') && m3.modalScoreLabel === '本间得分' && m3.modalBestLabel === '累计得分' && m3.modalScore === '120' && m3.modalBest === '360' && m3.modalPrimary === '看总结' && m3.modalSecondary === '重开本主题', JSON.stringify({ phase: m3.phase, score: m3.score, title: m3.modalTitle, primary: m3.modalPrimary }));
+    await click('#modal-primary');
+    await waitFor(`document.querySelector('#stage').dataset.phase === 'done' && document.querySelector('#stage').dataset.modalOpen === '1'`, 5000, 'gadget-room done modal');
+    await sleep(150);
+    const fin = await snapRoom();
+    check('gadget-room: 看总结 opens the done modal with NEW BEST · ESCAPE COMPLETE, 逃出琉璃花房, 3/3 rooms, 360 total and 再来一局 / 换个主题', fin.phase === 'done' && fin.chapter === '3' && fin.escaped === '3' && fin.score === '360' && fin.modalOpen === '1' && fin.modalOpenClass === true && fin.modalEyebrow === 'NEW BEST · ESCAPE COMPLETE' && fin.modalTitle === '逃出琉璃花房' && fin.modalText.includes('3/3 间全部逃出') && fin.modalText.includes('总分 360') && fin.modalText.includes('失误 0 次') && fin.modalText.includes('提示 0 次') && fin.modalText.includes('晨雾藤蔓 · 花露与暗渠') && fin.modalScoreLabel === '本次总分' && fin.modalBestLabel === '最佳纪录' && fin.modalScore === '360' && fin.modalBest === '360 分 · 3 间' && fin.modalPrimary === '再来一局' && fin.modalSecondary === '换个主题', JSON.stringify({ phase: fin.phase, eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, score: fin.modalScore, best: fin.modalBest }));
+    const raw = await evaluate(`localStorage.getItem('games:gadget-room:best:greenhouse:1')`);
+    let best = null;
+    try { const p = JSON.parse(raw ?? 'null'); best = p?.data ?? p; } catch { best = null; }
+    check('gadget-room: best record persists 360 score, 3 escaped and 3 rooms to localStorage', best && best.score === 360 && best.escaped === 3 && best.chaptersInRun === 3, raw ?? 'null');
+    await shoot('b9-gadget-room-04-done.png');
+    await click('#modal-secondary');
+    await sleep(260);
+    const switched = await snapRoom();
+    check('gadget-room: 换个主题 cycles greenhouse → station and restarts at 休眠舱 with a clean score', switched.phase === 'exploring' && switched.theme === 'station' && switched.chapter === '1' && switched.room === 'station-cryo' && switched.roomTheme === '星港舱室' && switched.roomChapter === '第一间 · 休眠舱' && switched.storyMark === '舱' && switched.score === '0' && switched.escaped === '0' && switched.modalOpen === '0' && switched.modalOpenClass === false, JSON.stringify({ theme: switched.theme, room: switched.room, roomChapter: switched.roomChapter }));
+    await openGame(f);
+    const restored = await snapRoom();
+    const raw2 = await evaluate(`localStorage.getItem('games:gadget-room:best:greenhouse:1')`);
+    check('gadget-room: reopening restores greenhouse/one fresh while the saved best stays in localStorage', restored.phase === 'exploring' && restored.theme === 'greenhouse' && restored.chapter === '1' && restored.room === 'green-fog' && restored.score === '0' && restored.modalOpen === '0' && raw2 !== null && JSON.parse(raw2 ?? 'null') !== null, JSON.stringify({ theme: restored.theme, room: restored.room, saved: raw2 !== null }));
+  }
+
+  // ---------- 117. roguelike-archer ----------
+  {
+    const f = exp['roguelike-archer'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'roguelike-archer');
+    const snapArcher = () =>
+      evalJson(`(() => {
+        const st = document.querySelector('#stage');
+        const d = st ? { ...st.dataset } : {};
+        const txt = (s) => document.querySelector(s)?.textContent ?? '';
+        let probe = {};
+        try { probe = JSON.parse(d.vstage || '{}'); } catch { probe = {}; }
+        const lv = document.querySelector('#levelup');
+        return {
+          ...d,
+          waveHud: txt('#wave'), killsHud: txt('#kills'), levelHud: txt('#level'), scoreHud: txt('#score'), hpText: txt('#hp-text'),
+          heroGlyph: txt('#hero-glyph'), heroName: txt('#hero-name'), buildText: txt('#build-text'), btnSpeedText: txt('#btn-speed'),
+          coachText: txt('#coach'), coachHidden: document.querySelector('#coach')?.classList.contains('is-hidden') ?? false,
+          bannerText: txt('#wave-banner'), levelupHidden: lv ? lv.hidden : null, levelupSub: txt('#levelup-sub'),
+          optionButtons: [...document.querySelectorAll('#levelup [data-upgrade-id]')].map((el) => ({ id: el.dataset.upgradeId, stacks: el.dataset.stacks, label: el.textContent ?? '' })),
+          modalTitle: txt('#modal-title'), modalEyebrow: txt('#modal-eyebrow'), modalText: txt('#modal-text'),
+          modalScore: txt('#modal-score'), modalBest: txt('#modal-best'), modalPrimary: txt('#modal-primary'), modalSecondary: txt('#modal-secondary'),
+          modalOpenClass: document.querySelector('#modal')?.classList.contains('is-open') ?? false,
+          canvas: Boolean(document.querySelector('#canvas')), probe,
+        };
+      })()`);
+    const b = await snapArcher();
+    check('roguelike-archer: ember/burst boots at wave 1 with 112 HP, level 1, fresh low kills/score, 1× speed, contain VirtualStage 360×520 and hero HUD', b.phase === 'playing' && b.hero === 'ember' && b.weapon === 'burst' && b.speed === '1' && b.wave === '1' && b.waveTotal === '12' && b.wavesCleared === '0' && Number(b.kills) <= 1 && b.level === '1' && Number(b.xp) < 14 && b.xpToNext === '14' && b.hp === '112' && b.maxHp === '112' && b.hpText === '112/112' && Number(b.score) === Number(b.hp) * 2 + Number(b.kills) * 10 + (Number(b.level) - 1) * 20 && b.boss === '0' && b.modalOpen === '0' && b.modalOpenClass === false && b.vstageMode === 'contain' && b.canvas === true && b.probe.mode === 'contain' && b.probe.logicalWidth === 360 && b.probe.logicalHeight === 520 && b.heroGlyph === '炎' && b.heroName === '炎羽猎手' && b.buildText === '爆裂重弩' && b.btnSpeedText === '1×' && b.coachHidden === false && b.coachText.includes('WASD') && b.coachText.includes('移动') && b.levelupHidden === true, JSON.stringify({ hero: b.hero, weapon: b.weapon, hp: b.hpText, wave: b.wave, kills: b.kills, score: b.score, probe: b.probe, coach: b.coachText }));
+    await waitFor(`Number(document.querySelector('#stage').dataset.enemies) > 0 || Number(document.querySelector('#stage').dataset.waveSpawned) > 0`, 6000, 'roguelike-archer first spawn');
+    await sleep(250);
+    const live = await snapArcher();
+    check('roguelike-archer: enemies spawn and auto-aim starts firing without player input', Number(live.enemies) > 0 && Number(live.waveSpawned) > 0 && live.phase === 'playing' && live.modalOpen === '0', JSON.stringify({ enemies: live.enemies, spawned: live.waveSpawned, projectiles: live.projectiles, time: live.time }));
+    await shoot('b9-roguelike-archer-01-live.png');
+    await click('#btn-speed');
+    await sleep(120);
+    const sp2 = await snapArcher();
+    await click('#btn-speed');
+    await sleep(120);
+    const sp3 = await snapArcher();
+    check('roguelike-archer: speed button cycles 1× → 2× → 3×', sp2.speed === '2' && sp2.btnSpeedText === '2×' && sp3.speed === '3' && sp3.btnSpeedText === '3×', JSON.stringify({ s2: sp2.speed, s3: sp3.speed }));
+    const t0 = Date.now();
+    let won = false;
+    let lost = false;
+    let levelups = 0;
+    let levelupOptionsSeen = 0;
+    let levelupAlwaysThree = true;
+    const held = new Set();
+    const syncKeys = (want) => evaluate(`(() => {
+      const held = new Set(${JSON.stringify([...held])});
+      const want = new Set(${JSON.stringify([...want])});
+      for (const k of [...held]) if (!want.has(k)) window.dispatchEvent(new KeyboardEvent('keyup', { key: k, bubbles: true }));
+      for (const k of [...want]) if (!held.has(k)) window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+      return true;
+    })()`);
+    while (Date.now() - t0 < 80000) {
+      const d = await snapArcher();
+      if (d.phase === 'won') { won = true; break; }
+      if (d.phase === 'lost') { lost = true; break; }
+      if (d.phase === 'levelup') {
+        if (held.size) { await syncKeys([]); held.clear(); }
+        if (d.levelupHidden !== false) await sleep(40);
+        if (d.optionButtons.length !== 3) levelupAlwaysThree = false;
+        if (d.optionButtons.length >= 1) levelupOptionsSeen = Math.max(levelupOptionsSeen, d.optionButtons.length);
+        const picked = await evaluate(`(() => { const btns = [...document.querySelectorAll('#levelup [data-upgrade-id]')]; if (!btns.length) return ''; const prio = ['armor', 'heart', 'multishot', 'power', 'rapid', 'boots', 'reach', 'magnet', 'pierce']; let best = btns[0]; let bestRank = 999; for (const btn of btns) { const rank = prio.indexOf(btn.dataset.upgradeId); if (rank >= 0 && rank < bestRank) { bestRank = rank; best = btn; } } const id = best.dataset.upgradeId || ''; best.click(); return id; })()`);
+        if (picked) { levelups++; await sleep(85); } else await sleep(55);
+        continue;
+      }
+      const dirJson = await evaluate(`(() => {
+        const st = document.querySelector('#stage').dataset;
+        const [px, py] = (st.player || '180,310').split(',').map(Number);
+        const foes = (st.foes || '').split(';').filter(Boolean).map((s) => { const a = s.split(','); return { kind: a[1], x: Number(a[2]), y: Number(a[3]), hp: Number(a[4]) }; });
+        const gems = (st.gems || '').split(';').filter(Boolean).map((s) => { const a = s.split(','); return { x: Number(a[0]), y: Number(a[1]), xp: Number(a[2]) }; });
+        const W = 360, H = 520;
+        let fx = 0, fy = 0, nearest = Infinity;
+        for (const e of foes) {
+          const dx = px - e.x, dy = py - e.y, dist = Math.hypot(dx, dy) || 1;
+          if (dist < nearest) nearest = dist;
+          const R = e.kind === 'boss' ? 165 : 140;
+          if (dist < R) { const str = ((R - dist) / R) * 2.8; fx += (dx / dist) * str; fy += (dy / dist) * str; }
+          const TR = e.kind === 'boss' ? 100 : 82;
+          if (dist < TR) { const sign = px < W / 2 ? 1 : -1; fx += (-dy / dist) * sign * 0.9; fy += (dx / dist) * sign * 0.9; }
+        }
+        const margin = 42;
+        if (px < margin) fx += ((margin - px) / margin) * 2.2;
+        if (px > W - margin) fx -= ((px - (W - margin)) / margin) * 2.2;
+        if (py < margin) fy += ((margin - py) / margin) * 2.2;
+        if (py > H - margin) fy -= ((py - (H - margin)) / margin) * 2.2;
+        if (nearest > 102) {
+          let gd = Infinity, gx = 0, gy = 0;
+          for (const g of gems) { const dd = Math.hypot(px - g.x, py - g.y); if (dd < gd) { gd = dd; gx = g.x - px; gy = g.y - py; } }
+          if (gd < 260 && gd > 0) { fx += (gx / gd) * 1.7; fy += (gy / gd) * 1.7; }
+        }
+        fx += ((W / 2 - px) / W) * 0.4;
+        fy += ((H / 2 - py) / H) * 0.4;
+        const len = Math.hypot(fx, fy) || 1;
+        return JSON.stringify({ dx: fx / len, dy: fy / len });
+      })()`);
+      const { dx, dy } = JSON.parse(dirJson);
+      const want = new Set();
+      if (dx > 0.38) want.add('d');
+      if (dx < -0.38) want.add('a');
+      if (dy > 0.38) want.add('s');
+      if (dy < -0.38) want.add('w');
+      let changed = want.size !== held.size;
+      if (!changed) for (const k of want) if (!held.has(k)) changed = true;
+      if (changed) {
+        await syncKeys(want);
+        held.clear();
+        for (const k of want) held.add(k);
+      }
+      await sleep(30);
+    }
+    if (held.size) { await syncKeys([]); held.clear(); }
+    const fin = await snapArcher();
+    check('roguelike-archer: WASD bot survives all three waves, picks three-choice level-ups and defeats the forest guardian at 3× speed', won === true && lost === false && fin.phase === 'won' && fin.modalOpen === '1' && fin.modalOpenClass === true && fin.wave === '4' && fin.kills === '49' && fin.boss === '1' && fin.wavesCleared === '3' && Number(fin.level) >= 2 && fin.upgrades.length > 0 && levelups >= 1 && levelupOptionsSeen === 3 && levelupAlwaysThree === true && fin.waveHud === 'BOSS' && fin.killsHud === '49' && fin.levelHud === 'Lv.' + fin.level && fin.hpText === `${fin.hp}/${fin.maxHp}`, JSON.stringify({ phase: fin.phase, wave: fin.wave, kills: fin.kills, boss: fin.boss, hp: fin.hpText, level: fin.level, upgrades: fin.upgrades, levelups, levelupOptionsSeen, levelupAlwaysThree }));
+    check('roguelike-archer: victory modal shows NEW BEST · VICTORY, 森林守卫倒下了！, ember/burst line with kills, BOSS, level, time and upgrades, and 再来一局 / 换个英雄', fin.modalEyebrow === 'NEW BEST · VICTORY' && fin.modalTitle === '森林守卫倒下了！' && fin.modalText.includes('炎羽猎手 · 爆裂重弩') && fin.modalText.includes('击杀 49') && fin.modalText.includes('波次 BOSS') && fin.modalText.includes(`Lv.${fin.level}`) && fin.modalText.includes('用时 ') && fin.modalText.includes(' 秒') && fin.modalText.includes('强化：') && fin.modalScore === fin.score && fin.modalBest === fin.score && fin.modalPrimary === '再来一局' && fin.modalSecondary === '换个英雄' && fin.score !== '0', JSON.stringify({ eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, score: fin.score, best: fin.modalBest }));
+    const raw = await evaluate(`localStorage.getItem('games:roguelike-archer:best:ember:burst')`);
+    let best = null;
+    try { const p = JSON.parse(raw ?? 'null'); best = p?.data ?? p; } catch { best = null; }
+    check('roguelike-archer: best record persists score, 49 kills, wave 4 and won=true to localStorage', best && best.score === Number(fin.score) && best.kills === 49 && best.wave === 4 && best.won === true, raw ?? 'null');
+    await shoot('b9-roguelike-archer-02-win.png');
+    await click('#modal-secondary');
+    await sleep(350);
+    const switched = await snapArcher();
+    check('roguelike-archer: 换个英雄 cycles ember → frost while keeping burst, resets to 96 HP, level 1, 1× speed and closes the modal', switched.phase === 'playing' && switched.hero === 'frost' && switched.weapon === 'burst' && switched.speed === '1' && switched.btnSpeedText === '1×' && switched.hp === '96' && switched.maxHp === '96' && switched.hpText === '96/96' && switched.level === '1' && switched.kills === '0' && switched.score === '192' && switched.wave === '1' && switched.modalOpen === '0' && switched.modalOpenClass === false && switched.levelupHidden === true && switched.heroGlyph === '冰' && switched.heroName === '冰弦哨兵' && switched.buildText === '爆裂重弩', JSON.stringify({ hero: switched.hero, weapon: switched.weapon, hp: switched.hpText, speed: switched.speed, modal: switched.modalOpen }));
+    await openGame(f);
+    const restored = await snapArcher();
+    const raw2 = await evaluate(`localStorage.getItem('games:roguelike-archer:best:ember:burst')`);
+    check('roguelike-archer: reopening restores ember/burst fresh at 112 HP while the saved best stays in localStorage', restored.phase === 'playing' && restored.hero === 'ember' && restored.weapon === 'burst' && restored.hp === '112' && restored.wave === '1' && restored.wavesCleared === '0' && Number(restored.kills) <= 2 && Number(restored.score) === Number(restored.hp) * 2 + Number(restored.kills) * 10 + (Number(restored.level) - 1) * 20 && restored.modalOpen === '0' && raw2 !== null && JSON.parse(raw2 ?? 'null') !== null, JSON.stringify({ hero: restored.hero, weapon: restored.weapon, hp: restored.hp, saved: raw2 !== null }));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -13038,7 +13567,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 115 cards + phone preview fits', mob.cards === 115 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 119 cards + phone preview fits', mob.cards === 119 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

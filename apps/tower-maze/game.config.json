@@ -1,0 +1,20 @@
+{
+  "id": "tower-maze",
+  "name": "迷宫塔防",
+  "tagline": "弯道布塔 · 霜炮协防 · 八波守卫与无尽挑战",
+  "description": "把塔建在迷宫格上改写敌人路线：风弦塔单体速射、霜晶塔减速、重炮塔范围溅射，最高升到 2 级。三张地图（青苔门庭 / 风蚀回廊 / 霜晶迷阵）搭配八波守卫或无尽挑战，建塔前会校验所有敌人仍有活路，不会把怪困死。",
+  "defaultTheme": "mint",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "map": "meadow",
+    "rule": "guard"
+  }
+}

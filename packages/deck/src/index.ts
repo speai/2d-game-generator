@@ -11,6 +11,10 @@ export interface CardDef {
   block?: number;
   hits?: number;
   exhaust?: boolean;
+  /** Optional utility effects (0.33.0): restore hero HP / draw cards / refund energy. */
+  heal?: number;
+  draw?: number;
+  energyGain?: number;
   desc: string;
 }
 
@@ -36,6 +40,10 @@ export interface PlayResult {
   damage: number;
   block: number;
   cardId?: string;
+  /** Utility effects resolved by playCard (0.33.0); callers without these cards simply ignore them. */
+  heal: number;
+  drawn: string[];
+  energyGain: number;
 }
 
 export interface EndTurnResult {
@@ -119,13 +127,12 @@ export function cardDef(id: string, catalog: readonly CardDef[] = DECK_CARD_POOL
 }
 
 export function playCard(state: DeckState, handIndex: number, catalog: readonly CardDef[] = DECK_CARD_POOL): PlayResult {
-  if (!Number.isInteger(handIndex) || handIndex < 0 || handIndex >= state.hand.length) {
-    return { state, ok: false, error: 'invalid-index', damage: 0, block: 0 };
-  }
+  const reject = (error: PlayResult['error']): PlayResult => ({ state, ok: false, error, damage: 0, block: 0, heal: 0, drawn: [], energyGain: 0 });
+  if (!Number.isInteger(handIndex) || handIndex < 0 || handIndex >= state.hand.length) return reject('invalid-index');
   const cardId = state.hand[handIndex] as string;
   const def = cardDef(cardId, catalog);
-  if (!def) return { state, ok: false, error: 'unknown-card', damage: 0, block: 0 };
-  if (def.cost > state.energy) return { state, ok: false, error: 'not-enough-energy', damage: 0, block: 0 };
+  if (!def) return reject('unknown-card');
+  if (def.cost > state.energy) return reject('not-enough-energy');
   const hand = state.hand.slice();
   hand.splice(handIndex, 1);
   const discard = state.discard.slice();
@@ -134,18 +141,25 @@ export function playCard(state: DeckState, handIndex: number, catalog: readonly 
   else discard.push(cardId);
   const hits = Math.max(1, Math.floor(def.hits ?? 1));
   const damage = def.type === 'attack' ? def.value * hits : 0;
-  const block = def.block ?? 0;
+  const block = Math.max(0, def.block ?? 0);
+  const heal = Math.max(0, Math.floor(def.heal ?? 0));
+  const energyGain = Math.max(0, Math.floor(def.energyGain ?? 0));
+  const drawCount = Math.max(0, Math.floor(def.draw ?? 0));
   const next: DeckState = {
     ...state,
     hand,
     discard,
     exhaust,
-    energy: state.energy - def.cost,
+    energy: state.energy - def.cost + energyGain,
     block: state.block + block,
     played: state.played + 1,
     damageDealt: state.damageDealt + damage,
   };
-  return { state: next, ok: true, damage, block, cardId };
+  if (drawCount > 0) {
+    const drawnCards = drawCards(next, drawCount);
+    return { state: drawnCards.state, ok: true, damage, block, cardId, heal, drawn: drawnCards.drawn, energyGain };
+  }
+  return { state: next, ok: true, damage, block, cardId, heal, drawn: [], energyGain };
 }
 
 export function endTurn(state: DeckState): EndTurnResult {

@@ -128,3 +128,74 @@ export function firstEmptySlot<T>(slots: readonly (T | null | undefined)[]): num
   }
   return -1;
 }
+// ---------- Bag & flag helpers (0.33.0) ----------
+// Pure inventory primitives shared by point-and-click / escape-room templates.
+// Items are counted (clues can stack), flags are booleans, and at most one item
+// can be selected for use on a hotspot.
+
+export interface BagState {
+  items: Record<string, number>;
+  flags: Record<string, boolean>;
+  selected: string | null;
+}
+
+export function createBag(initialItems: readonly string[] = [], initialFlags: readonly string[] = []): BagState {
+  const items: Record<string, number> = {};
+  for (const id of initialItems) items[id] = (items[id] ?? 0) + 1;
+  const flags: Record<string, boolean> = {};
+  for (const id of initialFlags) flags[id] = true;
+  return { items, flags, selected: null };
+}
+
+export function bagCount(bag: BagState, itemId: string): number {
+  return bag.items[itemId] ?? 0;
+}
+
+export function hasItem(bag: BagState, itemId: string, count = 1): boolean {
+  return bagCount(bag, itemId) >= Math.max(1, Math.floor(count));
+}
+
+export function bagItems(bag: BagState): string[] {
+  return Object.keys(bag.items).filter((id) => (bag.items[id] ?? 0) > 0);
+}
+
+/** Add `count` copies of an item; clears nothing. */
+export function addItem(bag: BagState, itemId: string, count = 1): BagState {
+  const n = Math.max(1, Math.floor(count));
+  return { ...bag, items: { ...bag.items, [itemId]: (bag.items[itemId] ?? 0) + n } };
+}
+
+/** Remove up to `count` copies (never below zero). */
+export function removeItem(bag: BagState, itemId: string, count = 1): BagState {
+  const n = Math.max(1, Math.floor(count));
+  const left = (bag.items[itemId] ?? 0) - n;
+  const items = { ...bag.items };
+  if (left > 0) items[itemId] = left;
+  else delete items[itemId];
+  const selected = bag.selected === itemId && left <= 0 ? null : bag.selected;
+  return { ...bag, items, selected };
+}
+
+/** Remove items only when enough are present; otherwise return the same bag with ok=false. */
+export function consumeItem(bag: BagState, itemId: string, count = 1): { state: BagState; ok: boolean } {
+  if (!hasItem(bag, itemId, count)) return { state: bag, ok: false };
+  return { state: removeItem(bag, itemId, count), ok: true };
+}
+
+export function hasFlag(bag: BagState, flag: string): boolean {
+  return bag.flags[flag] === true;
+}
+
+export function setFlag(bag: BagState, flag: string, value = true): BagState {
+  const flags = { ...bag.flags };
+  if (value) flags[flag] = true;
+  else delete flags[flag];
+  return { ...bag, flags };
+}
+
+/** Select an owned item; null deselects. Selecting an item that is not owned is ignored. */
+export function selectItem(bag: BagState, itemId: string | null): BagState {
+  if (itemId === null) return bag.selected === null ? bag : { ...bag, selected: null };
+  if (!hasItem(bag, itemId)) return bag;
+  return bag.selected === itemId ? { ...bag, selected: null } : { ...bag, selected: itemId };
+}

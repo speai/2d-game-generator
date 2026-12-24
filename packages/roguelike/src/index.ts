@@ -132,3 +132,72 @@ export function advanceFloor(state: RogueRunState): RogueRunState {
   if (state.floor >= state.totalFloors) return { ...state, status: 'victory' };
   return { ...state, floor: state.floor + 1 };
 }
+// ---------- XP, level curve & upgrade draft helpers (0.33.0) ----------
+// Shared by survivor-like / arena roguelikes: a deterministic level curve and
+// a distinct three-choice draft drawn from a persisted RNG state.
+
+export interface LevelState {
+  level: number;
+  xp: number;
+  xpToNext: number;
+}
+
+/** XP required to advance from `level` to `level + 1` (level 1 → 2 costs 14). */
+export function xpToNext(level: number): number {
+  const l = Math.max(1, Math.floor(Number.isFinite(level) ? level : 1));
+  return 14 + (l - 1) * 10;
+}
+
+export function createLevelState(level = 1): LevelState {
+  const l = Math.max(1, Math.floor(Number.isFinite(level) ? level : 1));
+  return { level: l, xp: 0, xpToNext: xpToNext(l) };
+}
+
+export interface GrantXpResult {
+  state: LevelState;
+  levelsGained: number;
+}
+
+/** Add XP and resolve any number of level-ups; leftover XP carries over. */
+export function grantXp(state: LevelState, amount: number): GrantXpResult {
+  const gain = Math.max(0, Math.floor(Number.isFinite(amount) ? amount : 0));
+  let level = Math.max(1, Math.floor(state.level));
+  let xp = Math.max(0, Math.floor(state.xp)) + gain;
+  let levelsGained = 0;
+  let need = xpToNext(level);
+  while (xp >= need) {
+    xp -= need;
+    level += 1;
+    levelsGained += 1;
+    need = xpToNext(level);
+  }
+  return { state: { level, xp, xpToNext: need }, levelsGained };
+}
+
+export interface Draftable {
+  id: string;
+}
+
+export interface DraftOptions {
+  /** Options that must not be offered (e.g. already at max stacks). */
+  exclude?: readonly string[];
+}
+
+/**
+ * Draw up to `count` distinct options from `pool` without mutating it, using
+ * the supplied persisted RNG state. Returns the advanced state so callers can
+ * chain drafts deterministically.
+ */
+export function pickUpgradeOptions<T extends Draftable>(
+  rngState: number,
+  pool: readonly T[],
+  count = 3,
+  opts: DraftOptions = {},
+): { rngState: number; options: T[] } {
+  const excluded = new Set(opts.exclude ?? []);
+  const available = pool.filter((item) => !excluded.has(item.id));
+  const rng = new Rng(rngState);
+  const shuffled = rng.shuffle(available);
+  const n = Math.max(0, Math.min(Math.floor(count), shuffled.length));
+  return { rngState: rng.state, options: shuffled.slice(0, n) };
+}

@@ -493,9 +493,15 @@ function matchesFilter(t: TemplateSpec): boolean {
 }
 
 function renderCats(): void {
+  const counts = new Map<string, number>();
+  for (const t of TEMPLATES) {
+    const cat = TEMPLATE_CATEGORY[t.id] ?? 'casual';
+    counts.set(cat, (counts.get(cat) ?? 0) + 1);
+  }
   tplCats.innerHTML = CATEGORIES.map((c) => {
     const active = !studio.favOnly && studio.category === c.id;
-    return `<button type="button" class="cat${active ? ' is-active' : ''}" data-cat="${c.id}" aria-pressed="${active}">${c.label}</button>`;
+    const n = c.id === 'all' ? TEMPLATES.length : (counts.get(c.id) ?? 0);
+    return `<button type="button" class="cat${active ? ' is-active' : ''}" data-cat="${c.id}" aria-pressed="${active}">${c.label}<span class="cat__n" aria-hidden="true">${n}</span></button>`;
   }).join('');
 }
 
@@ -547,7 +553,7 @@ function renderTemplates(): void {
   if (visible.length === 0) {
     const msg =
       studio.favOnly && favs.length === 0
-        ? '收藏夹还是空的：点玩法卡片左上角的星标，把常用的模板收进来。'
+        ? '收藏夹还是空的：点玩法卡片右下角的「收藏」把常用的模板收进来。'
         : studio.favOnly
           ? '收藏的玩法里没有匹配当前关键词的，换个关键词或重置筛选试试。'
           : '没找到匹配的玩法，换个关键词或切回「全部」试试。';

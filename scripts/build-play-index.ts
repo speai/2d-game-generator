@@ -15,13 +15,14 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CATEGORIES, TEMPLATE_CATEGORY, TEMPLATES } from '../apps/studio/src/catalog';
+import { CATEGORIES, TEMPLATE_CATEGORY, TEMPLATE_KEYWORDS, TEMPLATES } from '../apps/studio/src/catalog';
 
 interface PlayEntry {
   id: string;
   name: string;
   badge: string;
   summary: string;
+  keywords: string;
   category: string;
   categoryLabel: string;
   example: string;
@@ -114,6 +115,7 @@ for (const t of TEMPLATES) {
     name: t.name,
     badge: t.badge,
     summary: t.summary,
+    keywords: [...t.features, ...TEMPLATE_KEYWORDS[t.id]].join(' '),
     category,
     categoryLabel: categoryLabel.get(category) ?? category,
     example,
@@ -151,7 +153,7 @@ for (const c of CATEGORIES) {
       const shot = e.screenshot
         ? `<img src="./shots/${esc(e.id)}.png" alt="${esc(e.name)} 截图" width="390" height="844" loading="lazy" decoding="async" />`
         : `<div class="card__noimg" aria-hidden="true">${esc(Array.from(e.name)[0] ?? 'G')}</div>`;
-      const haystack = `${e.name} ${e.badge} ${e.summary} ${e.id}`.toLowerCase();
+      const haystack = `${e.name} ${e.badge} ${e.summary} ${e.keywords} ${e.id}`.toLowerCase();
       return `      <article class="card" data-cat="${esc(e.category)}" data-id="${esc(e.id)}" data-name="${esc(e.name)}" data-example="${esc(e.example)}" data-shot="${esc(e.screenshot ?? '')}" data-q="${esc(haystack)}">
         <div class="card__thumb">
           <a class="card__shot" href="./${esc(e.example)}" target="_blank" rel="noopener" data-play="${esc(e.id)}">
@@ -246,6 +248,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .chip span{color:var(--muted);margin-left:2px}
 .chip.is-active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .chip.is-active span{color:inherit;opacity:.8}
+.hots{flex:1 1 100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.hot{border:1px dashed var(--line);background:transparent;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.hot:hover{border-color:var(--accent);background:var(--soft);color:#a2431f}
 main{max-width:1180px;margin:0 auto;padding:6px 16px 40px}
 .recent{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 16px 10px;margin-top:18px}
 .recent[hidden]{display:none}
@@ -346,6 +351,15 @@ footer a{color:var(--ink)}
   </div>
   <div class="chips" role="group" aria-label="按分类筛选">
         ${chips}
+  </div>
+  <div class="hots" aria-label="热门搜索">
+    <span>热门：</span>
+    <button type="button" class="hot" data-hot="塔防">塔防</button>
+    <button type="button" class="hot" data-hot="密室">密室</button>
+    <button type="button" class="hot" data-hot="弓箭手">弓箭手</button>
+    <button type="button" class="hot" data-hot="音游">音游</button>
+    <button type="button" class="hot" data-hot="卡牌">卡牌</button>
+    <button type="button" class="hot" data-hot="合成">合成</button>
   </div>
 </div>
 <div class="resultbar">
@@ -485,6 +499,14 @@ ${sections.join('\n')}
     }
   }
   if(q)q.addEventListener('input',apply);
+  var hots=Array.prototype.slice.call(document.querySelectorAll('.hot'));
+  hots.forEach(function(h){
+    h.addEventListener('click',function(){
+      if(q){q.value=h.dataset.hot||'';}
+      apply();
+      if(q){q.focus();q.select();}
+    });
+  });
   chips.forEach(function(ch){
     ch.addEventListener('click',function(){
       cat=ch.dataset.filter||'all';

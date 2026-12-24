@@ -62,4 +62,35 @@ describe('@games/deck', () => {
     expect(res.state.exhaust).toContain('fury');
     expect(res.state.block).toBe(2);
   });
+
+  it('0.33 card effects: heal, draw and energy refund resolve inside playCard', () => {
+    const catalog = [
+      { id: 'potion', name: '药水', cost: 1, type: 'skill' as const, value: 0, heal: 6, draw: 2, energyGain: 1, desc: '回复 6，抽 2，回 1 能量' },
+      ...STARTER_DECK,
+    ];
+    let s = createDeckState(['potion', 'strike', 'defend', 'strike', 'defend'], 9);
+    s = { ...s, draw: ['strike', 'bash'], hand: ['potion', 'defend'], energy: 2 };
+    const res = playCard(s, 0, catalog);
+    expect(res.ok).toBe(true);
+    expect(res.heal).toBe(6);
+    expect(res.energyGain).toBe(1);
+    expect(res.state.energy).toBe(2); // 2 - 1 + 1
+    expect(res.drawn).toEqual(['strike', 'bash']);
+    expect(res.state.hand).toEqual(['defend', 'strike', 'bash']);
+    // Rejected plays carry neutral utility fields.
+    const bad = playCard(s, 99, catalog);
+    expect(bad).toMatchObject({ ok: false, error: 'invalid-index', heal: 0, drawn: [], energyGain: 0 });
+  });
+
+  it('0.33 card draw reshuffles discard when the draw pile is empty', () => {
+    const catalog = [{ id: 'insight', name: '灵光', cost: 0, type: 'skill' as const, value: 0, draw: 2, desc: '抽 2' }];
+    const base = createDeckState(['strike', 'strike', 'strike', 'strike', 'strike'], 11, { handSize: 1 });
+    const s = { ...base, draw: [], hand: ['insight'], discard: ['strike', 'strike', 'strike'] };
+    const res = playCard(s, 0, catalog);
+    expect(res.ok).toBe(true);
+    expect(res.drawn.length).toBe(2);
+    expect(res.state.hand.length).toBe(2);
+    expect(res.state.discard.length).toBe(0); // 4 cards shuffled back into the draw pile, 2 drawn, 2 remain
+    expect(res.state.draw.length).toBe(2);
+  });
 });

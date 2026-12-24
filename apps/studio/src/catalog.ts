@@ -148,7 +148,11 @@ export type TemplateId =
   | 'physics-draw'
   | 'physics-screw'
   | 'rhythm-tiles'
-  | 'arcade-bike';
+  | 'arcade-bike'
+  | 'tower-maze'
+  | 'cards-dungeon'
+  | 'gadget-room'
+  | 'roguelike-archer';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -278,6 +282,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'physics-screw': 'puzzle',
   'rhythm-tiles': 'arcade',
   'arcade-bike': 'arcade',
+  'tower-maze': 'arcade',
+  'cards-dungeon': 'casual',
+  'gadget-room': 'puzzle',
+  'roguelike-archer': 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -397,6 +405,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'physics-screw': ['螺丝', '拆板', '拧螺丝', '工具盘', '三消', '压板', '物理解谜', 'screw', 'bolt'],
   'rhythm-tiles': ['音游', '下落', '四轨', '长条', '双押', '节奏', '评级', '全连', 'rhythm', 'tiles'],
   'arcade-bike': ['单车', '摩托车', '越野', '坡道', '翻转', '特技', '骑行', '山地', 'bike', 'moto'],
+  'tower-maze': ['塔防', '迷宫', '建塔', '守塔', '波次', '风弦塔', '霜晶塔', '重炮塔', 'tower', 'maze'],
+  'cards-dungeon': ['卡牌', '牌组', '地牢', '肉鸽', '回合制', '抽牌', '闯关', '卡牌闯关', 'deck', 'dungeon'],
+  'gadget-room': ['密室', '逃脱', '解谜', '房间', '道具', '合成', '背包', '寻物', 'escape', 'room'],
+  'roguelike-archer': ['弓箭手', '肉鸽', '射击', '幸存者', '波次', '升级', '三选一', '森林', 'archer', 'roguelike'],
 };
 
 export interface ChoiceSpec {
@@ -4864,6 +4876,177 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ track: a.track, bike: a.bike }),
+  },
+  {
+    id: 'tower-maze',
+    runtime: 'tower-maze.js',
+    name: '迷宫塔防',
+    badge: '迷宫塔防',
+    kernel: 'kernel-tower-maze',
+    summary: '在迷宫格上建塔改写敌人路线：风弦塔单体速射、霜晶塔减速、重炮塔范围溅射，最高升到 2 级。三张地图（青苔门庭 / 风蚀回廊 / 霜晶迷阵）搭配八波守卫或无尽挑战，每次建塔都会校验所有敌人仍有活路，不会把怪困死。',
+    features: [
+      '三张迷宫地图（青苔门庭 / 风蚀回廊 / 霜晶迷阵）× 八波守卫 / 无尽挑战',
+      '三类防御塔（风弦 / 霜晶 / 重炮）· 2 级升级 · 建塔活路校验',
+      '减速与溅射协同 · 漏怪扣命 + 金币击杀结算 · 最佳得分保存',
+    ],
+    defName: '迷宫塔防',
+    defTagline: '弯道布塔 · 霜炮协防 · 八波守卫与无尽挑战',
+    defDescription:
+      '把塔建在迷宫格上改写敌人路线：风弦塔速射、霜晶塔减速、重炮塔溅射，最高升到 2 级，守住八波或挑战无尽。',
+    glyph: '防',
+    toneA: '#99f6e4',
+    toneB: '#0f766e',
+    options: [
+      {
+        key: 'map',
+        label: '地图',
+        default: 'meadow',
+        choices: [
+          { value: 'meadow', label: '青苔门庭', note: '11 × 9 经典环线 · 适合熟悉塔位' },
+          { value: 'dune', label: '风蚀回廊', note: '11 × 9 沙丘回廊 · 换一套布塔思路' },
+          { value: 'frost', label: '霜晶迷阵', note: '13 × 9 长回廊 · 更多塔位' },
+        ],
+      },
+      {
+        key: 'waveRule',
+        label: '规则',
+        default: 'guard',
+        choices: [
+          { value: 'guard', label: '八波守卫', note: '守住八波敌人即通关' },
+          { value: 'endless', label: '无尽模式', note: '波次无尽 · 看能守到第几波' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ map: a.map, rule: a.waveRule }),
+  },
+  {
+    id: 'cards-dungeon',
+    runtime: 'cards-dungeon.js',
+    name: '卡牌闯关',
+    badge: '卡牌地牢',
+    kernel: 'kernel-cards-dungeon',
+    summary: '回合制卡牌地牢：剑侍、符师、游侠三套十张起始牌，能量出牌、护盾格挡、抽牌与治疗，击败敌人后三选一加牌。三层、五层、七层三档难度，敌人有攻击、防御、蓄力、吸取四类意图，每层开局重新洗牌。',
+    features: [
+      '三套初始牌组（剑侍 / 符师 / 游侠）× 三层 / 五层 / 七层难度',
+      '能量出牌 + 护盾格挡 + 抽牌治疗 + 敌人意图与状态',
+      '击败后三选一加牌 + 金币结算 · 最佳得分保存',
+    ],
+    defName: '卡牌闯关',
+    defTagline: '三套牌组 · 抽牌出牌 · 三层/五层/七层',
+    defDescription:
+      '从剑侍、符师、游侠三套十张起始牌里选一套，花能量出牌、叠盾格挡、抽牌治疗，击败每层敌人后三选一加牌。',
+    glyph: '闯',
+    toneA: '#c7d2fe',
+    toneB: '#3730a3',
+    options: [
+      {
+        key: 'deck',
+        label: '牌组',
+        default: 'blade',
+        choices: [
+          { value: 'blade', label: '剑侍', note: '稳健近战 · 攻守兼备' },
+          { value: 'arcane', label: '符师', note: '四格能量 · 抽牌连击' },
+          { value: 'ranger', label: '游侠', note: '多段连射 · 灵动续航' },
+        ],
+      },
+      {
+        key: 'floors',
+        label: '层数',
+        default: 'three',
+        choices: [
+          { value: 'three', label: '三层', note: '短局闯关 · 三场战斗' },
+          { value: 'five', label: '五层', note: '中程地牢 · 更多构筑空间' },
+          { value: 'seven', label: '七层', note: '长线远征 · 考验牌组厚度' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ deck: a.deck, floors: a.floors }),
+  },
+  {
+    id: 'gadget-room',
+    runtime: 'gadget-room.js',
+    name: '密室逃脱',
+    badge: '密室解谜',
+    kernel: 'kernel-gadget-room',
+    summary: '点击式密室解谜：暮钟老宅、琉璃花房、星港舱室三座主题各三间房。在场景里调查物件拾取道具，选中背包物品对机关使用，或把两件物品合成新道具，逐步打开出口。使用提示不扣分但会失去无提示加分，失误会拉低单间评分，全部逃出后结算总分与最佳纪录。',
+    features: [
+      '三座主题房（暮钟老宅 / 琉璃花房 / 星港舱室）× 三间连环解谜',
+      '调查拾取 + 背包选中使用 + 两件道具合成 + 条件门禁',
+      '提示引导 + 失误评分 + 无提示加分 + 全程逃出总评与最佳纪录',
+    ],
+    defName: '密室逃脱',
+    defTagline: '三座主题房 · 拾取合成 · 九间连环解谜',
+    defDescription:
+      '在场景里点击调查、拾取道具，选中背包物品对机关使用，或把两件物品合成新道具，解开三座主题共九间房的出口。',
+    glyph: '密',
+    toneA: '#fde68a',
+    toneB: '#92400e',
+    options: [
+      {
+        key: 'theme',
+        label: '主题',
+        default: 'manor',
+        choices: [
+          { value: 'manor', label: '暮钟老宅', note: '暖木书房 · 钟声与旧信' },
+          { value: 'greenhouse', label: '琉璃花房', note: '晨雾藤蔓 · 花露与暗渠' },
+          { value: 'station', label: '星港舱室', note: '冷蓝舷窗 · 芯片与星轨' },
+        ],
+      },
+      {
+        key: 'chapter',
+        label: '起始房',
+        default: 'one',
+        choices: [
+          { value: 'one', label: '第一间', note: '从主题的第一间房开始' },
+          { value: 'two', label: '第二间', note: '从第二间房开始 · 少一间' },
+          { value: 'three', label: '第三间', note: '直接挑战最终房' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ theme: a.theme, chapter: a.chapter }),
+  },
+  {
+    id: 'roguelike-archer',
+    runtime: 'roguelike-archer.js',
+    name: '弓箭手肉鸽',
+    badge: '森林肉鸽',
+    kernel: 'kernel-roguelike-archer',
+    summary: '俯视角森林肉鸽射击：疾风游侠、炎羽猎手、冰弦哨兵三名英雄，连珠短弓、穿云长弓、爆裂重弩三把武器自动瞄准最近的敌人，你只需走位躲避。击杀掉落经验宝石，升级三选一从九种强化里构筑流派；三波小怪后迎战 250 血的森林守卫。',
+    features: [
+      '三英雄（疾风 / 炎羽 / 冰弦）× 三武器（连珠 / 穿云 / 爆裂）',
+      '自动瞄准射击 + 走位躲避 + 经验宝石拾取与升级三选一',
+      '九种可叠加强化 + 三波小怪 + 森林守卫 Boss · 最佳得分保存',
+    ],
+    defName: '弓箭手肉鸽',
+    defTagline: '三英雄 × 三武器 · 自动瞄准 · 波次升级',
+    defDescription:
+      '选好英雄与武器在森林里走位射击，箭矢自动瞄准最近敌人；捡经验宝石升级三选一，撑过三波小怪再击败森林守卫。',
+    glyph: '弓',
+    toneA: '#d9f99d',
+    toneB: '#4d7c0f',
+    options: [
+      {
+        key: 'hero',
+        label: '英雄',
+        default: 'ranger',
+        choices: [
+          { value: 'ranger', label: '疾风游侠', note: '速度最快 · 拾取范围更宽' },
+          { value: 'ember', label: '炎羽猎手', note: '生命最高 · 近身减伤' },
+          { value: 'frost', label: '冰弦哨兵', note: '命中减速敌人 · 更易风筝' },
+        ],
+      },
+      {
+        key: 'weapon',
+        label: '武器',
+        default: 'repeater',
+        choices: [
+          { value: 'repeater', label: '连珠短弓', note: '射速最快 · 稳定单体输出' },
+          { value: 'longbow', label: '穿云长弓', note: '单发最高 · 可穿透两名敌人' },
+          { value: 'burst', label: '爆裂重弩', note: '范围爆炸 · 清群利器' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ hero: a.hero, weapon: a.weapon }),
   },
 ];
 

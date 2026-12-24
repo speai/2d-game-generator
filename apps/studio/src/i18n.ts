@@ -134,6 +134,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'physics-screw': { name: 'Screw Boards', tagline: 'Tap screws, match three colors', description: 'Tap exposed screws, clear three of a color and drop whole plates to reveal lower layers.' },
   'rhythm-tiles': { name: 'Falling Tiles', tagline: 'Four-lane rhythm: holds, chords', description: 'Hit falling notes across four lanes, hold ribbons, hit chords and earn S ranks.' },
   'arcade-bike': { name: 'Ridge Rider', tagline: 'Ride ramps, flip, land clean', description: 'Throttle up hills, flip in the air, land clean and collect fuel on three tracks.' },
+  'tower-maze': { name: 'Maze Tower Defense', tagline: 'Towers bend the maze', description: 'Place arrow, frost and cannon towers to reroute waves; upgrade and hold 8 waves.' },
+  'cards-dungeon': { name: 'Card Dungeon', tagline: 'Draw, spend energy, climb', description: 'Pick blade, arcane or ranger, spend energy on cards, take rewards and climb 3-7 floors.' },
+  'gadget-room': { name: 'Escape Room', tagline: 'Three themes, nine rooms', description: 'Inspect scenes, combine items, solve mechanisms and escape nine rooms across 3 themes.' },
+  'roguelike-archer': { name: 'Rogue Archer', tagline: 'Auto-aim, dodge, upgrade', description: 'Dodge while your bow auto-fires; collect XP, pick upgrades and beat the forest guardian.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -238,6 +242,11 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   boardPack: 'Board pack',
   tray: 'Tool tray',
   bike: 'Bike',
+  map: 'Map',
+  waveRule: 'Rule',
+  floors: 'Floors',
+  chapter: 'Starting room',
+  weapon: 'Weapon',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -533,6 +542,27 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   冰蓝谷: 'Glacier Vale',
   风铃轻骑: 'Chime Lite',
   铁砧重骑: 'Anvil Heavy',
+  青苔门庭: 'Moss Court',
+  风蚀回廊: 'Wind Corridor',
+  霜晶迷阵: 'Frost Maze',
+  八波守卫: 'Eight Waves',
+  剑侍: 'Blade',
+  符师: 'Arcane',
+  游侠: 'Ranger',
+  三层: '3 Floors',
+  五层: '5 Floors',
+  七层: '7 Floors',
+  暮钟老宅: 'Old Manor',
+  琉璃花房: 'Glasshouse',
+  第一间: 'Room 1',
+  第二间: 'Room 2',
+  第三间: 'Room 3',
+  疾风游侠: 'Gale Ranger',
+  炎羽猎手: 'Ember Hunter',
+  冰弦哨兵: 'Frost Sentinel',
+  连珠短弓: 'Repeater Bow',
+  穿云长弓: 'Cloudpiercer',
+  爆裂重弩: 'Burst Crossbow',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

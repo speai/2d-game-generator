@@ -116,7 +116,7 @@ export const GAMES = [
 
   // ================= C6 塔防与轻策略 =================
   ['C6-01', 'tower-defense', '塔防', '放塔拦怪，沿路径走，波次与升级', '关卡 · 无尽', 'T（A 扩展）→ tower-defense', '@games/kit · 关卡框架', '地图 3 × 难度 3 × 塔数 2', 'S', 'M', 'P0', 18, 4],
-  ['C6-02', 'tower-maze', '迷宫塔防', '自己摆塔画出怪物路线，绕路越多收益越高', '关卡制', 'T → tower-maze', '@games/kit · 关卡框架', '地图 3 × 规则 2', 'A', 'M', 'P2', 6, 2],
+  ['C6-02', 'tower-maze', '迷宫塔防', '自己摆塔画出怪物路线，绕路越多收益越高', '关卡制', 'T → tower-maze', '@games/kernel-tower-maze', '地图 3 × 规则 2', 'A', 'M', 'P0', 6, 2],
   ['C6-03', 'tower-hero', '英雄塔防', '塔 + 可操控英雄技能，清怪守家', '关卡制', 'T → tower-hero', '@games/kit · 关卡框架', '英雄 3 × 地图 3', 'A', 'L', 'P2', 9, 3],
   ['C6-04', 'arcade-push', '兵线推塔', '放兵线自动对战，推掉对方基地', '关卡 · 单局', 'A → arcade-push', '@games/kit', '兵种 3 × 关卡 3', 'A', 'M', 'P2', 9, 2],
   ['C6-05', 'hex-war', '六角格征服', '占格连片扩张，轻策略单局', '单局对战', 'G + B → hex-war', '棋类 AI', '地图 3 × AI 3', 'A', 'M', 'P2', 9, 2],
@@ -167,7 +167,7 @@ export const GAMES = [
   ['C10-03', 'cards-solitaire', '纸牌接龙', '按花色顺序叠牌，翻牌堆，自动收牌', '单局 · 每日', 'C（牌区）→ cards-solitaire', '卡牌内核 C · 每日挑战', '玩法 3（接龙/蜘蛛/空当）× 难度 2', 'A', '—', 'P0', 6, 2],
   ['C10-04', 'cards-doudizhu', '斗地主', '三人牌局，牌型比较，AI 地主/农民', '单局对战', 'C（牌型引擎）→ cards-doudizhu', '卡牌内核 C · 棋类 AI', '模式 2 × AI 3', 'A', 'M', 'P3', 6, 1],
   ['C10-05', 'cards-uno', 'UNO 类', '颜色/数字匹配，功能牌，先出完手牌', '单局对战', 'C → cards-uno', '卡牌内核 C · 棋类 AI', 'AI 3 × 人数 2', 'B', 'M', 'P3', 6, 2],
-  ['C10-06', 'cards-dungeon', '卡牌闯关', '抽牌打怪，逐层推进，拿新牌', '关卡制', 'C → cards-dungeon', '卡牌内核 C · 关卡框架', '卡组 3 × 层数 3', 'A', 'M', 'P2', 9, 3],
+  ['C10-06', 'cards-dungeon', '卡牌闯关', '抽牌打怪，逐层推进，拿新牌', '关卡制', 'C → cards-dungeon', '@games/deck · @games/kernel-cards-dungeon', '卡组 3 × 层数 3', 'A', 'M', 'P0', 9, 3],
   ['C10-07', 'cards-set', '找套牌', '颜色/形状/数量三维匹配，找齐一组', '单局 · 桌游', 'C → cards-set', '卡牌内核 C', '维度 2 × 牌桌 2', 'B', 'M', 'P3', 4, 2],
   ['C10-08', 'cards-draft', '轮抽构筑', '从随机牌池选牌，组成一套打分', '单局', 'C → cards-draft', '卡牌内核 C', '牌池 3', 'A', 'M', 'P3', 3, 2],
   ['C10-09', 'cards-24', '24 点', '用四张数字卡与括号加减乘除凑出 24，每张卡恰好用一次', '休闲 · 关卡', 'C + Q → cards-24', '@games/drill · @games/kernel-cards-24', '难度 3 × 时限 2', 'B', '—', 'P0', 6, 3],
@@ -207,7 +207,7 @@ export const GAMES = [
 
   // ================= C13 叙事、寻物与解谜冒险 =================
   ['C13-01', 'story-choices', '分支故事', '在旧书铺与灯塔之间做选择，收集心境、解锁多结局', '互动叙事', 'S → story-choices', '@games/narrative · @games/kernel-story-choices', '故事 2 × 提示 2', 'A', 'S', 'P0', 4, 4],
-  ['C13-02', 'gadget-room', '密室逃脱', '点击场景收道具，解机关开门', '章节 · 关卡', 'J（背包+flag）→ gadget-room', '互动关卡内核 J · 关卡框架', '主题 3 × 章节 3', 'A', 'M', 'P2', 9, 4],
+  ['C13-02', 'gadget-room', '密室逃脱', '点击场景收道具，解机关开门', '章节 · 关卡', 'J（背包+flag）→ gadget-room', '@games/interact · @games/kernel-gadget-room', '主题 3 × 章节 3', 'A', 'M', 'P0', 9, 4],
   ['C13-03', 'gadget-hidden', '寻找隐藏物品', '在场景中按清单找出物品', '关卡制', 'J → gadget-hidden', '互动关卡内核 J · 关卡框架', '场景 3', 'A', 'S', 'P0', 3, 3],
   ['C13-04', 'gadget-spot', '找不同', '两图比对，找出所有差异点，提示扣分', '关卡 · 提示', 'J → gadget-spot', '@games/kernel-spot', '场景 2 × 差异 2', 'B', 'S', 'P0', 4, 3],
   ['C13-05', 'gadget-brain', '脑洞解谜', '反常识操作，拖拽组合道具过关', '关卡制', 'J → gadget-brain', '互动关卡内核 J · 关卡框架', '题包 3', 'A', 'S', 'P2', 3, 3],
@@ -244,7 +244,7 @@ export const GAMES = [
 
   // ================= C16 Roguelike、地牢与混合 =================
   ['C16-01', 'roguelike-grid', '回合地牢', '格子移动、回合制、随机地牢、装备', '局内 Roguelike', 'G + 生成器 → roguelike-grid', '@games/roguelike · 关卡框架', '职业 3 × 楼层 3', 'A', 'M', 'P0', 9, 3],
-  ['C16-02', 'roguelike-archer', '弓箭手肉鸽', '走位 + 自动射击 + 选技能，波次清怪', '局内 Roguelike', 'A + Rg → roguelike-archer', '@games/roguelike · @games/kit', '角色 3 × 武器 3', 'S', 'M', 'P2', 9, 3],
+  ['C16-02', 'roguelike-archer', '弓箭手肉鸽', '走位 + 自动射击 + 选技能，波次清怪', '局内 Roguelike', 'A + Rg → roguelike-archer', '@games/roguelike · @games/kernel-roguelike-archer', '角色 3 × 武器 3', 'S', 'M', 'P0', 9, 3],
   ['C16-03', 'roguelike-tower', '弹幕塔防肉鸽', '放塔 + 选强化，每波随机词条', '局内 Roguelike', 'A + Rg → roguelike-tower', '@games/roguelike · @games/kit', '塔 3 × 难度 3', 'A', 'M', 'P3', 9, 2],
   ['C16-04', 'roguelike-dig', '挖矿肉鸽', '向下挖矿，风险回报，带资源回地面', '局内 Roguelike', 'G + 生成器 → roguelike-dig', '@games/roguelike', '矿层 3 × 难度 2', 'A', 'M', 'P2', 6, 2],
   ['C16-05', 'roguelike-doors', '选门肉鸽', '每层三选一 buff 门，滚雪球冲层', '局内 Roguelike', '数据驱动 → roguelike-doors', '@games/roguelike', '流派 3 × 层数 2', 'A', 'S', 'P3', 6, 2],

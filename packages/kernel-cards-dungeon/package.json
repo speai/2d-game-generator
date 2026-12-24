@@ -1,0 +1,1 @@
+{"name":"@games/kernel-cards-dungeon","version":"0.1.0","private":true,"type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@games/core":"*","@games/deck":"*","@games/roguelike":"*"}}

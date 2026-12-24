@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import {
+  addItem,
+  bagCount,
+  bagItems,
+  consumeItem,
   countFilled,
+  createBag,
   createLcg,
   firstEmptySlot,
+  hasFlag,
+  hasItem,
   hitTestTargets,
   holdProgress,
   lcgNext,
   matchTags,
+  removeItem,
   seededShuffle,
+  selectItem,
+  setFlag,
   streakBonus,
 } from '../src/index';
 
@@ -120,5 +130,57 @@ describe('@games/interact slot helpers', () => {
     expect(firstEmptySlot(slots)).toBe(0);
     expect(firstEmptySlot(['x', 'y'])).toBe(-1);
     expect(countFilled([0, false, null])).toBe(2);
+  });
+});
+
+describe('@games/interact bag & flag helpers (0.33.0)', () => {
+  it('creates a bag with stacked items and flags, selection empty', () => {
+    const bag = createBag(['key', 'key', 'note'], ['door-seen']);
+    expect(bagCount(bag, 'key')).toBe(2);
+    expect(hasItem(bag, 'key', 2)).toBe(true);
+    expect(hasItem(bag, 'key', 3)).toBe(false);
+    expect(bagItems(bag)).toEqual(['key', 'note']);
+    expect(hasFlag(bag, 'door-seen')).toBe(true);
+    expect(hasFlag(bag, 'missing')).toBe(false);
+    expect(bag.selected).toBeNull();
+  });
+
+  it('add / remove / consume are pure and never go below zero', () => {
+    const base = createBag(['coin']);
+    const added = addItem(base, 'coin', 2);
+    expect(bagCount(base, 'coin')).toBe(1);
+    expect(bagCount(added, 'coin')).toBe(3);
+    const removed = removeItem(added, 'coin', 2);
+    expect(bagCount(removed, 'coin')).toBe(1);
+    const gone = removeItem(removed, 'coin', 5);
+    expect(hasItem(gone, 'coin')).toBe(false);
+    expect(consumeItem(base, 'coin', 2)).toEqual({ state: base, ok: false });
+    const ok = consumeItem(base, 'coin', 1);
+    expect(ok.ok).toBe(true);
+    expect(hasItem(ok.state, 'coin')).toBe(false);
+  });
+
+  it('selection tracks ownership and clears when the last copy is consumed', () => {
+    let bag = addItem(createBag(), 'feather');
+    bag = selectItem(bag, 'feather');
+    expect(bag.selected).toBe('feather');
+    bag = selectItem(bag, 'ghost');
+    expect(bag.selected).toBe('feather');
+    bag = removeItem(bag, 'feather');
+    expect(bag.selected).toBeNull();
+    const two = addItem(createBag(), 'feather', 2);
+    const one = removeItem({ ...two, selected: 'feather' }, 'feather');
+    expect(one.selected).toBe('feather');
+    expect(selectItem(one, 'feather').selected).toBeNull();
+    expect(selectItem(one, null).selected).toBeNull();
+  });
+
+  it('setFlag toggles without mutating the source bag', () => {
+    const base = createBag();
+    const on = setFlag(base, 'lamp-on');
+    expect(hasFlag(on, 'lamp-on')).toBe(true);
+    expect(hasFlag(base, 'lamp-on')).toBe(false);
+    const off = setFlag(on, 'lamp-on', false);
+    expect(hasFlag(off, 'lamp-on')).toBe(false);
   });
 });

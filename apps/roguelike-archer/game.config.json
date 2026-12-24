@@ -1,0 +1,20 @@
+{
+  "id": "roguelike-archer",
+  "name": "弓箭手肉鸽",
+  "tagline": "三英雄 × 三武器 · 自动瞄准 · 波次升级",
+  "description": "俯视角森林肉鸽射击：疾风游侠、炎羽猎手、冰弦哨兵三名英雄，连珠短弓、穿云长弓、爆裂重弩三把武器自动瞄准最近的敌人，你只需走位躲避。击杀掉落经验宝石，升级三选一从九种强化里构筑流派；三波小怪后迎战 250 血的森林守卫，血条归零前把它放倒。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "hero": "ranger",
+    "weapon": "repeater"
+  }
+}

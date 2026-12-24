@@ -1,0 +1,20 @@
+{
+  "id": "gadget-room",
+  "name": "密室逃脱",
+  "tagline": "三座主题房 · 拾取合成 · 九间连环解谜",
+  "description": "点击式密室解谜：暮钟老宅、琉璃花房、星港舱室三座主题各三间房。在场景里调查物件拾取道具，选中背包物品对机关使用，或把两件物品合成新道具，逐步打开出口。提示不扣分但有提示费，失误会拉低单间评分，三间全逃出后结算总分与最佳纪录。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "theme": "manor",
+    "chapter": "one"
+  }
+}

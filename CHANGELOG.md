@@ -2,6 +2,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.33.0] - 2026-12-24
+
+### Added
+- **阶段 F 批次二十三**：新增 4 个玩法模板与 4 个零第三方依赖内核——`tower-maze`（迷宫塔防，`@games/kernel-tower-maze` 13 单测，青苔门庭 / 风蚀回廊 / 霜晶迷阵三张 11×9 / 13×9 地图（99–117 格） × 八波守卫 / 无尽挑战、弯道寻路、风弦 / 霜晶 / 重炮三塔与升级，纯 DOM，端口 4301）、`cards-dungeon`（卡牌闯关，`@games/kernel-cards-dungeon` 17 单测，剑侍 / 符师 / 游侠三牌组 × 三层 / 五层 / 七层、能量与格挡、加血 / 抽牌 / 回能卡、战后三选一，纯 DOM，端口 4302）、`gadget-room`（密室逃脱，`@games/kernel-gadget-room` 17 单测，暮钟老宅 / 琉璃花房 / 星港舱室三主题各三房间、热点道具收集与合成链、门禁，纯 DOM，端口 4303）、`roguelike-archer`（弓箭手肉鸽，`@games/kernel-roguelike-archer` 24 单测，疾风 / 炎羽 / 冰弦三英雄 × 连珠 / 穿云 / 爆裂三武器、三波小怪 + Boss、升级三选一、自动射击，Canvas 2D + `VirtualStage` 360×520，端口 4304）；Studio 登记为 119 卡 / 7 分类（`全部119 / 数字合并5 / 街机反应35 / 网格益智34 / 棋类对弈7 / 问答知识14 / 休闲创意24`），图标为原创字形 glyph（防 / 闯 / 密 / 弓）。
+- **共用层补强**：`@games/deck` 的 `CardDef` 新增可选 `heal / draw / energyGain` 与完整 `PlayResult` 结算字段（+2，累计 8 单测）；`@games/interact` 新增 `BagState` 背包状态 API（获得 / 消耗 / 持有所需 / 清空 / 快照，+4，累计 16 单测）；`@games/roguelike` 新增等级 / 经验曲线、一次加经验连续升级与升级三选一过滤满层（+3，累计 9 单测）。
+- **全站 UI 改善**：Studio 分类 chip 增加实时数量徽标 `.cat__n` 并修正收藏空状态文案；在线试玩站 `/play/` 搜索纳入模板特性与关键词，新增热门搜索条 `.hots`，并保持与 Studio 一致的键盘焦点与 reduced-motion。
+- **示例与截图**：重导出全部 119 份 `examples/*.html`（新增 `tower-maze-mint-dune-guard.html` 85.6KB、`cards-dungeon-midnight-ranger-five.html` 89.0KB、`gadget-room-cream-greenhouse-one.html` 95.3KB、`roguelike-archer-midnight-ember-burst.html` 96.9KB）；新增 5 张截图（`exported-tower-maze.png`、`exported-cards-dungeon.png`、`exported-gadget-room.png`、`exported-roguelike-archer.png` 780×1688 + `studio-04-templates-119.png` 1440×900），总计 154 张并全部收录 README 画廊。
+- **文档与合规**：新增 `docs/41-阶段F批次二十三迷宫塔防卡牌闯关密室逃脱弓箭手肉鸽模板指南.md`；`docs/19 §5.20`、`docs/20 §6.19` 补记命名 / 素材准入；同步 README、CHANGELOG、docs 01/02/03/05/06/07/08/10/11/34、`docs/data/games-catalog.csv` 与 docs/06 自动统计。
+
+### Fixed
+- 迷宫塔防重开 / 再来一局后速度未复位 1×：`tower-maze` 模板修复并由 e2e 断言覆盖（重开后 `data-speed` 回到 1×）。
+- Studio 英文基础字典新模板文案超过长度上限：`tower-maze / cards-dungeon / gadget-room / roguelike-archer` 四条 description 原为 125–146 字符（上限 90）、三条 tagline 超 32 字符，导致 `apps/studio/test/i18n.test.ts` 失败；已压缩为 80–88 字符 / 20–25 字符，保持语义完整。
+- e2e 稳定性：`grid-lines` 断言误要求下一颗与当前颗颜色必不相等（随机可相等），改为校验颜色值合法且预览与当前一致，消除偶发失败。
+- 三款新模板横屏 / 150% 缩放适配告警（首轮全量审计 26 flagged）：`tower-maze` 横屏把三座塔按钮固定到右侧栏竖排并允许极窄屏标签换行；`cards-dungeon` 在 360px 以下矮横屏收紧敌人区与手牌高度；`gadget-room` 改用容器查询让 4:3 舞台按剩余高度自适应并缩小横屏热点，消除重叠。定向复测后全量 `adapt:smoke` 5128 次运行 0 flagged。
+
+### Changed
+- 版本 0.33.0：packages 145（26 共用/平台 + 119 内核）、apps 120（119 模板 + studio）、examples 119、docs 41 篇、docs/screenshots 154 张；单测 **159 文件 1733/1733**；runtime 119 个合计 9288.1KB（新增 `tower-maze.js`、`cards-dungeon.js`、`gadget-room.js`、`roguelike-archer.js`）；Studio dist `index-vgE-g5wX.js` 261.6KB + `index-Bt1NTMb3.css` 23.0KB，JS+CSS gzip 94.8KB / raw 284.6KB；`npm run adapt:smoke` **5128 次运行 0 flagged**；`npm run e2e:studio` **2718/2718 通过**；`npm run compliance` PASS（2199 文本 / 119 examples / 115 依赖）。
 ## [0.32.0] - 2026-12-23
 
 ### Added

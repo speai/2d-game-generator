@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createLevelState, grantXp, pickUpgradeOptions, xpToNext } from '../src/index';
 import { addGold, advanceFloor, applyModifier, createRun, damageRun, healRun, pickRewards, statValue, takeReward } from '../src/index';
 
 describe('@games/roguelike', () => {
@@ -53,5 +54,49 @@ describe('@games/roguelike', () => {
     expect(run.status).toBe('active');
     run = advanceFloor(run);
     expect(run.status).toBe('victory');
+  });
+});
+describe('@games/roguelike level & draft helpers (0.33.0)', () => {
+  it('xp curve starts at 14 and grows by 10 per level', () => {
+    expect(xpToNext(1)).toBe(14);
+    expect(xpToNext(2)).toBe(24);
+    expect(xpToNext(3)).toBe(34);
+    expect(xpToNext(0)).toBe(14);
+    expect(createLevelState()).toEqual({ level: 1, xp: 0, xpToNext: 14 });
+    expect(createLevelState(3)).toEqual({ level: 3, xp: 0, xpToNext: 34 });
+  });
+
+  it('grantXp carries leftover XP and resolves multiple level-ups', () => {
+    const a = grantXp(createLevelState(1), 13);
+    expect(a.state).toEqual({ level: 1, xp: 13, xpToNext: 14 });
+    expect(a.levelsGained).toBe(0);
+    const b = grantXp(a.state, 1);
+    expect(b.state).toEqual({ level: 2, xp: 0, xpToNext: 24 });
+    expect(b.levelsGained).toBe(1);
+    const c = grantXp(createLevelState(1), 14 + 24 + 5);
+    expect(c.state).toEqual({ level: 3, xp: 5, xpToNext: 34 });
+    expect(c.levelsGained).toBe(2);
+    expect(grantXp(createLevelState(1), -99).state).toEqual(createLevelState(1));
+  });
+
+  it('pickUpgradeOptions drafts distinct options deterministically and respects exclude', () => {
+    const pool = [
+      { id: 'a' },
+      { id: 'b' },
+      { id: 'c' },
+      { id: 'd' },
+      { id: 'e' },
+    ];
+    const first = pickUpgradeOptions(7, pool, 3);
+    const second = pickUpgradeOptions(7, pool, 3);
+    expect(first.options.map((o) => o.id)).toEqual(second.options.map((o) => o.id));
+    expect(first.options.length).toBe(3);
+    expect(new Set(first.options.map((o) => o.id)).size).toBe(3);
+    expect(first.rngState).not.toBe(7);
+    const filtered = pickUpgradeOptions(7, pool, 4, { exclude: ['a', 'c', 'e'] });
+    expect(filtered.options.map((o) => o.id).sort()).toEqual(['b', 'd']);
+    const none = pickUpgradeOptions(7, pool, 3, { exclude: ['a', 'b', 'c', 'd', 'e'] });
+    expect(none.options).toEqual([]);
+    expect(pool.length).toBe(5);
   });
 });

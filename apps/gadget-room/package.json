@@ -1,0 +1,19 @@
+{
+  "name": "@games/gadget-room",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4303 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/ui": "*",
+    "@games/kernel-gadget-room": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

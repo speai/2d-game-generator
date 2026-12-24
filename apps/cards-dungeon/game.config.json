@@ -1,0 +1,20 @@
+{
+  "id": "cards-dungeon",
+  "name": "卡牌闯关",
+  "tagline": "三套牌组 · 抽牌出牌 · 三层/五层/七层",
+  "description": "回合制卡牌地牢：剑侍、符师、游侠三套十张起始牌，能量出牌、护盾格挡、抽牌与治疗，击败敌人后三选一加牌。三层、五层、七层三档难度，敌人有攻击、防御、蓄力、吸取四类意图，每层开局重新洗牌。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "deck": "blade",
+    "floors": "three"
+  }
+}
