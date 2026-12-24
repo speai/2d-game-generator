@@ -438,6 +438,8 @@ export interface RhythmChartSpec {
   density?: number;
   /** 0..0.5; chance that an eligible beat becomes a hold note. */
   holdChance?: number;
+  /** 0..0.35; chance that an eligible tap gets a simultaneous second-lane chord. Default 0 keeps older charts identical. */
+  chordChance?: number;
   leadInMs?: number;
   tailMs?: number;
   seed?: number;
@@ -468,6 +470,7 @@ export function buildRhythmChart(spec: RhythmChartSpec = {}): RhythmChart {
   const bars = clamp(Math.floor(Number.isFinite(spec.bars) ? (spec.bars as number) : 8), 2, 48);
   const density = clamp(Number.isFinite(spec.density) ? (spec.density as number) : 0.6, 0.15, 1);
   const holdChance = clamp(Number.isFinite(spec.holdChance) ? (spec.holdChance as number) : 0.12, 0, 0.5);
+  const chordChance = clamp(Number.isFinite(spec.chordChance) ? (spec.chordChance as number) : 0, 0, 0.35);
   const leadInMs = clamp(Number.isFinite(spec.leadInMs) ? (spec.leadInMs as number) : 2400, 600, 8000);
   const tailMs = clamp(Number.isFinite(spec.tailMs) ? (spec.tailMs as number) : 1400, 300, 5000);
   const seed = (Number.isFinite(spec.seed) ? Math.floor(spec.seed as number) : 1) >>> 0;
@@ -516,6 +519,18 @@ export function buildRhythmChart(spec: RhythmChartSpec = {}): RhythmChart {
     } else {
       notes.push({ id: id++, lane, atMs, kind: 'tap', durationMs: 0 });
       busyUntil[lane] = atMs + Math.min(90, stepMs * 0.5);
+      // Optional second-lane chord. Only rolls the RNG when chordChance > 0, so
+      // charts built with the default spec stay byte-for-byte identical to older builds.
+      if (chordChance > 0 && beat && free.length > 1 && next() < chordChance) {
+        let chordPool = free.filter((l) => l !== lane);
+        if (chordPool.length > 1 && prevLane >= 0) {
+          const noPrev = chordPool.filter((l) => l !== prevLane);
+          if (noPrev.length > 0) chordPool = noPrev;
+        }
+        const chordLane = chordPool[Math.min(chordPool.length - 1, Math.floor(next() * chordPool.length))] ?? chordPool[0]!;
+        notes.push({ id: id++, lane: chordLane, atMs, kind: 'tap', durationMs: 0 });
+        busyUntil[chordLane] = atMs + Math.min(90, stepMs * 0.5);
+      }
     }
     prevLane = lane;
   }
@@ -648,4 +663,86 @@ export function rankForAccuracy(percent: number, allPerfect = false): RhythmRank
 /** Convenience: rank directly from an accuracy state. */
 export function accuracyRank(state: AccuracyState): RhythmRank {
   return rankForAccuracy(accuracyPercent(state), isAllPerfect(state));
+}
+
+// ---------------------------------------------------------------------------
+// Falling-tile chart helpers (0.32.0)
+// Shared by rhythm-tiles and any scroll-view rhythm presentation.
+// ---------------------------------------------------------------------------
+
+export interface RhythmChartStats {
+  noteCount: number;
+  tapCount: number;
+  holdCount: number;
+  chordCount: number;
+  firstMs: number;
+  lastEndMs: number;
+  holdTotalMs: number;
+}
+
+/** Deterministic summary of a note list (chords = extra notes sharing a timestamp). */
+export function chartStats(notes: readonly RhythmNote[]): RhythmChartStats {
+  let tapCount = 0;
+  let holdCount = 0;
+  let firstMs = Number.POSITIVE_INFINITY;
+  let lastEndMs = 0;
+  let holdTotalMs = 0;
+  const byTime = new Map<number, number>();
+  for (const n of notes) {
+    if (n.kind === 'hold') {
+      holdCount += 1;
+      holdTotalMs += Math.max(0, n.durationMs);
+    } else {
+      tapCount += 1;
+    }
+    if (n.atMs < firstMs) firstMs = n.atMs;
+    const end = n.atMs + (n.kind === 'hold' ? Math.max(0, n.durationMs) : 0);
+    if (end > lastEndMs) lastEndMs = end;
+    byTime.set(n.atMs, (byTime.get(n.atMs) ?? 0) + 1);
+  }
+  let chordCount = 0;
+  for (const count of byTime.values()) {
+    if (count > 1) chordCount += count - 1;
+  }
+  return {
+    noteCount: notes.length,
+    tapCount,
+    holdCount,
+    chordCount,
+    firstMs: Number.isFinite(firstMs) ? firstMs : 0,
+    lastEndMs,
+    holdTotalMs,
+  };
+}
+
+/**
+ * Scroll progress of a note: 0 when it spawns at the top, 1 when it reaches the
+ * judgement line, >1 after passing it. Returns 0 for invalid travel windows.
+ */
+export function noteTravelProgress(atMs: number, nowMs: number, travelMs: number): number {
+  if (!Number.isFinite(atMs) || !Number.isFinite(nowMs) || !Number.isFinite(travelMs) || travelMs <= 0) return 0;
+  return (nowMs - (atMs - travelMs)) / travelMs;
+}
+
+/**
+ * Notes that can intersect the scroll view: not yet finished more than `tailMs`
+ * ago and spawning within `travelMs`. Keeps order and never mutates the input.
+ */
+export function notesInView(
+  notes: readonly RhythmNote[],
+  nowMs: number,
+  travelMs: number,
+  tailMs = 120,
+): RhythmNote[] {
+  if (!Number.isFinite(nowMs) || !Number.isFinite(travelMs) || travelMs <= 0) return [];
+  const tail = Number.isFinite(tailMs) ? Math.max(0, tailMs) : 0;
+  const horizon = nowMs + travelMs;
+  const out: RhythmNote[] = [];
+  for (const n of notes) {
+    if (n.atMs > horizon) continue;
+    const end = n.atMs + (n.kind === 'hold' ? Math.max(0, n.durationMs) : 0);
+    if (end < nowMs - tail) continue;
+    out.push(n);
+  }
+  return out;
 }

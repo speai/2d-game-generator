@@ -2,6 +2,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.32.0] - 2026-12-23
+
+### Added
+- **阶段 F 批次二十二**：新增 4 个玩法模板与 4 个零第三方依赖内核——`physics-draw`（画线引路，`@games/kernel-physics-draw` 5 单测，涂鸦本 / 蓝图馆 / 霓虹港三主题九关、常规 / 省墨两档墨量预算、三心三星，Canvas 2D + `VirtualStage` 360×520，端口 4291）、`physics-screw`（螺丝拆板，`@games/kernel-physics-screw` 4 单测，木工坊 / 钟表铺 / 飞行舱三主题 × 五槽 / 四槽工具盘、板件叠放与连击，Canvas 2D + `VirtualStage` 360×520，端口 4292）、`rhythm-tiles`（下落音游，`@games/kernel-rhythm-tiles` 4 单测，极光漫游 88 BPM / 脉冲街区 112 BPM / 火箭跑道 132 BPM 三曲 × 舒缓 / 标准 / 疾速 × 练习 / 挑战、四轨单点 / 双押 / 长条、准确率与 S/A/B/C 评级，Canvas 2D + `VirtualStage` 360×520，端口 4293）、`arcade-bike`（坡道单车，`@games/kernel-arcade-bike` 5 单测，青草坡 / 赤沙丘 / 冰蓝谷三地形 × 风铃轻骑 / 铁砧重骑、空中翻转、油量与金币，Canvas 2D + `VirtualStage` 360×520，端口 4294）；模板 111 → 115，Studio 115 卡。
+- **共用层补强**：`@games/physics` 新增折线工具 `PolylinePoint / polylineLength / trimPolyline / addPolyline / simplifyPolyline`（RDP 简化，累计 25 单测）；`@games/motion` 新增 `stepTilt`（累计 15 单测）；`@games/timing` 新增 `chordChance` 双押与 `chartStats / noteTravelProgress / notesInView / isFullCombo / isAllPerfect / rankForAccuracy / accuracyRank`（累计 16 单测）；`@games/audio` 新增 `upbeat` / `drive` 两首原创安静 BGM（累计 26 单测）。
+- **全站 UI 改善**：Studio 新增模板计数 `#tpl-count`（共 115 个玩法 / 显示 N/115 · 仅收藏）、`/ R F` 快捷键与滚动超过 560px 显示的回到顶部 `#to-top`；在线试玩站 `/play/` 搜索框新增 `/` 快捷键角标 `.search-kbd`、结果栏 `.resultbar` 与 `#count`（共 115 款模板）、`/ R F Esc` 快捷键与滚动超过 620px 显示的 `#to-top`；4 个新模板均接入 `AudioDirector`（含 `upbeat` / `drive`）、`SaveStore(platformStorage)` 与平台桥、`GameChrome`、`prefers-reduced-motion` 与独立本地最佳存档。
+- **示例与截图**：重导出全部 115 份 `examples/*.html`（新增 `physics-draw-midnight-neon-tight.html` 98.2KB、`physics-screw-midnight-cockpit-four.html` 97.2KB、`rhythm-tiles-midnight-rocket-turbo-challenge.html` 96.1KB、`arcade-bike-cream-dunes-heavy.html` 93.4KB）；新增 `docs/screenshots/exported-physics-draw.png`、`exported-physics-screw.png`、`exported-rhythm-tiles.png`、`exported-arcade-bike.png`（780×1688）与 `studio-04-templates-115.png`（1440×900），截图总计 149 张（117 exported + 29 Studio + 3 平台），全部收录 README 画廊（115 模板 0 缺图）。
+- **文档与合规**：新增 `docs/40-阶段F批次二十二画线引路螺丝拆板下落音游坡道单车模板指南.md`；`docs/19 §5.19`、`docs/20 §6.18` 补记命名 / 素材准入；同步 README、CHANGELOG、docs 01/02/03/05/07/08/10/11/34、`docs/data/games-catalog.csv` 与 docs/06。
+
+### Fixed
+- 回到顶部按钮的隐藏态（`opacity: 0`）仍占据命中区，适配审计在 Studio 390×844 / 844×390 / 768×1024 将不可见的 `#to-top` 判为与 `.tpl`、`.tpl__fav` / `tpl-fav-toggle` 重叠（3 处 overlap flagged）；Studio `apps/studio/src/style.css` 与在线试玩站 `scripts/build-play-index.ts` 同步改为 `opacity: 0; visibility: hidden`（显示时切回 `visibility: visible` 并延迟隐藏过渡），`scripts/e2e-studio.mjs` 新增 9 条 UX 断言覆盖 `#tpl-count`（全部 / 筛选计数）、搜索框 `Esc` 清空、`F` 收藏筛选切换、`R` 随机快捷键与 `#to-top` 初始隐藏 / 滚动超过 560px 出现 / 点击回顶后隐藏。
+- 下落音游开局准确率显示为 `0.0%`：曲目开始、尚无任何音符判定时 `accuracyPercent` 返回 0，HUD 与 `data-accuracy` 与顶栏初始「100%」不一致，也让开盘即重开 / 重载时的 100.0% 断言失败；`apps/rhythm-tiles/src/boot.ts` 新增 `displayAccuracyPct()`（`state.accuracy.judged > 0 ? state.accuracyPct : 100`），HUD、签名与 `data-accuracy` 统一使用，首个音符判定后立即回到真实准确率；同步重建 runtime / Studio dist 并重导出示例。
+- 画线引路密集采样笔画碰撞过冲：浏览器 `pointermove` 高采样率下一次快速划动会生成 40+ 个相邻点，墨线胶囊碰撞在接缝处产生法向冲量叠加导致小球弹飞或穿线；墨线参与物理前统一 `simplifyPolyline(points, 1.2)` 做 RDP 简化，`@games/physics` 新增 `simplifyPolyline` 单测（41 点共线→2 点、折角 4 点全保留、0.8px 抖动合并 / 2.5px 保留、空数组与重复点边界），`kernel-physics-draw` 新增密集 41 点回归单测（3 星、`inkUsed≈208.1`），CDP 密集 pointer 重放霓虹港三关 280 / 560 / 840 分全 3★、总计 `9★ 840`。
+- e2e 断言与测试侧修复：`scripts/e2e-studio.mjs` Phase A glyph 断言更新为 113 个字形卡并追加「线丝音骑」；Phase B 新增 110–113 四段离线实玩（画线引路 3 关 9★ 840、螺丝拆板飞行舱四槽三关 2930 分 9★、下落音游火箭跑道疾速挑战满连 56 音符 13718 分 S 评级 100.0%、坡道单车赤沙丘重骑自动骑与持续油门结算）；`#to-top` 初始隐藏断言改为页面内持续把滚动位置钉回顶部直到随机选卡触发的 `scrollIntoView` 平滑滚动结束，消除随机卡距离过长导致的时序 flaky；`arcade-grow` 的 90 秒避让 bot 原 9×9 网格「只看终点净空」会把玩家带到安全格后才横穿大鱼路线、或蹲角等到大鱼贴近才逃——升级为 9×9 网格 + 当前格的**游动路径**预测（按 44 u/s 走直线，沿途与到达后 ~2.4s 采样、大鱼按墙壁反弹推演，含 2.2 安全余量），并同步修复内核出生点。
+- 大鱼吃小鱼「贴边吃饭被大鱼贴脸出生」的不公平受击：`packages/kernel-arcade-grow` 的 `spawnFish` 出生点距离玩家 <26 时只沿所在边镜像一次，玩家贴着上/下边中央时（例如在 `(61, 6)` 吃到鱼）镜像反而会把巨鱼放到 `(59.9, 8.5)`（距玩家仅 2.5，下一帧必掉心）；现于镜像后再次校验，仍 <26 时改投该边离玩家最远的一端（最坏也约 40 单位，任何体型都不会贴脸），中段时 12 条鱼的补员同样安全。`kernel-arcade-grow` 新增 40 个种子 × 24 秒的追猎回归单测（复现旧逻辑会失败，修复后 0 例 <26；累计 18 单测、全仓 1653/1653）；同步重建 `arcade-grow.js`（74.77KB）、Studio dist、115 份示例与 `dist-pages/`。
+- 预算注释同步：`scripts/check-budgets.mjs` 注释基线更新为 0.32.0 / 115 模板。
+
+### Changed
+- 版本 0.32.0：packages 141（26 共用/平台 + 115 内核）、apps 116（115 模板 + studio）、examples 115、docs 40 篇、docs/screenshots 149 张；单测 **155 文件 1653/1653**；runtime 115 个合计 8929.1KB（新增 `physics-draw.js` 96.2KB、`physics-screw.js` 95.2KB、`rhythm-tiles.js` 94KB、`arcade-bike.js` 91.4KB）；Studio dist `index-kb6NRzqC.js` 253.4KB + `index-DV-GD6gS.css` 22.9KB（gzip 92KB / raw 276.2KB）；compliance PASS（2131 文本 / 115 examples / 115 外部依赖）；budget 0 fail / 3 warn；catalog P0 115 / P2 35 / P3 23（P0 892 cfg / 5,352 looks / 328 themes / 1,755,456 combos）；adapt `4956 次运行 0 flagged`；e2e `2612/2612 通过`；`dist-pages/` 353 文件 / 53.77 MB（Studio + `/play/` 试玩画廊：115 模板 / 115 截图）。
+
 ## [0.31.0] - 2026-12-23
 
 ### Added

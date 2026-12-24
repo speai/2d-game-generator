@@ -1,0 +1,20 @@
+{
+  "id": "physics-screw",
+  "name": "螺丝拆板",
+  "tagline": "拧下螺丝让压板掉落 · 同色三颗自动清空 · 三包九关",
+  "description": "物理解谜：按层叠放的木板、机芯和舱板被各色螺丝固定着，点掉上层螺丝才能露出下面被压住的。同色三颗螺丝凑齐会自动清空并加分，一块板的螺丝全部拧下就会整板掉落。三套主题九关，工具盘满了就掉一颗心。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pack": "workshop",
+    "tray": "five"
+  }
+}

@@ -3,6 +3,7 @@ import {
   AudioDirector,
   DEFAULT_DUCK_FACTOR,
   DEFAULT_FADE_MS,
+  DEFAULT_MUSIC_PATTERNS,
   DEFAULT_MUSIC_VOLUME,
   DEFAULT_SYNTH_LIBRARY,
   MAX_CUE_PEAK_GAIN,
@@ -518,12 +519,24 @@ describe('AudioDirector · asset packs', () => {
 });
 
 describe('AudioDirector · defaults', () => {
-  it('ships the core semantic cue set and two quiet BGM loops', () => {
+  it('ships the core semantic cue set and four quiet BGM loops', () => {
     for (const cue of ['click', 'select', 'hit', 'combo', 'success', 'fail', 'record', 'merge', 'spawn', 'tick', 'bomb']) {
       expect(DEFAULT_SYNTH_LIBRARY[cue]?.length ?? 0).toBeGreaterThan(0);
     }
     for (const tones of Object.values(DEFAULT_SYNTH_LIBRARY)) {
       for (const tone of tones) expect(tone.gain ?? 0).toBeLessThanOrEqual(MAX_CUE_PEAK_GAIN);
+    }
+    for (const id of ['calm', 'pulse', 'upbeat', 'drive']) {
+      const pattern = DEFAULT_MUSIC_PATTERNS[id];
+      expect(pattern, id).toBeDefined();
+      expect(pattern!.id).toBe(id);
+      expect(pattern!.lengthMs).toBeGreaterThanOrEqual(4000);
+      expect(pattern!.notes.length).toBeGreaterThanOrEqual(16);
+      for (const note of pattern!.notes) {
+        expect(note.gain ?? 0).toBeLessThanOrEqual(MAX_CUE_PEAK_GAIN);
+        expect(note.offsetMs ?? 0).toBeGreaterThanOrEqual(0);
+        expect((note.offsetMs ?? 0) + note.durMs).toBeLessThanOrEqual(pattern!.lengthMs);
+      }
     }
     const { driver, director } = setup({ music: 'calm' });
     director.unlock();

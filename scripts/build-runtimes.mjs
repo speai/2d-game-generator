@@ -126,6 +126,10 @@ const TEMPLATES = [
   { app: 'apps/arcade-racer', out: 'apps/studio/public/runtimes/arcade-racer.js' },
   { app: 'apps/arcade-platformer', out: 'apps/studio/public/runtimes/arcade-platformer.js' },
   { app: 'apps/physics-pin', out: 'apps/studio/public/runtimes/physics-pin.js' },
+  { app: 'apps/physics-draw', out: 'apps/studio/public/runtimes/physics-draw.js' },
+  { app: 'apps/physics-screw', out: 'apps/studio/public/runtimes/physics-screw.js' },
+  { app: 'apps/rhythm-tiles', out: 'apps/studio/public/runtimes/rhythm-tiles.js' },
+  { app: 'apps/arcade-bike', out: 'apps/studio/public/runtimes/arcade-bike.js' },
 ];
 
 const viteBin = [

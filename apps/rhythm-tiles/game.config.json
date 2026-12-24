@@ -1,0 +1,21 @@
+{
+  "id": "rhythm-tiles",
+  "name": "下落音游",
+  "tagline": "四轨下落 · 长条与双押 · 三曲三速两模式",
+  "description": "四轨下落式音乐节奏游戏：极光漫游、脉冲街区、火箭跑道三首原创曲目，舒缓/标准/疾速三档流速，练习/挑战两种模式。支持长条长按与双押同时按键，漏接会清空连击并扣心，完整结算准确率与 S/A/B/C 评级。",
+  "defaultTheme": "midnight",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "song": "aurora",
+    "speed": "standard",
+    "mode": "practice"
+  }
+}

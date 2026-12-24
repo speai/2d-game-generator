@@ -350,4 +350,35 @@ describe('kernel-arcade-grow', () => {
     }
     expect(r.state.elapsedMs).toBe(12000);
   });
+
+  it('respawns replacements at least 26 units away from the player, even after edge meals', () => {
+    let checked = 0;
+    const unsafe: Array<{ seed: number; id: number; d: number }> = [];
+    for (let seed = 1; seed <= 40; seed += 1) {
+      let state = createStateArcadeGrow({ duration: '90', difficulty: 'easy' }, seed * 7919 + 13);
+      let seen = new Set(state.fish.map((f) => f.id));
+      const startSeed = state.seed;
+      for (let t = 0; t < 24000 && state.status === 'playing'; t += 50) {
+        const { player } = state;
+        // Alternate between lurking on the top edge near the centre (the old blind mirror's blind spot)
+        // and chasing the nearest prey so meals — and therefore respawns — keep happening.
+        const prey = state.fish
+          .filter((f) => growRelation(f.r, player.r) === 'prey')
+          .sort((a, b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y))[0];
+        const nearPrey = prey && Math.hypot(prey.x - player.x, prey.y - player.y) < 32;
+        const target = nearPrey && prey ? { x: prey.x + prey.vx * 0.2, y: prey.y + prey.vy * 0.2 } : { x: 61, y: 6 };
+        state = dispatchArcadeGrow(state, { type: 'move', x: target.x, y: target.y }).state;
+        state = dispatchArcadeGrow(state, { type: 'tick', ms: 50 }).state;
+        for (const f of state.fish) {
+          if (seen.has(f.id)) continue;
+          checked += 1;
+          const d = Math.hypot(f.x - state.player.x, f.y - state.player.y);
+          if (d < 26 - 0.01) unsafe.push({ seed: startSeed, id: f.id, d });
+        }
+        seen = new Set(state.fish.map((f) => f.id));
+      }
+    }
+    expect(checked).toBeGreaterThan(80);
+    expect(unsafe).toEqual([]);
+  });
 });

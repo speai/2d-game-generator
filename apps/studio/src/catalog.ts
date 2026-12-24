@@ -144,7 +144,11 @@ export type TemplateId =
   | 'quiz-language'
   | 'arcade-racer'
   | 'arcade-platformer'
-  | 'physics-pin';
+  | 'physics-pin'
+  | 'physics-draw'
+  | 'physics-screw'
+  | 'rhythm-tiles'
+  | 'arcade-bike';
 
 export type TemplateCategory = 'merge' | 'arcade' | 'puzzle' | 'board' | 'quiz' | 'casual';
 
@@ -270,6 +274,10 @@ export const TEMPLATE_CATEGORY: Record<TemplateId, TemplateCategory> = {
   'arcade-racer': 'arcade',
   'arcade-platformer': 'arcade',
   'physics-pin': 'puzzle',
+  'physics-draw': 'puzzle',
+  'physics-screw': 'puzzle',
+  'rhythm-tiles': 'arcade',
+  'arcade-bike': 'arcade',
 };
 
 /** Extra search keywords per template (beyond name / summary / kernel / badge). */
@@ -385,6 +393,10 @@ export const TEMPLATE_KEYWORDS: Record<TemplateId, readonly string[]> = {
   'arcade-racer': ['赛车', '竞速', '车道', '躲车', '氮气', '车流', 'racer', 'racing'],
   'arcade-platformer': ['平台跳跃', '跳跃', '马里奥', '横版', '踩怪', '闯关', 'platformer', 'jump'],
   'physics-pin': ['拔针', '拔插销', '拉针', '落球', '物理解谜', '彩球', 'pin', 'pull'],
+  'physics-draw': ['画线', '引路', '画线物理', '墨线', '轨道', '星杯', '一笔', '物理', 'draw', 'ink'],
+  'physics-screw': ['螺丝', '拆板', '拧螺丝', '工具盘', '三消', '压板', '物理解谜', 'screw', 'bolt'],
+  'rhythm-tiles': ['音游', '下落', '四轨', '长条', '双押', '节奏', '评级', '全连', 'rhythm', 'tiles'],
+  'arcade-bike': ['单车', '摩托车', '越野', '坡道', '翻转', '特技', '骑行', '山地', 'bike', 'moto'],
 };
 
 export interface ChoiceSpec {
@@ -4674,6 +4686,184 @@ export const TEMPLATES: readonly TemplateSpec[] = [
       },
     ],
     toGameConfig: (a) => ({ pack: a.pack, slots: a.slots }),
+  },
+  {
+    id: 'physics-draw',
+    runtime: 'physics-draw.js',
+    name: '画线引路',
+    badge: '画线物理',
+    kernel: 'kernel-physics-draw',
+    summary: '按住画布拖出一笔墨线，松手后发射小球，让它顺着你画的轨道滚进星杯。涂鸦本、蓝图馆、霓虹港三套画风各三关，墨量越省星越多，避开尖刺和超时，三颗心用完结束挑战。',
+    features: [
+      '三套画风（涂鸦本 / 蓝图馆 / 霓虹港）× 三关手工关卡',
+      '单笔重画 + 墨量预算 + 发射滚动 · 圆刚体与自绘线段碰撞',
+      '进杯评星 + 三心容错 + 最佳得分保存 · 虚线参考解与 Canvas 程序化绘制',
+    ],
+    defName: '画线引路',
+    defTagline: '一笔画出轨道 · 小球滚进星杯',
+    defDescription:
+      '按住画布拖出墨线，松手后发射小球，让它顺着你画的轨道滚进星杯；墨量越省星越多。',
+    glyph: '线',
+    toneA: '#f5d0fe',
+    toneB: '#9333ea',
+    options: [
+      {
+        key: 'themePack',
+        label: '画风',
+        default: 'doodle',
+        choices: [
+          { value: 'doodle', label: '涂鸦本', note: '铅笔与方格纸 · 从一条斜坡开始' },
+          { value: 'blueprint', label: '蓝图馆', note: '圆规与标尺 · 绕过挡墙和尖刺' },
+          { value: 'neon', label: '霓虹港', note: '夜光笔与回流灯 · 更窄的落点' },
+        ],
+      },
+      {
+        key: 'ink',
+        label: '墨量',
+        default: 'normal',
+        choices: [
+          { value: 'normal', label: '常规', note: '墨量宽裕 · 从容画线' },
+          { value: 'tight', label: '省墨', note: '墨量收紧 · 更考验一笔成型' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pack: a.themePack, ink: a.ink }),
+  },
+  {
+    id: 'physics-screw',
+    runtime: 'physics-screw.js',
+    name: '螺丝拆板',
+    badge: '螺丝解谜',
+    kernel: 'kernel-physics-screw',
+    summary: '按层叠放的木板、机芯和舱板被各色螺丝固定着：点掉上层螺丝才能露出下面被压住的，同色三颗自动清空，一块板的螺丝全部拧下就整板掉落。三套主题九关，工具盘塞满掉一颗心。',
+    features: [
+      '三套主题（木工坊 / 钟表铺 / 飞行舱）× 五槽 / 四槽工具盘',
+      '层叠压板解锁 + 同色三颗自动清空 + 整板掉落露出下层螺丝',
+      '提示高亮 + 三心容错 + 三星评星与最佳得分保存 · Canvas 程序化绘制',
+    ],
+    defName: '螺丝拆板',
+    defTagline: '拧下螺丝 · 让压板层层掉落',
+    defDescription:
+      '轻点露出来的螺丝放进工具盘，同色三颗自动清空；拆光一块板它就整板掉落，露出下面压住的螺丝。',
+    glyph: '丝',
+    toneA: '#bae6fd',
+    toneB: '#0369a1',
+    options: [
+      {
+        key: 'boardPack',
+        label: '关卡包',
+        default: 'workshop',
+        choices: [
+          { value: 'workshop', label: '木工坊', note: '刨花与清漆 · 从叠木条开始' },
+          { value: 'watchmaker', label: '钟表铺', note: '齿轮与表盘 · 小心被压住的机芯' },
+          { value: 'cockpit', label: '飞行舱', note: '铆钉与护板 · 四槽也从容不迫' },
+        ],
+      },
+      {
+        key: 'tray',
+        label: '工具盘',
+        default: 'five',
+        choices: [
+          { value: 'five', label: '五槽', note: '五格工具盘 · 更耐错' },
+          { value: 'four', label: '四槽', note: '四格工具盘 · 更考验顺序' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ pack: a.boardPack, tray: a.tray }),
+  },
+  {
+    id: 'rhythm-tiles',
+    runtime: 'rhythm-tiles.js',
+    name: '下落音游',
+    badge: '四轨音游',
+    kernel: 'kernel-rhythm-tiles',
+    summary: '四轨下落式节奏游戏：极光漫游、脉冲街区、火箭跑道三首原创曲目，舒缓 / 标准 / 疾速三档流速，练习 / 挑战两种模式。支持长条长按与双押同时按键，完整结算准确率与 S–C 评级。',
+    features: [
+      '三首原创曲目（88 / 112 / 132 BPM）× 三档流速 × 练习 / 挑战两模式',
+      'D F J K 与方向键、触屏多指 · 长条长按 + 双押和弦 + 判定环',
+      '完美 / 很好 / 还行 / 漏接四档判定 + 准确率与 S–C 评级 · 最佳成绩保存',
+    ],
+    defName: '下落音游',
+    defTagline: '四轨下落 · 长条与双押',
+    defDescription:
+      '音符落到判定线时按准四轨按键，长条按住到末尾、双押同时按下；完整结算准确率与 S–C 评级。',
+    glyph: '音',
+    toneA: '#c4b5fd',
+    toneB: '#4338ca',
+    options: [
+      {
+        key: 'song',
+        label: '曲目',
+        default: 'aurora',
+        choices: [
+          { value: 'aurora', label: '极光漫游', note: '88 BPM · 长条与星点' },
+          { value: 'pulse', label: '脉冲街区', note: '112 BPM · 双押开始出现' },
+          { value: 'rocket', label: '火箭跑道', note: '132 BPM · 疾速连打' },
+        ],
+      },
+      {
+        key: 'speed',
+        label: '流速',
+        default: 'standard',
+        choices: [
+          { value: 'relaxed', label: '舒缓', note: '音符下落更慢 · 得分 ×1' },
+          { value: 'standard', label: '标准', note: '标准流速 · 得分 ×1.15' },
+          { value: 'turbo', label: '疾速', note: '更快更紧 · 得分 ×1.32' },
+        ],
+      },
+      {
+        key: 'mode',
+        label: '模式',
+        default: 'practice',
+        choices: [
+          { value: 'practice', label: '练习', note: '不漏心 · 完整跑完整首曲子' },
+          { value: 'challenge', label: '挑战', note: '三颗心 · 漏接扣心 · 得分 ×1.1' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ song: a.song, speed: a.speed, mode: a.mode }),
+  },
+  {
+    id: 'arcade-bike',
+    runtime: 'arcade-bike.js',
+    name: '坡道单车',
+    badge: '坡道越野',
+    kernel: 'kernel-arcade-bike',
+    summary: '侧视坡道越野单车：青草坡、赤沙丘、冰蓝谷三条程序化山道，风铃轻骑与铁砧重骑两台座驾。油门冲坡、腾空翻转、松手自动回正，落地过陡会摔车扣心，沿途拾金币和油桶。',
+    features: [
+      '三条程序化山道（青草坡 / 赤沙丘 / 冰蓝谷）× 两台座驾',
+      '油门 / 刹车 · 空中前后翻 + 自动回正 + 落地角度判定与无敌帧',
+      '金币 / 油桶 / 翻转连击 / 里程碑 + 三心 + 本组合最佳保存 · Canvas 程序化绘制',
+    ],
+    defName: '坡道单车',
+    defTagline: '坡道腾空翻转 · 无尽越野',
+    defDescription:
+      '按住油门冲上山道，腾空时前后翻转、松手自动回正；稳稳落地攒翻转连击，沿途拾金币和油桶骑得更远。',
+    glyph: '骑',
+    toneA: '#fed7aa',
+    toneB: '#c2410c',
+    options: [
+      {
+        key: 'track',
+        label: '赛道',
+        default: 'meadow',
+        choices: [
+          { value: 'meadow', label: '青草坡', note: '起伏柔和 · 适合练习落地' },
+          { value: 'dunes', label: '赤沙丘', note: '大坡与大落差的黄昏沙丘' },
+          { value: 'glacier', label: '冰蓝谷', note: '短促碎坡 · 更考验空中姿态' },
+        ],
+      },
+      {
+        key: 'bike',
+        label: '座驾',
+        default: 'light',
+        choices: [
+          { value: 'light', label: '风铃轻骑', note: '起步轻快 · 空中翻转更灵活' },
+          { value: 'heavy', label: '铁砧重骑', note: '极速略低 · 落地容错更宽' },
+        ],
+      },
+    ],
+    toGameConfig: (a) => ({ track: a.track, bike: a.bike }),
   },
 ];
 

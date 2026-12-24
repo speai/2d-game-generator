@@ -17,6 +17,7 @@ export type {
   WorldOptions,
   WorldStepResult,
 } from './types';
+export type { PolylinePoint } from './world';
 export {
   addBody,
   ballisticPoint,
@@ -26,6 +27,7 @@ export {
   createWorld,
   normalizeBounds,
   predictTrajectory,
+  addPolyline,
   addSegment,
   removeSegment,
   clearSegments,
@@ -34,4 +36,7 @@ export {
   solveBallisticVelocity,
   stepProjectile,
   stepWorld,
+  polylineLength,
+  simplifyPolyline,
+  trimPolyline,
 } from './world';

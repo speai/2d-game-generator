@@ -89,9 +89,9 @@ export const GAMES = [
   ['C4-01', 'physics-fruit-merge', '水果罐罐', '点击投放圆体，同类碰撞合成更大水果，越线判负', '无尽 · 高分', 'P（圆体+合成表）→ physics-fruit-merge', '物理内核 P · 关卡框架', '水果阶数 2 × 初始线高 3 × 重力 2', 'S', '—', 'P0', 12, 4],
   ['C4-02', 'physics-pin', '拔针解谜', '拔插销让小球避开障碍落到目标槽', '关卡制', 'P → physics-pin', '物理内核 P · 关卡框架', '关卡包 3 × 槽位 2', 'A', 'M', 'P0', 6, 3],
   ['C4-03', 'physics-slingshot', '弹弓抛射', '拖拽蓄力抛射，击中目标/建筑', '关卡制', 'P → physics-slingshot', '物理内核 P · 关卡框架', '章节 3 × 难度 2', 'A', 'M', 'P0', 6, 4],
-  ['C4-04', 'physics-draw', '画线物理', '画线/画桥引导物体安全到达终点', '关卡制', 'P → physics-draw', '物理内核 P · 关卡框架', '关卡包 3 × 笔触限制 2', 'A', 'M', 'P2', 6, 2],
+  ['C4-04', 'physics-draw', '画线物理', '画线/画桥引导物体安全到达终点', '关卡制', 'P → physics-draw', '@games/physics · @games/kernel-physics-draw', '关卡包 3 × 笔触限制 2', 'A', 'M', 'P0', 6, 2],
   ['C4-05', 'physics-cut', '切割解谜', '滑动切绳/切物，让目标按顺序落位', '关卡制', 'P → physics-cut', '物理内核 P · 关卡框架', '关卡包 3 × 时限 2', 'A', 'M', 'P2', 6, 2],
-  ['C4-06', 'physics-screw', '螺丝解谜', '拧下螺丝拆板，按颜色/孔位规则解锁', '关卡制', 'P / A → physics-screw', '物理内核 · 关卡框架', '板型 3 × 难度 2', 'A', 'M', 'P2', 6, 2],
+  ['C4-06', 'physics-screw', '螺丝解谜', '拧下螺丝拆板，按颜色/孔位规则解锁', '关卡制', 'P / A → physics-screw', '@games/kernel-physics-screw · 关卡框架', '板型 3 × 难度 2', 'A', 'M', 'P0', 6, 2],
   ['C4-07', 'physics-ballblast', '数字球打砖块', '拖动瞄准发射，数字球碰撞减血，归零打碎', '关卡制', 'P / A → physics-ballblast', '物理内核 · 关卡框架', '模式 2 × 难度 3', 'A', 'M', 'P2', 6, 2],
   ['C4-08', 'physics-balance', '平衡滚球', '倾斜/拖拽控球，避开深坑拾星滚进终点', '关卡制', 'P → physics-balance', '@games/physics · @games/kernel-physics-balance', '关卡 3 × 操控 2', 'A', '—', 'P0', 6, 2],
   ['C4-09', 'arcade-slice', '切水果', '滑动切开飞出的物体，避开炸弹，连斩加分', '无尽 · 限时', 'A / P → arcade-slice', '物理内核（可选）· 关卡框架', '时长 3 × 炸弹率 2', 'S', 'M', 'P0', 6, 3],
@@ -216,7 +216,7 @@ export const GAMES = [
 
   // ================= C14 体育与竞速 =================
   ['C14-01', 'arcade-racer', '2D 赛车', '俯视或横版躲车流，氮气加速，冲圈速', '无尽 · 关卡', 'A / P → arcade-racer', '@games/kit · 关卡框架', '赛道 3 × 车 2 × 难度 2', 'A', 'M', 'P0', 12, 3],
-  ['C14-02', 'arcade-bike', '2D 摩托/单车', '坡道平衡与翻转，冲最远距离', '关卡 · 无尽', 'A → arcade-bike', '物理内核（可选）', '赛道 3 × 车 2', 'A', 'M', 'P2', 6, 2],
+  ['C14-02', 'arcade-bike', '2D 摩托/单车', '坡道平衡与翻转，冲最远距离', '关卡 · 无尽', 'A → arcade-bike', '@games/motion · @games/kernel-arcade-bike', '赛道 3 × 车 2', 'A', 'M', 'P0', 6, 2],
   ['C14-03', 'physics-pool', '台球', '拖拽蓄力击球，借库边反弹把 6 / 10 颗目标球全部打进袋口', '单局挑战 · 清台', 'P → physics-pool', '@games/aim · @games/kernel-pool', '目标球数 2 × 辅助线 2', 'A', 'M', 'P0', 4, 2],
   ['C14-04', 'physics-hoop', '投篮', '拖拽抛物线投篮，篮板/篮筐物理', '无尽 · 关卡', 'P → physics-hoop', '物理内核 P', '距离 3 × 模式 2', 'A', 'S', 'P0', 6, 3],
   ['C14-05', 'physics-soccer', '点球射门', '从罚球点拖向球门踢弧线点球，骗过门将；5 球挑战或限时 60 秒', '系列赛 · 限时', 'P → physics-soccer', '@games/aim · @games/kernel-soccer', '难度 3 × 模式 2', 'A', 'S', 'P0', 6, 2],
@@ -227,7 +227,7 @@ export const GAMES = [
   ['C14-10', 'physics-parking', '2D 停车', '方向 + 油门，倒车入库，限时', '关卡制', 'P → physics-parking', '物理内核 P · 关卡框架', '关卡 3 × 车 2', 'B', 'S', 'P3', 6, 2],
 
   // ================= C15 超休闲、解压与节奏 =================
-  ['C15-01', 'rhythm-tiles', '下落式音游', '音符落到判定线时点击/长按，连击评级', '关卡 · 无尽', 'R（A 扩展）→ rhythm-tiles', '音频时钟 · 谱面包', '曲包 3 × 速度 3 × 模式 2', 'S', 'M', 'P2', 18, 4],
+  ['C15-01', 'rhythm-tiles', '下落式音游', '音符落到判定线时点击/长按，连击评级', '关卡 · 无尽', 'R（A 扩展）→ rhythm-tiles', '@games/timing · @games/kernel-rhythm-tiles', '曲包 3 × 速度 3 × 模式 2', 'S', 'M', 'P0', 18, 4],
   ['C15-02', 'rhythm-tap', '节奏点击', '跟节拍按键与长按，判定精准度', '关卡制', 'R → rhythm-tap', '@games/timing · @games/kernel-rhythm-tap', '曲目 3 × 难度 3', 'A', 'M', 'P0', 9, 3],
   ['C15-03', 'rhythm-piano', '节拍琴键', '四轨音符随原创五声曲目下落，按 A/S/D/F 或点按命中，连击加倍率', '节奏 · 高分', 'R → rhythm-piano', '@games/timing · @games/kernel-keys', '曲目 3 × 速度 3', 'A', 'S', 'P0', 9, 3],
   ['C15-04', 'rhythm-memory', '节奏记忆', '记下并复现音色序列，越来越长', '无尽 · 高分', 'R / Q → rhythm-memory', '现有底座', '音色 3 × 长度 2', 'B', 'S', 'P0', 6, 3],

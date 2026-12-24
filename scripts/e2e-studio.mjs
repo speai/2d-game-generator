@@ -1498,6 +1498,59 @@ cfg: '"game":{"dungeon":"large","enemies":"many"}',
     theme: 'cream',
     name: '花园拔针',
   },
+  {
+    id: 'physics-draw',
+    chip: '画线引路',
+    defCfg: '"game":{"pack":"doodle","ink":"normal"}',
+    tweaks: [
+      ['themePack', 'neon'],
+      ['ink', 'tight'],
+    ],
+    cfg: '"game":{"pack":"neon","ink":"tight"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '霓虹引路',
+  },
+  {
+    id: 'physics-screw',
+    chip: '螺丝拆板',
+    defCfg: '"game":{"pack":"workshop","tray":"five"}',
+    tweaks: [
+      ['boardPack', 'cockpit'],
+      ['tray', 'four'],
+    ],
+    cfg: '"game":{"pack":"cockpit","tray":"four"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '飞行舱拆板',
+  },
+  {
+    id: 'rhythm-tiles',
+    chip: '下落音游',
+    defCfg: '"game":{"song":"aurora","speed":"standard","mode":"practice"}',
+    tweaks: [
+      ['song', 'rocket'],
+      ['speed', 'turbo'],
+      ['mode', 'challenge'],
+    ],
+    cfg: '"game":{"song":"rocket","speed":"turbo","mode":"challenge"}',
+    skin: 'midnight',
+    theme: 'midnight',
+    name: '火箭跑道',
+  },
+  {
+    id: 'arcade-bike',
+    chip: '坡道单车',
+    defCfg: '"game":{"track":"meadow","bike":"light"}',
+    tweaks: [
+      ['track', 'dunes'],
+      ['bike', 'heavy'],
+    ],
+    cfg: '"game":{"track":"dunes","bike":"heavy"}',
+    skin: 'cream',
+    theme: 'cream',
+    name: '赤沙丘重骑',
+  },
 ];
 
 async function main() {
@@ -1653,12 +1706,12 @@ async function main() {
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
   })`);
   console.log('studio init:', JSON.stringify(init));
-  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math', 'rhythm-tap', 'arcade-boxer', 'arcade-claw', 'quiz-daily', 'merge-board', 'merge-rush', 'physics-balance', 'arcade-pinball', 'quiz-language', 'arcade-racer', 'arcade-platformer', 'physics-pin'];
-  check('111 template cards online', init.tplCards === 111, String(init.tplCards));
-  check('template ids include all 111', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
+  const ALL_IDS = ['2048', 'whack', '2248', 'water', 'sudoku', 'mines', 'memory', 'snake', 'dodge', 'box-push', 'pipe', 'block', 'gomoku', 'idiom', 'link', 'word-guess', 'trivia', 'solitaire', 'idle', 'breakout', 'shooter', 'bubble', 'match3', 'fruit-merge', 'runner', 'grid-nonogram', 'grid-slide', 'physics-slingshot', 'arcade-slice', 'tower-defense', 'cards-roguelike', 'idle-miner', 'sim-farm', 'gadget-hidden', 'roguelike-grid', 'arcade-jump', 'arcade-pong', 'physics-hoop', 'rhythm-memory', 'story-choices', 'story-chat', 'gadget-spot', 'sim-cafe', 'board-reversi', 'board-battleship', 'grid-maze', 'grid-peg', 'board-checkers', 'grid-path', 'grid-laser', 'board-dice', 'grid-fall', 'grid-arrow', 'grid-pop', 'arcade-stack', 'physics-pool', 'physics-golf', 'physics-soccer', 'physics-darts', 'casual-flip', 'casual-skip', 'sim-fishing', 'rhythm-piano', 'grid-color', 'gadget-scratch', 'gadget-fidget', 'sim-organize', 'arcade-jet', 'arcade-gravity', 'arcade-glider', 'arcade-tower', 'sim-cook', 'sim-fix', 'sim-flower', 'sim-dressup', 'grid-columns', 'grid-triple', 'grid-lines', 'merge-orders', 'grid-hex-block', 'grid-tangram', 'grid-dots', 'grid-loop', 'quiz-math', 'cards-24', 'quiz-cards', 'quiz-typing', 'quiz-chain', 'word-search', 'word-cross', 'quiz-hanzi', 'board-bingo', 'grid-sort', 'idle-pet', 'quiz-duo', 'arcade-grow', 'arcade-gates', 'idle-hatch', 'kids-math', 'rhythm-tap', 'arcade-boxer', 'arcade-claw', 'quiz-daily', 'merge-board', 'merge-rush', 'physics-balance', 'arcade-pinball', 'quiz-language', 'arcade-racer', 'arcade-platformer', 'physics-pin', 'physics-draw', 'physics-screw', 'rhythm-tiles', 'arcade-bike'];
+  check('115 template cards online', init.tplCards === 115, String(init.tplCards));
+  check('template ids include all 115', ALL_IDS.every((id) => init.tplIds.includes(id)), JSON.stringify(init.tplIds));
   check('0 upcoming cards (all delivered)', init.soonCards === 0, String(init.soonCards));
   check('6 skins kept', init.skins === 6, String(init.skins));
-  check('109 generic art tiles with glyphs', init.genericArt === 109 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算拍拳抓日合冲衡弹语速跳销', JSON.stringify(init.glyphs));
+  check('113 generic art tiles with glyphs', init.genericArt === 113 && init.glyphs.join('') === '合分数雷牌蛇飞推管块棋成连知牌点词砖机泡消合跑织华弹切塔牌矿田寻牢跳乒投律事聊找咖黑舰迷孔跳笔光骰消箭色叠台高足镖瓶漂钓键色涂捏收喷重纸衡厨修花搭阵三线单六巧点桥速廿卡打接觅填字宾类宠双鱼门蛋算拍拳抓日合冲衡弹语速跳销线丝音骑', JSON.stringify(init.glyphs));
   check('art tile height 86px', init.artH === 86, String(init.artH));
   check('desktop template grid 2 cols', init.cols === 2 && init.tplW > 250, JSON.stringify({ cols: init.cols, w: init.tplW }));
   check('desktop studio no horizontal overflow', init.overflowX === false);
@@ -1725,7 +1778,7 @@ async function main() {
   const catCount = await evaluate(`document.querySelectorAll('#tpl-cats .cat').length`);
   check('picker: 7 category chips incl. 全部', catCount === 7, String(catCount));
   let catsOk = true;
-  const CAT_WANT = { merge: 5, arcade: 31, puzzle: 31, board: 7, quiz: 14, casual: 23, all: 111 };
+  const CAT_WANT = { merge: 5, arcade: 33, puzzle: 33, board: 7, quiz: 14, casual: 23, all: 115 };
   for (const [cat, want] of Object.entries(CAT_WANT)) {
     await click(`#tpl-cats [data-cat="${cat}"]`);
     await sleep(80);
@@ -1736,7 +1789,7 @@ async function main() {
       console.log(`  category ${cat}: cards=${n} want=${want} pressed=${pressed}`);
     }
   }
-  check('picker: each category filters to the right templates (5/31/31/7/14/23/111)', catsOk);
+  check('picker: each category filters to the right templates (5/33/33/7/14/23/115)', catsOk);
   await click('#tpl-cats [data-cat="board"]');
   await sleep(100);
   await shootFull('e2e-studio-02-category-board.png');
@@ -1757,7 +1810,7 @@ async function main() {
   await shootFull('e2e-studio-03-search-empty.png');
   await setInput('#tpl-search', '');
   await sleep(120);
-  check('picker: clearing search restores 111 cards', (await countCards()) === 111);
+  check('picker: clearing search restores 115 cards', (await countCards()) === 115);
   await click('#tpl-cats [data-cat="puzzle"]');
   await setInput('#tpl-search', '管道');
   await sleep(150);
@@ -1785,7 +1838,7 @@ async function main() {
   check('ux: favourites filter shows only starred templates and clears category highlight', favOnlyInfo.n === 1 && favOnlyInfo.ids[0] === 'sudoku' && favOnlyInfo.activeCats === 0 && favOnlyInfo.toggle === true, JSON.stringify(favOnlyInfo));
   await click('#tpl-fav-toggle');
   await sleep(120);
-  check('ux: leaving favourites restores all 111 cards', (await countCards()) === 111);
+  check('ux: leaving favourites restores all 115 cards', (await countCards()) === 115);
   await click('.tpl-cell [data-fav="sudoku"]');
   await sleep(120);
   const favOff = await evalJson(`({ n: document.querySelector('#tpl-fav-n')?.textContent, stored: JSON.parse(localStorage.getItem('studio:favs:v1') || '[]').length })`);
@@ -1794,15 +1847,68 @@ async function main() {
   await click('#tpl-random');
   await sleep(250);
   const afterRandom = await evalJson(`({ active: [...document.querySelectorAll('.tpl.is-active')].map((e) => e.dataset.tpl), cards: document.querySelectorAll('.tpl[data-tpl]').length, chip: document.querySelector('#preview-tpl')?.textContent ?? '' })`);
-  check('ux: random pick selects exactly one valid template and keeps the list intact', afterRandom.active.length === 1 && afterRandom.cards === 111 && afterRandom.chip.length > 0, JSON.stringify({ beforeRandom, afterRandom }));
+  check('ux: random pick selects exactly one valid template and keeps the list intact', afterRandom.active.length === 1 && afterRandom.cards === 115 && afterRandom.chip.length > 0, JSON.stringify({ beforeRandom, afterRandom }));
   await setInput('#tpl-search', 'zzz-not-found');
   await sleep(120);
   const resetVisible = await evaluate(`Boolean(document.querySelector('#tpl-reset'))`);
   await click('#tpl-reset');
   await sleep(120);
   const afterReset = await evalJson(`({ n: document.querySelectorAll('.tpl[data-tpl]').length, q: document.querySelector('#tpl-search')?.value, emptyHidden: document.querySelector('#tpl-empty')?.hidden })`);
-  check('ux: empty-state reset button clears the query and restores every card', resetVisible === true && afterReset.n === 111 && afterReset.q === '' && afterReset.emptyHidden === true, JSON.stringify(afterReset));
+  check('ux: empty-state reset button clears the query and restores every card', resetVisible === true && afterReset.n === 115 && afterReset.q === '' && afterReset.emptyHidden === true, JSON.stringify(afterReset));
   await evaluate(`window.scrollTo(0, 0); true`);
+  await sleep(150);
+
+  // ---------- studio UX: template count, R / F / Esc shortcuts, back-to-top ----------
+  console.log('\n-- studio: template count / R F Esc shortcuts / back-to-top --');
+  const countAll = await evaluate(`document.querySelector('#tpl-count')?.textContent ?? ''`);
+  check('ux: template count reads 共 115 个玩法 with all cards visible', countAll === '共 115 个玩法', countAll);
+  await setInput('#tpl-search', '成语');
+  await sleep(120);
+  const countFiltered = await evaluate(`document.querySelector('#tpl-count')?.textContent ?? ''`);
+  check('ux: template count reflects the filtered result (显示 2 / 115 个玩法)', countFiltered === '显示 2 / 115 个玩法', countFiltered);
+  await evaluate(`(() => { const s = document.querySelector('#tpl-search'); s.focus(); s.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); return true; })()`);
+  await sleep(150);
+  const afterEsc = await evalJson(`({ q: document.querySelector('#tpl-search')?.value, count: document.querySelector('#tpl-count')?.textContent ?? '', cards: document.querySelectorAll('.tpl[data-tpl]').length })`);
+  check('ux: Escape in the search box clears the query and restores count + 115 cards', afterEsc.q === '' && afterEsc.count === '共 115 个玩法' && afterEsc.cards === 115, JSON.stringify(afterEsc));
+  await evaluate(`document.querySelector('#tpl-search')?.blur(); document.body.focus(); document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true, cancelable: true })); true`);
+  await sleep(150);
+  const favKeyOn = await evalJson(`({ count: document.querySelector('#tpl-count')?.textContent ?? '', pressed: document.querySelector('#tpl-fav-toggle')?.getAttribute('aria-pressed'), emptyHidden: document.querySelector('#tpl-empty')?.hidden })`);
+  check('ux: pressing F toggles the favourites filter (empty store shows 仅收藏 empty state)', favKeyOn.count === '显示 0 / 115 个玩法 · 仅收藏' && favKeyOn.pressed === 'true' && favKeyOn.emptyHidden === false, JSON.stringify(favKeyOn));
+  await evaluate(`document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true, cancelable: true })); true`);
+  await sleep(150);
+  const favKeyOff = await evalJson(`({ count: document.querySelector('#tpl-count')?.textContent ?? '', pressed: document.querySelector('#tpl-fav-toggle')?.getAttribute('aria-pressed'), cards: document.querySelectorAll('.tpl[data-tpl]').length })`);
+  check('ux: pressing F again leaves favourites and restores all 115 cards', favKeyOff.count === '共 115 个玩法' && favKeyOff.pressed === 'false' && favKeyOff.cards === 115, JSON.stringify(favKeyOff));
+  await evaluate(`(() => { window.__rClicks = 0; document.querySelector('#tpl-random').addEventListener('click', () => { window.__rClicks += 1; }, { once: true }); document.body.focus(); document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true, cancelable: true })); return true; })()`);
+  await sleep(800);
+  const rKey = await evalJson(`({ rClicks: window.__rClicks, active: [...document.querySelectorAll('.tpl.is-active')].map((e) => e.dataset.tpl), cards: document.querySelectorAll('.tpl[data-tpl]').length, chip: document.querySelector('#preview-tpl')?.textContent ?? '' })`);
+  check('ux: pressing R triggers the random picker shortcut and keeps one active card', rKey.rClicks === 1 && rKey.active.length === 1 && rKey.cards === 115 && rKey.chip.length > 0, JSON.stringify(rKey));
+  // The random picker triggers scrollIntoView({ behavior: 'smooth' }); keep pinning the page to the top
+  // until that animation has finished so the test measures the settled page-top state.
+  const settledTopY = await evaluate(`(async () => {
+    const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    top();
+    for (let i = 0; i < 60; i++) {
+      await new Promise((r) => setTimeout(r, 50));
+      if (Math.abs(window.scrollY) <= 1) break;
+      top();
+    }
+    top();
+    window.dispatchEvent(new Event('scroll'));
+    await new Promise((r) => setTimeout(r, 400));
+    return Math.round(window.scrollY);
+  })()`);
+  const topHidden = await evalJson(`(() => { const b = document.querySelector('#to-top'); const cs = b ? getComputedStyle(b) : null; return { exists: Boolean(b), visibility: cs?.visibility ?? '', shown: b?.classList.contains('is-visible') ?? false, tabIndex: b?.tabIndex ?? -1, scrollY: Math.round(window.scrollY), settledTopY: ${Number(settledTopY)} }; })()`);
+  check('ux: back-to-top exists, is hidden and out of the tab order at page top', topHidden.exists === true && topHidden.visibility === 'hidden' && topHidden.shown === false && topHidden.tabIndex === -1 && topHidden.scrollY === 0, JSON.stringify(topHidden));
+  await evaluate(`window.scrollTo({ top: 1400, left: 0, behavior: 'instant' }); window.dispatchEvent(new Event('scroll')); true`);
+  await sleep(400);
+  const topShown = await evalJson(`(() => { const b = document.querySelector('#to-top'); const cs = b ? getComputedStyle(b) : null; return { visibility: cs?.visibility ?? '', shown: b?.classList.contains('is-visible') ?? false, tabIndex: b?.tabIndex ?? -1, scrollY: Math.round(window.scrollY) }; })()`);
+  check('ux: back-to-top fades in after scrolling past 560px and returns to the tab order', topShown.scrollY > 560 && topShown.visibility === 'visible' && topShown.shown === true && topShown.tabIndex === 0, JSON.stringify(topShown));
+  await click('#to-top');
+  await sleep(1200);
+  const topAfter = await evalJson(`({ scrollY: Math.round(window.scrollY), shown: document.querySelector('#to-top')?.classList.contains('is-visible') ?? false })`);
+  check('ux: clicking back-to-top returns to the page top and hides the button again', topAfter.scrollY < 80 && topAfter.shown === false, JSON.stringify(topAfter));
+  await evaluate(`window.scrollTo(0, 0); true`);
+  await sleep(150);
 
   const ensureComplianceAck = async () => {
     const checked = await evaluate(`Boolean(document.querySelector('#compliance-ack')?.checked)`);
@@ -1930,7 +2036,7 @@ async function main() {
   })`);
   check(
     'share: reload restores template, options, brand and skin',
-    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 111,
+    restored.activeTpl === 'gomoku' && restored.chip === '五子棋' && restored.name === '分享测试棋' && restored.tagline === '链接恢复测试' && restored.aiActive === 'hard' && restored.firstActive === 'ai' && restored.skin === 'ember' && restored.cards === 115,
     JSON.stringify({ ...restored, srcdoc: undefined }),
   );
   check(
@@ -10297,6 +10403,15 @@ async function main() {
       };
       requestAnimationFrame(rec);
       window.__grwAuto = { mode: 'off', stopEaten: 0, stopHits: 0, frames: 0 };
+      // Predict a cruising fish with wall bounces: reflect its linear position inside [r, 100 - r].
+      const growFold = (v, lo, hi) => {
+        const span = hi - lo;
+        if (span <= 0) return lo;
+        const period = 2 * span;
+        let m = (v - lo) % period;
+        if (m < 0) m += period;
+        return lo + (m > span ? period - m : m);
+      };
       const drive = () => {
         const a = window.__grwAuto;
         if (a.mode !== 'off') {
@@ -10309,28 +10424,39 @@ async function main() {
             const pr = Number(d.playerR), px = Number(d.playerX), py = Number(d.playerY);
             let tx = px, ty = py;
             if (a.mode === 'evade') {
-              // 9×9 grid × 5 horizons: keep maximum clearance from every bigger fish along its
-              // predicted path so the 90s time-up phase cannot end early on a random ram.
+              // Receding-horizon path planner: for every 9×9 grid cell (plus staying put), walk the straight
+              // path the player fish would swim at 44 u/s, predict every bigger fish with wall bounces and
+              // score the smallest clearance along the path and for ~2.4s after arrival. This avoids both
+              // failure modes of a destination-only heuristic: crossing a predator on the way, and hiding
+              // in a corner until a giant arrives with no time left to escape.
+              const speedP = 44;
               const bigs = fish.filter((fs) => fs.r > pr * 1.06);
-              const horizons = [0, 0.18, 0.36, 0.54, 0.72];
+              const extras = [0.15, 0.35, 0.6, 0.9, 1.2, 1.6, 2.0, 2.4];
               let best = -1e9, bx = px, by = py;
-              for (let gx = 0; gx < 9; gx += 1) {
-                for (let gy = 0; gy < 9; gy += 1) {
-                  const cx = 8 + gx * 10.5;
-                  const cy = 8 + gy * 10.5;
-                  let minClear = 1e9;
+              for (let g = -1; g < 81; g += 1) {
+                const cx = g < 0 ? px : 6 + (g % 9) * 11;
+                const cy = g < 0 ? py : 6 + Math.floor(g / 9) * 11;
+                const dx = cx - px, dy = cy - py;
+                const dist = Math.hypot(dx, dy);
+                const T = dist / speedP;
+                const times = [];
+                const nAlong = Math.max(1, Math.min(12, Math.ceil(T / 0.15)));
+                for (let i = 0; i <= nAlong; i += 1) times.push((T * i) / nAlong);
+                for (const extra of extras) times.push(T + extra);
+                let minClear = 1e9;
+                for (const t of times) {
+                  const frac = T > 0 ? Math.min(1, t / T) : 1;
+                  const sx = px + dx * frac, sy = py + dy * frac;
                   for (const fs of bigs) {
-                    for (const h of horizons) {
-                      const fx = Math.max(0, Math.min(100, fs.x + fs.vx * h));
-                      const fy = Math.max(0, Math.min(100, fs.y + fs.vy * h));
-                      const clear = Math.hypot(cx - fx, cy - fy) - (fs.r + pr);
-                      if (clear < minClear) minClear = clear;
-                    }
+                    const fx = growFold(fs.x + fs.vx * t, fs.r, 100 - fs.r);
+                    const fy = growFold(fs.y + fs.vy * t, fs.r, 100 - fs.r);
+                    const clear = Math.hypot(sx - fx, sy - fy) - (fs.r + pr + 2.2);
+                    if (clear < minClear) minClear = clear;
                   }
-                  const wall = Math.min(cx, 100 - cx, cy, 100 - cy);
-                  const sc = minClear - 0.10 * Math.hypot(cx - px, cy - py) + 0.06 * Math.min(wall, 14);
-                  if (sc > best) { best = sc; bx = cx; by = cy; }
                 }
+                const wall = Math.min(cx, 100 - cx, cy, 100 - cy);
+                const sc = Math.min(minClear, 22) - 0.02 * dist + 0.03 * Math.min(wall, 14);
+                if (sc > best) { best = sc; bx = cx; by = cy; }
               }
               tx = bx; ty = by;
             } else if (a.mode === 'ram') {
@@ -10343,7 +10469,7 @@ async function main() {
               if (near) { const dx = px - near.x, dy = py - near.y, dl = Math.hypot(dx, dy) || 1; tx = px + (dx / dl) * 30; ty = py + (dy / dl) * 30; }
               else if (preys.length) { const t = preys[0]; tx = t.x + t.vx * 0.22; ty = t.y + t.vy * 0.22; }
             }
-            tx = Math.max(3, Math.min(97, tx)); ty = Math.max(3, Math.min(97, ty));
+            tx = Math.max(2, Math.min(98, tx)); ty = Math.max(2, Math.min(98, ty));
             const r = arenaEl.getBoundingClientRect();
             arenaEl.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', pointerId: 1, clientX: r.left + (tx / 100) * r.width, clientY: r.top + (ty / 100) * r.height }));
             a.frames += 1;
@@ -12520,6 +12646,372 @@ async function main() {
     }
   }
 
+  // ---------- 110. physics-draw ----------
+  {
+    const f = exp['physics-draw'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'physics-draw');
+    const snapDraw = () =>
+      evalJson(`(() => {
+        const d = document.querySelector('#stage').dataset;
+        const txt = (s) => document.querySelector(s)?.textContent ?? '';
+        const probe = (() => { try { return JSON.parse(d.vstage || '{}'); } catch { return {}; } })();
+        return {
+          ...d,
+          levelHud: txt('#level'), inkHud: txt('#ink'), heartsHud: txt('#hearts'), scoreHud: txt('#score'),
+          modalTitle: txt('#modal-title'), modalEyebrow: txt('#modal-eyebrow'), modalText: txt('#modal-text'),
+          modalScore: txt('#modal-score'), modalBest: txt('#modal-best'), modalPrimary: txt('#modal-primary'), modalSecondary: txt('#modal-secondary'),
+          modalOpenClass: document.querySelector('#modal')?.classList.contains('is-open') ?? false,
+          tipText: txt('#ctrl-tip'), tipHidden: document.querySelector('#ctrl-tip')?.classList.contains('is-hidden') ?? false,
+          btnHintText: txt('#btn-hint'), btnHintPressed: document.querySelector('#btn-hint')?.getAttribute('aria-pressed') ?? '',
+          btnEraseDisabled: document.querySelector('#btn-erase')?.disabled ?? null,
+          btnLaunchDisabled: document.querySelector('#btn-launch')?.disabled ?? null,
+          probe,
+        };
+      })()`);
+    const drawStroke = (pts) =>
+      evalJson(`(() => {
+        const stage = document.querySelector('#stage');
+        const probe = JSON.parse(stage.dataset.vstage || '{}');
+        const rect = stage.getBoundingClientRect();
+        const toClient = (p) => [rect.left + probe.offsetX + p[0] * probe.scale, rect.top + probe.offsetY + p[1] * probe.scale];
+        const fire = (type, x, y) => stage.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y }));
+        const pts = ${JSON.stringify(pts)};
+        let [cx, cy] = toClient(pts[0]);
+        fire('pointerdown', cx, cy);
+        for (let i = 1; i < pts.length; i++) {
+          const [ax, ay] = toClient(pts[i - 1]);
+          const [bx, by] = toClient(pts[i]);
+          const steps = Math.max(6, Math.ceil(Math.hypot(bx - ax, by - ay) / 7));
+          for (let k = 1; k <= steps; k++) {
+            fire('pointermove', ax + ((bx - ax) * k) / steps, ay + ((by - ay) * k) / steps);
+          }
+        }
+        [cx, cy] = toClient(pts[pts.length - 1]);
+        fire('pointerup', cx, cy);
+        return { phase: stage.dataset.phase, strokeLength: stage.dataset.strokeLength, launchDisabled: document.querySelector('#btn-launch')?.disabled ?? null, inkHud: document.querySelector('#ink')?.textContent ?? '' };
+      })()`);
+    const b = await snapDraw();
+    check('physics-draw: neon/tight boots drawing on level 1 of 3 with 3 hearts, mode tag and 360×520 contain probe', b.phase === 'drawing' && b.pack === 'neon' && b.ink === 'tight' && b.modeTag === '霓虹港 · 省墨' && b.level === '1' && b.levelHud === '1/3' && b.hearts === '3' && b.heartsHud === '♥♥♥' && b.score === '0' && b.scoreHud === '0' && b.stars === '0' && Number(b.inkBudget) > 0 && Number(b.par) > 0 && b.modalOpen === '0' && b.probe.mode === 'contain' && b.probe.logicalWidth === 360 && b.probe.logicalHeight === 520 && b.btnHintText === '提示' && b.btnEraseDisabled === true && b.btnLaunchDisabled === true && b.tipHidden === false && b.tipText.length > 0, JSON.stringify({ phase: b.phase, modeTag: b.modeTag, budget: b.inkBudget, par: b.par, probe: { mode: b.probe.mode, w: b.probe.logicalWidth, h: b.probe.logicalHeight } }));
+    await shoot('b8-physics-draw-01-boot.png');
+    await click('#btn-hint');
+    await sleep(140);
+    const hintOn = await snapDraw();
+    check('physics-draw: 提示 toggles hint on, switches the button label and shows the dashed reference tip', hintOn.hint === '1' && hintOn.btnHintPressed === 'true' && hintOn.btnHintText === '隐藏提示' && hintOn.tipText.includes('虚线') && hintOn.tipHidden === false, JSON.stringify({ hint: hintOn.hint, text: hintOn.btnHintText, tip: hintOn.tipText }));
+    await click('#btn-hint');
+    await sleep(120);
+    const hintOff = await snapDraw();
+    check('physics-draw: 提示 toggles back off', hintOff.hint === '0' && hintOff.btnHintPressed === 'false' && hintOff.btnHintText === '提示', JSON.stringify({ hint: hintOff.hint, text: hintOff.btnHintText }));
+    const emptyLaunch = await snapDraw();
+    await click('#btn-launch');
+    await sleep(120);
+    const afterEmpty = await snapDraw();
+    check('physics-draw: 发射 without a stroke keeps the level in drawing and changes nothing', emptyLaunch.btnLaunchDisabled === true && afterEmpty.phase === 'drawing' && afterEmpty.strokeLength === '0' && afterEmpty.score === '0' && afterEmpty.hearts === '3', JSON.stringify({ launchDisabled: emptyLaunch.btnLaunchDisabled, phase: afterEmpty.phase }));
+    const neonSolutions = [
+      [[24, 310], [220, 380]],
+      [[330, 280], [260, 322], [168, 360], [130, 398]],
+      [[100, 300], [210, 330]],
+    ];
+    let prevDrawScore = 0;
+    for (let lv = 0; lv < 3; lv++) {
+      const start = await snapDraw();
+      check(`physics-draw: level ${lv + 1} starts drawing at full hearts with empty stroke and launch disabled`, start.phase === 'drawing' && start.level === String(lv + 1) && start.levelHud === `${lv + 1}/3` && start.hearts === '3' && start.stars === String(lv * 3) && start.strokeLength === '0' && start.btnLaunchDisabled === true && start.modalOpen === '0', JSON.stringify({ level: start.level, stars: start.stars, hearts: start.hearts, launchDisabled: start.btnLaunchDisabled }));
+      const drawn = await drawStroke(neonSolutions[lv]);
+      check(`physics-draw: reference stroke on level ${lv + 1} is accepted with ink used and enables 发射`, drawn.phase === 'drawing' && Number(drawn.strokeLength) > 20 && Number(drawn.strokeLength) <= Number(start.inkBudget) && drawn.launchDisabled === false && drawn.inkHud.endsWith(`/${Math.round(Number(start.inkBudget))}`) && !drawn.inkHud.startsWith('0/'), JSON.stringify({ stroke: drawn.strokeLength, budget: start.inkBudget, launchDisabled: drawn.launchDisabled, inkHud: drawn.inkHud }));
+      if (lv === 0) await shoot('b8-physics-draw-02-drawn.png');
+      await click('#btn-launch');
+      if (lv < 2) {
+        await waitFor(`document.querySelector('#stage').dataset.phase === 'level-clear'`, 9000, `draw level ${lv + 1} clear`);
+        await waitFor(`document.querySelector('#stage').dataset.modalOpen === '1'`, 3000, `draw clear modal ${lv + 1}`);
+        const cm = await snapDraw();
+        check(`physics-draw: level ${lv + 1} clear modal shows PERFECT DRAW, 三星过关, ink line and 下一关`, cm.phase === 'level-clear' && cm.modalOpen === '1' && cm.modalOpenClass === true && cm.modalEyebrow === 'PERFECT DRAW' && cm.modalTitle === '三星过关！' && cm.modalText.includes('用墨') && cm.modalText.includes('3 星') && cm.modalPrimary === '下一关' && cm.modalSecondary === '从头开始' && Number(cm.score) > prevDrawScore && cm.scoreHud === cm.score && cm.modalScore === cm.score && cm.hearts === '3', JSON.stringify({ eyebrow: cm.modalEyebrow, title: cm.modalTitle, text: cm.modalText, score: cm.score }));
+        if (lv === 0) await shoot('b8-physics-draw-03-clear.png');
+        prevDrawScore = Number(cm.score);
+        await click('#modal-primary');
+        await sleep(320);
+        const next = await snapDraw();
+        check(`physics-draw: 下一关 advances to level ${lv + 2} with a clean canvas and carried score`, next.phase === 'drawing' && next.level === String(lv + 2) && next.modalOpen === '0' && next.modalOpenClass === false && next.hearts === '3' && next.stars === String((lv + 1) * 3) && next.strokeLength === '0' && next.btnLaunchDisabled === true && Number(next.score) === prevDrawScore, JSON.stringify({ level: next.level, stars: next.stars, score: next.score, modal: next.modalOpen }));
+      } else {
+        await waitFor(`document.querySelector('#stage').dataset.phase === 'level-clear'`, 9000, 'draw final clear');
+        await waitFor(`document.querySelector('#stage').dataset.modalOpen === '1'`, 3000, 'draw final clear modal');
+        const m3 = await snapDraw();
+        check('physics-draw: final level clear shows PERFECT DRAW, 三星过关 and 看总结 at 9/9 stars', m3.phase === 'level-clear' && m3.level === '3' && m3.stars === '9' && m3.hearts === '3' && m3.modalOpen === '1' && m3.modalOpenClass === true && m3.modalEyebrow === 'PERFECT DRAW' && m3.modalTitle === '三星过关！' && m3.modalText.includes('用墨') && m3.modalText.includes('3 星') && m3.modalPrimary === '看总结' && m3.modalSecondary === '从头开始' && Number(m3.score) > prevDrawScore && m3.scoreHud === m3.score && m3.modalScore === m3.score, JSON.stringify({ phase: m3.phase, stars: m3.stars, score: m3.score, eyebrow: m3.modalEyebrow, title: m3.modalTitle, primary: m3.modalPrimary }));
+        await click('#modal-primary');
+        await waitFor(`document.querySelector('#stage').dataset.phase === 'done' && document.querySelector('#stage').dataset.modalOpen === '1'`, 5000, 'draw done modal');
+        await sleep(140);
+        const fin = await snapDraw();
+        const raw = await evaluate(`localStorage.getItem('games:physics-draw:best:neon:tight')`);
+        let best = null;
+        try { const p = JSON.parse(raw ?? 'null'); best = p?.data ?? p; } catch { best = null; }
+        check('physics-draw: 看总结 opens ALL CLEAR with 九关全通, 9/9 stars, 再来一局 and the new record', fin.phase === 'done' && fin.modalOpen === '1' && fin.modalOpenClass === true && fin.modalEyebrow === 'ALL CLEAR' && fin.modalTitle === '九关全通！' && fin.modalText.includes('霓虹港 · 省墨') && fin.modalText.includes('9 / 9') && fin.modalText.includes('刷新最佳纪录') && fin.modalPrimary === '再来一局' && fin.modalSecondary === '从头开始' && fin.stars === '9' && fin.hearts === '3' && fin.scoreHud === fin.score && fin.modalScore === `${fin.score} · 新纪录` && fin.modalBest === `9★ ${fin.score}`, JSON.stringify({ eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, score: fin.score, best: fin.modalBest }));
+        check('physics-draw: best record persists score and 9 stars to localStorage', best && best.score === Number(fin.score) && best.stars === 9, raw ?? 'null');
+        await shoot('b8-physics-draw-04-done.png');
+        await click('#modal-primary');
+        await sleep(360);
+        const again = await snapDraw();
+        check('physics-draw: 再来一局 resets to level 1 with zero score, full hearts and the modal closed', again.phase === 'drawing' && again.level === '1' && again.modalOpen === '0' && again.modalOpenClass === false && again.hearts === '3' && again.stars === '0' && again.score === '0' && again.strokeLength === '0' && again.btnLaunchDisabled === true, JSON.stringify({ phase: again.phase, level: again.level, score: again.score, stars: again.stars }));
+        await openGame(f);
+        const restored = await snapDraw();
+        const raw2 = await evaluate(`localStorage.getItem('games:physics-draw:best:neon:tight')`);
+        check('physics-draw: reopening starts a fresh level 1 run while the saved best stays in localStorage', restored.phase === 'drawing' && restored.level === '1' && restored.score === '0' && restored.hearts === '3' && restored.modalOpen === '0' && raw2 !== null && JSON.parse(raw2 ?? 'null') !== null, JSON.stringify({ phase: restored.phase, level: restored.level, saved: raw2 !== null }));
+      }
+    }
+  }
+
+  // ---------- 111. physics-screw ----------
+  {
+    const f = exp['physics-screw'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'physics-screw');
+    const snapScrew = () =>
+      evalJson(`(() => {
+        const d = document.querySelector('#stage').dataset;
+        const txt = (s) => document.querySelector(s)?.textContent ?? '';
+        const probe = (() => { try { return JSON.parse(d.vstage || '{}'); } catch { return {}; } })();
+        return {
+          ...d,
+          levelHud: txt('#level'), starsHud: txt('#stars'), heartsHud: txt('#hearts'), scoreHud: txt('#score'),
+          modalTitle: txt('#modal-title'), modalEyebrow: txt('#modal-eyebrow'), modalText: txt('#modal-text'),
+          modalScore: txt('#modal-score'), modalBest: txt('#modal-best'), modalPrimary: txt('#modal-primary'), modalSecondary: txt('#modal-secondary'),
+          modalOpenClass: document.querySelector('#modal')?.classList.contains('is-open') ?? false,
+          tipText: txt('#ctrl-tip'), btnHintText: txt('#btn-hint'), btnHintPressed: document.querySelector('#btn-hint')?.getAttribute('aria-pressed') ?? '',
+          probe,
+        };
+      })()`);
+    const tapHint = () =>
+      evaluate(`(() => {
+        const stage = document.querySelector('#stage');
+        const pos = (stage.dataset.hintPos || '').split(',').map(Number);
+        const probe = JSON.parse(stage.dataset.vstage || '{}');
+        const rect = stage.getBoundingClientRect();
+        const clientX = rect.left + probe.offsetX + pos[0] * probe.scale;
+        const clientY = rect.top + probe.offsetY + pos[1] * probe.scale;
+        stage.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1, pointerType: 'mouse', button: 0, clientX, clientY, bubbles: true, cancelable: true }));
+        return true;
+      })()`);
+    const b = await snapScrew();
+    check('physics-screw: cockpit/four boots playing on level 1 of 3 with 3 hearts, mode tag, empty 4-slot tray and 360×520 contain probe', b.phase === 'playing' && b.pack === 'cockpit' && b.tray === 'four' && b.modeTag === '飞行舱 · 四槽工具盘' && b.level === '1' && b.levelHud === '1/3' && b.starsHud === '0/9' && b.hearts === '3' && b.heartsHud === '♥♥♥' && b.score === '0' && b.scoreHud === '0' && b.trayCount === '0' && b.trayCapacity === '4' && b.removedPlates === '0' && Number(b.visible) > 0 && b.modalOpen === '0' && b.probe.mode === 'contain' && b.probe.logicalWidth === 360 && b.probe.logicalHeight === 520 && b.btnHintText === '提示' && b.btnHintPressed === 'false' && b.tipText.length > 0, JSON.stringify({ phase: b.phase, modeTag: b.modeTag, visible: b.visible, tray: b.trayCapacity, probe: { mode: b.probe.mode, w: b.probe.logicalWidth, h: b.probe.logicalHeight } }));
+    await shoot('b8-physics-screw-01-boot.png');
+    await click('#btn-hint');
+    await sleep(160);
+    const h = await snapScrew();
+    check('physics-screw: 提示 highlights the next solution screw (hintId + hintPos) and swaps the button label', h.hint === '1' && h.btnHintPressed === 'true' && h.btnHintText === '隐藏提示' && h.hintId.length > 0 && /^-?\d/.test(h.hintPos) && h.tipText.includes('发亮'), JSON.stringify({ hintId: h.hintId, hintPos: h.hintPos, tip: h.tipText }));
+    let prevScrewScore = 0;
+    for (let lv = 0; lv < 3; lv++) {
+      let s = await snapScrew();
+      check(`physics-screw: level ${lv + 1} starts playing at full hearts with stars carried and a hint target`, s.phase === 'playing' && s.level === String(lv + 1) && s.hearts === '3' && s.stars === String(lv * 3) && s.trayCapacity === '4' && s.hint === '1' && s.hintId.length > 0 && s.hintPos.length > 0 && Number(s.visible) > 0 && Number(s.score) === prevScrewScore, JSON.stringify({ level: s.level, stars: s.stars, hearts: s.hearts, visible: s.visible, score: s.score }));
+      let guard = 0;
+      while (guard < 60) {
+        guard += 1;
+        s = await snapScrew();
+        if (s.phase !== 'playing') break;
+        if (!s.hintPos) break;
+        await tapHint();
+        await sleep(130);
+      }
+      await waitFor(`document.querySelector('#stage').dataset.phase !== 'playing'`, 6000, `screw level ${lv + 1} settle`);
+      await waitFor(`document.querySelector('#stage').dataset.modalOpen === '1'`, 3500, `screw modal ${lv + 1}`);
+      const m = await snapScrew();
+      if (lv < 2) {
+        check(`physics-screw: level ${lv + 1} clears spotless through the hint guide with 3 stars and 下一关`, m.phase === 'level-clear' && m.hearts === '3' && m.heartsHud === '♥♥♥' && m.stars === String((lv + 1) * 3) && m.modalOpen === '1' && m.modalOpenClass === true && m.modalEyebrow === 'SPOTLESS CLEAR' && m.modalTitle === '零失误拆板！' && m.modalText.includes('3 星通关') && m.modalText.includes('当前') && m.modalPrimary === '下一关' && m.modalSecondary === '从头开始' && Number(m.score) > prevScrewScore && m.scoreHud === m.score, JSON.stringify({ phase: m.phase, stars: m.stars, hearts: m.hearts, score: m.score, eyebrow: m.modalEyebrow, title: m.modalTitle }));
+        if (lv === 0) await shoot('b8-physics-screw-02-clear.png');
+        prevScrewScore = Number(m.score);
+        await click('#modal-primary');
+        await sleep(320);
+        const next = await snapScrew();
+        check(`physics-screw: 下一关 advances to level ${lv + 2} with the hint still guiding and the modal closed`, next.phase === 'playing' && next.level === String(lv + 2) && next.modalOpen === '0' && next.modalOpenClass === false && next.hearts === '3' && next.stars === String((lv + 1) * 3) && Number(next.score) === prevScrewScore && next.hintId.length > 0 && next.hintPos.length > 0 && Number(next.visible) > 0, JSON.stringify({ phase: next.phase, level: next.level, hintId: next.hintId, score: next.score }));
+      } else {
+        check('physics-screw: final level clears spotless at 9/9 stars and shows 看总结 before the run summary', m.phase === 'level-clear' && m.stars === '9' && m.starsHud === '9/9' && m.hearts === '3' && m.modalOpen === '1' && m.modalOpenClass === true && m.modalEyebrow === 'SPOTLESS CLEAR' && m.modalTitle === '零失误拆板！' && m.modalText.includes('反应堆护板') && m.modalText.includes('3 星通关') && m.modalText.includes('当前') && m.modalPrimary === '看总结' && m.modalSecondary === '从头开始' && Number(m.score) > prevScrewScore && m.scoreHud === m.score, JSON.stringify({ phase: m.phase, stars: m.stars, score: m.score, eyebrow: m.modalEyebrow, title: m.modalTitle, primary: m.modalPrimary }));
+        await shoot('b8-physics-screw-02-clear3.png');
+        await click('#modal-primary');
+        await waitFor(`document.querySelector('#stage').dataset.phase === 'done' && document.querySelector('#stage').dataset.modalOpen === '1'`, 5000, 'screw done modal');
+        await sleep(140);
+        const fin = await snapScrew();
+        const raw = await evaluate(`localStorage.getItem('games:physics-screw:best:cockpit:four')`);
+        let best = null;
+        try { const p = JSON.parse(raw ?? 'null'); best = p?.data ?? p; } catch { best = null; }
+        check('physics-screw: 看总结 opens ALL CLEAR with 九关全部拆完, 9/9 stars, 再来一局 and a new record', fin.phase === 'done' && fin.stars === '9' && fin.starsHud === '9/9' && fin.hearts === '3' && fin.modalOpen === '1' && fin.modalOpenClass === true && fin.modalEyebrow === 'ALL CLEAR' && fin.modalTitle === '九关全部拆完！' && fin.modalText.includes('飞行舱 · 四槽工具盘') && fin.modalText.includes('9 / 9') && fin.modalText.includes('最高连击') && fin.modalText.includes('刷新最佳纪录') && fin.modalPrimary === '再来一局' && fin.modalSecondary === '从头开始' && fin.scoreHud === fin.score && fin.modalScore === `${fin.score} · 新纪录` && fin.modalBest === `9★ ${fin.score}`, JSON.stringify({ phase: fin.phase, stars: fin.stars, score: fin.score, eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, best: fin.modalBest }));
+        check('physics-screw: best record persists score and 9 stars to localStorage', best && best.score === Number(fin.score) && best.stars === 9, raw ?? 'null');
+        await shoot('b8-physics-screw-03-done.png');
+        await click('#modal-primary');
+        await sleep(360);
+        const again = await snapScrew();
+        check('physics-screw: 再来一局 restarts at level 1 with an empty 4-slot tray, zero score and the hint off', again.phase === 'playing' && again.level === '1' && again.modalOpen === '0' && again.modalOpenClass === false && again.hearts === '3' && again.stars === '0' && again.score === '0' && again.trayCount === '0' && again.trayCapacity === '4' && again.hint === '0' && again.hintId === '' && again.btnHintText === '提示', JSON.stringify({ phase: again.phase, level: again.level, hint: again.hint, score: again.score }));
+        await openGame(f);
+        const restored = await snapScrew();
+        check('physics-screw: reopening restores the cockpit/four board fresh while the saved best stays in localStorage', restored.phase === 'playing' && restored.pack === 'cockpit' && restored.tray === 'four' && restored.level === '1' && restored.starsHud === '0/9' && restored.hint === '0' && (await evaluate(`localStorage.getItem('games:physics-screw:best:cockpit:four') !== null`)) === true, JSON.stringify({ phase: restored.phase, stars: restored.starsHud }));
+      }
+    }
+  }
+
+  // ---------- 112. rhythm-tiles ----------
+  {
+    const f = exp['rhythm-tiles'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'rhythm-tiles');
+    const snapTiles = () =>
+      evalJson(`(() => {
+        const d = document.querySelector('#stage').dataset;
+        const txt = (s) => document.querySelector(s)?.textContent ?? '';
+        const probe = (() => { try { return JSON.parse(d.vstage || '{}'); } catch { return {}; } })();
+        return {
+          ...d,
+          scoreHud: txt('#score'), comboHud: txt('#combo'), accuracyHud: txt('#accuracy'), heartsHud: txt('#hearts'),
+          pickSong: txt('#pick-song-v'), pickSpeed: txt('#pick-speed-v'), pickMode: txt('#pick-mode-v'),
+          modalTitle: txt('#modal-title'), modalEyebrow: txt('#modal-eyebrow'), modalText: txt('#modal-text'),
+          modalScore: txt('#modal-score'), modalBest: txt('#modal-best'), modalPrimary: txt('#modal-primary'), modalSecondary: txt('#modal-secondary'),
+          modalOpenClass: document.querySelector('#modal')?.classList.contains('is-open') ?? false,
+          tipText: txt('#ctrl-tip'), tipHidden: document.querySelector('#ctrl-tip')?.classList.contains('is-hidden') ?? false,
+          probe,
+        };
+      })()`);
+    const b = await snapTiles();
+    check('rhythm-tiles: rocket/turbo/challenge boots playing with 0 score, 100% accuracy, 3 hearts, 3 option pills and 360×520 contain probe', b.phase === 'playing' && b.song === 'rocket' && b.speed === 'turbo' && b.mode === 'challenge' && b.modeTag === '火箭跑道 · 疾速 · 挑战' && b.score === '0' && b.scoreHud === '0' && b.combo === '0' && b.comboHud === '0' && b.accuracy === '100.0' && b.accuracyHud === '100.0%' && b.hearts === '3' && b.heartsHud === '♥♥♥' && Number(b.progress) < 0.06 && Number(b.time) < 2000 && b.modalOpen === '0' && b.pickSong === '火箭跑道' && b.pickSpeed === '疾速' && b.pickMode === '挑战' && b.probe.mode === 'contain' && b.probe.logicalWidth === 360 && b.probe.logicalHeight === 520 && b.tipHidden === false && b.tipText.length > 0, JSON.stringify({ phase: b.phase, modeTag: b.modeTag, song: b.song, speed: b.speed, mode: b.mode, progress: b.progress, time: b.time, probe: { mode: b.probe.mode, w: b.probe.logicalWidth, h: b.probe.logicalHeight } }));
+    await shoot('b8-rhythm-tiles-01-boot.png');
+    await evaluate(`(() => {
+      if (window.__e2eAuto) clearInterval(window.__e2eAuto);
+      const stage = document.querySelector('#stage');
+      const keys = ['d', 'f', 'j', 'k'];
+      const held = [false, false, false, false];
+      const holdUntil = [0, 0, 0, 0];
+      const fire = (type, key) => window.dispatchEvent(new KeyboardEvent(type, { key, bubbles: true }));
+      const setHeld = (lane, down) => { if (held[lane] === down) return; held[lane] = down; fire(down ? 'keydown' : 'keyup', keys[lane]); };
+      window.__e2eAuto = setInterval(() => {
+        const d = stage.dataset;
+        if (d.phase !== 'playing' || d.modalOpen === '1') return;
+        const t = Number(d.time);
+        for (let l = 0; l < 4; l++) { if (held[l] && holdUntil[l] > 0 && t >= holdUntil[l]) { setHeld(l, false); holdUntil[l] = 0; } }
+        if (!d.nextLane) return;
+        const lane = Number(d.nextLane);
+        const at = Number(d.nextAt);
+        const kind = d.nextKind;
+        const dur = Number(d.nextDur || 0);
+        if (t < at - 24) return;
+        if (held[lane]) return;
+        setHeld(lane, true);
+        if (kind === 'hold') { holdUntil[lane] = at + dur + 4; }
+        else setTimeout(() => { if (holdUntil[lane] === 0) setHeld(lane, false); }, 32);
+      }, 4);
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true }));
+      return true;
+    })()`);
+    await sleep(200);
+    const restarted = await snapTiles();
+    check('rhythm-tiles: R restarts the song clock from the top with zero score, 100% accuracy and full hearts', restarted.phase === 'playing' && restarted.song === 'rocket' && restarted.speed === 'turbo' && restarted.mode === 'challenge' && restarted.score === '0' && restarted.combo === '0' && restarted.accuracy === '100.0' && restarted.hearts === '3' && Number(restarted.time) < 1500 && restarted.modalOpen === '0', JSON.stringify({ time: restarted.time, score: restarted.score, hearts: restarted.hearts }));
+    await sleep(2500);
+    const ticking = await snapTiles();
+    check('rhythm-tiles: the restarted song advances with auto-play holding 3 hearts, opening a combo and scoring the first notes', Number(ticking.time) > Number(restarted.time) && Number(ticking.time) < 4500 && Number(ticking.progress) > 0 && ticking.phase === 'playing' && ticking.hearts === '3' && Number(ticking.combo) >= 1 && Number(ticking.score) > 0, JSON.stringify({ time: ticking.time, progress: ticking.progress, combo: ticking.combo, score: ticking.score, hearts: ticking.hearts }));
+    await shoot('b8-rhythm-tiles-01-live.png');
+    await waitFor(`document.querySelector('#stage').dataset.modalOpen === '1'`, 42000, 'rhythm-tiles result modal');
+    await evaluate(`(() => { if (window.__e2eAuto) clearInterval(window.__e2eAuto); return true; })()`);
+    const fin = await snapTiles();
+    const raw = await evaluate(`localStorage.getItem('games:rhythm-tiles:best:rocket:turbo:challenge')`);
+    let best = null;
+    try { const p = JSON.parse(raw ?? 'null'); best = p?.data ?? p; } catch { best = null; }
+    check('rhythm-tiles: auto-play finishes rocket/turbo/challenge with S rank, full combo, 100.0% accuracy and 3 hearts kept', fin.phase === 'done' && fin.song === 'rocket' && fin.speed === 'turbo' && fin.mode === 'challenge' && fin.progress === '1.000' && fin.accuracy === '100.0' && fin.hearts === '3' && Number(fin.combo) >= 10 && Number(fin.score) > 0 && fin.scoreHud === fin.score && fin.accuracyHud === '100.0%' && fin.heartsHud === '♥♥♥', JSON.stringify({ phase: fin.phase, score: fin.score, combo: fin.combo, accuracy: fin.accuracy, hearts: fin.hearts, progress: fin.progress }));
+    check('rhythm-tiles: result modal shows ALL PERFECT · NEW BEST, S 评价 · 全连, full stats line and 再来一次 / 换下一首', fin.modalOpen === '1' && fin.modalOpenClass === true && fin.modalEyebrow.startsWith('ALL PERFECT') && fin.modalEyebrow.includes('NEW BEST') && fin.modalTitle === 'S 评价 · 全连' && fin.modalText.includes('火箭跑道 · 疾速 · 挑战') && fin.modalText.includes('准确率 100.0%') && fin.modalText.includes('漏接 0') && fin.modalText.includes('完美') && fin.modalScore === fin.score && fin.modalBest === `S · ${fin.score}` && fin.modalPrimary === '再来一次' && fin.modalSecondary === '换下一首', JSON.stringify({ eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, best: fin.modalBest, score: fin.modalScore }));
+    check('rhythm-tiles: best record persists score, 100% accuracy and S rank to localStorage', best && best.score === Number(fin.score) && best.accuracy === 100 && best.rank === 'S', raw ?? 'null');
+    await shoot('b8-rhythm-tiles-02-result.png');
+    await click('#modal-primary');
+    await sleep(240);
+    const again = await snapTiles();
+    check('rhythm-tiles: 再来一次 restarts the same track with zero score, 100% accuracy and the modal closed', again.phase === 'playing' && again.song === 'rocket' && again.speed === 'turbo' && again.mode === 'challenge' && again.score === '0' && again.combo === '0' && again.accuracy === '100.0' && again.hearts === '3' && Number(again.time) < 1600 && Number(again.progress) < 0.08 && again.modalOpen === '0' && again.modalOpenClass === false, JSON.stringify({ phase: again.phase, score: again.score, time: again.time, modal: again.modalOpen }));
+    await click('#pick-speed');
+    await sleep(200);
+    const sped = await snapTiles();
+    check('rhythm-tiles: tapping the 流速 pill cycles turbo → relaxed and restarts the track', sped.speed === 'relaxed' && sped.pickSpeed === '舒缓' && sped.modeTag === '火箭跑道 · 舒缓 · 挑战' && sped.phase === 'playing' && sped.score === '0' && Number(sped.time) < 900, JSON.stringify({ speed: sped.speed, label: sped.pickSpeed, tag: sped.modeTag }));
+    await click('#pick-mode');
+    await sleep(200);
+    const moded = await snapTiles();
+    check('rhythm-tiles: tapping the 模式 pill cycles challenge → practice and updates the mode tag', moded.mode === 'practice' && moded.pickMode === '练习' && moded.modeTag === '火箭跑道 · 舒缓 · 练习' && moded.phase === 'playing' && moded.score === '0', JSON.stringify({ mode: moded.mode, label: moded.pickMode, tag: moded.modeTag }));
+    await openGame(f);
+    const restored = await snapTiles();
+    check('rhythm-tiles: reopening restores the rocket/turbo/challenge export settings with a fresh clock', restored.phase === 'playing' && restored.song === 'rocket' && restored.speed === 'turbo' && restored.mode === 'challenge' && restored.score === '0' && restored.accuracy === '100.0' && restored.hearts === '3' && restored.modalOpen === '0' && (await evaluate(`localStorage.getItem('games:rhythm-tiles:best:rocket:turbo:challenge') !== null`)) === true, JSON.stringify({ song: restored.song, speed: restored.speed, mode: restored.mode }));
+  }
+
+  // ---------- 113. arcade-bike ----------
+  {
+    const f = exp['arcade-bike'];
+    await openGame(f);
+    const boot = await commonBoot();
+    commonCheck(f, boot, 'arcade-bike');
+    const snapBike = () =>
+      evalJson(`(() => {
+        const d = document.querySelector('#stage').dataset;
+        const txt = (s) => document.querySelector(s)?.textContent ?? '';
+        const probe = (() => { try { return JSON.parse(d.vstage || '{}'); } catch { return {}; } })();
+        return {
+          ...d,
+          distHud: txt('#dist'), scoreHud: txt('#score'), fuelHud: txt('#fuel'), heartsHud: txt('#hearts'),
+          pickTrack: txt('#pick-track-v'), pickBike: txt('#pick-bike-v'),
+          modalTitle: txt('#modal-title'), modalEyebrow: txt('#modal-eyebrow'), modalText: txt('#modal-text'),
+          modalScore: txt('#modal-score'), modalBest: txt('#modal-best'), modalPrimary: txt('#modal-primary'), modalSecondary: txt('#modal-secondary'),
+          modalOpenClass: document.querySelector('#modal')?.classList.contains('is-open') ?? false,
+          tipText: txt('#ctrl-tip'), tipHidden: document.querySelector('#ctrl-tip')?.classList.contains('is-hidden') ?? false,
+          probe,
+        };
+      })()`);
+    const kd = (k) => evaluate(`window.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(k)}, bubbles: true, cancelable: true })); true`);
+    const ku = (k) => evaluate(`window.dispatchEvent(new KeyboardEvent('keyup', { key: ${JSON.stringify(k)}, bubbles: true, cancelable: true })); true`);
+    const b = await snapBike();
+    check('arcade-bike: dunes/heavy boots playing at 0 m / 0 score / 100% fuel / 3 hearts with mode tag, pick labels and 360×520 contain probe', b.phase === 'playing' && b.track === 'dunes' && b.bike === 'heavy' && b.modeTag === '赤沙丘 · 铁砧重骑' && b.pickTrack === '赤沙丘' && b.pickBike === '铁砧重骑' && b.dist === '0' && b.distHud === '0m' && b.score === '0' && b.scoreHud === '0' && Number(b.fuel) > 90 && b.fuelHud === `${Math.round(Number(b.fuel))}%` && b.hearts === '3' && b.heartsHud === '♥♥♥' && b.coins === '0' && b.flips === '0' && b.crashes === '0' && b.onground === '1' && b.input === '0' && b.modalOpen === '0' && b.probe.mode === 'contain' && b.probe.logicalWidth === 360 && b.probe.logicalHeight === 520 && b.tipHidden === false && b.tipText.includes('油门'), JSON.stringify({ phase: b.phase, tag: b.modeTag, fuel: b.fuel, probe: { mode: b.probe.mode, w: b.probe.logicalWidth, h: b.probe.logicalHeight } }));
+    await shoot('b8-arcade-bike-01-boot.png');
+    await evaluate(`(() => {
+      if (window.__e2eRide) clearInterval(window.__e2eRide);
+      const stage = document.querySelector('#stage');
+      let down = false;
+      const fire = (type) => window.dispatchEvent(new KeyboardEvent(type, { key: 'ArrowRight', bubbles: true }));
+      window.__e2eRide = setInterval(() => {
+        const d = stage.dataset;
+        if (d.phase !== 'playing' || d.modalOpen === '1') return;
+        const want = d.onground === '1';
+        if (want !== down) { fire(want ? 'keydown' : 'keyup'); down = want; }
+      }, 16);
+      return true;
+    })()`);
+    await sleep(5200);
+    const cruising = await snapBike();
+    check('arcade-bike: an auto rider (throttle on the ground, release in the air) rides smoothly down 赤沙丘 without crashing', cruising.phase === 'playing' && cruising.track === 'dunes' && cruising.crashes === '0' && cruising.hearts === '3' && Number(cruising.dist) > 50 && Number(cruising.score) > 0 && Number(cruising.speed) > 120 && cruising.distHud === `${cruising.dist}m` && cruising.scoreHud === cruising.score && cruising.tipHidden === true, JSON.stringify({ dist: cruising.dist, score: cruising.score, speed: cruising.speed, coins: cruising.coins, hearts: cruising.hearts, crashes: cruising.crashes }));
+    await shoot('b8-arcade-bike-02-cruise.png');
+    await evaluate(`(() => { if (window.__e2eRide) clearInterval(window.__e2eRide); window.dispatchEvent(new KeyboardEvent('keyup', { key: 'ArrowRight', bubbles: true })); return true; })()`);
+    await sleep(60);
+    await kd('ArrowRight');
+    let over = await snapBike();
+    const deadline = Date.now() + 45000;
+    while (over.phase === 'playing' && Date.now() < deadline) {
+      await sleep(250);
+      over = await snapBike();
+    }
+    await ku('ArrowRight');
+    check('arcade-bike: holding throttle + front flips through jumps eventually crashes three times and ends the run', over.phase === 'done' && over.hearts === '0' && over.heartsHud === '♡♡♡' && over.crashes === '3', JSON.stringify({ phase: over.phase, hearts: over.hearts, crashes: over.crashes, dist: over.dist, flips: over.flips }));
+    await waitFor(`document.querySelector('#stage').dataset.modalOpen === '1'`, 3500, 'bike result modal');
+    const fin = await snapBike();
+    const raw = await evaluate(`localStorage.getItem('games:arcade-bike:best:dunes:heavy')`);
+    let best = null;
+    try { const p = JSON.parse(raw ?? 'null'); best = p?.data ?? p; } catch { best = null; }
+    check('arcade-bike: result modal opens with NEW RECORD, 摔车太多啦, the run summary line and 再骑一次 / 换条赛道', fin.modalOpen === '1' && fin.modalOpenClass === true && fin.modalEyebrow === 'NEW RECORD' && fin.modalTitle === '摔车太多啦！' && fin.modalText.includes('赤沙丘 · 铁砧重骑') && fin.modalText.includes('三颗心都用完了') && fin.modalText.includes('里程') && fin.modalText.includes('金币') && fin.modalText.includes('翻转') && fin.modalText.includes('摔车 3 次') && fin.modalText.includes('本组合最佳') && fin.modalPrimary === '再骑一次' && fin.modalSecondary === '换条赛道' && fin.modalScore === fin.score && fin.modalBest === `${fin.dist} m` && Number(fin.score) > 0 && Number(fin.dist) > Number(cruising.dist), JSON.stringify({ eyebrow: fin.modalEyebrow, title: fin.modalTitle, text: fin.modalText, score: fin.modalScore, best: fin.modalBest, dist: fin.dist }));
+    check('arcade-bike: best record persists distanceM and score to localStorage', best && best.distanceM === Number(fin.dist) && best.score === Number(fin.score), raw ?? 'null');
+    await shoot('b8-arcade-bike-03-result.png');
+    await click('#modal-primary');
+    await sleep(300);
+    const again = await snapBike();
+    check('arcade-bike: 再骑一次 restarts 赤沙丘/铁砧重骑 at 0 m, 0 score, full fuel and 3 hearts with the modal closed', again.phase === 'playing' && again.track === 'dunes' && again.bike === 'heavy' && again.modalOpen === '0' && again.modalOpenClass === false && again.dist === '0' && again.score === '0' && Number(again.fuel) > 90 && again.hearts === '3' && again.crashes === '0' && again.tipHidden === false && again.tipText.length > 0, JSON.stringify({ phase: again.phase, dist: again.dist, hearts: again.hearts, modal: again.modalOpen }));
+    await click('#pick-track');
+    await sleep(200);
+    const switched = await snapBike();
+    check('arcade-bike: tapping the 赛道 pill cycles dunes → glacier and restarts with the new track', switched.track === 'glacier' && switched.pickTrack === '冰蓝谷' && switched.modeTag === '冰蓝谷 · 铁砧重骑' && switched.phase === 'playing' && switched.score === '0' && switched.hearts === '3', JSON.stringify({ track: switched.track, label: switched.pickTrack, tag: switched.modeTag }));
+    await click('#pick-bike');
+    await sleep(200);
+    const light = await snapBike();
+    check('arcade-bike: tapping the 座驾 pill cycles heavy → light and updates the mode tag', light.bike === 'light' && light.pickBike === '风铃轻骑' && light.modeTag === '冰蓝谷 · 风铃轻骑' && light.phase === 'playing' && light.score === '0', JSON.stringify({ bike: light.bike, label: light.pickBike, tag: light.modeTag }));
+    await openGame(f);
+    const restored = await snapBike();
+    check('arcade-bike: reopening restores the dunes/heavy export settings with a fresh run and keeps the saved best', restored.phase === 'playing' && restored.track === 'dunes' && restored.bike === 'heavy' && restored.dist === '0' && Number(restored.fuel) > 90 && restored.hearts === '3' && restored.modalOpen === '0' && (await evaluate(`localStorage.getItem('games:arcade-bike:best:dunes:heavy') !== null`)) === true, JSON.stringify({ track: restored.track, bike: restored.bike, dist: restored.dist }));
+  }
+
   const errorsB = consoleErrors.length + exceptions.length - errorsBeforeB;
   check('exported games: zero console errors / exceptions', errorsB === 0, JSON.stringify({ consoleErrors: consoleErrors.slice(errorsBeforeB), exceptions: exceptions.slice(errorsBeforeB) }));
 
@@ -12546,7 +13038,7 @@ async function main() {
   console.log('  studio mobile:', JSON.stringify(mob));
   check('studio mobile: no horizontal overflow', mob.overflowX === false, JSON.stringify(mob));
   check('studio mobile: template grid 1 col, card fits', mob.cols === 1 && mob.tplW <= mob.layoutW && mob.tplW > 300, JSON.stringify(mob));
-  check('studio mobile: 111 cards + phone preview fits', mob.cards === 111 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
+  check('studio mobile: 115 cards + phone preview fits', mob.cards === 115 && mob.phoneW <= 390 && mob.iframeW <= 360, JSON.stringify(mob));
   check('studio mobile: search box fits and 7 category chips wrap', mob.searchW > 250 && mob.searchW <= mob.layoutW && mob.catCount === 7, JSON.stringify({ searchW: mob.searchW, catCount: mob.catCount, layoutW: mob.layoutW }));
   await shoot('b2-studio-09-mobile-top.png');
   await evaluate(`document.querySelector('.tpl-main')?.scrollIntoView({ block: 'start' }); true`);

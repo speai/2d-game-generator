@@ -233,6 +233,13 @@ function spawnFish(
     if (edge === 0 || edge === 1) x = 100 - x;
     else y = 100 - y;
   }
+  // Mirroring across the edge midpoint can move the spawn *closer* when the player hugs the edge near
+  // the centre (e.g. eating a meal at (61,6) and a giant respawns at (59.9,8.5)): in that case use the
+  // edge end farthest from the player, which is always ~40+ units away for every tier.
+  if (Math.hypot(x - playerX, y - playerY) < 26) {
+    if (edge === 0 || edge === 1) x = playerX <= 50 ? 100 - r - 0.5 : r + 0.5;
+    else y = playerY <= 50 ? 100 - r - 0.5 : r + 0.5;
+  }
   const dirX: 1 | -1 = rng() < 0.5 ? -1 : 1;
   const angle = dirX * (0.2 + rng() * 0.6);
   const speed = growBaseSpeed(tier) * spec_.speed;

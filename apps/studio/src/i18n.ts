@@ -130,6 +130,10 @@ export const EN_TEMPLATES: Record<TemplateId, TemplateCopy> = {
   'arcade-racer': { name: 'Turbo Lanes', tagline: 'Dodge traffic, boost with nitro', description: 'Dodge traffic in three lanes, chain near-miss combos and boost with nitro.' },
   'arcade-platformer': { name: 'Sky Steps', tagline: 'Run, jump, stomp, reach the flag', description: 'Run and jump across three worlds, stomp foes, grab coins and reach the flag.' },
   'physics-pin': { name: 'Pull the Pin', tagline: 'Pull pins, guide balls to cups', description: 'Pull pins and gates, keep the guides, and steer each colored ball into its matching cup.' },
+  'physics-draw': { name: 'Draw the Path', tagline: 'Draw a track, roll ball to cup', description: 'Draw a track, launch the ball and roll it into the cup across three packs.' },
+  'physics-screw': { name: 'Screw Boards', tagline: 'Tap screws, match three colors', description: 'Tap exposed screws, clear three of a color and drop whole plates to reveal lower layers.' },
+  'rhythm-tiles': { name: 'Falling Tiles', tagline: 'Four-lane rhythm: holds, chords', description: 'Hit falling notes across four lanes, hold ribbons, hit chords and earn S ranks.' },
+  'arcade-bike': { name: 'Ridge Rider', tagline: 'Ride ramps, flip, land clean', description: 'Throttle up hills, flip in the air, land clean and collect fuel on three tracks.' },
 };
 
 /** English labels for every option key used in catalog.ts. */
@@ -229,6 +233,11 @@ export const EN_OPTION_LABELS: Record<string, string> = {
   producer: 'Workshop',
   table: 'Table',
   control: 'Handling',
+  themePack: 'Art pack',
+  ink: 'Ink budget',
+  boardPack: 'Board pack',
+  tray: 'Tool tray',
+  bike: 'Bike',
 };
 
 /** Basic English gloss for common choice labels; unknown labels fall back to Chinese. */
@@ -505,6 +514,25 @@ export const EN_CHOICE_LABELS: Record<string, string> = {
   灵动: 'Agile',
   极光台: 'Aurora Table',
   糖果台: 'Candy Table',
+  涂鸦本: 'Sketchbook',
+  蓝图馆: 'Blueprint',
+  霓虹港: 'Neon Harbor',
+  常规: 'Normal',
+  省墨: 'Ink Saver',
+  木工坊: 'Woodshop',
+  钟表铺: 'Clock Shop',
+  飞行舱: 'Flight Deck',
+  五槽: 'Five slots',
+  四槽: 'Four slots',
+  极光漫游: 'Aurora Drift',
+  脉冲街区: 'Pulse Block',
+  火箭跑道: 'Rocket Run',
+  练习: 'Practice',
+  青草坡: 'Meadow Hill',
+  赤沙丘: 'Red Dunes',
+  冰蓝谷: 'Glacier Vale',
+  风铃轻骑: 'Chime Lite',
+  铁砧重骑: 'Anvil Heavy',
 };
 
 export function templateCopyFor(t: Pick<TemplateSpec, 'id' | 'defName' | 'defTagline' | 'defDescription'>, lang: ExportLang): TemplateCopy {

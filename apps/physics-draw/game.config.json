@@ -1,0 +1,20 @@
+{
+  "id": "physics-draw",
+  "name": "画线引路",
+  "tagline": "一笔画出轨道，让小球滚进星杯 · 三包九关",
+  "description": "物理解谜：在画布上按住拖动画出墨线，松开后发射小球，让小球顺着你画的轨道滚进星杯。三套画风（涂鸦本、蓝图馆、霓虹港）各三关，墨量越省星越多，避开尖刺和超时，三颗心用完挑战结束。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "pack": "doodle",
+    "ink": "normal"
+  }
+}

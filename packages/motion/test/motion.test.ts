@@ -9,6 +9,7 @@ import {
   stepBodyY,
   stepPingPong,
   stepRun,
+  stepTilt,
   weightedCenter,
   windAt,
 } from '../src/index';
@@ -191,5 +192,39 @@ describe('@games/motion', () => {
     expect(stepRun(150, 0, 1200, 900, 1000 / 60, 180)).toBeCloseTo(135, 5);
     expect(stepRun(-30, 0, 1200, 900, 1000 / 60, 180)).toBeCloseTo(-15, 5);
     expect(stepRun(50, 0, 1200, 900, 0, 180)).toBe(50);
+  });
+
+  it('steps tilt with damping, torque, speed/angle clamps and safe zero-dt handling', () => {
+    expect(stepTilt(1, 2, 10, 0)).toEqual({ angle: 1, angularVelocity: 2 });
+    const powered = stepTilt(0, 0, 30, 100, { damping: 1, maxAbsSpeed: 2 });
+    expect(powered.angularVelocity).toBe(2);
+    expect(powered.angularVelocity).toBeLessThanOrEqual(2);
+    expect(powered.angle).toBeGreaterThan(0);
+    const free = stepTilt(0, 4, 0, 100, { damping: 2 });
+    expect(free.angularVelocity).toBeCloseTo(4 * Math.exp(-0.2), 6);
+    expect(free.angle).toBeCloseTo(free.angularVelocity * 0.1, 3);
+    const clamped = stepTilt(0.95, 10, 40, 100, { damping: 0, maxAbsSpeed: 6, maxAbsAngle: 1 });
+    expect(clamped.angle).toBe(1);
+    expect(clamped.angularVelocity).toBe(0);
+    // Frame-rate independence: 100 x 10ms steps agree closely with 200 x 5ms steps.
+    let angleA = 0.4;
+    let avA = -3;
+    for (let i = 0; i < 100; i++) {
+      const r = stepTilt(angleA, avA, 12, 10, { damping: 0.8, maxAbsSpeed: 40 });
+      angleA = r.angle;
+      avA = r.angularVelocity;
+    }
+    let angleB = 0.4;
+    let avB = -3;
+    for (let i = 0; i < 200; i++) {
+      const r = stepTilt(angleB, avB, 12, 5, { damping: 0.8, maxAbsSpeed: 40 });
+      angleB = r.angle;
+      avB = r.angularVelocity;
+    }
+    expect(Math.abs(avA - avB)).toBeLessThan(0.03);
+    expect(Math.abs(angleA - angleB)).toBeLessThan(0.06);
+    expect(avA).toBeGreaterThan(-3);
+    expect(angleA).toBeGreaterThan(0.4);
+    expect(stepTilt(Number.NaN, Number.NaN, Number.NaN, Number.NaN)).toEqual({ angle: 0, angularVelocity: 0 });
   });
 });

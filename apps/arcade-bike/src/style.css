@@ -1,0 +1,160 @@
+/* 坡道单车 — 360×520 侧视坡道越野 Canvas */
+
+.gab .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gab .stats--4 .stat {
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.gab .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#dist {
+  color: #16a34a;
+}
+
+#score {
+  color: var(--accent-strong);
+}
+
+#score.is-bumped {
+  animation: gab-bump 280ms ease;
+}
+
+@keyframes gab-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+#fuel {
+  color: #ea580c;
+}
+
+#fuel.is-low {
+  color: #dc2626;
+}
+
+#hearts {
+  color: #e11d48;
+  letter-spacing: 1px;
+}
+
+.gab-picks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.gab-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2, var(--surface));
+  color: var(--text);
+  font: 600 11.5px/1 system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 120ms ease, border-color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gab-pick:hover {
+  border-color: var(--accent);
+}
+
+.gab-pick:active {
+  transform: scale(0.96);
+}
+
+.gab-pick__k {
+  color: var(--text-dim);
+  font-size: 10.5px;
+}
+
+.gab-pick__v {
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.gab-stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gab-stage {
+  position: relative;
+  width: min(100%, 400px, calc((100dvh - 258px) * 0.6923));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #7cc9f5;
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gab-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gab-tip {
+  position: absolute;
+  left: 50%;
+  top: 11.9%;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.7);
+  color: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.gab-tip.is-hidden {
+  opacity: 0;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .gab-stage {
+    width: min(100%, 400px, calc((100dvh - 136px) * 0.6923));
+  }
+}
+
+@media (max-width: 430px) {
+  #app.gab .brand__title {
+    font-size: clamp(21px, 6.05vw, 27px);
+  }
+}
+
+@media (max-width: 350px) {
+  .gab-pick {
+    padding: 0 9px;
+    font-size: 10.5px;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@games/rhythm-tiles",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4293 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/render": "*",
+    "@games/ui": "*",
+    "@games/timing": "*",
+    "@games/kernel-rhythm-tiles": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

@@ -7,7 +7,7 @@
 //      Total cap raised 4 MB -> 5 MB in 0.17.0 (55 templates, 4160 KB), 5 MB -> 6 MB in
 //      0.21.0 (71 templates, 5335 KB), 6 MB -> 7 MB in 0.24.0 (83 templates, ~6170 KB,
 //      average ~74 KB), 7 MB -> 8 MB in 0.28.0 (99 templates, 7268.8 KB, average
-//      ~73.4 KB), and 8 MB -> 9 MB in 0.31.0 (111 templates, 8350.7 KB, average ~75.2 KB).
+//      ~73.4 KB), and 8 MB -> 9 MB in 0.31.0 (111 templates, 8350.7 KB, average ~75.2 KB); 0.32.0 adds 4 templates (115 templates, 8929.1 KB, average ~77.6 KB, still under 9 MB).
 //      The total cap tracks template count (each runtime bundles @games/ui
 //      + audio/dialog/a11y); the per-runtime 700 KB cap and Studio 200 KB cap are unchanged.
 //   3) every exported single-file example <= 700 KB raw (warn > 200 KB)

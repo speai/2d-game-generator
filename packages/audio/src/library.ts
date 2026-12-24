@@ -21,8 +21,14 @@ const n = (freq: number, durMs: number, type: MusicNote['type'], gain: number, o
   offsetMs,
 });
 
-function melody(notes: ReadonlyArray<readonly [number, number]>, stepMs: number, type: MusicNote['type'], gain: number): MusicNote[] {
-  return notes.map(([freq, durMs], i) => n(freq, durMs, type, gain, i * stepMs));
+function melody(
+  notes: ReadonlyArray<readonly [number, number]>,
+  stepMs: number,
+  type: MusicNote['type'],
+  gain: number,
+  startMs = 0,
+): MusicNote[] {
+  return notes.map(([freq, durMs], i) => n(freq, durMs, type, gain, startMs + i * stepMs));
 }
 
 /** Default zero-asset synthesized cue library. All gains stay <= MAX_CUE_PEAK_GAIN. */
@@ -178,6 +184,136 @@ export const DEFAULT_MUSIC_PATTERNS: Readonly<Record<string, MusicPattern>> = {
       n(783.99, 180, 'sine', 0.045, 4200),
       n(659.25, 180, 'sine', 0.045, 5000),
       n(523.25, 200, 'sine', 0.05, 5800),
+    ],
+  },
+upbeat: {
+    id: 'upbeat',
+    lengthMs: 8000,
+    notes: [
+      // bouncy half-second bass grid: Am - C - F - G twice
+      n(110.0, 240, 'triangle', 0.05, 0),
+      n(110.0, 160, 'triangle', 0.035, 500),
+      n(130.81, 240, 'triangle', 0.045, 1000),
+      n(130.81, 160, 'triangle', 0.035, 1500),
+      n(87.31, 240, 'triangle', 0.05, 2000),
+      n(87.31, 160, 'triangle', 0.035, 2500),
+      n(98.0, 240, 'triangle', 0.045, 3000),
+      n(98.0, 160, 'triangle', 0.035, 3500),
+      n(110.0, 240, 'triangle', 0.05, 4000),
+      n(110.0, 160, 'triangle', 0.035, 4500),
+      n(130.81, 240, 'triangle', 0.045, 5000),
+      n(130.81, 160, 'triangle', 0.035, 5500),
+      n(87.31, 240, 'triangle', 0.05, 6000),
+      n(87.31, 160, 'triangle', 0.035, 6500),
+      n(98.0, 240, 'triangle', 0.045, 7000),
+      n(98.0, 160, 'triangle', 0.035, 7500),
+      // off-beat plucks
+      ...melody(
+        [
+          [440.0, 150],
+          [523.25, 150],
+          [659.25, 150],
+          [523.25, 150],
+          [349.23, 150],
+          [440.0, 150],
+          [523.25, 150],
+          [440.0, 150],
+          [523.25, 150],
+          [659.25, 150],
+          [783.99, 150],
+          [659.25, 150],
+          [392.0, 150],
+          [493.88, 150],
+          [587.33, 150],
+          [493.88, 150],
+        ],
+        500,
+        'sine',
+        0.042,
+        250,
+      ),
+      // top sparkle every second
+      ...melody(
+        [
+          [783.99, 200],
+          [880.0, 200],
+          [1046.5, 200],
+          [987.77, 200],
+          [783.99, 200],
+          [880.0, 200],
+          [1174.66, 220],
+          [987.77, 200],
+        ],
+        1000,
+        'triangle',
+        0.03,
+        750,
+      ),
+    ],
+  },
+  drive: {
+    id: 'drive',
+    lengthMs: 7200,
+    notes: [
+      // driving Em riff on a 450ms grid
+      n(82.41, 190, 'triangle', 0.052, 0),
+      n(82.41, 150, 'triangle', 0.035, 450),
+      n(98.0, 190, 'triangle', 0.045, 900),
+      n(110.0, 170, 'triangle', 0.042, 1350),
+      n(82.41, 190, 'triangle', 0.052, 1800),
+      n(82.41, 150, 'triangle', 0.035, 2250),
+      n(130.81, 190, 'triangle', 0.045, 2700),
+      n(146.83, 170, 'triangle', 0.042, 3150),
+      n(82.41, 190, 'triangle', 0.052, 3600),
+      n(82.41, 150, 'triangle', 0.035, 4050),
+      n(98.0, 190, 'triangle', 0.045, 4500),
+      n(110.0, 170, 'triangle', 0.042, 4950),
+      n(82.41, 190, 'triangle', 0.052, 5400),
+      n(82.41, 150, 'triangle', 0.035, 5850),
+      n(130.81, 190, 'triangle', 0.045, 6300),
+      n(146.83, 170, 'triangle', 0.042, 6750),
+      // off-beat plucks
+      ...melody(
+        [
+          [659.25, 130],
+          [783.99, 130],
+          [987.77, 130],
+          [880.0, 130],
+          [659.25, 130],
+          [783.99, 130],
+          [1046.5, 130],
+          [987.77, 130],
+          [659.25, 130],
+          [783.99, 130],
+          [987.77, 130],
+          [1046.5, 130],
+          [659.25, 130],
+          [783.99, 130],
+          [1174.66, 130],
+          [987.77, 130],
+        ],
+        450,
+        'sine',
+        0.04,
+        225,
+      ),
+      // lead line
+      ...melody(
+        [
+          [440.0, 210],
+          [493.88, 210],
+          [587.33, 210],
+          [493.88, 210],
+          [440.0, 210],
+          [523.25, 210],
+          [659.25, 210],
+          [587.33, 210],
+        ],
+        900,
+        'triangle',
+        0.032,
+        675,
+      ),
     ],
   },
 };

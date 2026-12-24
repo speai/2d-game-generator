@@ -1,0 +1,20 @@
+{
+  "name": "@games/physics-screw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4292 --strictPort"
+  },
+  "dependencies": {
+    "@games/core": "*",
+    "@games/render": "*",
+    "@games/ui": "*",
+    "@games/kernel-physics-screw": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

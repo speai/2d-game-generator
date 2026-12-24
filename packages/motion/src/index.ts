@@ -225,3 +225,46 @@ export function stepRun(
   const target = dir * cap;
   return approach(Number.isFinite(vx) ? vx : 0, target, Math.max(0, accel) * dt);
 }
+
+// ---------------------------------------------------------------------------
+// Tilt / lean integration (0.32.0)
+// Used by slope riding, air rotation and balance templates.
+// ---------------------------------------------------------------------------
+
+export interface TiltOptions {
+  /** Angular damping per second (exponential decay). */
+  damping?: number;
+  /** Absolute angular velocity cap (rad/s). */
+  maxAbsSpeed?: number;
+  /** Optional absolute angle cap (rad); when clamped the angular velocity resets to 0. */
+  maxAbsAngle?: number;
+}
+
+/**
+ * Advances a tilt angle with torque + exponential damping and safe clamping.
+ * Positive torque rotates clockwise in screen coordinates. Frame-rate independent.
+ */
+export function stepTilt(
+  angle: number,
+  angularVelocity: number,
+  torque: number,
+  dtMs: number,
+  opts: TiltOptions = {},
+): { angle: number; angularVelocity: number } {
+  const dt = Math.max(0, Number.isFinite(dtMs) ? dtMs : 0) / 1000;
+  const a = Number.isFinite(angle) ? angle : 0;
+  let av = Number.isFinite(angularVelocity) ? angularVelocity : 0;
+  if (dt === 0) return { angle: a, angularVelocity: av };
+  const damping = Math.max(0, opts.damping ?? 0);
+  if (damping > 0) av *= Math.exp(-damping * dt);
+  av += (Number.isFinite(torque) ? torque : 0) * dt;
+  const maxSpeed = opts.maxAbsSpeed ?? 0;
+  if (maxSpeed > 0) av = clamp(av, -maxSpeed, maxSpeed);
+  let nextAngle = a + av * dt;
+  const maxAngle = opts.maxAbsAngle ?? 0;
+  if (maxAngle > 0 && Math.abs(nextAngle) > maxAngle) {
+    nextAngle = clamp(nextAngle, -maxAngle, maxAngle);
+    av = 0;
+  }
+  return { angle: nextAngle, angularVelocity: av };
+}

@@ -110,17 +110,21 @@ root.innerHTML = /* html */ `
             <kbd class="search__kbd" aria-hidden="true">/</kbd>
           </label>
           <div class="tpl-bar__actions">
-            <button type="button" class="tpl-act tpl-act--primary" id="tpl-random" title="从当前筛选结果里随机挑一个玩法">
+            <button type="button" class="tpl-act tpl-act--primary" id="tpl-random" title="从当前筛选结果里随机挑一个玩法（快捷键 R）">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
               <span>随机一个</span>
             </button>
-            <button type="button" class="tpl-act" id="tpl-fav-toggle" aria-pressed="false" title="只看我收藏的玩法">
+            <button type="button" class="tpl-act" id="tpl-fav-toggle" aria-pressed="false" title="只看我收藏的玩法（快捷键 F）">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>
               <span>收藏夹</span> <b id="tpl-fav-n">0</b>
             </button>
           </div>
         </div>
         <div id="tpl-cats" class="cats" role="group" aria-label="玩法分类"></div>
+        <div class="tpl-meta">
+          <span id="tpl-count" class="tpl-count" aria-live="polite">共 ${TEMPLATES.length} 个玩法</span>
+          <span class="tpl-keys" aria-hidden="true"><kbd>/</kbd> 搜索 · <kbd>R</kbd> 随机 · <kbd>F</kbd> 收藏</span>
+        </div>
       </div>
       <div id="tpl-grid" class="tpl-grid"></div>
       <p id="tpl-empty" class="tpl-empty" hidden>没找到匹配的玩法，换个关键词或切回「全部」试试。</p>
@@ -261,6 +265,7 @@ const tplGrid = qs<HTMLDivElement>('#tpl-grid');
 const tplSearch = qs<HTMLInputElement>('#tpl-search');
 const tplCats = qs<HTMLDivElement>('#tpl-cats');
 const tplEmpty = qs<HTMLParagraphElement>('#tpl-empty');
+const tplCount = qs<HTMLSpanElement>('#tpl-count');
 const tplRandomBtn = qs<HTMLButtonElement>('#tpl-random');
 const tplFavToggle = qs<HTMLButtonElement>('#tpl-fav-toggle');
 const tplFavN = qs<HTMLElement>('#tpl-fav-n');
@@ -535,6 +540,10 @@ function renderTemplates(): void {
     <div class="tpl-soon"><span class="tpl-soon__label">模板在路上</span><div class="tpl-soon__items">${soon}</div></div>`
       : '';
   tplEmpty.hidden = visible.length > 0;
+  tplCount.textContent =
+    visible.length === TEMPLATES.length
+      ? `共 ${TEMPLATES.length} 个玩法`
+      : `显示 ${visible.length} / ${TEMPLATES.length} 个玩法${studio.favOnly ? ' · 仅收藏' : ''}`;
   if (visible.length === 0) {
     const msg =
       studio.favOnly && favs.length === 0
@@ -1240,6 +1249,19 @@ document.addEventListener('keydown', (event) => {
     studio.query = '';
     tplSearch.value = '';
     renderTemplates();
+    return;
+  }
+  if (!typing && document.querySelector('dialog[open]') === null) {
+    const key = event.key.toLowerCase();
+    if (key === 'r') {
+      event.preventDefault();
+      tplRandomBtn.click();
+      return;
+    }
+    if (key === 'f') {
+      event.preventDefault();
+      tplFavToggle.click();
+    }
   }
 });
 
@@ -1458,6 +1480,29 @@ window.addEventListener('hashchange', () => {
 previewFrame.addEventListener('load', () => {
   previewFrame.dataset.state = previewFrame.srcdoc.length > 64 ? 'ready' : 'blank';
 });
+
+// ---------- back to top ----------
+
+const toTopBtn = document.createElement('button');
+toTopBtn.type = 'button';
+toTopBtn.id = 'to-top';
+toTopBtn.className = 'to-top';
+toTopBtn.setAttribute('aria-label', '回到顶部');
+toTopBtn.title = '回到顶部';
+toTopBtn.innerHTML =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+document.body.appendChild(toTopBtn);
+function syncToTop(): void {
+  const show = window.scrollY > 560;
+  toTopBtn.classList.toggle('is-visible', show);
+  toTopBtn.tabIndex = show ? 0 : -1;
+}
+window.addEventListener('scroll', syncToTop, { passive: true });
+toTopBtn.addEventListener('click', () => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+});
+syncToTop();
 
 // ---------- boot ----------
 

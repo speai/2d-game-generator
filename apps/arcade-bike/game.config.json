@@ -1,0 +1,20 @@
+{
+  "id": "arcade-bike",
+  "name": "坡道单车",
+  "tagline": "坡道腾空翻转 · 三条山道两台座驾 · 无尽越野",
+  "description": "侧视坡道越野单车：青草坡、赤沙丘、冰蓝谷三条程序化山道，风铃轻骑与铁砧重骑两台座驾。按住右侧油门冲上坡顶腾空，空中方向键做前后翻转，松手自动回正；落地角度过陡会摔车扣心，沿途拾取金币和油桶。",
+  "defaultTheme": "cream",
+  "themeColors": {
+    "cream": "#faf8ef",
+    "noir": "#0c0f15",
+    "mint": "#f0faf7",
+    "sakura": "#fff5f7",
+    "midnight": "#070b18",
+    "ember": "#140d0b"
+  },
+  "storagePrefix": "games:",
+  "game": {
+    "track": "meadow",
+    "bike": "light"
+  }
+}

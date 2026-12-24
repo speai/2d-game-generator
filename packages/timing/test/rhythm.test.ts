@@ -5,12 +5,15 @@ import {
   accuracyRank,
   buildRhythmChart,
   chartEndMs,
+  chartStats,
   createAccuracyState,
   holdProgress,
   isAllPerfect,
   isFullCombo,
   judgeHoldRelease,
   judgeTap,
+  noteTravelProgress,
+  notesInView,
   rankForAccuracy,
   recordAccuracy,
   worseGrade,
@@ -219,5 +222,38 @@ describe('@games/timing accuracy and rank', () => {
     for (let i = 0; i < 3; i++) p = recordAccuracy(p, 'perfect');
     expect(accuracyRank(p)).toBe('S');
     expect(isAllPerfect(p)).toBe(true);
+  });
+
+  it('keeps legacy charts byte-identical when chordChance is omitted and adds chords when requested', () => {
+    const base = { bpm: 112, bars: 10, lanes: 4, density: 0.7, holdChance: 0.15, seed: 99 };
+    const legacy = buildRhythmChart(base);
+    expect(buildRhythmChart({ ...base, chordChance: 0 })).toEqual(legacy);
+    const chords = buildRhythmChart({ ...base, chordChance: 0.35 });
+    expect(chords.notes.length).toBeGreaterThan(legacy.notes.length);
+    expect(chartStats(chords.notes).chordCount).toBeGreaterThan(0);
+    expect(new Set(chords.notes.map((n) => `${n.atMs}:${n.lane}`)).size).toBe(chords.notes.length);
+  });
+
+  it('computes chart stats and scroll view helpers for taps and holds', () => {
+    const chart = buildRhythmChart({ bpm: 120, bars: 4, lanes: 4, density: 0.8, holdChance: 0.4, chordChance: 0.2, seed: 5 });
+    const stats = chartStats(chart.notes);
+    expect(stats.noteCount).toBe(chart.notes.length);
+    expect(stats.tapCount + stats.holdCount).toBe(stats.noteCount);
+    expect(stats.holdCount).toBeGreaterThan(0);
+    expect(stats.lastEndMs).toBeGreaterThanOrEqual(stats.firstMs);
+    expect(chartStats([]).noteCount).toBe(0);
+    expect(chartStats([]).firstMs).toBe(0);
+    expect(noteTravelProgress(2000, 1500, 1000)).toBeCloseTo(0.5, 6);
+    expect(noteTravelProgress(2000, 1500, 0)).toBe(0);
+    const notes = [
+      { id: 1, lane: 0, atMs: 1000, kind: 'tap' as const, durationMs: 0 },
+      { id: 2, lane: 1, atMs: 1800, kind: 'hold' as const, durationMs: 600 },
+      { id: 3, lane: 2, atMs: 5000, kind: 'tap' as const, durationMs: 0 },
+    ];
+    const view = notesInView(notes, 2000, 800, 100);
+    expect(view.map((n) => n.id)).toEqual([2]);
+    expect(notesInView(notes, 1250, 800, 300).map((n) => n.id)).toEqual([1, 2]);
+    expect(notesInView(notes, 2000, 0)).toEqual([]);
+    expect(notesInView(notes, 4200, 800, 0).map((n) => n.id)).toEqual([3]);
   });
 });

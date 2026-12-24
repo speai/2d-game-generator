@@ -216,8 +216,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .hero__stat b{font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
 .hero__stat span{font-size:12px;color:var(--muted)}
 .tools{max-width:1180px;margin:0 auto;padding:14px 16px 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.search{flex:1 1 240px;min-width:200px;max-width:380px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;color:var(--ink)}
+.search-wrap{position:relative;flex:1 1 240px;min-width:200px;max-width:380px;display:flex}
+.search{flex:1;min-width:0;padding:10px 40px 10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;color:var(--ink)}
 .search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search-kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:#fff;font-size:11px;font-weight:700;color:var(--muted);pointer-events:none}
+.resultbar{max-width:1180px;margin:0 auto;padding:4px 16px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:12px;color:var(--muted)}
+.resultbar b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.resultbar .keys{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.resultbar kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:#fff;font:inherit;font-size:10.5px;font-weight:700;color:var(--ink)}
+.to-top{position:fixed;right:16px;bottom:20px;z-index:26;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 10px 24px -12px rgba(70,45,20,.55);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility 0s linear .18s,border-color .15s}
+.to-top.is-show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .18s,transform .18s,visibility 0s linear 0s,border-color .15s}
+.to-top:hover{border-color:var(--accent)}
+.to-top svg{width:18px;height:18px}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tools__actions{display:flex;gap:8px;flex-wrap:wrap}
 .tool-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
 .tool-btn svg{width:16px;height:16px;flex:0 0 auto}
@@ -319,13 +330,16 @@ footer a{color:var(--ink)}
   </div>
 </section>
 <div class="tools">
-  <input class="search" id="q" type="search" placeholder="搜索模板：数独、台球、成语、拔针解谜…" autocomplete="off" aria-label="搜索模板" />
+  <div class="search-wrap">
+    <input class="search" id="q" type="search" placeholder="搜索模板：数独、台球、成语、拔针解谜…" autocomplete="off" aria-label="搜索模板" />
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+  </div>
   <div class="tools__actions">
-    <button type="button" class="tool-btn tool-btn--primary" id="random" title="从当前筛选结果里随机挑一款开玩">
+    <button type="button" class="tool-btn tool-btn--primary" id="random" title="从当前筛选结果里随机挑一款开玩（快捷键 R）">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
       <span>随机开玩</span>
     </button>
-    <button type="button" class="tool-btn" id="fav-toggle" aria-pressed="false" title="只看我收藏的模板">
+    <button type="button" class="tool-btn" id="fav-toggle" aria-pressed="false" title="只看我收藏的模板（快捷键 F）">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>
       <span>我的收藏</span> <b id="fav-n">0</b>
     </button>
@@ -333,6 +347,10 @@ footer a{color:var(--ink)}
   <div class="chips" role="group" aria-label="按分类筛选">
         ${chips}
   </div>
+</div>
+<div class="resultbar">
+  <span id="count" aria-live="polite">共 <b>${entries.length}</b> 款模板</span>
+  <span class="keys" aria-hidden="true"><kbd>/</kbd> 搜索 · <kbd>R</kbd> 随机开玩 · <kbd>F</kbd> 收藏夹 · <kbd>Esc</kbd> 清空</span>
 </div>
 <main id="list">
   <section class="recent" id="recent" aria-label="最近玩过" hidden>
@@ -355,6 +373,9 @@ ${sections.join('\n')}
   <a href="https://github.com/speai/2d-game-generator/blob/main/docs/11-新AI交接手册.md" rel="noopener">项目文档</a>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="to-top" id="to-top" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
 <script>
 (function(){
   var STORE_FAV='play:favs:v1',STORE_RECENT='play:recent:v1';
@@ -365,6 +386,8 @@ ${sections.join('\n')}
   var favToggle=document.getElementById('fav-toggle'),favN=document.getElementById('fav-n');
   var randomBtn=document.getElementById('random'),recentEl=document.getElementById('recent'),recentRow=document.getElementById('recent-row');
   var toastEl=document.getElementById('toast');
+  var countEl=document.getElementById('count');
+  var toTopBtn=document.getElementById('to-top');
   var byId={};
   cards.forEach(function(c){
     byId[c.dataset.id]={name:c.dataset.name||'',example:c.dataset.example||'',shot:c.dataset.shot||''};
@@ -457,6 +480,9 @@ ${sections.join('\n')}
       emptyText.textContent=(favOnly&&favs.length===0)?'还没有收藏：点卡片右上角的星标，把喜欢的模板收进来。':'没有匹配的模板，换个关键词或分类试试。';
     }
     if(favToggle)favToggle.classList.toggle('is-active',favOnly);
+    if(countEl){
+      countEl.textContent=shown===cards.length?'共 '+cards.length+' 款模板':'显示 '+shown+' / '+cards.length+' 款模板'+(favOnly?' · 仅收藏':'');
+    }
   }
   if(q)q.addEventListener('input',apply);
   chips.forEach(function(ch){
@@ -524,6 +550,39 @@ ${sections.join('\n')}
   syncFavUI();
   renderRecent();
   apply();
+  function syncToTop(){
+    if(!toTopBtn)return;
+    var show=window.scrollY>620;
+    toTopBtn.classList.toggle('is-show',show);
+    toTopBtn.tabIndex=show?0:-1;
+  }
+  if(toTopBtn){
+    window.addEventListener('scroll',syncToTop,{passive:true});
+    toTopBtn.addEventListener('click',function(){
+      var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+    });
+    syncToTop();
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;
+    var t=e.target,tag=t&&t.tagName?t.tagName:'';
+    var typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable);
+    if(e.key==='Escape'&&t===q&&q&&q.value!==''){
+      q.value='';
+      apply();
+      return;
+    }
+    if(typing)return;
+    if(e.key==='/'){
+      e.preventDefault();
+      if(q){q.focus();q.select();}
+      return;
+    }
+    var k=e.key.toLowerCase();
+    if(k==='r'&&randomBtn){e.preventDefault();randomBtn.click();}
+    else if(k==='f'&&favToggle){e.preventDefault();favToggle.click();}
+  });
 })();
 </script>
 </body>

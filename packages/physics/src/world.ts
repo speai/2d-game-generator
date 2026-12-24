@@ -395,3 +395,141 @@ export function segmentRectHit(
   }
   return { hit: true, t: tMin };
 }
+// ---------------------------------------------------------------------------
+// Polyline helpers (0.32.0)
+// Shared by drawing-physics and any template that turns a stroke into colliders.
+// ---------------------------------------------------------------------------
+
+export interface PolylinePoint {
+  x: number;
+  y: number;
+}
+
+/** Total Euclidean length of a polyline; non-finite points are ignored safely. */
+export function polylineLength(points: readonly PolylinePoint[]): number {
+  if (!Array.isArray(points) || points.length < 2) return 0;
+  let total = 0;
+  let px = points[0]!.x;
+  let py = points[0]!.y;
+  if (!Number.isFinite(px) || !Number.isFinite(py)) return 0;
+  for (let i = 1; i < points.length; i += 1) {
+    const p = points[i]!;
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+    total += Math.hypot(p.x - px, p.y - py);
+    px = p.x;
+    py = p.y;
+  }
+  return total;
+}
+
+/**
+ * Trims a polyline to at most `maxLength` world units from its start.
+ * Always returns a fresh array with at least the first valid point; interpolates the cut end.
+ */
+export function trimPolyline(points: readonly PolylinePoint[], maxLength: number): PolylinePoint[] {
+  if (!Array.isArray(points)) return [];
+  const valid: PolylinePoint[] = [];
+  for (const p of points) {
+    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+    const last = valid[valid.length - 1];
+    if (last && Math.hypot(p.x - last.x, p.y - last.y) < 1e-6) continue;
+    valid.push({ x: p.x, y: p.y });
+  }
+  if (valid.length === 0) return [];
+  if (valid.length === 1) return valid;
+  const budget = Number.isFinite(maxLength) ? Math.max(0, maxLength) : Number.POSITIVE_INFINITY;
+  if (budget <= 0) return [valid[0]!];
+  const out: PolylinePoint[] = [valid[0]!];
+  let used = 0;
+  for (let i = 1; i < valid.length; i += 1) {
+    const a = out[out.length - 1]!;
+    const b = valid[i]!;
+    const seg = Math.hypot(b.x - a.x, b.y - a.y);
+    if (used + seg <= budget + 1e-9) {
+      out.push(b);
+      used += seg;
+      continue;
+    }
+    const remain = budget - used;
+    if (remain > 1e-6 && seg > 1e-9) {
+      const t = remain / seg;
+      out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    }
+    break;
+  }
+  return out;
+}
+
+/**
+ * Ramer–Douglas–Peucker simplification: drops points that stay within
+ * `tolerance` world units of the chord between kept neighbours.
+ * Touch/finger strokes arrive with points every few pixels; colliding against
+ * dozens of tiny overlapping capsules adds extra contact pushes and makes the
+ * ball overshoot. Simplifying the collider polyline keeps its shape while
+ * letting physics behave like the authored two-point reference ramp.
+ */
+export function simplifyPolyline(points: readonly PolylinePoint[], tolerance = 1): PolylinePoint[] {
+  if (!Array.isArray(points)) return [];
+  const valid: PolylinePoint[] = [];
+  for (const p of points) {
+    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+    const last = valid[valid.length - 1];
+    if (last && Math.hypot(p.x - last.x, p.y - last.y) < 1e-6) continue;
+    valid.push({ x: p.x, y: p.y });
+  }
+  if (valid.length <= 2) return valid;
+  const eps = Number.isFinite(tolerance) ? Math.max(0, tolerance) : 0;
+  if (eps <= 0) return valid;
+  const keep = new Uint8Array(valid.length);
+  keep[0] = 1;
+  keep[valid.length - 1] = 1;
+  const stack: Array<[number, number]> = [[0, valid.length - 1]];
+  while (stack.length > 0) {
+    const [a, b] = stack.pop()!;
+    if (b <= a + 1) continue;
+    const pa = valid[a]!;
+    const pb = valid[b]!;
+    let maxDist = -1;
+    let maxIndex = -1;
+    for (let i = a + 1; i < b; i += 1) {
+      const d = closestPointOnSegment(valid[i]!.x, valid[i]!.y, pa.x, pa.y, pb.x, pb.y).distance;
+      if (d > maxDist) {
+        maxDist = d;
+        maxIndex = i;
+      }
+    }
+    if (maxIndex >= 0 && maxDist > eps) {
+      keep[maxIndex] = 1;
+      stack.push([a, maxIndex], [maxIndex, b]);
+    }
+  }
+  return valid.filter((_, i) => keep[i] === 1);
+}
+
+/**
+ * Adds one static capsule segment per consecutive polyline edge.
+ * Duplicate points are skipped; returns the created segments in order.
+ */
+export function addPolyline(
+  world: PhysicsWorld,
+  points: readonly PolylinePoint[],
+  options: { r?: number; restitution?: number; tag?: string } = {},
+): SegmentBody[] {
+  const created: SegmentBody[] = [];
+  if (!Array.isArray(points) || points.length < 2) return created;
+  const r = options.r ?? 2;
+  const restitution = options.restitution;
+  const tag = options.tag ?? 'polyline';
+  let prev: PolylinePoint | null = null;
+  for (const p of points) {
+    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+    if (!prev) {
+      prev = p;
+      continue;
+    }
+    if (Math.hypot(p.x - prev.x, p.y - prev.y) < 1e-4) continue;
+    created.push(addSegment(world, { x1: prev.x, y1: prev.y, x2: p.x, y2: p.y, r, restitution, tag }));
+    prev = p;
+  }
+  return created;
+}

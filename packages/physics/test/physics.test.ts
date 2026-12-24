@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   addBody,
+  addPolyline,
   addSegment,
   ballisticPoint,
   clearSegments,
+  polylineLength,
+  simplifyPolyline,
+  trimPolyline,
   closestPointOnSegment,
   createProjectile,
   removeSegment,
@@ -237,5 +241,61 @@ describe('@games/physics', () => {
     for (let i = 0; i < 40; i++) stepWorld(world, 1 / 60);
     expect(ball.vx).toBeGreaterThan(20);
     expect(ball.y).toBeLessThan(280);
+  });
+
+  it('measures and trims polylines with interpolation and invalid-point cleanup', () => {
+    expect(polylineLength([])).toBe(0);
+    expect(polylineLength([{ x: 0, y: 0 }])).toBe(0);
+    expect(polylineLength([{ x: 0, y: 0 }, { x: 3, y: 4 }])).toBe(5);
+    expect(polylineLength([{ x: Number.NaN, y: 0 }, { x: 3, y: 4 }])).toBe(0);
+    const line = [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }];
+    const trimmed = trimPolyline(line, 15);
+    expect(trimmed.length).toBe(3);
+    expect(trimmed[2]!.x).toBeCloseTo(10, 6);
+    expect(trimmed[2]!.y).toBeCloseTo(5, 6);
+    expect(polylineLength(trimmed)).toBeCloseTo(15, 6);
+    expect(trimPolyline(line, 0)).toEqual([{ x: 0, y: 0 }]);
+    expect(trimPolyline([false as never, { x: 1, y: 1 }, { x: 1, y: 1 }, { x: 4, y: 5 }], 99)).toEqual([
+      { x: 1, y: 1 },
+      { x: 4, y: 5 },
+    ]);
+    expect(trimPolyline([], 10)).toEqual([]);
+  });
+
+  it('simplifyPolyline collapses dense collinear strokes and preserves real bends', () => {
+    const dense: Array<{ x: number; y: number }> = [];
+    for (let i = 0; i <= 40; i += 1) dense.push({ x: 24 + (196 * i) / 40, y: 310 + (70 * i) / 40 });
+    expect(simplifyPolyline(dense, 1.2)).toEqual([{ x: 24, y: 310 }, { x: 220, y: 380 }]);
+    expect(simplifyPolyline(dense, 0)).toHaveLength(41);
+    const bent = [
+      { x: 0, y: 0 },
+      { x: 50, y: 0 },
+      { x: 50, y: 40 },
+      { x: 100, y: 40 },
+    ];
+    const kept = simplifyPolyline(bent, 1.2);
+    expect(kept).toEqual([{ x: 0, y: 0 }, { x: 50, y: 0 }, { x: 50, y: 40 }, { x: 100, y: 40 }]);
+    // A 0.8px wiggle stays inside tolerance, a 2.5px bump is kept.
+    expect(simplifyPolyline([{ x: 0, y: 0 }, { x: 10, y: 0.8 }, { x: 20, y: 0 }], 1.2)).toHaveLength(2);
+    expect(simplifyPolyline([{ x: 0, y: 0 }, { x: 10, y: 2.5 }, { x: 20, y: 0 }], 1.2)).toHaveLength(3);
+    expect(simplifyPolyline([], 1)).toEqual([]);
+    expect(simplifyPolyline([{ x: 1, y: 1 }, { x: 1, y: 1 }], 1)).toEqual([{ x: 1, y: 1 }]);
+  });
+
+  it('adds a polyline as chained capsule segments and skips duplicate or invalid points', () => {
+    const world = createWorld({ left: 0, top: 0, right: 360, bottom: 520 }, { gravity: 0, restitution: 0.1 });
+    const created = addPolyline(
+      world,
+      [{ x: 40, y: 100 }, { x: 40, y: 100 }, { x: 140, y: 120 }, { x: Number.NaN, y: 3 }, { x: 220, y: 160 }],
+      { r: 4, tag: 'ink' },
+    );
+    expect(created.length).toBe(2);
+    expect(world.segments.length).toBe(2);
+    expect(world.segments.every((s) => s.tag === 'ink' && s.r === 4)).toBe(true);
+    expect(addPolyline(world, [{ x: 1, y: 1 }])).toEqual([]);
+    // A ball dropped on the first ink edge is deflected rather than passing through.
+    const ball = addBody(world, { x: 90, y: 60, r: 8, vy: 120 });
+    for (let i = 0; i < 60; i++) stepWorld(world, 1 / 60);
+    expect(ball.y).toBeLessThan(160);
   });
 });

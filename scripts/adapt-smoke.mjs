@@ -181,6 +181,10 @@ const GAMES = [
   ['arcade-racer', 'arcade-racer', '#stage'],
   ['arcade-platformer', 'arcade-platformer', '#stage'],
   ['physics-pin', 'physics-pin', '#stage'],
+  ['physics-draw', 'physics-draw', '#stage'],
+  ['physics-screw', 'physics-screw', '#stage'],
+  ['rhythm-tiles', 'rhythm-tiles', '#stage'],
+  ['arcade-bike', 'arcade-bike', '#stage'],
 ].map(([id, dir, main]) => ({ id, main, url: `http://127.0.0.1:${httpPort}/apps/${dir}/dist/index.html` }));
 const missing = GAMES.filter((g) => !existsSync(join(repo, 'apps', g.url.split('/apps/')[1].split('/dist')[0], 'dist', 'index.html')));
 const studioMissing = !existsSync(join(repo, 'apps', 'studio', 'dist', 'index.html'));
@@ -462,6 +466,10 @@ const VSTAGE_SPECS = new Map([
   ['arcade-racer', { w: 360, h: 640 }],
   ['arcade-platformer', { w: 360, h: 520 }],
   ['physics-pin', { w: 360, h: 520 }],
+  ['physics-draw', { w: 360, h: 520 }],
+  ['physics-screw', { w: 360, h: 520 }],
+  ['rhythm-tiles', { w: 360, h: 520 }],
+  ['arcade-bike', { w: 360, h: 520 }],
 ]);
 const VSTAGE_GAMES = new Set(VSTAGE_SPECS.keys());
 

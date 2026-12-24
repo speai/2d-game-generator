@@ -1,0 +1,164 @@
+/* 下落音游 — 360×520 四轨下落 Canvas 音游 */
+
+.grt .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grt .stats--4 .stat {
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.grt .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#score {
+  color: var(--accent-strong);
+}
+
+#combo {
+  color: #f472b6;
+}
+
+#combo.is-bumped {
+  animation: grt-bump 260ms ease;
+}
+
+#accuracy {
+  color: #5eead4;
+}
+
+#hearts {
+  color: #fb7185;
+  letter-spacing: 1px;
+}
+
+@keyframes grt-bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.grt-picks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.grt-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2, var(--surface));
+  color: var(--text);
+  font: 600 11.5px/1 system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 120ms ease, border-color 140ms ease, background 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grt-pick:hover {
+  border-color: var(--accent);
+}
+
+.grt-pick:active {
+  transform: scale(0.96);
+}
+
+.grt-pick__k {
+  color: var(--text-muted, var(--muted, rgba(148, 163, 184, 0.95)));
+  font-weight: 600;
+  font-size: 10.5px;
+}
+
+.grt-pick__v {
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.grt-stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.grt-stage {
+  position: relative;
+  width: min(100%, 400px, calc((100dvh - 258px) * 0.6923));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0b1020;
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grt-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.grt-tip {
+  position: absolute;
+  left: 50%;
+  top: 8.2%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 12, 26, 0.72);
+  color: #e2e8f0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.grt-tip.is-hidden {
+  opacity: 0;
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .grt-stage {
+    width: min(100%, 400px, calc((100dvh - 136px) * 0.6923));
+  }
+}
+
+@media (max-width: 430px) {
+  #app.grt .brand__title {
+    font-size: clamp(21px, 6.05vw, 27px);
+  }
+}
+
+@media (max-width: 350px) {
+  .grt-pick {
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #combo.is-bumped {
+    animation: none;
+  }
+}

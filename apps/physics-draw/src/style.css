@@ -1,0 +1,142 @@
+/* 画线引路 — 360×520 Canvas 画线物理 */
+
+.gpd .stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gpd .stats--4 .stat {
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.gpd .stats--4 .stat__value {
+  font-size: clamp(15px, 4vw, 19px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#level {
+  color: var(--accent-strong);
+}
+
+#ink {
+  color: #0e7490;
+}
+
+#hearts {
+  color: #e11d48;
+  letter-spacing: 1px;
+}
+
+#score {
+  color: var(--accent-strong);
+}
+
+.gpd .stat__value.is-bumped {
+  animation: gpd-bump 300ms ease;
+}
+
+@keyframes gpd-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.gpd-stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gpd-stage {
+  position: relative;
+  width: min(100%, 400px, calc((100dvh - 276px) * 0.6923));
+  aspect-ratio: 360 / 520;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--border);
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gpd-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gpd-tip {
+  position: absolute;
+  left: 50%;
+  top: 7.4%;
+  transform: translateX(-50%);
+  max-width: 86%;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 84%, transparent);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: var(--shadow-1);
+  transition: opacity 180ms ease;
+}
+
+.gpd-tip.is-hidden {
+  opacity: 0;
+}
+
+.gpd-tools {
+  width: min(100%, 400px, calc((100dvh - 276px) * 0.6923));
+  display: flex;
+  gap: 8px;
+}
+
+.gpd-tools .btn {
+  flex: 1 1 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  font-size: clamp(13px, 3.6vw, 15px);
+  touch-action: manipulation;
+}
+
+.gpd-tools .btn--primary {
+  flex: 1.35 1 0;
+}
+
+.gpd-tools .btn[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  border-color: var(--accent);
+  color: var(--accent-strong, var(--accent));
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .gpd-stage,
+  .gpd-tools {
+    width: min(100%, 400px, calc((100dvh - 150px) * 0.6923));
+  }
+}
+
+@media (max-width: 430px) {
+  #app.gpd .brand__title {
+    font-size: clamp(21px, 6.05vw, 27px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpd .stat__value.is-bumped {
+    animation: none;
+  }
+}
